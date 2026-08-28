@@ -8,7 +8,7 @@
 
 /* Buffer handling */
 
-#define RING_BUFFER_WRITABLE		0x01
+enum { RING_BUFFER_WRITABLE = 0x01 };
 
 struct perf_buffer {
 	refcount_t			refcount;

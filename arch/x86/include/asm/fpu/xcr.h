@@ -2,8 +2,10 @@
 #ifndef _ASM_X86_FPU_XCR_H
 #define _ASM_X86_FPU_XCR_H
 
-#define XCR_XFEATURE_ENABLED_MASK	0x00000000
-#define XCR_XFEATURE_IN_USE_MASK	0x00000001
+enum {
+	XCR_XFEATURE_ENABLED_MASK = 0x00000000,
+	XCR_XFEATURE_IN_USE_MASK = 0x00000001,
+};
 
 static __always_inline u64 xgetbv(u32 index)
 {

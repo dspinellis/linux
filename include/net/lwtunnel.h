@@ -8,7 +8,7 @@
 #include <linux/types.h>
 #include <net/route.h>
 
-#define LWTUNNEL_HASH_BITS   7
+enum { LWTUNNEL_HASH_BITS = 7 };
 #define LWTUNNEL_HASH_SIZE   (1 << LWTUNNEL_HASH_BITS)
 
 /* lw tunnel state flags */

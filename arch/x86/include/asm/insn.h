@@ -105,7 +105,7 @@ struct insn {
 	const insn_byte_t *next_byte;
 };
 
-#define MAX_INSN_SIZE	15
+enum { MAX_INSN_SIZE = 15 };
 
 #define X86_MODRM_MOD(modrm) (((modrm) & 0xc0) >> 6)
 #define X86_MODRM_REG(modrm) (((modrm) & 0x38) >> 3)
@@ -134,7 +134,7 @@ struct insn {
 /* VEX bit fields */
 #define X86_EVEX_M(vex)	((vex) & 0x07)		/* EVEX Byte1 */
 #define X86_VEX3_M(vex)	((vex) & 0x1f)		/* VEX3 Byte1 */
-#define X86_VEX2_M	1			/* VEX2.M always 1 */
+enum { X86_VEX2_M = 1 }; /* VEX2.M always 1 */
 #define X86_VEX_V(vex)	(((vex) & 0x78) >> 3)	/* VEX3 Byte2, VEX2 Byte1 */
 #define X86_VEX_P(vex)	((vex) & 0x03)		/* VEX3 Byte2, VEX2 Byte1 */
 #define X86_VEX_M_MAX	0x1f			/* VEX3.M Maximum value */
@@ -147,7 +147,7 @@ struct insn {
 #define X86_XOP_V(xop)	((xop) & 0x78)	/* XOP Byte3 */
 #define X86_XOP_L(xop)	((xop) & 0x04)	/* XOP Byte3 */
 #define X86_XOP_P(xop)	((xop) & 0x03)	/* XOP Byte3 */
-#define X86_XOP_M_MIN	0x08	/* Min of XOP.M */
+enum { X86_XOP_M_MIN = 0x08 }; /* Min of XOP.M */
 #define X86_XOP_M_MAX	0x1f	/* Max of XOP.M */
 
 extern void insn_init(struct insn *insn, const void *kaddr, int buf_len, int x86_64);

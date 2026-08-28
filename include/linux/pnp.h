@@ -15,7 +15,7 @@
 #include <linux/mod_devicetable.h>
 #include <linux/console.h>
 
-#define PNP_NAME_LEN		50
+enum { PNP_NAME_LEN = 50 };
 
 struct pnp_protocol;
 struct pnp_dev;
@@ -295,16 +295,20 @@ struct pnp_fixup {
 };
 
 /* config parameters */
-#define PNP_CONFIG_NORMAL	0x0001
-#define PNP_CONFIG_FORCE	0x0002	/* disables validity checking */
+enum {
+	PNP_CONFIG_NORMAL = 0x0001,
+	PNP_CONFIG_FORCE = 0x0002, /* disables validity checking */
+};
 
 /* capabilities */
-#define PNP_READ		0x0001
-#define PNP_WRITE		0x0002
-#define PNP_DISABLE		0x0004
-#define PNP_CONFIGURABLE	0x0008
-#define PNP_REMOVABLE		0x0010
-#define PNP_CONSOLE		0x0020
+enum {
+	PNP_READ = 0x0001,
+	PNP_WRITE = 0x0002,
+	PNP_DISABLE = 0x0004,
+	PNP_CONFIGURABLE = 0x0008,
+	PNP_REMOVABLE = 0x0010,
+	PNP_CONSOLE = 0x0020,
+};
 
 #define pnp_can_read(dev)	(((dev)->protocol->get) && \
 				 ((dev)->capabilities & PNP_READ))
@@ -352,10 +356,12 @@ static inline struct acpi_device *pnp_acpi_device(struct pnp_dev *dev)
 #endif
 
 /* status */
-#define PNP_READY		0x0000
-#define PNP_ATTACHED		0x0001
-#define PNP_BUSY		0x0002
-#define PNP_FAULTY		0x0004
+enum {
+	PNP_READY = 0x0000,
+	PNP_ATTACHED = 0x0001,
+	PNP_BUSY = 0x0002,
+	PNP_FAULTY = 0x0004,
+};
 
 /* isapnp specific macros */
 
@@ -401,8 +407,10 @@ struct pnp_card_driver {
 #define	to_pnp_card_driver(drv) container_of(drv, struct pnp_card_driver, link)
 
 /* pnp driver flags */
-#define PNP_DRIVER_RES_DO_NOT_CHANGE	0x0001	/* do not change the state of the device */
-#define PNP_DRIVER_RES_DISABLE		0x0003	/* ensure the device is disabled */
+enum {
+	PNP_DRIVER_RES_DO_NOT_CHANGE = 0x0001, /* do not change the state of the device */
+	PNP_DRIVER_RES_DISABLE = 0x0003, /* ensure the device is disabled */
+};
 
 /*
  * Protocol Management
@@ -475,7 +483,7 @@ bool dev_is_pnp(const struct device *dev);
 static inline int pnp_device_attach(struct pnp_dev *pnp_dev) { return -ENODEV; }
 static inline void pnp_device_detach(struct pnp_dev *pnp_dev) { }
 
-#define pnp_platform_devices 0
+enum { pnp_platform_devices = 0 };
 
 /* multidevice card support */
 static inline struct pnp_dev *pnp_request_card_device(struct pnp_card_link *clink, const char *id, struct pnp_dev *from) { return NULL; }

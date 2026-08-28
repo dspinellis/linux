@@ -31,8 +31,10 @@
 #include <linux/uaccess.h>
 #include <linux/security.h>
 
-#define DEVMEM_MINOR	1
-#define DEVPORT_MINOR	4
+enum {
+	DEVMEM_MINOR = 1,
+	DEVPORT_MINOR = 4,
+};
 
 static inline unsigned long size_inside_page(unsigned long start,
 					     unsigned long size)

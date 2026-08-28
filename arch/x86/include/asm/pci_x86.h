@@ -22,28 +22,34 @@ do {						\
 } while (0)
 #endif
 
-#define PCI_PROBE_BIOS		0x0001
-#define PCI_PROBE_CONF1		0x0002
-#define PCI_PROBE_CONF2		0x0004
-#define PCI_PROBE_MMCONF	0x0008
+enum {
+	PCI_PROBE_BIOS = 0x0001,
+	PCI_PROBE_CONF1 = 0x0002,
+	PCI_PROBE_CONF2 = 0x0004,
+	PCI_PROBE_MMCONF = 0x0008,
+};
 #define PCI_PROBE_MASK		0x000f
-#define PCI_PROBE_NOEARLY	0x0010
+enum { PCI_PROBE_NOEARLY = 0x0010 };
 
-#define PCI_NO_CHECKS		0x0400
-#define PCI_USE_PIRQ_MASK	0x0800
-#define PCI_ASSIGN_ROMS		0x1000
-#define PCI_BIOS_IRQ_SCAN	0x2000
-#define PCI_ASSIGN_ALL_BUSSES	0x4000
+enum {
+	PCI_NO_CHECKS = 0x0400,
+	PCI_USE_PIRQ_MASK = 0x0800,
+	PCI_ASSIGN_ROMS = 0x1000,
+	PCI_BIOS_IRQ_SCAN = 0x2000,
+	PCI_ASSIGN_ALL_BUSSES = 0x4000,
+};
 #define PCI_CAN_SKIP_ISA_ALIGN	0x8000
-#define PCI_USE__CRS		0x10000
-#define PCI_CHECK_ENABLE_AMD_MMCONF	0x20000
-#define PCI_HAS_IO_ECS		0x40000
-#define PCI_NOASSIGN_ROMS	0x80000
-#define PCI_ROOT_NO_CRS		0x100000
-#define PCI_NOASSIGN_BARS	0x200000
-#define PCI_BIG_ROOT_WINDOW	0x400000
-#define PCI_USE_E820		0x800000
-#define PCI_NO_E820		0x1000000
+enum {
+	PCI_USE__CRS = 0x10000,
+	PCI_CHECK_ENABLE_AMD_MMCONF = 0x20000,
+	PCI_HAS_IO_ECS = 0x40000,
+	PCI_NOASSIGN_ROMS = 0x80000,
+	PCI_ROOT_NO_CRS = 0x100000,
+	PCI_NOASSIGN_BARS = 0x200000,
+	PCI_BIG_ROOT_WINDOW = 0x400000,
+	PCI_USE_E820 = 0x800000,
+	PCI_NO_E820 = 0x1000000,
+};
 
 extern unsigned int pci_probe;
 extern unsigned long pirq_table_addr;
@@ -164,7 +170,7 @@ extern void pcibios_fixup_irqs(void);
 /* pci-mmconfig.c */
 
 /* "PCI MMCONFIG %04x [bus %02x-%02x]" */
-#define PCI_MMCFG_RESOURCE_NAME_LEN (22 + 4 + 2 + 2)
+enum { PCI_MMCFG_RESOURCE_NAME_LEN = (22 + 4 + 2 + 2) };
 
 struct pci_mmcfg_region {
 	struct list_head list;

@@ -21,7 +21,7 @@
 #include <uapi/linux/xattr.h>
 
 /* List of all open_how "versions". */
-#define XATTR_ARGS_SIZE_VER0	16 /* sizeof first published struct */
+enum { XATTR_ARGS_SIZE_VER0 = 16 }; /* sizeof first published struct */
 #define XATTR_ARGS_SIZE_LATEST	XATTR_ARGS_SIZE_VER0
 
 struct inode;
@@ -118,8 +118,10 @@ struct simple_xattr {
 	char value[] __counted_by(size);
 };
 
-#define SIMPLE_XATTR_MAX_NR		128
-#define SIMPLE_XATTR_MAX_SIZE		(128 << 10)
+enum {
+	SIMPLE_XATTR_MAX_NR = 128,
+	SIMPLE_XATTR_MAX_SIZE = (128 << 10),
+};
 
 struct simple_xattr_limits {
 	atomic_t	nr_xattrs;	/* current user.* xattr count */

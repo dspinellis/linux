@@ -81,7 +81,7 @@
  * Disable assembly when MSAN is enabled, because MSAN requires
  * 100% of code to be instrumented to work.
  */
-#define ZSTD_ASM_SUPPORTED 1
+enum { ZSTD_ASM_SUPPORTED = 1 };
 
 /*
  * Determines whether we should enable assembly for x86-64

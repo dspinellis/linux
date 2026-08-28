@@ -12,24 +12,28 @@
 #include <linux/types.h>
 
 /* Encryption policy flags */
-#define FSCRYPT_POLICY_FLAGS_PAD_4		0x00
-#define FSCRYPT_POLICY_FLAGS_PAD_8		0x01
-#define FSCRYPT_POLICY_FLAGS_PAD_16		0x02
-#define FSCRYPT_POLICY_FLAGS_PAD_32		0x03
-#define FSCRYPT_POLICY_FLAGS_PAD_MASK		0x03
-#define FSCRYPT_POLICY_FLAG_DIRECT_KEY		0x04
-#define FSCRYPT_POLICY_FLAG_IV_INO_LBLK_64	0x08
-#define FSCRYPT_POLICY_FLAG_IV_INO_LBLK_32	0x10
+enum {
+	FSCRYPT_POLICY_FLAGS_PAD_4 = 0x00,
+	FSCRYPT_POLICY_FLAGS_PAD_8 = 0x01,
+	FSCRYPT_POLICY_FLAGS_PAD_16 = 0x02,
+	FSCRYPT_POLICY_FLAGS_PAD_32 = 0x03,
+	FSCRYPT_POLICY_FLAGS_PAD_MASK = 0x03,
+	FSCRYPT_POLICY_FLAG_DIRECT_KEY = 0x04,
+	FSCRYPT_POLICY_FLAG_IV_INO_LBLK_64 = 0x08,
+	FSCRYPT_POLICY_FLAG_IV_INO_LBLK_32 = 0x10,
+};
 
 /* Encryption algorithms */
-#define FSCRYPT_MODE_AES_256_XTS		1
-#define FSCRYPT_MODE_AES_256_CTS		4
-#define FSCRYPT_MODE_AES_128_CBC		5
-#define FSCRYPT_MODE_AES_128_CTS		6
-#define FSCRYPT_MODE_SM4_XTS			7
-#define FSCRYPT_MODE_SM4_CTS			8
-#define FSCRYPT_MODE_ADIANTUM			9
-#define FSCRYPT_MODE_AES_256_HCTR2		10
+enum {
+	FSCRYPT_MODE_AES_256_XTS = 1,
+	FSCRYPT_MODE_AES_256_CTS = 4,
+	FSCRYPT_MODE_AES_128_CBC = 5,
+	FSCRYPT_MODE_AES_128_CTS = 6,
+	FSCRYPT_MODE_SM4_XTS = 7,
+	FSCRYPT_MODE_SM4_CTS = 8,
+	FSCRYPT_MODE_ADIANTUM = 9,
+	FSCRYPT_MODE_AES_256_HCTR2 = 10,
+};
 /* If adding a mode number > 10, update FSCRYPT_MODE_MAX in fscrypt_private.h */
 
 /*
@@ -38,8 +42,10 @@
  *
  * Careful: the .version field for this is actually 0, not 1.
  */
-#define FSCRYPT_POLICY_V1		0
-#define FSCRYPT_KEY_DESCRIPTOR_SIZE	8
+enum {
+	FSCRYPT_POLICY_V1 = 0,
+	FSCRYPT_KEY_DESCRIPTOR_SIZE = 8,
+};
 struct fscrypt_policy_v1 {
 	__u8 version;
 	__u8 contents_encryption_mode;
@@ -53,8 +59,10 @@ struct fscrypt_policy_v1 {
  * Deprecated; prefer FS_IOC_ADD_ENCRYPTION_KEY instead.
  */
 #define FSCRYPT_KEY_DESC_PREFIX		"fscrypt:"
-#define FSCRYPT_KEY_DESC_PREFIX_SIZE	8
-#define FSCRYPT_MAX_KEY_SIZE		64
+enum {
+	FSCRYPT_KEY_DESC_PREFIX_SIZE = 8,
+	FSCRYPT_MAX_KEY_SIZE = 64,
+};
 struct fscrypt_key {
 	__u32 mode;
 	__u8 raw[FSCRYPT_MAX_KEY_SIZE];
@@ -64,8 +72,10 @@ struct fscrypt_key {
 /*
  * New policy version with HKDF and key verification (recommended).
  */
-#define FSCRYPT_POLICY_V2		2
-#define FSCRYPT_KEY_IDENTIFIER_SIZE	16
+enum {
+	FSCRYPT_POLICY_V2 = 2,
+	FSCRYPT_KEY_IDENTIFIER_SIZE = 16,
+};
 struct fscrypt_policy_v2 {
 	__u8 version;
 	__u8 contents_encryption_mode;
@@ -90,14 +100,14 @@ struct fscrypt_get_policy_ex_arg {
  * v1 policy keys are specified by an arbitrary 8-byte key "descriptor",
  * matching fscrypt_policy_v1::master_key_descriptor.
  */
-#define FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR	1
+enum { FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR = 1 };
 
 /*
  * v2 policy keys are specified by a 16-byte key "identifier" which the kernel
  * calculates as a cryptographic hash of the key itself,
  * matching fscrypt_policy_v2::master_key_identifier.
  */
-#define FSCRYPT_KEY_SPEC_TYPE_IDENTIFIER	2
+enum { FSCRYPT_KEY_SPEC_TYPE_IDENTIFIER = 2 };
 
 /*
  * Specifies a key, either for v1 or v2 policies.  This doesn't contain the
@@ -122,25 +132,33 @@ struct fscrypt_provisioning_key_payload {
 	__u32 flags;
 	__u8 raw[];
 };
+enum { FSCRYPT_ADD_KEY_FLAG_HW_WRAPPED = 0x00000001 };
 
 /* Struct passed to FS_IOC_ADD_ENCRYPTION_KEY */
 struct fscrypt_add_key_arg {
 	struct fscrypt_key_specifier key_spec;
 	__u32 raw_size;
 	__u32 key_id;
-#define FSCRYPT_ADD_KEY_FLAG_HW_WRAPPED	0x00000001
 	__u32 flags;
 	__u32 __reserved[7];
 	__u8 raw[];
+};
+enum {
+	FSCRYPT_KEY_REMOVAL_STATUS_FLAG_FILES_BUSY = 0x00000001,
+	FSCRYPT_KEY_REMOVAL_STATUS_FLAG_OTHER_USERS = 0x00000002,
 };
 
 /* Struct passed to FS_IOC_REMOVE_ENCRYPTION_KEY */
 struct fscrypt_remove_key_arg {
 	struct fscrypt_key_specifier key_spec;
-#define FSCRYPT_KEY_REMOVAL_STATUS_FLAG_FILES_BUSY	0x00000001
-#define FSCRYPT_KEY_REMOVAL_STATUS_FLAG_OTHER_USERS	0x00000002
 	__u32 removal_status_flags;	/* output */
 	__u32 __reserved[5];
+};
+enum {
+	FSCRYPT_KEY_STATUS_ABSENT = 1,
+	FSCRYPT_KEY_STATUS_PRESENT = 2,
+	FSCRYPT_KEY_STATUS_INCOMPLETELY_REMOVED = 3,
+	FSCRYPT_KEY_STATUS_FLAG_ADDED_BY_SELF = 0x00000001,
 };
 
 /* Struct passed to FS_IOC_GET_ENCRYPTION_KEY_STATUS */
@@ -150,11 +168,7 @@ struct fscrypt_get_key_status_arg {
 	__u32 __reserved[6];
 
 	/* output */
-#define FSCRYPT_KEY_STATUS_ABSENT		1
-#define FSCRYPT_KEY_STATUS_PRESENT		2
-#define FSCRYPT_KEY_STATUS_INCOMPLETELY_REMOVED	3
 	__u32 status;
-#define FSCRYPT_KEY_STATUS_FLAG_ADDED_BY_SELF   0x00000001
 	__u32 status_flags;
 	__u32 user_count;
 	__u32 __out_reserved[13];

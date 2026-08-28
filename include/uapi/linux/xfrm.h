@@ -38,12 +38,16 @@ struct xfrm_sec_ctx {
 };
 
 /* Security Context Domains of Interpretation */
-#define XFRM_SC_DOI_RESERVED 0
-#define XFRM_SC_DOI_LSM 1
+enum {
+	XFRM_SC_DOI_RESERVED = 0,
+	XFRM_SC_DOI_LSM = 1,
+};
 
 /* Security Context Algorithms */
-#define XFRM_SC_ALG_RESERVED 0
-#define XFRM_SC_ALG_SELINUX 1
+enum {
+	XFRM_SC_ALG_RESERVED = 0,
+	XFRM_SC_ALG_SELINUX = 1,
+};
 
 /* Selector, used as selector both on policy rules (SPD) and SAs. */
 
@@ -88,7 +92,7 @@ struct xfrm_replay_state {
 	__u32	bitmap;
 };
 
-#define XFRMA_REPLAY_ESN_MAX	4096
+enum { XFRMA_REPLAY_ESN_MAX = 4096 };
 
 struct xfrm_replay_state_esn {
 	unsigned int	bmp_len;
@@ -153,13 +157,15 @@ enum {
 	XFRM_SHARE_UNIQUE	/* Use once */
 };
 
-#define XFRM_MODE_TRANSPORT 0
-#define XFRM_MODE_TUNNEL 1
-#define XFRM_MODE_ROUTEOPTIMIZATION 2
-#define XFRM_MODE_IN_TRIGGER 3
-#define XFRM_MODE_BEET 4
-#define XFRM_MODE_IPTFS 5
-#define XFRM_MODE_MAX 6
+enum {
+	XFRM_MODE_TRANSPORT = 0,
+	XFRM_MODE_TUNNEL = 1,
+	XFRM_MODE_ROUTEOPTIMIZATION = 2,
+	XFRM_MODE_IN_TRIGGER = 3,
+	XFRM_MODE_BEET = 4,
+	XFRM_MODE_IPTFS = 5,
+	XFRM_MODE_MAX = 6,
+};
 
 /* Netlink configuration messages.  */
 enum {
@@ -384,6 +390,16 @@ struct xfrmu_spdhthresh {
 	__u8 lbits;
 	__u8 rbits;
 };
+enum {
+	XFRM_STATE_NOECN = 1,
+	XFRM_STATE_DECAP_DSCP = 2,
+	XFRM_STATE_NOPMTUDISC = 4,
+	XFRM_STATE_WILDRECV = 8,
+	XFRM_STATE_ICMP = 16,
+	XFRM_STATE_AF_UNSPEC = 32,
+	XFRM_STATE_ALIGN4 = 64,
+	XFRM_STATE_ESN = 128,
+};
 
 struct xfrm_usersa_info {
 	struct xfrm_selector		sel;
@@ -398,18 +414,12 @@ struct xfrm_usersa_info {
 	__u8				mode;		/* XFRM_MODE_xxx */
 	__u8				replay_window;
 	__u8				flags;
-#define XFRM_STATE_NOECN	1
-#define XFRM_STATE_DECAP_DSCP	2
-#define XFRM_STATE_NOPMTUDISC	4
-#define XFRM_STATE_WILDRECV	8
-#define XFRM_STATE_ICMP		16
-#define XFRM_STATE_AF_UNSPEC	32
-#define XFRM_STATE_ALIGN4	64
-#define XFRM_STATE_ESN		128
 };
 
-#define XFRM_SA_XFLAG_DONT_ENCAP_DSCP	1
-#define XFRM_SA_XFLAG_OSEQ_MAY_WRAP	2
+enum {
+	XFRM_SA_XFLAG_DONT_ENCAP_DSCP = 1,
+	XFRM_SA_XFLAG_OSEQ_MAY_WRAP = 2,
+};
 
 struct xfrm_usersa_id {
 	xfrm_address_t			daddr;
@@ -430,6 +440,13 @@ struct xfrm_userspi_info {
 	__u32				min;
 	__u32				max;
 };
+enum {
+	XFRM_POLICY_ALLOW = 0,
+	XFRM_POLICY_BLOCK = 1,
+	XFRM_POLICY_LOCALOK = 1, /* Allow user to override global policy */
+	XFRM_POLICY_ICMP = 2,
+	XFRM_POLICY_CPU_ACQUIRE = 4,
+};
 
 struct xfrm_userpolicy_info {
 	struct xfrm_selector		sel;
@@ -439,13 +456,8 @@ struct xfrm_userpolicy_info {
 	__u32				index;
 	__u8				dir;
 	__u8				action;
-#define XFRM_POLICY_ALLOW	0
-#define XFRM_POLICY_BLOCK	1
 	__u8				flags;
-#define XFRM_POLICY_LOCALOK	1	/* Allow user to override global policy */
 	/* Automatically expand selector to include matching ICMP payloads. */
-#define XFRM_POLICY_ICMP	2
-#define XFRM_POLICY_CPU_ACQUIRE	4
 	__u8				share;
 };
 
@@ -534,19 +546,23 @@ struct xfrm_user_offload {
  *
  * So leave it here to make sure that it won't be reused by mistake.
  */
-#define XFRM_OFFLOAD_IPV6	1
-#define XFRM_OFFLOAD_INBOUND	2
+enum {
+	XFRM_OFFLOAD_IPV6 = 1,
+	XFRM_OFFLOAD_INBOUND = 2,
+};
 /* Two bits above are relevant for state path only, while
  * offload is used for both policy and state flows.
  *
  * In policy offload mode, they are free and can be safely reused.
  */
-#define XFRM_OFFLOAD_PACKET	4
+enum {
+	XFRM_OFFLOAD_PACKET = 4,
+	XFRM_USERPOLICY_UNSPEC = 0,
+	XFRM_USERPOLICY_BLOCK = 1,
+	XFRM_USERPOLICY_ACCEPT = 2,
+};
 
 struct xfrm_userpolicy_default {
-#define XFRM_USERPOLICY_UNSPEC	0
-#define XFRM_USERPOLICY_BLOCK	1
-#define XFRM_USERPOLICY_ACCEPT	2
 	__u8				in;
 	__u8				fwd;
 	__u8				out;

@@ -150,7 +150,7 @@ EXPORT_SYMBOL(jiffies_64);
  */
 
 /* Clock divisor for the next level */
-#define LVL_CLK_SHIFT	3
+enum { LVL_CLK_SHIFT = 3 };
 #define LVL_CLK_DIV	(1UL << LVL_CLK_SHIFT)
 #define LVL_CLK_MASK	(LVL_CLK_DIV - 1)
 #define LVL_SHIFT(n)	((n) * LVL_CLK_SHIFT)
@@ -164,14 +164,14 @@ EXPORT_SYMBOL(jiffies_64);
 #define LVL_START(n)	((LVL_SIZE - 1) << (((n) - 1) * LVL_CLK_SHIFT))
 
 /* Size of each clock level */
-#define LVL_BITS	6
+enum { LVL_BITS = 6 };
 #define LVL_SIZE	(1UL << LVL_BITS)
 #define LVL_MASK	(LVL_SIZE - 1)
 #define LVL_OFFS(n)	((n) * LVL_SIZE)
 
 /* Level depth */
 #if HZ > 100
-# define LVL_DEPTH	9
+enum { LVL_DEPTH = 9 };
 # else
 # define LVL_DEPTH	8
 #endif
@@ -196,10 +196,12 @@ EXPORT_SYMBOL(jiffies_64);
 # define BASE_GLOBAL	1
 # define BASE_DEF	2
 #else
-# define NR_BASES	1
-# define BASE_LOCAL	0
-# define BASE_GLOBAL	0
-# define BASE_DEF	0
+enum { NR_BASES = 1 };
+enum {
+	BASE_LOCAL = 0,
+	BASE_GLOBAL = 0,
+	BASE_DEF = 0,
+};
 #endif
 
 /**
@@ -1010,9 +1012,11 @@ static struct timer_base *lock_timer_base(struct timer_list *timer,
 	}
 }
 
-#define MOD_TIMER_PENDING_ONLY		0x01
-#define MOD_TIMER_REDUCE		0x02
-#define MOD_TIMER_NOTPENDING		0x04
+enum {
+	MOD_TIMER_PENDING_ONLY = 0x01,
+	MOD_TIMER_REDUCE = 0x02,
+	MOD_TIMER_NOTPENDING = 0x04,
+};
 
 static inline int
 __mod_timer(struct timer_list *timer, unsigned long expires, unsigned int options)

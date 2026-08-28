@@ -110,7 +110,7 @@ enum {
 
 #define LWT_BPF_MAX (__LWT_BPF_MAX - 1)
 
-#define LWT_BPF_MAX_HEADROOM 256
+enum { LWT_BPF_MAX_HEADROOM = 256 };
 
 enum {
 	LWT_XFRM_UNSPEC,

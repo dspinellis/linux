@@ -4962,10 +4962,12 @@ static void detach_entity_load_avg(struct cfs_rq *cfs_rq, struct sched_entity *s
 /*
  * Optional action to be done while updating the load average
  */
-#define UPDATE_TG	0x1
-#define SKIP_AGE_LOAD	0x2
-#define DO_ATTACH	0x4
-#define DO_DETACH	0x8
+enum { UPDATE_TG = 0x1 };
+enum { SKIP_AGE_LOAD = 0x2 };
+enum {
+	DO_ATTACH = 0x4,
+	DO_DETACH = 0x8,
+};
 
 /* Update task and its cfs_rq load average */
 static inline void update_load_avg(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
@@ -9572,11 +9574,13 @@ enum migration_type {
 	migrate_misfit
 };
 
-#define LBF_ALL_PINNED	0x01
-#define LBF_NEED_BREAK	0x02
-#define LBF_DST_PINNED  0x04
-#define LBF_SOME_PINNED	0x08
-#define LBF_ACTIVE_LB	0x10
+enum {
+	LBF_ALL_PINNED = 0x01,
+	LBF_NEED_BREAK = 0x02,
+	LBF_DST_PINNED = 0x04,
+	LBF_SOME_PINNED = 0x08,
+	LBF_ACTIVE_LB = 0x10,
+};
 
 struct lb_env {
 	struct sched_domain	*sd;
@@ -11923,7 +11927,7 @@ static struct rq *sched_balance_find_src_rq(struct lb_env *env,
  * Max backoff if we encounter pinned tasks. Pretty arbitrary value, but
  * so long as it is large enough.
  */
-#define MAX_PINNED_INTERVAL	512
+enum { MAX_PINNED_INTERVAL = 512 };
 
 static inline bool
 asym_active_balance(struct lb_env *env)

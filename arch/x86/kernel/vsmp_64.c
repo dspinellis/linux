@@ -20,7 +20,7 @@
 #include <asm/io.h>
 #include <asm/setup.h>
 
-#define TOPOLOGY_REGISTER_OFFSET 0x10
+enum { TOPOLOGY_REGISTER_OFFSET = 0x10 };
 
 #ifdef CONFIG_PCI
 static void __init set_vsmp_ctl(void)

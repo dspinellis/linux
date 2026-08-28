@@ -153,9 +153,11 @@ void pud_populate(struct mm_struct *mm, pud_t *pudp, pmd_t *pmd)
 #else  /* !CONFIG_X86_PAE */
 
 /* No need to prepopulate any pagetable entries in non-PAE modes. */
-#define PREALLOCATED_PMDS	0
-#define PREALLOCATED_USER_PMDS	 0
-#define MAX_PREALLOCATED_USER_PMDS 0
+enum {
+	PREALLOCATED_PMDS = 0,
+	PREALLOCATED_USER_PMDS = 0,
+};
+enum { MAX_PREALLOCATED_USER_PMDS = 0 };
 #endif	/* CONFIG_X86_PAE */
 
 static void free_pmds(struct mm_struct *mm, pmd_t *pmds[], int count)

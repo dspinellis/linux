@@ -12,7 +12,7 @@ struct hpet_info {
 	unsigned short hi_timer;
 };
 
-#define HPET_INFO_PERIODIC	0x0010	/* periodic-capable comparator */
+enum { HPET_INFO_PERIODIC = 0x0010 }; /* periodic-capable comparator */
 
 #define	HPET_IE_ON	_IO('h', 0x01)	/* interrupt on */
 #define	HPET_IE_OFF	_IO('h', 0x02)	/* interrupt off */
@@ -21,6 +21,6 @@ struct hpet_info {
 #define	HPET_DPI	_IO('h', 0x05)	/* disable periodic */
 #define	HPET_IRQFREQ	_IOW('h', 0x6, unsigned long)	/* IRQFREQ usec */
 
-#define MAX_HPET_TBS	8		/* maximum hpet timer blocks */
+enum { MAX_HPET_TBS = 8 }; /* maximum hpet timer blocks */
 
 #endif /* _UAPI__HPET__ */

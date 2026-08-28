@@ -11,19 +11,21 @@
 #define XZ_LZMA2_H
 
 /* Range coder constants */
-#define RC_SHIFT_BITS 8
-#define RC_TOP_BITS 24
+enum {
+	RC_SHIFT_BITS = 8,
+	RC_TOP_BITS = 24,
+};
 #define RC_TOP_VALUE (1 << RC_TOP_BITS)
-#define RC_BIT_MODEL_TOTAL_BITS 11
+enum { RC_BIT_MODEL_TOTAL_BITS = 11 };
 #define RC_BIT_MODEL_TOTAL (1 << RC_BIT_MODEL_TOTAL_BITS)
-#define RC_MOVE_BITS 5
+enum { RC_MOVE_BITS = 5 };
 
 /*
  * Maximum number of position states. A position state is the lowest pb
  * number of bits of the current uncompressed offset. In some places there
  * are different sets of probabilities for different position states.
  */
-#define POS_STATES_MAX (1 << 4)
+enum { POS_STATES_MAX = (1 << 4) };
 
 /*
  * This enum is used to track which LZMA symbols have occurred most recently
@@ -54,10 +56,10 @@ enum lzma_state {
 };
 
 /* Total number of states */
-#define STATES 12
+enum { STATES = 12 };
 
 /* The lowest 7 states indicate that the previous state was a literal. */
-#define LIT_STATES 7
+enum { LIT_STATES = 7 };
 
 /* Indicate that the latest symbol was a literal. */
 static inline void lzma_state_literal(enum lzma_state *state)
@@ -102,13 +104,13 @@ static inline bool lzma_state_is_literal(enum lzma_state state)
  * Match byte is used when the previous LZMA symbol was something else than
  * a literal (that is, it was some kind of match).
  */
-#define LITERAL_CODER_SIZE 0x300
+enum { LITERAL_CODER_SIZE = 0x300 };
 
 /* Maximum number of literal coders */
-#define LITERAL_CODERS_MAX (1 << 4)
+enum { LITERAL_CODERS_MAX = (1 << 4) };
 
 /* Minimum length of a match is two bytes. */
-#define MATCH_LEN_MIN 2
+enum { MATCH_LEN_MIN = 2 };
 
 /* Match length is encoded with 4, 5, or 10 bits.
  *
@@ -117,11 +119,11 @@ static inline bool lzma_state_is_literal(enum lzma_state state)
  * 10-17     5 = Choice=1 + Choice2=0 + 3 bits
  * 18-273   10 = Choice=1 + Choice2=1 + 8 bits
  */
-#define LEN_LOW_BITS 3
+enum { LEN_LOW_BITS = 3 };
 #define LEN_LOW_SYMBOLS (1 << LEN_LOW_BITS)
-#define LEN_MID_BITS 3
+enum { LEN_MID_BITS = 3 };
 #define LEN_MID_SYMBOLS (1 << LEN_MID_BITS)
-#define LEN_HIGH_BITS 8
+enum { LEN_HIGH_BITS = 8 };
 #define LEN_HIGH_SYMBOLS (1 << LEN_HIGH_BITS)
 #define LEN_SYMBOLS (LEN_LOW_SYMBOLS + LEN_MID_SYMBOLS + LEN_HIGH_SYMBOLS)
 
@@ -137,7 +139,7 @@ static inline bool lzma_state_is_literal(enum lzma_state state)
  * set of probabilities for each length. The matches with longer length
  * use a shared set of probabilities.
  */
-#define DIST_STATES 4
+enum { DIST_STATES = 4 };
 
 /*
  * Get the index of the appropriate probability array for decoding
@@ -154,7 +156,7 @@ static inline uint32_t lzma_get_dist_state(uint32_t len)
  * This six-bit value is called a distance slot. This way encoding a 32-bit
  * value takes 6-36 bits, larger values taking more bits.
  */
-#define DIST_SLOT_BITS 6
+enum { DIST_SLOT_BITS = 6 };
 #define DIST_SLOTS (1 << DIST_SLOT_BITS)
 
 /* Match distances up to 127 are fully encoded using probabilities. Since
@@ -164,7 +166,7 @@ static inline uint32_t lzma_get_dist_state(uint32_t len)
  * indicates the first distance slot where at least one additional bit is
  * needed.
  */
-#define DIST_MODEL_START 4
+enum { DIST_MODEL_START = 4 };
 
 /*
  * Match distances greater than 127 are encoded in three pieces:
@@ -176,7 +178,7 @@ static inline uint32_t lzma_get_dist_state(uint32_t len)
  *
  * The distance slot value of 14 is for distances 128-191.
  */
-#define DIST_MODEL_END 14
+enum { DIST_MODEL_END = 14 };
 
 /* Distance slots that indicate a distance <= 127. */
 #define FULL_DISTANCES_BITS (DIST_MODEL_END / 2)
@@ -186,7 +188,7 @@ static inline uint32_t lzma_get_dist_state(uint32_t len)
  * For match distances greater than 127, only the highest two bits and the
  * lowest four bits (alignment) is encoded using probabilities.
  */
-#define ALIGN_BITS 4
+enum { ALIGN_BITS = 4 };
 #define ALIGN_SIZE (1 << ALIGN_BITS)
 #define ALIGN_MASK (ALIGN_SIZE - 1)
 
@@ -198,6 +200,6 @@ static inline uint32_t lzma_get_dist_state(uint32_t len)
  * distances tends to take less space than re-encoding the actual
  * distance value.
  */
-#define REPS 4
+enum { REPS = 4 };
 
 #endif

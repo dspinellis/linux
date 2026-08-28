@@ -136,45 +136,51 @@ typedef z_stream *z_streamp;
 
                         /* constants */
 
-#define Z_NO_FLUSH      0
-#define Z_PARTIAL_FLUSH 1 /* will be removed, use Z_SYNC_FLUSH instead */
-#define Z_PACKET_FLUSH  2
-#define Z_SYNC_FLUSH    3
-#define Z_FULL_FLUSH    4
-#define Z_FINISH        5
-#define Z_BLOCK         6 /* Only for inflate at present */
+enum { Z_NO_FLUSH = 0 };
+enum {
+	Z_PARTIAL_FLUSH = 1, /* will be removed, use Z_SYNC_FLUSH instead */
+	Z_PACKET_FLUSH = 2,
+};
+enum { Z_SYNC_FLUSH = 3 };
+enum {
+	Z_FULL_FLUSH = 4,
+	Z_FINISH = 5,
+};
+enum { Z_BLOCK = 6 }; /* Only for inflate at present */
 /* Allowed flush values; see deflate() and inflate() below for details */
 
-#define Z_OK            0
-#define Z_STREAM_END    1
-#define Z_NEED_DICT     2
-#define Z_ERRNO        (-1)
-#define Z_STREAM_ERROR (-2)
-#define Z_DATA_ERROR   (-3)
-#define Z_MEM_ERROR    (-4)
-#define Z_BUF_ERROR    (-5)
-#define Z_VERSION_ERROR (-6)
+enum { Z_OK = 0 };
+enum { Z_STREAM_END = 1 };
+enum { Z_NEED_DICT = 2 };
+enum { Z_ERRNO = (-1) };
+enum { Z_STREAM_ERROR = (-2) };
+enum { Z_DATA_ERROR = (-3) };
+enum { Z_MEM_ERROR = (-4) };
+enum { Z_BUF_ERROR = (-5) };
+enum { Z_VERSION_ERROR = (-6) };
 /* Return codes for the compression/decompression functions. Negative
  * values are errors, positive values are used for special but normal events.
  */
 
-#define Z_NO_COMPRESSION         0
-#define Z_BEST_SPEED             1
-#define Z_BEST_COMPRESSION       9
-#define Z_DEFAULT_COMPRESSION  (-1)
+enum { Z_NO_COMPRESSION = 0 };
+enum {
+	Z_BEST_SPEED = 1,
+	Z_BEST_COMPRESSION = 9,
+};
+enum { Z_DEFAULT_COMPRESSION = (-1) };
 /* compression levels */
 
-#define Z_FILTERED            1
-#define Z_HUFFMAN_ONLY        2
-#define Z_DEFAULT_STRATEGY    0
+enum { Z_FILTERED = 1 };
+enum { Z_HUFFMAN_ONLY = 2 };
+enum { Z_DEFAULT_STRATEGY = 0 };
 /* compression strategy; see deflateInit2() below for details */
 
-#define Z_BINARY   0
-#define Z_ASCII    1
-#define Z_UNKNOWN  2
+enum { Z_BINARY = 0 };
+enum { Z_ASCII = 1 };
+enum { Z_UNKNOWN = 2 };
 /* Possible values of the data_type field */
 
-#define Z_DEFLATED   8
+enum { Z_DEFLATED = 8 };
 /* The deflate compression method (the only one supported in this version) */
 
                         /* basic functions */

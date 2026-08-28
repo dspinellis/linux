@@ -39,8 +39,10 @@ enum {
 
 static struct bts_ctx __percpu *bts_ctx;
 
-#define BTS_RECORD_SIZE		24
-#define BTS_SAFETY_MARGIN	4080
+enum {
+	BTS_RECORD_SIZE = 24,
+	BTS_SAFETY_MARGIN = 4080,
+};
 
 struct bts_phys {
 	struct page	*page;

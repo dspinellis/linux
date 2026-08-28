@@ -34,7 +34,7 @@
 #define RCU_FANOUT CONFIG_RCU_FANOUT
 #else /* #ifdef CONFIG_RCU_FANOUT */
 # ifdef CONFIG_64BIT
-# define RCU_FANOUT 64
+enum { RCU_FANOUT = 64 };
 # else
 # define RCU_FANOUT 32
 # endif
@@ -52,8 +52,8 @@
 #define RCU_FANOUT_4	      (RCU_FANOUT_3 * RCU_FANOUT)
 
 #if NR_CPUS <= RCU_FANOUT_1
-#  define RCU_NUM_LVLS	      1
-#  define NUM_RCU_LVL_0	      1
+enum { RCU_NUM_LVLS = 1 };
+enum { NUM_RCU_LVL_0 = 1 };
 #  define NUM_RCU_NODES	      NUM_RCU_LVL_0
 #  define NUM_RCU_LVL_INIT    { NUM_RCU_LVL_0 }
 #  define RCU_NODE_NAME_INIT  { "rcu_node_0" }

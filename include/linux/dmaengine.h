@@ -20,7 +20,7 @@
  * if dma_cookie_t is >0 it's a DMA request cookie, <0 it's an error code
  */
 typedef s32 dma_cookie_t;
-#define DMA_MIN_COOKIE	1
+enum { DMA_MIN_COOKIE = 1 };
 
 static inline int dma_submit_error(dma_cookie_t cookie)
 {
@@ -782,6 +782,7 @@ struct dma_filter {
 	int mapcnt;
 	const struct dma_slave_map *map;
 };
+enum { DMA_HAS_PQ_CONTINUE = (1 << 15) };
 
 /**
  * struct dma_device - info on the entity supplying DMA services
@@ -880,7 +881,6 @@ struct dma_device {
 	enum dmaengine_alignment xor_align;
 	enum dmaengine_alignment pq_align;
 	enum dmaengine_alignment fill_align;
-	#define DMA_HAS_PQ_CONTINUE (1 << 15)
 
 	int dev_id;
 	struct device *dev;

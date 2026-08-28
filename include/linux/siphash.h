@@ -152,7 +152,7 @@ static inline u32 hsiphash(const void *data, size_t len,
 #define SIPHASH_CONST_0 0x736f6d6570736575ULL
 #define SIPHASH_CONST_1 0x646f72616e646f6dULL
 #define SIPHASH_CONST_2 0x6c7967656e657261ULL
-#define SIPHASH_CONST_3 0x7465646279746573ULL
+static const unsigned long long SIPHASH_CONST_3 __maybe_unused = 0x7465646279746573ULL;
 
 #define HSIPHASH_PERMUTATION(a, b, c, d) ( \
 	(a) += (b), (b) = rol32((b), 5), (b) ^= (a), (a) = rol32((a), 16), \
@@ -160,9 +160,11 @@ static inline u32 hsiphash(const void *data, size_t len,
 	(a) += (d), (d) = rol32((d), 7), (d) ^= (a), \
 	(c) += (b), (b) = rol32((b), 13), (b) ^= (c), (c) = rol32((c), 16))
 
-#define HSIPHASH_CONST_0 0U
-#define HSIPHASH_CONST_1 0U
-#define HSIPHASH_CONST_2 0x6c796765U
-#define HSIPHASH_CONST_3 0x74656462U
+enum {
+	HSIPHASH_CONST_0 = 0U,
+	HSIPHASH_CONST_1 = 0U,
+	HSIPHASH_CONST_2 = 0x6c796765U,
+	HSIPHASH_CONST_3 = 0x74656462U,
+};
 
 #endif /* _LINUX_SIPHASH_H */

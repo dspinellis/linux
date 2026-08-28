@@ -76,7 +76,7 @@ typedef uintptr_t uptrval;
 #define MINMATCH 4
 
 #define WILDCOPYLENGTH 8
-#define LASTLITERALS 5
+enum { LASTLITERALS = 5 };
 #define MFLIMIT (WILDCOPYLENGTH + MINMATCH)
 /*
  * ensure it's possible to write 2 x wildcopyLength
@@ -85,18 +85,18 @@ typedef uintptr_t uptrval;
 #define MATCH_SAFEGUARD_DISTANCE  ((2 * WILDCOPYLENGTH) - MINMATCH)
 
 /* Increase this value ==> compression run slower on incompressible data */
-#define LZ4_SKIPTRIGGER 6
+enum { LZ4_SKIPTRIGGER = 6 };
 
 #define HASH_UNIT sizeof(size_t)
 
-#define KB (1 << 10)
-#define MB (1 << 20)
-#define GB (1U << 30)
+enum { KB = (1 << 10) };
+enum { MB = (1 << 20) };
+enum { GB = (1U << 30) };
 
 #define MAX_DISTANCE LZ4_DISTANCE_MAX
 #define STEPSIZE sizeof(size_t)
 
-#define ML_BITS	4
+enum { ML_BITS = 4 };
 #define ML_MASK	((1U << ML_BITS) - 1)
 #define RUN_BITS (8 - ML_BITS)
 #define RUN_MASK ((1U << RUN_BITS) - 1)

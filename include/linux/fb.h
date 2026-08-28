@@ -30,31 +30,41 @@ struct videomode;
 struct vm_area_struct;
 
 /* Definitions below are used in the parsed monitor specs */
-#define FB_DPMS_ACTIVE_OFF	1
-#define FB_DPMS_SUSPEND		2
-#define FB_DPMS_STANDBY		4
+enum {
+	FB_DPMS_ACTIVE_OFF = 1,
+	FB_DPMS_SUSPEND = 2,
+	FB_DPMS_STANDBY = 4,
+};
 
-#define FB_DISP_DDI		1
-#define FB_DISP_ANA_700_300	2
-#define FB_DISP_ANA_714_286	4
-#define FB_DISP_ANA_1000_400	8
-#define FB_DISP_ANA_700_000	16
+enum {
+	FB_DISP_DDI = 1,
+	FB_DISP_ANA_700_300 = 2,
+	FB_DISP_ANA_714_286 = 4,
+	FB_DISP_ANA_1000_400 = 8,
+	FB_DISP_ANA_700_000 = 16,
+};
 
-#define FB_DISP_MONO		32
-#define FB_DISP_RGB		64
-#define FB_DISP_MULTI		128
-#define FB_DISP_UNKNOWN		256
+enum {
+	FB_DISP_MONO = 32,
+	FB_DISP_RGB = 64,
+	FB_DISP_MULTI = 128,
+	FB_DISP_UNKNOWN = 256,
+};
 
-#define FB_SIGNAL_NONE		0
-#define FB_SIGNAL_BLANK_BLANK	1
-#define FB_SIGNAL_SEPARATE	2
-#define FB_SIGNAL_COMPOSITE	4
-#define FB_SIGNAL_SYNC_ON_GREEN	8
-#define FB_SIGNAL_SERRATION_ON	16
+enum {
+	FB_SIGNAL_NONE = 0,
+	FB_SIGNAL_BLANK_BLANK = 1,
+	FB_SIGNAL_SEPARATE = 2,
+	FB_SIGNAL_COMPOSITE = 4,
+	FB_SIGNAL_SYNC_ON_GREEN = 8,
+	FB_SIGNAL_SERRATION_ON = 16,
+};
 
-#define FB_MISC_PRIM_COLOR	1
-#define FB_MISC_1ST_DETAIL	2	/* First Detailed Timing is preferred */
-#define FB_MISC_HDMI		4
+enum {
+	FB_MISC_PRIM_COLOR = 1,
+	FB_MISC_1ST_DETAIL = 2, /* First Detailed Timing is preferred */
+	FB_MISC_HDMI = 4,
+};
 struct fb_chroma {
 	__u32 redx;	/* in fraction of 1024 */
 	__u32 greenx;
@@ -142,8 +152,10 @@ struct fb_event {
 };
 
 /*	Enough for the VT console needs, see its max_font_width/height */
-#define FB_MAX_BLIT_WIDTH	64
-#define FB_MAX_BLIT_HEIGHT	128
+enum {
+	FB_MAX_BLIT_WIDTH = 64,
+	FB_MAX_BLIT_HEIGHT = 128,
+};
 
 struct fb_blit_caps {
 	DECLARE_BITMAP(x, FB_MAX_BLIT_WIDTH);
@@ -181,10 +193,12 @@ static inline int fb_notifier_call_chain(unsigned long val, void *v)
  * format the hardware needs.
  */
 
-#define FB_PIXMAP_DEFAULT 1     /* used internally by fbcon */
-#define FB_PIXMAP_SYSTEM  2     /* memory is in system RAM  */
-#define FB_PIXMAP_IO      4     /* memory is iomapped       */
-#define FB_PIXMAP_SYNC    256   /* set if GPU can DMA       */
+enum {
+	FB_PIXMAP_DEFAULT = 1, /* used internally by fbcon */
+	FB_PIXMAP_SYSTEM = 2, /* memory is in system RAM  */
+	FB_PIXMAP_IO = 4, /* memory is iomapped       */
+	FB_PIXMAP_SYNC = 256, /* set if GPU can DMA       */
+};
 
 struct fb_pixmap {
 	u8  *addr;		/* pointer to memory			*/
@@ -383,16 +397,18 @@ struct fb_tile_ops {
 #endif /* CONFIG_FB_TILEBLITTING */
 
 /* FBINFO_* = fb_info.flags bit flags */
-#define FBINFO_HWACCEL_DISABLED	0x0002
+enum { FBINFO_HWACCEL_DISABLED = 0x0002 };
 	/* When FBINFO_HWACCEL_DISABLED is set:
 	 *  Hardware acceleration is turned off.  Software implementations
 	 *  of required functions (copyarea(), fillrect(), and imageblit())
 	 *  takes over; acceleration engine should be in a quiescent state */
 
 /* hints */
-#define FBINFO_VIRTFB		0x0004 /* FB is System RAM, not device. */
-#define FBINFO_PARTIAL_PAN_OK	0x0040 /* otw use pan only for double-buffering */
-#define FBINFO_READS_FAST	0x0080 /* soft-copy faster than rendering */
+enum {
+	FBINFO_VIRTFB = 0x0004, /* FB is System RAM, not device. */
+	FBINFO_PARTIAL_PAN_OK = 0x0040, /* otw use pan only for double-buffering */
+	FBINFO_READS_FAST = 0x0080, /* soft-copy faster than rendering */
+};
 
 /* hardware supported ops */
 /*  semantics: when a bit is set, it indicates that the operation is
@@ -400,16 +416,18 @@ struct fb_tile_ops {
  *  required functions will still work even if the bit is not set.
  *  optional functions may not even exist if the flag bit is not set.
  */
-#define FBINFO_HWACCEL_NONE		0x0000
-#define FBINFO_HWACCEL_COPYAREA		0x0100 /* required */
-#define FBINFO_HWACCEL_FILLRECT		0x0200 /* required */
-#define FBINFO_HWACCEL_IMAGEBLIT	0x0400 /* required */
-#define FBINFO_HWACCEL_ROTATE		0x0800 /* optional */
-#define FBINFO_HWACCEL_XPAN		0x1000 /* optional */
-#define FBINFO_HWACCEL_YPAN		0x2000 /* optional */
-#define FBINFO_HWACCEL_YWRAP		0x4000 /* optional */
+enum {
+	FBINFO_HWACCEL_NONE = 0x0000,
+	FBINFO_HWACCEL_COPYAREA = 0x0100, /* required */
+	FBINFO_HWACCEL_FILLRECT = 0x0200, /* required */
+	FBINFO_HWACCEL_IMAGEBLIT = 0x0400, /* required */
+	FBINFO_HWACCEL_ROTATE = 0x0800, /* optional */
+	FBINFO_HWACCEL_XPAN = 0x1000, /* optional */
+	FBINFO_HWACCEL_YPAN = 0x2000, /* optional */
+	FBINFO_HWACCEL_YWRAP = 0x4000, /* optional */
+};
 
-#define FBINFO_MISC_TILEBLITTING       0x20000 /* use tile blitting */
+enum { FBINFO_MISC_TILEBLITTING = 0x20000 }; /* use tile blitting */
 
 /* A driver may set this flag to indicate that it does want a set_par to be
  * called every time when fbcon_switch is executed. The advantage is that with
@@ -421,25 +439,29 @@ struct fb_tile_ops {
  * code whenever there is a bug report related to switching between X and the
  * framebuffer console.
  */
-#define FBINFO_MISC_ALWAYS_SETPAR   0x40000
+enum { FBINFO_MISC_ALWAYS_SETPAR = 0x40000 };
 
 /*
  * Host and GPU endianness differ.
  */
-#define FBINFO_FOREIGN_ENDIAN	0x100000
+enum { FBINFO_FOREIGN_ENDIAN = 0x100000 };
 /*
  * Big endian math. This is the same flags as above, but with different
  * meaning, it is set by the fb subsystem depending FOREIGN_ENDIAN flag
  * and host endianness. Drivers should not use this flag.
  */
-#define FBINFO_BE_MATH  0x100000
+enum { FBINFO_BE_MATH = 0x100000 };
 /*
  * Hide smem_start in the FBIOGET_FSCREENINFO IOCTL. This is used by modern DRM
  * drivers to stop userspace from trying to share buffers behind the kernel's
  * back. Instead dma-buf based buffer sharing should be used.
  */
-#define FBINFO_HIDE_SMEM_START  0x200000
+enum { FBINFO_HIDE_SMEM_START = 0x200000 };
 
+enum {
+	FBINFO_STATE_RUNNING = 0,
+	FBINFO_STATE_SUSPENDED = 1,
+};
 
 struct fb_info {
 	refcount_t count;
@@ -500,8 +522,6 @@ struct fb_info {
 	};
 	unsigned long screen_size;	/* Amount of ioremapped VRAM or 0 */
 	void *pseudo_palette;		/* Fake palette of 16 colors */
-#define FBINFO_STATE_RUNNING	0
-#define FBINFO_STATE_SUSPENDED	1
 	u32 state;			/* Hardware state i.e suspend */
 	struct fbcon_par *fbcon_par;    /* fbcon use-only private area */
 	/* From here on everything is device dependent */
@@ -771,19 +791,23 @@ static inline struct lcd_device *fb_lcd_device(struct fb_info *info)
 }
 
 /* fbmon.c */
-#define FB_MAXTIMINGS		0
-#define FB_VSYNCTIMINGS		1
-#define FB_HSYNCTIMINGS		2
-#define FB_DCLKTIMINGS		3
-#define FB_IGNOREMON		0x100
+enum {
+	FB_MAXTIMINGS = 0,
+	FB_VSYNCTIMINGS = 1,
+	FB_HSYNCTIMINGS = 2,
+	FB_DCLKTIMINGS = 3,
+	FB_IGNOREMON = 0x100,
+};
 
-#define FB_MODE_IS_UNKNOWN	0
-#define FB_MODE_IS_DETAILED	1
-#define FB_MODE_IS_STANDARD	2
-#define FB_MODE_IS_VESA		4
-#define FB_MODE_IS_CALCULATED	8
-#define FB_MODE_IS_FIRST	16
-#define FB_MODE_IS_FROM_VAR     32
+enum {
+	FB_MODE_IS_UNKNOWN = 0,
+	FB_MODE_IS_DETAILED = 1,
+	FB_MODE_IS_STANDARD = 2,
+	FB_MODE_IS_VESA = 4,
+	FB_MODE_IS_CALCULATED = 8,
+	FB_MODE_IS_FIRST = 16,
+	FB_MODE_IS_FROM_VAR = 32,
+};
 
 extern int fbmon_dpms(const struct fb_info *fb_info);
 extern int fb_get_mode(int flags, u32 val, struct fb_var_screeninfo *var,
@@ -805,8 +829,8 @@ extern int fb_videomode_from_videomode(const struct videomode *vm,
 				       struct fb_videomode *fbmode);
 
 /* modedb.c */
-#define VESA_MODEDB_SIZE 43
-#define DMT_SIZE 0x50
+enum { VESA_MODEDB_SIZE = 43 };
+enum { DMT_SIZE = 0x50 };
 
 extern void fb_var_to_videomode(struct fb_videomode *mode,
 				const struct fb_var_screeninfo *var);

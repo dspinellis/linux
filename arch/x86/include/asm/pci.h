@@ -80,10 +80,10 @@ static inline int pcibios_assign_all_busses(void) { return 0; }
 #endif
 
 extern unsigned long pci_mem_start;
-#define PCIBIOS_MIN_IO		0x1000
+enum { PCIBIOS_MIN_IO = 0x1000 };
 #define PCIBIOS_MIN_MEM		(pci_mem_start)
 
-#define PCIBIOS_MIN_CARDBUS_IO	0x4000
+enum { PCIBIOS_MIN_CARDBUS_IO = 0x4000 };
 
 extern int pcibios_enabled;
 void pcibios_scan_root(int bus);

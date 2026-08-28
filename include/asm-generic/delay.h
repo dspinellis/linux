@@ -26,7 +26,7 @@ extern void __delay(unsigned long loops);
  * The maximum constant udelay/ndelay value picked out of thin air to prevent
  * too long constant udelays/ndelays.
  */
-#define DELAY_CONST_MAX   20000
+enum { DELAY_CONST_MAX = 20000 };
 
 /**
  * udelay - Inserting a delay based on microseconds with busy waiting

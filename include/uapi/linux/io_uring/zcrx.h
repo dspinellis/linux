@@ -24,7 +24,7 @@ struct io_uring_zcrx_cqe {
 };
 
 /* The bit from which area id is encoded into offsets */
-#define IORING_ZCRX_AREA_SHIFT	48
+enum { IORING_ZCRX_AREA_SHIFT = 48 };
 #define IORING_ZCRX_AREA_MASK	(~(((__u64)1 << IORING_ZCRX_AREA_SHIFT) - 1))
 
 struct io_uring_zcrx_offsets {

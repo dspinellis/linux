@@ -41,15 +41,17 @@
  * resolution per spec sheet, device active area dimensions are
  * 101.6 x 60.1 mm.
  */
-#define BYD_PAD_WIDTH		11264
-#define BYD_PAD_HEIGHT		6656
-#define BYD_PAD_RESOLUTION	111
+enum {
+	BYD_PAD_WIDTH = 11264,
+	BYD_PAD_HEIGHT = 6656,
+	BYD_PAD_RESOLUTION = 111,
+};
 
 /*
  * Given the above dimensions, relative packets velocity is in multiples of
  * 1 unit / 11 milliseconds.  We use this dt to estimate distance traveled
  */
-#define BYD_DT			11
+enum { BYD_DT = 11 };
 /* Time in jiffies used to timeout various touch events (64 ms) */
 #define BYD_TOUCH_TIMEOUT	msecs_to_jiffies(64)
 
@@ -60,7 +62,7 @@
  *  0 : disable
  *  1 : enable
  */
-#define BYD_CMD_SET_OFFSCREEN_SWIPE		0x10cc
+enum { BYD_CMD_SET_OFFSCREEN_SWIPE = 0x10cc };
 /*
  * Tap and drag delay time
  *  0 : disable
@@ -75,13 +77,13 @@
  *  6 : right button custom command
  *  8 : disable
  */
-#define BYD_CMD_SET_PHYSICAL_BUTTONS		0x10d0
+enum { BYD_CMD_SET_PHYSICAL_BUTTONS = 0x10d0 };
 /*
  * Absolute mode (1 byte X/Y resolution)
  *  0 : disable
  *  2 : enable
  */
-#define BYD_CMD_SET_ABSOLUTE_MODE		0x10d1
+enum { BYD_CMD_SET_ABSOLUTE_MODE = 0x10d1 };
 /*
  * Two finger scrolling
  *  1 : vertical
@@ -89,31 +91,31 @@
  *  3 : vertical + horizontal
  *  4 : disable
  */
-#define BYD_CMD_SET_TWO_FINGER_SCROLL		0x10d2
+enum { BYD_CMD_SET_TWO_FINGER_SCROLL = 0x10d2 };
 /*
  * Handedness
  *  1 : right handed
  *  2 : left handed
  */
-#define BYD_CMD_SET_HANDEDNESS			0x10d3
+enum { BYD_CMD_SET_HANDEDNESS = 0x10d3 };
 /*
  * Tap to click
  *  1 : enable
  *  2 : disable
  */
-#define BYD_CMD_SET_TAP				0x10d4
+enum { BYD_CMD_SET_TAP = 0x10d4 };
 /*
  * Tap and drag
  *  1 : tap and hold to drag
  *  2 : tap and hold to drag + lock
  *  3 : disable
  */
-#define BYD_CMD_SET_TAP_DRAG			0x10d5
+enum { BYD_CMD_SET_TAP_DRAG = 0x10d5 };
 /*
  * Touch sensitivity
  *  1 - 7 : least to most sensitive
  */
-#define BYD_CMD_SET_TOUCH_SENSITIVITY		0x10d6
+enum { BYD_CMD_SET_TOUCH_SENSITIVITY = 0x10d6 };
 /*
  * One finger scrolling
  *  1 : vertical
@@ -121,7 +123,7 @@
  *  3 : vertical + horizontal
  *  4 : disable
  */
-#define BYD_CMD_SET_ONE_FINGER_SCROLL		0x10d7
+enum { BYD_CMD_SET_ONE_FINGER_SCROLL = 0x10d7 };
 /*
  * One finger scrolling function
  *  1 : free scrolling
@@ -129,29 +131,29 @@
  *  3 : free scrolling + edge motion
  *  4 : disable
  */
-#define BYD_CMD_SET_ONE_FINGER_SCROLL_FUNC	0x10d8
+enum { BYD_CMD_SET_ONE_FINGER_SCROLL_FUNC = 0x10d8 };
 /*
  * Sliding speed
  *  1 - 5 : slowest to fastest
  */
-#define BYD_CMD_SET_SLIDING_SPEED		0x10da
+enum { BYD_CMD_SET_SLIDING_SPEED = 0x10da };
 /*
  * Edge motion
  *  1 : disable
  *  2 : enable when dragging
  *  3 : enable when dragging and pointing
  */
-#define BYD_CMD_SET_EDGE_MOTION			0x10db
+enum { BYD_CMD_SET_EDGE_MOTION = 0x10db };
 /*
  * Left edge region size
  *  0 - 7 : smallest to largest width
  */
-#define BYD_CMD_SET_LEFT_EDGE_REGION		0x10dc
+enum { BYD_CMD_SET_LEFT_EDGE_REGION = 0x10dc };
 /*
  * Top edge region size
  *  0 - 9 : smallest to largest height
  */
-#define BYD_CMD_SET_TOP_EDGE_REGION		0x10dd
+enum { BYD_CMD_SET_TOP_EDGE_REGION = 0x10dd };
 /*
  * Disregard palm press as clicks
  *  1 - 6 : smallest to largest
@@ -194,33 +196,37 @@
  * by the last byte of each packet being set to one of the following:
  */
 #define BYD_PACKET_ABSOLUTE			0xf8
-#define BYD_PACKET_RELATIVE			0x00
+enum { BYD_PACKET_RELATIVE = 0x00 };
 /* Multitouch gesture packets */
-#define BYD_PACKET_PINCH_IN			0xd8
-#define BYD_PACKET_PINCH_OUT			0x28
-#define BYD_PACKET_ROTATE_CLOCKWISE		0x29
-#define BYD_PACKET_ROTATE_ANTICLOCKWISE		0xd7
-#define BYD_PACKET_TWO_FINGER_SCROLL_RIGHT	0x2a
-#define BYD_PACKET_TWO_FINGER_SCROLL_DOWN	0x2b
-#define BYD_PACKET_TWO_FINGER_SCROLL_UP		0xd5
-#define BYD_PACKET_TWO_FINGER_SCROLL_LEFT	0xd6
-#define BYD_PACKET_THREE_FINGER_SWIPE_RIGHT	0x2c
-#define BYD_PACKET_THREE_FINGER_SWIPE_DOWN	0x2d
-#define BYD_PACKET_THREE_FINGER_SWIPE_UP	0xd3
-#define BYD_PACKET_THREE_FINGER_SWIPE_LEFT	0xd4
-#define BYD_PACKET_FOUR_FINGER_DOWN		0x33
-#define BYD_PACKET_FOUR_FINGER_UP		0xcd
-#define BYD_PACKET_REGION_SCROLL_RIGHT		0x35
-#define BYD_PACKET_REGION_SCROLL_DOWN		0x36
-#define BYD_PACKET_REGION_SCROLL_UP		0xca
-#define BYD_PACKET_REGION_SCROLL_LEFT		0xcb
-#define BYD_PACKET_RIGHT_CORNER_CLICK		0xd2
+enum {
+	BYD_PACKET_PINCH_IN = 0xd8,
+	BYD_PACKET_PINCH_OUT = 0x28,
+	BYD_PACKET_ROTATE_CLOCKWISE = 0x29,
+	BYD_PACKET_ROTATE_ANTICLOCKWISE = 0xd7,
+	BYD_PACKET_TWO_FINGER_SCROLL_RIGHT = 0x2a,
+	BYD_PACKET_TWO_FINGER_SCROLL_DOWN = 0x2b,
+	BYD_PACKET_TWO_FINGER_SCROLL_UP = 0xd5,
+	BYD_PACKET_TWO_FINGER_SCROLL_LEFT = 0xd6,
+	BYD_PACKET_THREE_FINGER_SWIPE_RIGHT = 0x2c,
+	BYD_PACKET_THREE_FINGER_SWIPE_DOWN = 0x2d,
+	BYD_PACKET_THREE_FINGER_SWIPE_UP = 0xd3,
+	BYD_PACKET_THREE_FINGER_SWIPE_LEFT = 0xd4,
+	BYD_PACKET_FOUR_FINGER_DOWN = 0x33,
+	BYD_PACKET_FOUR_FINGER_UP = 0xcd,
+	BYD_PACKET_REGION_SCROLL_RIGHT = 0x35,
+	BYD_PACKET_REGION_SCROLL_DOWN = 0x36,
+	BYD_PACKET_REGION_SCROLL_UP = 0xca,
+	BYD_PACKET_REGION_SCROLL_LEFT = 0xcb,
+	BYD_PACKET_RIGHT_CORNER_CLICK = 0xd2,
+};
 #define BYD_PACKET_LEFT_CORNER_CLICK		0x2e
 #define BYD_PACKET_LEFT_AND_RIGHT_CORNER_CLICK	0x2f
-#define BYD_PACKET_ONTO_PAD_SWIPE_RIGHT		0x37
-#define BYD_PACKET_ONTO_PAD_SWIPE_DOWN		0x30
-#define BYD_PACKET_ONTO_PAD_SWIPE_UP		0xd0
-#define BYD_PACKET_ONTO_PAD_SWIPE_LEFT		0xc9
+enum {
+	BYD_PACKET_ONTO_PAD_SWIPE_RIGHT = 0x37,
+	BYD_PACKET_ONTO_PAD_SWIPE_DOWN = 0x30,
+	BYD_PACKET_ONTO_PAD_SWIPE_UP = 0xd0,
+	BYD_PACKET_ONTO_PAD_SWIPE_LEFT = 0xc9,
+};
 
 struct byd_data {
 	struct timer_list timer;

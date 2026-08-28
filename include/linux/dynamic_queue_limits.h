@@ -41,7 +41,7 @@
 #include <linux/bitops.h>
 #include <asm/bug.h>
 
-#define DQL_HIST_LEN		4
+enum { DQL_HIST_LEN = 4 };
 #define DQL_HIST_ENT(dql, idx)	((dql)->history[(idx) % DQL_HIST_LEN])
 
 struct dql {

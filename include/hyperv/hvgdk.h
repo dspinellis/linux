@@ -21,7 +21,7 @@
  * 15:0  - Distro specific identification
  */
 
-#define HV_LINUX_VENDOR_ID              0x8100
+enum { HV_LINUX_VENDOR_ID = 0x8100 };
 
 /* HV_VMX_ENLIGHTENED_VMCS */
 struct hv_enlightened_vmcs {
@@ -220,7 +220,7 @@ struct hv_enlightened_vmcs {
 	u64 host_ia32_int_ssp_table_addr;
 	u64 padding64_6;
 } __packed;
-#define HV_VMX_ENLIGHTENED_CLEAN_FIELD_NONE			0
+enum { HV_VMX_ENLIGHTENED_CLEAN_FIELD_NONE = 0 };
 
 
 #define HV_VMX_ENLIGHTENED_CLEAN_FIELD_IO_BITMAP		BIT(0)
@@ -249,7 +249,7 @@ struct hv_enlightened_vmcs {
  * is pending.  I.e. it will never be set by hardware for non-SMI exits (there
  * are only three), nor will it ever be set unless the VMM is an STM.
  */
-#define HV_VMX_SYNTHETIC_EXIT_REASON_TRAP_AFTER_FLUSH		0x10000031
+enum { HV_VMX_SYNTHETIC_EXIT_REASON_TRAP_AFTER_FLUSH = 0x10000031 };
 
 /*
  * Hyper-V uses the software reserved 32 bytes in VMCB control area to expose
@@ -272,11 +272,11 @@ struct hv_vmcb_enlightenments {
 /*
  * Hyper-V uses the software reserved clean bit in VMCB.
  */
-#define HV_VMCB_NESTED_ENLIGHTENMENTS		31
+enum { HV_VMCB_NESTED_ENLIGHTENMENTS = 31 };
 
 /* Synthetic VM-Exit */
 #define HV_SVM_EXITCODE_ENL			0xf0000000ull
-#define HV_SVM_ENL_EXITCODE_TRAP_AFTER_FLUSH	(1)
+enum { HV_SVM_ENL_EXITCODE_TRAP_AFTER_FLUSH = (1) };
 
 /* VM_PARTITION_ASSIST_PAGE */
 struct hv_partition_assist_pg {

@@ -91,7 +91,7 @@ struct dmi_device {
 	void *device_data;	/* Type specific data */
 };
 
-#define DMI_A_INFO_ENT_MIN_SIZE 0x6
+enum { DMI_A_INFO_ENT_MIN_SIZE = 0x6 };
 struct dmi_a_info_entry {
 	u8 length;
 	u16 handle;
@@ -100,7 +100,7 @@ struct dmi_a_info_entry {
 	u8 value[];
 } __packed;
 
-#define DMI_A_INFO_MIN_SIZE	0xB
+enum { DMI_A_INFO_MIN_SIZE = 0xB };
 struct dmi_a_info {
 	struct dmi_header header;
 	u8 count;
@@ -157,7 +157,7 @@ static inline bool dmi_get_date(int field, int *yearp, int *monthp, int *dayp)
 static inline int dmi_get_bios_year(void) { return -ENXIO; }
 static inline int dmi_name_in_vendors(const char *s) { return 0; }
 static inline int dmi_name_in_serial(const char *s) { return 0; }
-#define dmi_available 0
+enum { dmi_available = 0 };
 static inline int dmi_walk(void (*decode)(const struct dmi_header *, void *),
 	void *private_data) { return -ENXIO; }
 static inline bool dmi_match(enum dmi_field f, const char *str)

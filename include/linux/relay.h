@@ -26,7 +26,7 @@
 /*
  * Tracks changes to rchan/rchan_buf structs
  */
-#define RELAYFS_CHANNEL_VERSION		7
+enum { RELAYFS_CHANNEL_VERSION = 7 };
 
 /*
  * Relay buffer statistics

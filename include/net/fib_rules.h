@@ -49,6 +49,10 @@ struct fib_rule {
 	u8                      oif_is_l3_master;
 	struct rcu_head		rcu;
 };
+enum {
+	FIB_LOOKUP_NOREF = 1,
+	FIB_LOOKUP_IGNORE_LINKSTATE = 2,
+};
 
 struct fib_lookup_arg {
 	void			*lookup_ptr;
@@ -57,8 +61,6 @@ struct fib_lookup_arg {
 	struct fib_rule		*rule;
 	u32			table;
 	int			flags;
-#define FIB_LOOKUP_NOREF		1
-#define FIB_LOOKUP_IGNORE_LINKSTATE	2
 };
 
 struct fib_rules_ops {

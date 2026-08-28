@@ -126,21 +126,23 @@ struct rpc_task_setup {
 /*
  * RPC task flags
  */
-#define RPC_TASK_ASYNC		0x0001		/* is an async task */
-#define RPC_TASK_SWAPPER	0x0002		/* is swapping in/out */
-#define RPC_TASK_MOVEABLE	0x0004		/* nfs4.1+ rpc tasks */
-#define RPC_TASK_NULLCREDS	0x0010		/* Use AUTH_NULL credential */
-#define RPC_CALL_MAJORSEEN	0x0020		/* major timeout seen */
-#define RPC_TASK_NETUNREACH_FATAL 0x0040	/* ENETUNREACH is fatal */
-#define RPC_TASK_DYNAMIC	0x0080		/* task was kmalloc'ed */
-#define	RPC_TASK_NO_ROUND_ROBIN	0x0100		/* send requests on "main" xprt */
-#define RPC_TASK_SOFT		0x0200		/* Use soft timeouts */
-#define RPC_TASK_SOFTCONN	0x0400		/* Fail if can't connect */
-#define RPC_TASK_SENT		0x0800		/* message was sent */
-#define RPC_TASK_TIMEOUT	0x1000		/* fail with ETIMEDOUT on timeout */
-#define RPC_TASK_NOCONNECT	0x2000		/* return ENOTCONN if not connected */
-#define RPC_TASK_NO_RETRANS_TIMEOUT	0x4000		/* wait forever for a reply */
-#define RPC_TASK_CRED_NOREF	0x8000		/* No refcount on the credential */
+enum {
+	RPC_TASK_ASYNC = 0x0001, /* is an async task */
+	RPC_TASK_SWAPPER = 0x0002, /* is swapping in/out */
+	RPC_TASK_MOVEABLE = 0x0004, /* nfs4.1+ rpc tasks */
+	RPC_TASK_NULLCREDS = 0x0010, /* Use AUTH_NULL credential */
+	RPC_CALL_MAJORSEEN = 0x0020, /* major timeout seen */
+	RPC_TASK_NETUNREACH_FATAL = 0x0040, /* ENETUNREACH is fatal */
+	RPC_TASK_DYNAMIC = 0x0080, /* task was kmalloc'ed */
+	RPC_TASK_NO_ROUND_ROBIN = 0x0100, /* send requests on "main" xprt */
+	RPC_TASK_SOFT = 0x0200, /* Use soft timeouts */
+	RPC_TASK_SOFTCONN = 0x0400, /* Fail if can't connect */
+	RPC_TASK_SENT = 0x0800, /* message was sent */
+	RPC_TASK_TIMEOUT = 0x1000, /* fail with ETIMEDOUT on timeout */
+	RPC_TASK_NOCONNECT = 0x2000, /* return ENOTCONN if not connected */
+	RPC_TASK_NO_RETRANS_TIMEOUT = 0x4000, /* wait forever for a reply */
+	RPC_TASK_CRED_NOREF = 0x8000, /* No refcount on the credential */
+};
 
 #define RPC_IS_ASYNC(t)		((t)->tk_flags & RPC_TASK_ASYNC)
 #define RPC_IS_SWAPPER(t)	((t)->tk_flags & RPC_TASK_SWAPPER)
@@ -175,10 +177,12 @@ enum {
  * Note: if you change these, you must also change
  * the task initialization definitions below.
  */
-#define RPC_PRIORITY_LOW	(-1)
-#define RPC_PRIORITY_NORMAL	(0)
-#define RPC_PRIORITY_HIGH	(1)
-#define RPC_PRIORITY_PRIVILEGED	(2)
+enum {
+	RPC_PRIORITY_LOW = (-1),
+	RPC_PRIORITY_NORMAL = (0),
+	RPC_PRIORITY_HIGH = (1),
+	RPC_PRIORITY_PRIVILEGED = (2),
+};
 #define RPC_NR_PRIORITY		(1 + RPC_PRIORITY_PRIVILEGED - RPC_PRIORITY_LOW)
 
 struct rpc_timer {

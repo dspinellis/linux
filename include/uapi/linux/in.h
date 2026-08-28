@@ -98,83 +98,99 @@ struct in_addr {
 };
 #endif
 
-#define IP_TOS		1
-#define IP_TTL		2
-#define IP_HDRINCL	3
-#define IP_OPTIONS	4
-#define IP_ROUTER_ALERT	5
-#define IP_RECVOPTS	6
-#define IP_RETOPTS	7
-#define IP_PKTINFO	8
-#define IP_PKTOPTIONS	9
-#define IP_MTU_DISCOVER	10
-#define IP_RECVERR	11
-#define IP_RECVTTL	12
-#define	IP_RECVTOS	13
-#define IP_MTU		14
-#define IP_FREEBIND	15
-#define IP_IPSEC_POLICY	16
-#define IP_XFRM_POLICY	17
-#define IP_PASSSEC	18
-#define IP_TRANSPARENT	19
+enum {
+	IP_TOS = 1,
+	IP_TTL = 2,
+	IP_HDRINCL = 3,
+	IP_OPTIONS = 4,
+	IP_ROUTER_ALERT = 5,
+	IP_RECVOPTS = 6,
+	IP_RETOPTS = 7,
+	IP_PKTINFO = 8,
+	IP_PKTOPTIONS = 9,
+	IP_MTU_DISCOVER = 10,
+	IP_RECVERR = 11,
+	IP_RECVTTL = 12,
+	IP_RECVTOS = 13,
+	IP_MTU = 14,
+	IP_FREEBIND = 15,
+	IP_IPSEC_POLICY = 16,
+	IP_XFRM_POLICY = 17,
+	IP_PASSSEC = 18,
+	IP_TRANSPARENT = 19,
+};
 
 /* BSD compatibility */
 #define IP_RECVRETOPTS	IP_RETOPTS
 
 /* TProxy original addresses */
-#define IP_ORIGDSTADDR       20
+enum { IP_ORIGDSTADDR = 20 };
 #define IP_RECVORIGDSTADDR   IP_ORIGDSTADDR
 
-#define IP_MINTTL       21
-#define IP_NODEFRAG     22
-#define IP_CHECKSUM	23
-#define IP_BIND_ADDRESS_NO_PORT	24
-#define IP_RECVFRAGSIZE	25
-#define IP_RECVERR_RFC4884	26
+enum {
+	IP_MINTTL = 21,
+	IP_NODEFRAG = 22,
+	IP_CHECKSUM = 23,
+	IP_BIND_ADDRESS_NO_PORT = 24,
+	IP_RECVFRAGSIZE = 25,
+	IP_RECVERR_RFC4884 = 26,
+};
 
 /* IP_MTU_DISCOVER values */
-#define IP_PMTUDISC_DONT		0	/* Never send DF frames */
-#define IP_PMTUDISC_WANT		1	/* Use per route hints	*/
-#define IP_PMTUDISC_DO			2	/* Always DF		*/
-#define IP_PMTUDISC_PROBE		3       /* Ignore dst pmtu      */
+enum {
+	IP_PMTUDISC_DONT = 0, /* Never send DF frames */
+	IP_PMTUDISC_WANT = 1, /* Use per route hints	*/
+	IP_PMTUDISC_DO = 2, /* Always DF		*/
+	IP_PMTUDISC_PROBE = 3, /* Ignore dst pmtu      */
+};
 /* Always use interface mtu (ignores dst pmtu) but don't set DF flag.
  * Also incoming ICMP frag_needed notifications will be ignored on
  * this socket to prevent accepting spoofed ones.
  */
-#define IP_PMTUDISC_INTERFACE		4
+enum { IP_PMTUDISC_INTERFACE = 4 };
 /* weaker version of IP_PMTUDISC_INTERFACE, which allows packets to get
  * fragmented if they exceed the interface mtu
  */
-#define IP_PMTUDISC_OMIT		5
+enum { IP_PMTUDISC_OMIT = 5 };
 
-#define IP_MULTICAST_IF			32
-#define IP_MULTICAST_TTL 		33
-#define IP_MULTICAST_LOOP 		34
-#define IP_ADD_MEMBERSHIP		35
-#define IP_DROP_MEMBERSHIP		36
-#define IP_UNBLOCK_SOURCE		37
-#define IP_BLOCK_SOURCE			38
-#define IP_ADD_SOURCE_MEMBERSHIP	39
-#define IP_DROP_SOURCE_MEMBERSHIP	40
-#define IP_MSFILTER			41
-#define MCAST_JOIN_GROUP		42
-#define MCAST_BLOCK_SOURCE		43
-#define MCAST_UNBLOCK_SOURCE		44
-#define MCAST_LEAVE_GROUP		45
-#define MCAST_JOIN_SOURCE_GROUP		46
-#define MCAST_LEAVE_SOURCE_GROUP	47
-#define MCAST_MSFILTER			48
-#define IP_MULTICAST_ALL		49
-#define IP_UNICAST_IF			50
-#define IP_LOCAL_PORT_RANGE		51
-#define IP_PROTOCOL			52
+enum {
+	IP_MULTICAST_IF = 32,
+	IP_MULTICAST_TTL = 33,
+	IP_MULTICAST_LOOP = 34,
+	IP_ADD_MEMBERSHIP = 35,
+	IP_DROP_MEMBERSHIP = 36,
+	IP_UNBLOCK_SOURCE = 37,
+	IP_BLOCK_SOURCE = 38,
+	IP_ADD_SOURCE_MEMBERSHIP = 39,
+	IP_DROP_SOURCE_MEMBERSHIP = 40,
+	IP_MSFILTER = 41,
+};
+enum {
+	MCAST_JOIN_GROUP = 42,
+	MCAST_BLOCK_SOURCE = 43,
+	MCAST_UNBLOCK_SOURCE = 44,
+	MCAST_LEAVE_GROUP = 45,
+	MCAST_JOIN_SOURCE_GROUP = 46,
+	MCAST_LEAVE_SOURCE_GROUP = 47,
+	MCAST_MSFILTER = 48,
+};
+enum {
+	IP_MULTICAST_ALL = 49,
+	IP_UNICAST_IF = 50,
+	IP_LOCAL_PORT_RANGE = 51,
+	IP_PROTOCOL = 52,
+};
 
-#define MCAST_EXCLUDE	0
-#define MCAST_INCLUDE	1
+enum {
+	MCAST_EXCLUDE = 0,
+	MCAST_INCLUDE = 1,
+};
 
 /* These need to appear somewhere around here */
-#define IP_DEFAULT_MULTICAST_TTL        1
-#define IP_DEFAULT_MULTICAST_LOOP       1
+enum {
+	IP_DEFAULT_MULTICAST_TTL = 1,
+	IP_DEFAULT_MULTICAST_LOOP = 1,
+};
 
 /* Request struct for multicast socket ops */
 
@@ -256,7 +272,7 @@ struct in_pktinfo {
 
 /* Structure describing an Internet (IP) socket address. */
 #if  __UAPI_DEF_SOCKADDR_IN
-#define __SOCK_SIZE__	16		/* sizeof(struct sockaddr)	*/
+enum { __SOCK_SIZE__ = 16 }; /* sizeof(struct sockaddr)	*/
 struct sockaddr_in {
   __kernel_sa_family_t	sin_family;	/* Address family		*/
   __be16		sin_port;	/* Port number			*/
@@ -277,19 +293,19 @@ struct sockaddr_in {
  */
 #define	IN_CLASSA(a)		((((long int) (a)) & 0x80000000) == 0)
 #define	IN_CLASSA_NET		0xff000000
-#define	IN_CLASSA_NSHIFT	24
+enum { IN_CLASSA_NSHIFT = 24 };
 #define	IN_CLASSA_HOST		(0xffffffff & ~IN_CLASSA_NET)
-#define	IN_CLASSA_MAX		128
+enum { IN_CLASSA_MAX = 128 };
 
 #define	IN_CLASSB(a)		((((long int) (a)) & 0xc0000000) == 0x80000000)
 #define	IN_CLASSB_NET		0xffff0000
-#define	IN_CLASSB_NSHIFT	16
+enum { IN_CLASSB_NSHIFT = 16 };
 #define	IN_CLASSB_HOST		(0xffffffff & ~IN_CLASSB_NET)
-#define	IN_CLASSB_MAX		65536
+enum { IN_CLASSB_MAX = 65536 };
 
 #define	IN_CLASSC(a)		((((long int) (a)) & 0xe0000000) == 0xc0000000)
 #define	IN_CLASSC_NET		0xffffff00
-#define	IN_CLASSC_NSHIFT	8
+enum { IN_CLASSC_NSHIFT = 8 };
 #define	IN_CLASSC_HOST		(0xffffffff & ~IN_CLASSC_NET)
 
 #define	IN_CLASSD(a)		((((long int) (a)) & 0xf0000000) == 0xe0000000)
@@ -301,7 +317,7 @@ struct sockaddr_in {
 
 #define	IN_CLASSE(a)		((((long int) (a)) & 0xf0000000) == 0xf0000000)
 #define	IN_CLASSE_NET		0xffffffff
-#define	IN_CLASSE_NSHIFT	0
+enum { IN_CLASSE_NSHIFT = 0 };
 
 /* Address to accept any incoming messages. */
 #define	INADDR_ANY		((unsigned long int) 0x00000000)
@@ -316,7 +332,7 @@ struct sockaddr_in {
 #define	INADDR_DUMMY		((unsigned long int) 0xc0000008)
 
 /* Network number for local host loopback. */
-#define	IN_LOOPBACKNET		127
+enum { IN_LOOPBACKNET = 127 };
 
 /* Address to loopback in software to local host.  */
 #define	INADDR_LOOPBACK		0x7f000001	/* 127.0.0.1   */

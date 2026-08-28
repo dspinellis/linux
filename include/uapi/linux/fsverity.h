@@ -13,8 +13,10 @@
 #include <linux/ioctl.h>
 #include <linux/types.h>
 
-#define FS_VERITY_HASH_ALG_SHA256	1
-#define FS_VERITY_HASH_ALG_SHA512	2
+enum {
+	FS_VERITY_HASH_ALG_SHA256 = 1,
+	FS_VERITY_HASH_ALG_SHA512 = 2,
+};
 
 struct fsverity_enable_arg {
 	__u32 version;
@@ -83,9 +85,11 @@ struct fsverity_formatted_digest {
 	__u8 digest[];
 };
 
-#define FS_VERITY_METADATA_TYPE_MERKLE_TREE	1
-#define FS_VERITY_METADATA_TYPE_DESCRIPTOR	2
-#define FS_VERITY_METADATA_TYPE_SIGNATURE	3
+enum {
+	FS_VERITY_METADATA_TYPE_MERKLE_TREE = 1,
+	FS_VERITY_METADATA_TYPE_DESCRIPTOR = 2,
+	FS_VERITY_METADATA_TYPE_SIGNATURE = 3,
+};
 
 struct fsverity_read_metadata_arg {
 	__u64 metadata_type;

@@ -11,7 +11,7 @@
 #include <linux/mutex.h>
 #include <linux/types.h>
 
-#define MCTP_BINDS_BITS 7
+enum { MCTP_BINDS_BITS = 7 };
 
 struct netns_mctp {
 	/* Only updated under RTNL, entries freed via RCU */

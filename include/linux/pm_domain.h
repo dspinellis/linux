@@ -122,17 +122,19 @@ struct dev_pm_domain_list {
  *				invoked. This flag informs genpd to allow a
  *				power-off without waiting for ->sync_state().
  */
-#define GENPD_FLAG_PM_CLK	 (1U << 0)
-#define GENPD_FLAG_IRQ_SAFE	 (1U << 1)
-#define GENPD_FLAG_ALWAYS_ON	 (1U << 2)
-#define GENPD_FLAG_ACTIVE_WAKEUP (1U << 3)
-#define GENPD_FLAG_CPU_DOMAIN	 (1U << 4)
-#define GENPD_FLAG_RPM_ALWAYS_ON (1U << 5)
-#define GENPD_FLAG_MIN_RESIDENCY (1U << 6)
-#define GENPD_FLAG_OPP_TABLE_FW	 (1U << 7)
-#define GENPD_FLAG_DEV_NAME_FW	 (1U << 8)
-#define GENPD_FLAG_NO_SYNC_STATE (1U << 9)
-#define GENPD_FLAG_NO_STAY_ON	 (1U << 10)
+enum {
+	GENPD_FLAG_PM_CLK = (1U << 0),
+	GENPD_FLAG_IRQ_SAFE = (1U << 1),
+	GENPD_FLAG_ALWAYS_ON = (1U << 2),
+	GENPD_FLAG_ACTIVE_WAKEUP = (1U << 3),
+	GENPD_FLAG_CPU_DOMAIN = (1U << 4),
+	GENPD_FLAG_RPM_ALWAYS_ON = (1U << 5),
+	GENPD_FLAG_MIN_RESIDENCY = (1U << 6),
+	GENPD_FLAG_OPP_TABLE_FW = (1U << 7),
+	GENPD_FLAG_DEV_NAME_FW = (1U << 8),
+	GENPD_FLAG_NO_SYNC_STATE = (1U << 9),
+	GENPD_FLAG_NO_STAY_ON = (1U << 10),
+};
 
 enum gpd_status {
 	GENPD_STATE_ON = 0,	/* PM domain is on */

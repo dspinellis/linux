@@ -26,8 +26,10 @@ struct task_struct;
  *       (but private mapping on an mm, and reference taken on it)
 */
 
-#define FUT_OFF_INODE    1 /* We set bit 0 if key has a reference on inode */
-#define FUT_OFF_MMSHARED 2 /* We set bit 1 if key has a reference on mm */
+enum {
+	FUT_OFF_INODE = 1, /* We set bit 0 if key has a reference on inode */
+	FUT_OFF_MMSHARED = 2, /* We set bit 1 if key has a reference on mm */
+};
 
 union futex_key {
 	struct {

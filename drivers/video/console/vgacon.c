@@ -58,9 +58,9 @@ static u32 vgacon_xres;
 static u32 vgacon_yres;
 static struct vgastate vgastate;
 
-#define BLANK 0x0020
+enum { BLANK = 0x0020 };
 
-#define VGA_FONTWIDTH       8   /* VGA does not support fontwidths != 8 */
+enum { VGA_FONTWIDTH = 8 }; /* VGA does not support fontwidths != 8 */
 /*
  *  Interface used by the world
  */
@@ -847,11 +847,11 @@ static bool vgacon_blank(struct vc_data *c, enum vesa_blank_mode blank,
  * (sizif@botik.yaroslavl.su).
  */
 
-#define colourmap 0xa0000
+enum { colourmap = 0xa0000 };
 /* Pauline Middelink <middelin@polyware.iaf.nl> reports that we
    should use 0xA0000 for the bwmap as well.. */
-#define blackwmap 0xa0000
-#define cmapsz 8192
+enum { blackwmap = 0xa0000 };
+enum { cmapsz = 8192 };
 
 static int vgacon_do_font_op(struct vgastate *state, char *arg, int set,
 		bool ch512)

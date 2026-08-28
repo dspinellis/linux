@@ -91,7 +91,7 @@ static inline unsigned long wb_stat_error(void)
 }
 
 /* BDI ratio is expressed as part per 1000000 for finer granularity. */
-#define BDI_RATIO_SCALE 10000
+enum { BDI_RATIO_SCALE = 10000 };
 
 u64 bdi_get_min_bytes(struct backing_dev_info *bdi);
 u64 bdi_get_max_bytes(struct backing_dev_info *bdi);
@@ -110,8 +110,10 @@ int bdi_set_strict_limit(struct backing_dev_info *bdi, unsigned int strict_limit
  *				should contribute to accounting
  * BDI_CAP_STRICTLIMIT:		Keep number of dirty pages below bdi threshold
  */
-#define BDI_CAP_WRITEBACK		(1 << 0)
-#define BDI_CAP_STRICTLIMIT		(1 << 1)
+enum {
+	BDI_CAP_WRITEBACK = (1 << 0),
+	BDI_CAP_STRICTLIMIT = (1 << 1),
+};
 
 extern struct backing_dev_info noop_backing_dev_info;
 

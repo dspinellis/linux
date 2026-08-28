@@ -2351,8 +2351,8 @@ void __init page_alloc_init_late(void)
  * makes sense, it is disabled on such platforms.
  */
 #if __BITS_PER_LONG > 32
-#define ADAPT_SCALE_BASE	(64ul << 30)
-#define ADAPT_SCALE_SHIFT	2
+static const unsigned long ADAPT_SCALE_BASE __maybe_unused = (64ul << 30);
+enum { ADAPT_SCALE_SHIFT = 2 };
 #define ADAPT_SCALE_NPAGES	(ADAPT_SCALE_BASE >> PAGE_SHIFT)
 #endif
 

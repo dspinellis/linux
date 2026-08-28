@@ -12,7 +12,7 @@
  * information is.
  */
 
-#define SMP_MAGIC_IDENT	(('_'<<24) | ('P'<<16) | ('M'<<8) | '_')
+enum { SMP_MAGIC_IDENT = (('_'<<24) | ('P'<<16) | ('M'<<8) | '_') };
 
 #ifdef CONFIG_X86_32
 # define MAX_MPC_ENTRY 1024
@@ -50,16 +50,20 @@ struct mpc_table {
 
 /* Followed by entries */
 
-#define	MP_PROCESSOR		0
-#define	MP_BUS			1
-#define	MP_IOAPIC		2
-#define	MP_INTSRC		3
-#define	MP_LINTSRC		4
+enum {
+	MP_PROCESSOR = 0,
+	MP_BUS = 1,
+	MP_IOAPIC = 2,
+	MP_INTSRC = 3,
+	MP_LINTSRC = 4,
+};
 /* Used by IBM NUMA-Q to describe node locality */
-#define	MP_TRANSLATION		192
+enum { MP_TRANSLATION = 192 };
 
-#define CPU_ENABLED		1	/* Processor is available */
-#define CPU_BOOTPROCESSOR	2	/* Processor is the boot CPU */
+enum {
+	CPU_ENABLED = 1, /* Processor is available */
+	CPU_BOOTPROCESSOR = 2, /* Processor is the boot CPU */
+};
 
 #define CPU_STEPPING_MASK	0x000F
 #define CPU_MODEL_MASK		0x00F0
@@ -101,7 +105,7 @@ struct mpc_bus {
 #define BUSTYPE_VME	"VME"
 #define BUSTYPE_XPRESS	"XPRESS"
 
-#define MPC_APIC_USABLE		0x01
+enum { MPC_APIC_USABLE = 0x01 };
 
 struct mpc_ioapic {
 	unsigned char type;
@@ -128,17 +132,21 @@ enum mp_irq_source_types {
 	mp_ExtINT = 3
 };
 
-#define MP_IRQPOL_DEFAULT	0x0
-#define MP_IRQPOL_ACTIVE_HIGH	0x1
-#define MP_IRQPOL_RESERVED	0x2
-#define MP_IRQPOL_ACTIVE_LOW	0x3
-#define MP_IRQPOL_MASK		0x3
+enum {
+	MP_IRQPOL_DEFAULT = 0x0,
+	MP_IRQPOL_ACTIVE_HIGH = 0x1,
+	MP_IRQPOL_RESERVED = 0x2,
+	MP_IRQPOL_ACTIVE_LOW = 0x3,
+	MP_IRQPOL_MASK = 0x3,
+};
 
-#define MP_IRQTRIG_DEFAULT	0x0
-#define MP_IRQTRIG_EDGE		0x4
-#define MP_IRQTRIG_RESERVED	0x8
-#define MP_IRQTRIG_LEVEL	0xc
-#define MP_IRQTRIG_MASK		0xc
+enum {
+	MP_IRQTRIG_DEFAULT = 0x0,
+	MP_IRQTRIG_EDGE = 0x4,
+	MP_IRQTRIG_RESERVED = 0x8,
+	MP_IRQTRIG_LEVEL = 0xc,
+	MP_IRQTRIG_MASK = 0xc,
+};
 
 #define MP_APIC_ALL	0xFF
 

@@ -33,7 +33,7 @@ __setup("lpj=", lpj_setup);
  * (like SMIs)
  */
 #define DELAY_CALIBRATION_TICKS			((HZ < 100) ? 1 : (HZ/100))
-#define MAX_DIRECT_CALIBRATION_RETRIES		5
+enum { MAX_DIRECT_CALIBRATION_RETRIES = 5 };
 
 static unsigned long calibrate_delay_direct(void)
 {
@@ -185,7 +185,7 @@ static unsigned long calibrate_delay_direct(void)
  * For the rest of the CPUs we cannot assume that the timer frequency is same as
  * the cpu frequency, hence do the calibration for those.
  */
-#define LPS_PREC 8
+enum { LPS_PREC = 8 };
 
 static unsigned long calibrate_delay_converge(void)
 {

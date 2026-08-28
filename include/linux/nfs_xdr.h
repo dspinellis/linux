@@ -11,11 +11,13 @@
  * support a megabyte or more.  The default is left at 4096 bytes, which is
  * reasonable for NFS over UDP.
  */
-#define NFS_MAX_FILE_IO_SIZE	(1048576U)
-#define NFS_DEF_FILE_IO_SIZE	(4096U)
-#define NFS_MIN_FILE_IO_SIZE	(1024U)
+enum {
+	NFS_MAX_FILE_IO_SIZE = (1048576U),
+	NFS_DEF_FILE_IO_SIZE = (4096U),
+	NFS_MIN_FILE_IO_SIZE = (1024U),
+};
 
-#define NFS_BITMASK_SZ		3
+enum { NFS_BITMASK_SZ = 3 };
 
 struct nfs4_string {
 	unsigned int len;
@@ -134,7 +136,7 @@ struct nfs_fattr {
 /*
  * Maximal number of supported layout drivers.
  */
-#define NFS_MAX_LAYOUT_TYPES 8
+enum { NFS_MAX_LAYOUT_TYPES = 8 };
 
 /*
  * Info on the file system
@@ -241,7 +243,7 @@ struct nfs4_xdr_opaque_data {
 	void *data;
 };
 
-#define PNFS_LAYOUT_MAXSIZE 4096
+enum { PNFS_LAYOUT_MAXSIZE = 4096 };
 
 struct nfs4_layoutdriver_data {
 	struct page **pages;
@@ -352,7 +354,7 @@ struct nfs4_layoutreturn {
 	struct nfs4_xdr_opaque_data ld_private;
 };
 
-#define PNFS_LAYOUTSTATS_MAXSIZE 256
+enum { PNFS_LAYOUTSTATS_MAXSIZE = 256 };
 
 struct nfs42_layoutstat_args;
 struct nfs42_layoutstat_devinfo;
@@ -407,7 +409,7 @@ struct nfs42_layout_error {
 	struct nfs42_device_error errors[1];
 };
 
-#define NFS42_LAYOUTERROR_MAX 5
+enum { NFS42_LAYOUTERROR_MAX = 5 };
 
 struct nfs42_layouterror_args {
 	struct nfs4_sequence_args seq_args;
@@ -762,7 +764,7 @@ struct nfs_renameres {
 };
 
 /* parsed sec= options */
-#define NFS_AUTH_INFO_MAX_FLAVORS 12 /* see fs/nfs/super.c */
+enum { NFS_AUTH_INFO_MAX_FLAVORS = 12 }; /* see fs/nfs/super.c */
 struct nfs_auth_info {
 	unsigned int            flavor_len;
 	rpc_authflavor_t        flavors[NFS_AUTH_INFO_MAX_FLAVORS];
@@ -856,7 +858,7 @@ struct nfs_getaclargs {
 };
 
 /* getxattr ACL interface flags */
-#define NFS4_ACL_TRUNC		0x0001	/* ACL was truncated */
+enum { NFS4_ACL_TRUNC = 0x0001 }; /* ACL was truncated */
 struct nfs_getaclres {
 	struct nfs4_sequence_res	seq_res;
 	enum nfs4_acl_type		acl_type;
@@ -1626,7 +1628,7 @@ struct nfs42_removexattrres {
 
 struct nfs_page;
 
-#define NFS_PAGEVEC_SIZE	(8U)
+enum { NFS_PAGEVEC_SIZE = (8U) };
 
 struct nfs_page_array {
 	struct page		**pagevec;

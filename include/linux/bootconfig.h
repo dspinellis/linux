@@ -22,8 +22,10 @@ bool __init cmdline_has_extra_options(void);
 #endif
 
 #define BOOTCONFIG_MAGIC	"#BOOTCONFIG\n"
-#define BOOTCONFIG_MAGIC_LEN	12
-#define BOOTCONFIG_ALIGN_SHIFT	2
+enum {
+	BOOTCONFIG_MAGIC_LEN = 12,
+	BOOTCONFIG_ALIGN_SHIFT = 2,
+};
 #define BOOTCONFIG_ALIGN	(1 << BOOTCONFIG_ALIGN_SHIFT)
 #define BOOTCONFIG_ALIGN_MASK	(BOOTCONFIG_ALIGN - 1)
 
@@ -55,14 +57,18 @@ struct xbc_node {
 	uint16_t data;
 } __attribute__ ((__packed__));
 
-#define XBC_KEY		0
-#define XBC_VALUE	(1 << 15)
+enum {
+	XBC_KEY = 0,
+	XBC_VALUE = (1 << 15),
+};
 /* Maximum size of boot config is 32KB - 1 */
 #define XBC_DATA_MAX	(XBC_VALUE - 1)
 
-#define XBC_NODE_MAX	8192
-#define XBC_KEYLEN_MAX	256
-#define XBC_DEPTH_MAX	16
+enum {
+	XBC_NODE_MAX = 8192,
+	XBC_KEYLEN_MAX = 256,
+	XBC_DEPTH_MAX = 16,
+};
 
 /* Node tree access raw APIs */
 struct xbc_node * __init xbc_root_node(void);

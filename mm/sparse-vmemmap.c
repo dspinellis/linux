@@ -38,7 +38,7 @@
  * Flags for vmemmap_populate_range and friends.
  */
 /* Get a ref on the head page struct page, for ZONE_DEVICE compound pages */
-#define VMEMMAP_POPULATE_PAGEREF	0x0001
+enum { VMEMMAP_POPULATE_PAGEREF = 0x0001 };
 
 #include "internal.h"
 

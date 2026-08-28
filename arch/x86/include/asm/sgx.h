@@ -17,13 +17,13 @@
  */
 
 /* The SGX specific CPUID function. */
-#define SGX_CPUID		0x12
+enum { SGX_CPUID = 0x12 };
 /* EPC enumeration. */
-#define SGX_CPUID_EPC		2
+enum { SGX_CPUID_EPC = 2 };
 /* An invalid EPC section, i.e. the end marker. */
-#define SGX_CPUID_EPC_INVALID	0x0
+enum { SGX_CPUID_EPC_INVALID = 0x0 };
 /* A valid EPC section. */
-#define SGX_CPUID_EPC_SECTION	0x1
+enum { SGX_CPUID_EPC_SECTION = 0x1 };
 /* The bitmask for the EPC section type. */
 #define SGX_CPUID_EPC_MASK	GENMASK(3, 0)
 
@@ -62,7 +62,7 @@ enum sgx_encls_function {
  * between positive (faults and SGX error codes) and negative (system
  * error codes) values.
  */
-#define SGX_ENCLS_FAULT_FLAG 0x40000000
+enum { SGX_ENCLS_FAULT_FLAG = 0x40000000 };
 
 /**
  * enum sgx_return_code - The return code type for ENCLS, ENCLU and ENCLV
@@ -92,7 +92,7 @@ enum sgx_return_code {
 };
 
 /* The modulus size for 3072-bit RSA keys. */
-#define SGX_MODULUS_SIZE 384
+enum { SGX_MODULUS_SIZE = 384 };
 
 /**
  * enum sgx_miscselect - additional information to an SSA frame
@@ -108,8 +108,10 @@ enum sgx_miscselect {
 
 #define SGX_MISC_RESERVED_MASK	GENMASK_ULL(63, 1)
 
-#define SGX_SSA_GPRS_SIZE		184
-#define SGX_SSA_MISC_EXINFO_SIZE	16
+enum {
+	SGX_SSA_GPRS_SIZE = 184,
+	SGX_SSA_MISC_EXINFO_SIZE = 16,
+};
 
 /**
  * enum sgx_attribute - the attributes field in &struct sgx_secs
@@ -204,7 +206,7 @@ enum sgx_tcs_flags {
 };
 
 #define SGX_TCS_RESERVED_MASK	GENMASK_ULL(63, 1)
-#define SGX_TCS_RESERVED_SIZE	4024
+enum { SGX_TCS_RESERVED_SIZE = 4024 };
 
 /**
  * struct sgx_tcs - Thread Control Structure (TCS)
@@ -277,7 +279,7 @@ enum sgx_page_type {
 	SGX_PAGE_TYPE_TRIM,
 };
 
-#define SGX_NR_PAGE_TYPES	5
+enum { SGX_NR_PAGE_TYPES = 5 };
 #define SGX_PAGE_TYPE_MASK	GENMASK(7, 0)
 
 /**
@@ -319,7 +321,7 @@ struct sgx_secinfo {
 	u8  reserved[56];
 } __packed __aligned(64);
 
-#define SGX_PCMD_RESERVED_SIZE 40
+enum { SGX_PCMD_RESERVED_SIZE = 40 };
 
 /**
  * struct sgx_pcmd - Paging Crypto Metadata (PCMD)
@@ -338,10 +340,12 @@ struct sgx_pcmd {
 	u8  mac[16];
 } __packed __aligned(128);
 
-#define SGX_SIGSTRUCT_RESERVED1_SIZE 84
-#define SGX_SIGSTRUCT_RESERVED2_SIZE 20
-#define SGX_SIGSTRUCT_RESERVED3_SIZE 32
-#define SGX_SIGSTRUCT_RESERVED4_SIZE 12
+enum {
+	SGX_SIGSTRUCT_RESERVED1_SIZE = 84,
+	SGX_SIGSTRUCT_RESERVED2_SIZE = 20,
+	SGX_SIGSTRUCT_RESERVED3_SIZE = 32,
+	SGX_SIGSTRUCT_RESERVED4_SIZE = 12,
+};
 
 /**
  * struct sgx_sigstruct_header -  defines author of the enclave
@@ -410,7 +414,7 @@ struct sgx_sigstruct {
 	u8  q2[SGX_MODULUS_SIZE];
 } __packed;
 
-#define SGX_LAUNCH_TOKEN_SIZE 304
+enum { SGX_LAUNCH_TOKEN_SIZE = 304 };
 
 /*
  * Do not put any hardware-defined SGX structure representations below this

@@ -33,7 +33,7 @@
 #include <linux/module.h>
 #include <linux/kernel.h>
 
-#define SECS_PER_HOUR	(60 * 60)
+enum { SECS_PER_HOUR = (60 * 60) };
 #define SECS_PER_DAY	(SECS_PER_HOUR * 24)
 
 /**

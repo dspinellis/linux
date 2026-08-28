@@ -28,7 +28,7 @@ void x86_flattree_get_config(void);
 static inline void add_dtb(u64 data) { }
 static inline void x86_of_pci_init(void) { }
 static inline void x86_flattree_get_config(void) { }
-#define of_ioapic 0
+enum { of_ioapic = 0 };
 #endif
 
 extern char cmd_line[COMMAND_LINE_SIZE];

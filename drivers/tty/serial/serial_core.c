@@ -50,7 +50,7 @@ static struct lock_class_key port_lock_key;
 /*
  * Max time with active RTS before/after data is sent.
  */
-#define RS485_MAX_RTS_DELAY	100 /* msecs */
+enum { RS485_MAX_RTS_DELAY = 100 }; /* msecs */
 
 static void uart_change_pm(struct uart_state *state,
 			   enum uart_pm_state pm_state);

@@ -18,7 +18,7 @@
  * go, to have different permissions depending upon whether it is called
  * with an argument.
  */
-#define KDB_ENABLE_NO_ARGS_SHIFT 10
+enum { KDB_ENABLE_NO_ARGS_SHIFT = 10 };
 
 typedef enum {
 	KDB_ENABLE_ALL = (1 << 0), /* Enable everything */

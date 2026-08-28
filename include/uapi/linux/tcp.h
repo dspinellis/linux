@@ -88,64 +88,74 @@ enum {
 /*
  * TCP general constants
  */
-#define TCP_MSS_DEFAULT		 536U	/* IPv4 (RFC1122, RFC2581) */
-#define TCP_MSS_DESIRED		1220U	/* IPv6 (tunneled), EDNS0 (RFC3226) */
+enum {
+	TCP_MSS_DEFAULT = 536U, /* IPv4 (RFC1122, RFC2581) */
+	TCP_MSS_DESIRED = 1220U, /* IPv6 (tunneled), EDNS0 (RFC3226) */
+};
 
 /* TCP socket options */
-#define TCP_NODELAY		1	/* Turn off Nagle's algorithm. */
-#define TCP_MAXSEG		2	/* Limit MSS */
-#define TCP_CORK		3	/* Never send partially complete segments */
-#define TCP_KEEPIDLE		4	/* Start keeplives after this period */
-#define TCP_KEEPINTVL		5	/* Interval between keepalives */
-#define TCP_KEEPCNT		6	/* Number of keepalives before death */
-#define TCP_SYNCNT		7	/* Number of SYN retransmits */
-#define TCP_LINGER2		8	/* Life time of orphaned FIN-WAIT-2 state */
-#define TCP_DEFER_ACCEPT	9	/* Wake up listener only when data arrive */
-#define TCP_WINDOW_CLAMP	10	/* Bound advertised window */
-#define TCP_INFO		11	/* Information about this connection. */
-#define TCP_QUICKACK		12	/* Block/reenable quick acks */
-#define TCP_CONGESTION		13	/* Congestion control algorithm */
-#define TCP_MD5SIG		14	/* TCP MD5 Signature (RFC2385) */
-#define TCP_THIN_LINEAR_TIMEOUTS 16	/* Use linear timeouts for thin streams*/
-#define TCP_THIN_DUPACK		17	/* Fast retrans. after 1 dupack */
-#define TCP_USER_TIMEOUT	18	/* How long for loss retry before timeout */
-#define TCP_REPAIR		19	/* TCP sock is under repair right now */
-#define TCP_REPAIR_QUEUE	20
-#define TCP_QUEUE_SEQ		21
-#define TCP_REPAIR_OPTIONS	22
-#define TCP_FASTOPEN		23	/* Enable FastOpen on listeners */
-#define TCP_TIMESTAMP		24
-#define TCP_NOTSENT_LOWAT	25	/* limit number of unsent bytes in write queue */
-#define TCP_CC_INFO		26	/* Get Congestion Control (optional) info */
-#define TCP_SAVE_SYN		27	/* Record SYN headers for new connections */
-#define TCP_SAVED_SYN		28	/* Get SYN headers recorded for connection */
-#define TCP_REPAIR_WINDOW	29	/* Get/set window parameters */
-#define TCP_FASTOPEN_CONNECT	30	/* Attempt FastOpen with connect */
-#define TCP_ULP			31	/* Attach a ULP to a TCP connection */
-#define TCP_MD5SIG_EXT		32	/* TCP MD5 Signature with extensions */
-#define TCP_FASTOPEN_KEY	33	/* Set the key for Fast Open (cookie) */
-#define TCP_FASTOPEN_NO_COOKIE	34	/* Enable TFO without a TFO cookie */
-#define TCP_ZEROCOPY_RECEIVE	35
-#define TCP_INQ			36	/* Notify bytes available to read as a cmsg on read */
+enum {
+	TCP_NODELAY = 1, /* Turn off Nagle's algorithm. */
+	TCP_MAXSEG = 2, /* Limit MSS */
+	TCP_CORK = 3, /* Never send partially complete segments */
+	TCP_KEEPIDLE = 4, /* Start keeplives after this period */
+	TCP_KEEPINTVL = 5, /* Interval between keepalives */
+	TCP_KEEPCNT = 6, /* Number of keepalives before death */
+	TCP_SYNCNT = 7, /* Number of SYN retransmits */
+	TCP_LINGER2 = 8, /* Life time of orphaned FIN-WAIT-2 state */
+	TCP_DEFER_ACCEPT = 9, /* Wake up listener only when data arrive */
+	TCP_WINDOW_CLAMP = 10, /* Bound advertised window */
+	TCP_INFO = 11, /* Information about this connection. */
+	TCP_QUICKACK = 12, /* Block/reenable quick acks */
+	TCP_CONGESTION = 13, /* Congestion control algorithm */
+	TCP_MD5SIG = 14, /* TCP MD5 Signature (RFC2385) */
+	TCP_THIN_LINEAR_TIMEOUTS = 16, /* Use linear timeouts for thin streams*/
+	TCP_THIN_DUPACK = 17, /* Fast retrans. after 1 dupack */
+	TCP_USER_TIMEOUT = 18, /* How long for loss retry before timeout */
+	TCP_REPAIR = 19, /* TCP sock is under repair right now */
+	TCP_REPAIR_QUEUE = 20,
+	TCP_QUEUE_SEQ = 21,
+	TCP_REPAIR_OPTIONS = 22,
+	TCP_FASTOPEN = 23, /* Enable FastOpen on listeners */
+	TCP_TIMESTAMP = 24,
+	TCP_NOTSENT_LOWAT = 25, /* limit number of unsent bytes in write queue */
+	TCP_CC_INFO = 26, /* Get Congestion Control (optional) info */
+	TCP_SAVE_SYN = 27, /* Record SYN headers for new connections */
+	TCP_SAVED_SYN = 28, /* Get SYN headers recorded for connection */
+	TCP_REPAIR_WINDOW = 29, /* Get/set window parameters */
+	TCP_FASTOPEN_CONNECT = 30, /* Attempt FastOpen with connect */
+	TCP_ULP = 31, /* Attach a ULP to a TCP connection */
+	TCP_MD5SIG_EXT = 32, /* TCP MD5 Signature with extensions */
+	TCP_FASTOPEN_KEY = 33, /* Set the key for Fast Open (cookie) */
+	TCP_FASTOPEN_NO_COOKIE = 34, /* Enable TFO without a TFO cookie */
+	TCP_ZEROCOPY_RECEIVE = 35,
+	TCP_INQ = 36, /* Notify bytes available to read as a cmsg on read */
+};
 
 #define TCP_CM_INQ		TCP_INQ
 
-#define TCP_TX_DELAY		37	/* delay outgoing packets by XX usec */
+enum { TCP_TX_DELAY = 37 }; /* delay outgoing packets by XX usec */
 
-#define TCP_AO_ADD_KEY		38	/* Add/Set MKT */
-#define TCP_AO_DEL_KEY		39	/* Delete MKT */
-#define TCP_AO_INFO		40	/* Set/list TCP-AO per-socket options */
-#define TCP_AO_GET_KEYS		41	/* List MKT(s) */
-#define TCP_AO_REPAIR		42	/* Get/Set SNEs and ISNs */
+enum {
+	TCP_AO_ADD_KEY = 38, /* Add/Set MKT */
+	TCP_AO_DEL_KEY = 39, /* Delete MKT */
+	TCP_AO_INFO = 40, /* Set/list TCP-AO per-socket options */
+	TCP_AO_GET_KEYS = 41, /* List MKT(s) */
+	TCP_AO_REPAIR = 42, /* Get/Set SNEs and ISNs */
+};
 
-#define TCP_IS_MPTCP		43	/* Is MPTCP being used? */
-#define TCP_RTO_MAX_MS		44	/* max rto time in ms */
-#define TCP_RTO_MIN_US		45	/* min rto time in us */
-#define TCP_DELACK_MAX_US	46	/* max delayed ack time in us */
+enum {
+	TCP_IS_MPTCP = 43, /* Is MPTCP being used? */
+	TCP_RTO_MAX_MS = 44, /* max rto time in ms */
+	TCP_RTO_MIN_US = 45, /* min rto time in us */
+	TCP_DELACK_MAX_US = 46, /* max delayed ack time in us */
+};
 
-#define TCP_REPAIR_ON		1
-#define TCP_REPAIR_OFF		0
-#define TCP_REPAIR_OFF_NO_WP	-1	/* Turn off without window probes */
+enum {
+	TCP_REPAIR_ON = 1,
+	TCP_REPAIR_OFF = 0,
+	TCP_REPAIR_OFF_NO_WP = -1, /* Turn off without window probes */
+};
 
 struct tcp_repair_opt {
 	__u32	opt_code;
@@ -177,14 +187,16 @@ enum tcp_fastopen_client_fail {
 };
 
 /* for TCP_INFO socket option */
-#define TCPI_OPT_TIMESTAMPS	1
-#define TCPI_OPT_SACK		2
-#define TCPI_OPT_WSCALE		4
-#define TCPI_OPT_ECN		8 /* ECN was negociated at TCP session init */
-#define TCPI_OPT_ECN_SEEN	16 /* we received at least one packet with ECT */
-#define TCPI_OPT_SYN_DATA	32 /* SYN-ACK acked data in SYN sent or rcvd */
-#define TCPI_OPT_USEC_TS	64 /* usec timestamps */
-#define TCPI_OPT_TFO_CHILD	128 /* child from a Fast Open option on SYN */
+enum {
+	TCPI_OPT_TIMESTAMPS = 1,
+	TCPI_OPT_SACK = 2,
+	TCPI_OPT_WSCALE = 4,
+	TCPI_OPT_ECN = 8, /* ECN was negociated at TCP session init */
+	TCPI_OPT_ECN_SEEN = 16, /* we received at least one packet with ECT */
+	TCPI_OPT_SYN_DATA = 32, /* SYN-ACK acked data in SYN sent or rcvd */
+	TCPI_OPT_USEC_TS = 64, /* usec timestamps */
+	TCPI_OPT_TFO_CHILD = 128, /* child from a Fast Open option on SYN */
+};
 
 /*
  * Sender's congestion state indicating normal or abnormal situations
@@ -227,16 +239,20 @@ enum tcp_ca_state {
 };
 
 /* Values for tcpi_ecn_mode after negotiation */
-#define TCPI_ECN_MODE_DISABLED		0x0
-#define TCPI_ECN_MODE_RFC3168		0x1
-#define TCPI_ECN_MODE_ACCECN		0x2
-#define TCPI_ECN_MODE_PENDING		0x3
+enum {
+	TCPI_ECN_MODE_DISABLED = 0x0,
+	TCPI_ECN_MODE_RFC3168 = 0x1,
+	TCPI_ECN_MODE_ACCECN = 0x2,
+	TCPI_ECN_MODE_PENDING = 0x3,
+};
 
 /* Values for accecn_opt_seen */
-#define TCP_ACCECN_OPT_NOT_SEEN		0x0
-#define TCP_ACCECN_OPT_EMPTY_SEEN	0x1
-#define TCP_ACCECN_OPT_COUNTER_SEEN	0x2
-#define TCP_ACCECN_OPT_FAIL_SEEN	0x3
+enum {
+	TCP_ACCECN_OPT_NOT_SEEN = 0x0,
+	TCP_ACCECN_OPT_EMPTY_SEEN = 0x1,
+	TCP_ACCECN_OPT_COUNTER_SEEN = 0x2,
+	TCP_ACCECN_OPT_FAIL_SEEN = 0x3,
+};
 
 /* Values for accecn_fail_mode */
 #define TCP_ACCECN_ACE_FAIL_SEND	BIT(0)
@@ -380,11 +396,13 @@ enum {
 };
 
 /* for TCP_MD5SIG socket option */
-#define TCP_MD5SIG_MAXKEYLEN	80
+enum { TCP_MD5SIG_MAXKEYLEN = 80 };
 
 /* tcp_md5sig extension flags for TCP_MD5SIG_EXT */
-#define TCP_MD5SIG_FLAG_PREFIX		0x1	/* address prefix length */
-#define TCP_MD5SIG_FLAG_IFINDEX		0x2	/* ifindex set */
+enum {
+	TCP_MD5SIG_FLAG_PREFIX = 0x1, /* address prefix length */
+	TCP_MD5SIG_FLAG_IFINDEX = 0x2, /* ifindex set */
+};
 
 struct tcp_md5sig {
 	struct __kernel_sockaddr_storage tcpm_addr;	/* address associated */
@@ -404,14 +422,16 @@ struct tcp_diag_md5sig {
 	__u8	tcpm_key[TCP_MD5SIG_MAXKEYLEN];
 };
 
-#define TCP_AO_MAXKEYLEN	80
+enum { TCP_AO_MAXKEYLEN = 80 };
 
-#define TCP_AO_KEYF_IFINDEX	(1 << 0)	/* L3 ifindex for VRF */
-#define TCP_AO_KEYF_EXCLUDE_OPT	(1 << 1)	/* "Indicates whether TCP
+enum {
+	TCP_AO_KEYF_IFINDEX = (1 << 0), /* L3 ifindex for VRF */
+	TCP_AO_KEYF_EXCLUDE_OPT = (1 << 1), /* "Indicates whether TCP
 						 *  options other than TCP-AO
 						 *  are included in the MAC
 						 *  calculation"
 						 */
+};
 
 struct tcp_ao_add { /* setsockopt(TCP_AO_ADD_KEY) */
 	struct __kernel_sockaddr_storage addr;	/* peer's address for the key */
@@ -506,7 +526,7 @@ struct tcp_ao_repair { /* {s,g}etsockopt(TCP_AO_REPAIR) */
 
 /* setsockopt(fd, IPPROTO_TCP, TCP_ZEROCOPY_RECEIVE, ...) */
 
-#define TCP_RECEIVE_ZEROCOPY_FLAG_TLB_CLEAN_HINT 0x1
+enum { TCP_RECEIVE_ZEROCOPY_FLAG_TLB_CLEAN_HINT = 0x1 };
 struct tcp_zerocopy_receive {
 	__u64 address;		/* in: address of mapping */
 	__u32 length;		/* in/out: number of bytes to map/mapped */

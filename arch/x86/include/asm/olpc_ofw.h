@@ -3,7 +3,7 @@
 #define _ASM_X86_OLPC_OFW_H
 
 /* index into the page table containing the entry OFW occupies */
-#define OLPC_OFW_PDE_NR 1022
+enum { OLPC_OFW_PDE_NR = 1022 };
 
 #define OLPC_OFW_SIG 0x2057464F	/* aka "OFW " */
 

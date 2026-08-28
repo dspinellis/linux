@@ -236,7 +236,7 @@ int vt_waitactive(int n)
  * these are the valid i/o ports we're allowed to change. they map all the
  * video ports
  */
-#define GPFIRST 0x3b4
+enum { GPFIRST = 0x3b4 };
 #define GPLAST 0x3df
 #define GPNUM (GPLAST - GPFIRST + 1)
 

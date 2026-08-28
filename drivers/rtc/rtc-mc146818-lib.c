@@ -8,7 +8,7 @@
 #include <linux/acpi.h>
 #endif
 
-#define UIP_RECHECK_DELAY		100	/* usec */
+enum { UIP_RECHECK_DELAY = 100 }; /* usec */
 #define UIP_RECHECK_DELAY_MS		(USEC_PER_MSEC / UIP_RECHECK_DELAY)
 #define UIP_RECHECK_LOOPS_MS(x)		(x / UIP_RECHECK_DELAY_MS)
 

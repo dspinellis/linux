@@ -265,8 +265,8 @@ void *fixup_red_left(struct kmem_cache *s, void *p)
  */
 #define MAX_PARTIAL 10
 #else
-#define MIN_PARTIAL 0
-#define MAX_PARTIAL 0
+enum { MIN_PARTIAL = 0 };
+enum { MAX_PARTIAL = 0 };
 #endif
 
 #define DEBUG_DEFAULT_FLAGS (SLAB_CONSISTENCY_CHECKS | SLAB_RED_ZONE | \
@@ -287,9 +287,9 @@ void *fixup_red_left(struct kmem_cache *s, void *p)
  */
 #define DEBUG_METADATA_FLAGS (SLAB_RED_ZONE | SLAB_POISON | SLAB_STORE_USER)
 
-#define OO_SHIFT	16
+enum { OO_SHIFT = 16 };
 #define OO_MASK		((1 << OO_SHIFT) - 1)
-#define MAX_OBJS_PER_PAGE	32767 /* since slab.objects is u15 */
+enum { MAX_OBJS_PER_PAGE = 32767 }; /* since slab.objects is u15 */
 
 /* Internal SLUB flags */
 /* Poison object */
@@ -305,7 +305,7 @@ void *fixup_red_left(struct kmem_cache *s, void *p)
 /*
  * Tracking user of a slab.
  */
-#define TRACK_ADDRS_COUNT 16
+enum { TRACK_ADDRS_COUNT = 16 };
 struct track {
 	unsigned long addr;	/* Called from address */
 #ifdef CONFIG_STACKDEPOT
@@ -390,8 +390,10 @@ void stat_add(const struct kmem_cache *s, enum stat_item si, int v)
 #endif
 }
 
-#define MAX_FULL_SHEAVES	10
-#define MAX_EMPTY_SHEAVES	10
+enum {
+	MAX_FULL_SHEAVES = 10,
+	MAX_EMPTY_SHEAVES = 10,
+};
 
 struct node_barn {
 	spinlock_t lock;
@@ -2023,7 +2025,7 @@ slab_flags_t kmem_cache_flags(slab_flags_t flags, const char *name)
 }
 #define slub_debug 0
 
-#define disable_higher_order_debug 0
+enum { disable_higher_order_debug = 0 };
 
 static inline unsigned long node_nr_slabs(struct kmem_cache_node *n)
 							{ return 0; }
@@ -8191,7 +8193,7 @@ void __check_heap_object(const void *ptr, unsigned long n,
 }
 #endif /* CONFIG_HARDENED_USERCOPY */
 
-#define SHRINK_PROMOTE_MAX 32
+enum { SHRINK_PROMOTE_MAX = 32 };
 
 /*
  * kmem_cache_shrink discards empty slabs and promotes the slabs filled

@@ -14,9 +14,11 @@
 #include <linux/timex.h>
 
 /* i8253A PIT registers */
-#define PIT_MODE	0x43
-#define PIT_CH0		0x40
-#define PIT_CH2		0x42
+enum {
+	PIT_MODE = 0x43,
+	PIT_CH0 = 0x40,
+	PIT_CH2 = 0x42,
+};
 
 #define PIT_LATCH	((PIT_TICK_RATE + HZ/2) / HZ)
 

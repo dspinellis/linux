@@ -35,8 +35,10 @@
 #include <net/lwtunnel.h>
 #include <net/inet_dscp.h>
 
-#define IPV4_MAX_PMTU		65535U		/* RFC 2675, Section 5.1 */
-#define IPV4_MIN_MTU		68			/* RFC 791 */
+enum {
+	IPV4_MAX_PMTU = 65535U, /* RFC 2675, Section 5.1 */
+	IPV4_MIN_MTU = 68, /* RFC 791 */
+};
 
 extern unsigned int sysctl_fib_sync_mem;
 extern unsigned int sysctl_fib_sync_mem_min;
@@ -139,9 +141,11 @@ struct ip_ra_chain {
 };
 
 /* IP flags. */
-#define IP_CE		0x8000		/* Flag: "Congestion"		*/
-#define IP_DF		0x4000		/* Flag: "Don't Fragment"	*/
-#define IP_MF		0x2000		/* Flag: "More Fragments"	*/
+enum {
+	IP_CE = 0x8000, /* Flag: "Congestion"		*/
+	IP_DF = 0x4000, /* Flag: "Don't Fragment"	*/
+	IP_MF = 0x2000, /* Flag: "More Fragments"	*/
+};
 #define IP_OFFSET	0x1FFF		/* "Fragment Offset" part	*/
 
 #define IP_FRAG_TIME	(30 * HZ)		/* fragment lifetime	*/
@@ -277,7 +281,7 @@ struct ip_reply_arg {
 	kuid_t	    uid;
 };
 
-#define IP_REPLY_ARG_NOSRCCHECK 1
+enum { IP_REPLY_ARG_NOSRCCHECK = 1 };
 
 static inline __u8 ip_reply_arg_flowi_flags(const struct ip_reply_arg *arg)
 {

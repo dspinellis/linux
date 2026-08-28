@@ -13,19 +13,23 @@
 #include <linux/bug.h>
 #include <uapi/linux/if_vlan.h>
 
-#define VLAN_HLEN	4		/* The additional bytes required by VLAN
+enum {
+	VLAN_HLEN = 4, /* The additional bytes required by VLAN
 					 * (in addition to the Ethernet header)
 					 */
-#define VLAN_ETH_HLEN	18		/* Total octets in header.	 */
-#define VLAN_ETH_ZLEN	64		/* Min. octets in frame sans FCS */
+	VLAN_ETH_HLEN = 18, /* Total octets in header.	 */
+	VLAN_ETH_ZLEN = 64, /* Min. octets in frame sans FCS */
+};
 
 /*
  * According to 802.3ac, the packet can be 4 bytes longer. --Klika Jan
  */
-#define VLAN_ETH_DATA_LEN	1500	/* Max. octets in payload	 */
-#define VLAN_ETH_FRAME_LEN	1518	/* Max. octets in frame sans FCS */
+enum {
+	VLAN_ETH_DATA_LEN = 1500, /* Max. octets in payload	 */
+	VLAN_ETH_FRAME_LEN = 1518, /* Max. octets in frame sans FCS */
+};
 
-#define VLAN_MAX_DEPTH	8		/* Max. number of nested VLAN tags parsed */
+enum { VLAN_MAX_DEPTH = 8 }; /* Max. number of nested VLAN tags parsed */
 
 /*
  * 	struct vlan_hdr - vlan header
@@ -71,10 +75,12 @@ static inline struct vlan_ethhdr *skb_vlan_eth_hdr(const struct sk_buff *skb)
 }
 
 #define VLAN_PRIO_MASK		0xe000 /* Priority Code Point */
-#define VLAN_PRIO_SHIFT		13
-#define VLAN_CFI_MASK		0x1000 /* Canonical Format Indicator / Drop Eligible Indicator */
+enum {
+	VLAN_PRIO_SHIFT = 13,
+	VLAN_CFI_MASK = 0x1000, /* Canonical Format Indicator / Drop Eligible Indicator */
+};
 #define VLAN_VID_MASK		0x0fff /* VLAN Identifier */
-#define VLAN_N_VID		4096
+enum { VLAN_N_VID = 4096 };
 
 /* found in socket.c */
 extern void vlan_ioctl_set(int (*hook)(struct net *, void __user *));

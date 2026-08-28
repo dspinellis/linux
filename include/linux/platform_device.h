@@ -12,8 +12,10 @@
 
 #include <linux/device.h>
 
-#define PLATFORM_DEVID_NONE	(-1)
-#define PLATFORM_DEVID_AUTO	(-2)
+enum {
+	PLATFORM_DEVID_NONE = (-1),
+	PLATFORM_DEVID_AUTO = (-2),
+};
 
 struct irq_affinity;
 struct mfd_cell;

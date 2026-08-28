@@ -258,11 +258,11 @@ int lapic_get_maxlvt(void)
  */
 
 /* Clock divisor */
-#define APIC_DIVISOR 16
-#define TSC_DIVISOR  8
+enum { APIC_DIVISOR = 16 };
+enum { TSC_DIVISOR = 8 };
 
 /* i82489DX specific */
-#define		I82489DX_BASE_DIVIDER		(((0x2) << 18))
+enum { I82489DX_BASE_DIVIDER = (((0x2) << 18)) };
 
 /*
  * This function sets up the local APIC timer, with a timeout of

@@ -120,7 +120,7 @@ struct io_uring_sqe {
 };
 
 /* sqe->attr_type_mask flags */
-#define IORING_RW_ATTR_FLAG_PI	(1U << 0)
+enum { IORING_RW_ATTR_FLAG_PI = (1U << 0) };
 /* PI attribute information */
 struct io_uring_attr_pi {
 		__u16	flags;
@@ -138,7 +138,7 @@ struct io_uring_attr_pi {
  * in. The picked direct descriptor will be returned in cqe->res, or -ENFILE
  * if the space is full.
  */
-#define IORING_FILE_INDEX_ALLOC		(~0U)
+enum { IORING_FILE_INDEX_ALLOC = (~0U) };
 
 enum io_uring_sqe_flags_bit {
 	IOSQE_FIXED_FILE_BIT,
@@ -171,14 +171,16 @@ enum io_uring_sqe_flags_bit {
 /*
  * io_uring_setup() flags
  */
-#define IORING_SETUP_IOPOLL	(1U << 0)	/* io_context is polled */
-#define IORING_SETUP_SQPOLL	(1U << 1)	/* SQ poll thread */
-#define IORING_SETUP_SQ_AFF	(1U << 2)	/* sq_thread_cpu is valid */
-#define IORING_SETUP_CQSIZE	(1U << 3)	/* app defines CQ size */
-#define IORING_SETUP_CLAMP	(1U << 4)	/* clamp SQ/CQ ring sizes */
-#define IORING_SETUP_ATTACH_WQ	(1U << 5)	/* attach to existing wq */
-#define IORING_SETUP_R_DISABLED	(1U << 6)	/* start with ring disabled */
-#define IORING_SETUP_SUBMIT_ALL	(1U << 7)	/* continue submit on error */
+enum {
+	IORING_SETUP_IOPOLL = (1U << 0), /* io_context is polled */
+	IORING_SETUP_SQPOLL = (1U << 1), /* SQ poll thread */
+	IORING_SETUP_SQ_AFF = (1U << 2), /* sq_thread_cpu is valid */
+	IORING_SETUP_CQSIZE = (1U << 3), /* app defines CQ size */
+	IORING_SETUP_CLAMP = (1U << 4), /* clamp SQ/CQ ring sizes */
+	IORING_SETUP_ATTACH_WQ = (1U << 5), /* attach to existing wq */
+	IORING_SETUP_R_DISABLED = (1U << 6), /* start with ring disabled */
+	IORING_SETUP_SUBMIT_ALL = (1U << 7), /* continue submit on error */
+};
 /*
  * Cooperative task running. When requests complete, they often require
  * forcing the submitter to transition to the kernel to complete. If this
@@ -186,59 +188,61 @@ enum io_uring_sqe_flags_bit {
  * than force an inter-processor interrupt reschedule. This avoids interrupting
  * a task running in userspace, and saves an IPI.
  */
-#define IORING_SETUP_COOP_TASKRUN	(1U << 8)
+enum { IORING_SETUP_COOP_TASKRUN = (1U << 8) };
 /*
  * If COOP_TASKRUN is set, get notified if task work is available for
  * running and a kernel transition would be needed to run it. This sets
  * IORING_SQ_TASKRUN in the sq ring flags. Not valid without COOP_TASKRUN
  * or DEFER_TASKRUN.
  */
-#define IORING_SETUP_TASKRUN_FLAG	(1U << 9)
-#define IORING_SETUP_SQE128		(1U << 10) /* SQEs are 128 byte */
-#define IORING_SETUP_CQE32		(1U << 11) /* CQEs are 32 byte */
+enum {
+	IORING_SETUP_TASKRUN_FLAG = (1U << 9),
+	IORING_SETUP_SQE128 = (1U << 10), /* SQEs are 128 byte */
+	IORING_SETUP_CQE32 = (1U << 11), /* CQEs are 32 byte */
+};
 /*
  * Only one task is allowed to submit requests
  */
-#define IORING_SETUP_SINGLE_ISSUER	(1U << 12)
+enum { IORING_SETUP_SINGLE_ISSUER = (1U << 12) };
 
 /*
  * Defer running task work to get events.
  * Rather than running bits of task work whenever the task transitions
  * try to do it just before it is needed.
  */
-#define IORING_SETUP_DEFER_TASKRUN	(1U << 13)
+enum { IORING_SETUP_DEFER_TASKRUN = (1U << 13) };
 
 /*
  * Application provides the memory for the rings
  */
-#define IORING_SETUP_NO_MMAP		(1U << 14)
+enum { IORING_SETUP_NO_MMAP = (1U << 14) };
 
 /*
  * Register the ring fd in itself for use with
  * IORING_REGISTER_USE_REGISTERED_RING; return a registered fd index rather
  * than an fd.
  */
-#define IORING_SETUP_REGISTERED_FD_ONLY	(1U << 15)
+enum { IORING_SETUP_REGISTERED_FD_ONLY = (1U << 15) };
 
 /*
  * Removes indirection through the SQ index array.
  */
-#define IORING_SETUP_NO_SQARRAY		(1U << 16)
+enum { IORING_SETUP_NO_SQARRAY = (1U << 16) };
 
 /* Use hybrid poll in iopoll process */
-#define IORING_SETUP_HYBRID_IOPOLL	(1U << 17)
+enum { IORING_SETUP_HYBRID_IOPOLL = (1U << 17) };
 
 /*
  * Allow both 16b and 32b CQEs. If a 32b CQE is posted, it will have
  * IORING_CQE_F_32 set in cqe->flags.
  */
-#define IORING_SETUP_CQE_MIXED		(1U << 18)
+enum { IORING_SETUP_CQE_MIXED = (1U << 18) };
 
 /*
  * Allow both 64b and 128b SQEs. If a 128b SQE is posted, it will have
  * a 128b opcode.
  */
-#define IORING_SETUP_SQE_MIXED		(1U << 19)
+enum { IORING_SETUP_SQE_MIXED = (1U << 19) };
 
 /*
  * When set, io_uring ignores SQ head and tail and fetches SQEs to submit
@@ -250,7 +254,7 @@ enum io_uring_sqe_flags_bit {
  * IORING_SETUP_SQPOLL. The user must also never change the SQ head and tail
  * values and keep it set to 0. Any other value is undefined behaviour.
  */
-#define IORING_SETUP_SQ_REWIND		(1U << 20)
+enum { IORING_SETUP_SQ_REWIND = (1U << 20) };
 
 enum io_uring_op {
 	IORING_OP_NOP,
@@ -331,15 +335,17 @@ enum io_uring_op {
  *				multishot commands. Not compatible with
  *				IORING_URING_CMD_FIXED, for now.
  */
-#define IORING_URING_CMD_FIXED	(1U << 0)
-#define IORING_URING_CMD_MULTISHOT	(1U << 1)
+enum {
+	IORING_URING_CMD_FIXED = (1U << 0),
+	IORING_URING_CMD_MULTISHOT = (1U << 1),
+};
 #define IORING_URING_CMD_MASK	(IORING_URING_CMD_FIXED | IORING_URING_CMD_MULTISHOT)
 
 
 /*
  * sqe->fsync_flags
  */
-#define IORING_FSYNC_DATASYNC	(1U << 0)
+enum { IORING_FSYNC_DATASYNC = (1U << 0) };
 
 /*
  * sqe->timeout_flags
@@ -348,21 +354,23 @@ enum io_uring_op {
  *					value in nanoseconds instead of
  *					pointing to a timespec.
  */
-#define IORING_TIMEOUT_ABS		(1U << 0)
-#define IORING_TIMEOUT_UPDATE		(1U << 1)
-#define IORING_TIMEOUT_BOOTTIME		(1U << 2)
-#define IORING_TIMEOUT_REALTIME		(1U << 3)
-#define IORING_LINK_TIMEOUT_UPDATE	(1U << 4)
-#define IORING_TIMEOUT_ETIME_SUCCESS	(1U << 5)
-#define IORING_TIMEOUT_MULTISHOT	(1U << 6)
-#define IORING_TIMEOUT_IMMEDIATE_ARG	(1U << 7)
+enum {
+	IORING_TIMEOUT_ABS = (1U << 0),
+	IORING_TIMEOUT_UPDATE = (1U << 1),
+	IORING_TIMEOUT_BOOTTIME = (1U << 2),
+	IORING_TIMEOUT_REALTIME = (1U << 3),
+	IORING_LINK_TIMEOUT_UPDATE = (1U << 4),
+	IORING_TIMEOUT_ETIME_SUCCESS = (1U << 5),
+	IORING_TIMEOUT_MULTISHOT = (1U << 6),
+	IORING_TIMEOUT_IMMEDIATE_ARG = (1U << 7),
+};
 #define IORING_TIMEOUT_CLOCK_MASK	(IORING_TIMEOUT_BOOTTIME | IORING_TIMEOUT_REALTIME)
 #define IORING_TIMEOUT_UPDATE_MASK	(IORING_TIMEOUT_UPDATE | IORING_LINK_TIMEOUT_UPDATE)
 /*
  * sqe->splice_flags
  * extends splice(2) flags
  */
-#define SPLICE_F_FD_IN_FIXED	(1U << 31) /* the last bit of __u32 */
+enum { SPLICE_F_FD_IN_FIXED = (1U << 31) }; /* the last bit of __u32 */
 
 /*
  * POLL_ADD flags. Note that since sqe->poll_events is the flag space, the
@@ -377,10 +385,12 @@ enum io_uring_op {
  *
  * IORING_POLL_LEVEL		Level triggered poll.
  */
-#define IORING_POLL_ADD_MULTI	(1U << 0)
-#define IORING_POLL_UPDATE_EVENTS	(1U << 1)
-#define IORING_POLL_UPDATE_USER_DATA	(1U << 2)
-#define IORING_POLL_ADD_LEVEL		(1U << 3)
+enum {
+	IORING_POLL_ADD_MULTI = (1U << 0),
+	IORING_POLL_UPDATE_EVENTS = (1U << 1),
+	IORING_POLL_UPDATE_USER_DATA = (1U << 2),
+	IORING_POLL_ADD_LEVEL = (1U << 3),
+};
 
 /*
  * ASYNC_CANCEL flags.
@@ -393,12 +403,14 @@ enum io_uring_op {
  * IORING_ASYNC_CANCEL_USERDATA	Match on user_data, default for no other key
  * IORING_ASYNC_CANCEL_OP	Match request based on opcode
  */
-#define IORING_ASYNC_CANCEL_ALL	(1U << 0)
-#define IORING_ASYNC_CANCEL_FD	(1U << 1)
-#define IORING_ASYNC_CANCEL_ANY	(1U << 2)
-#define IORING_ASYNC_CANCEL_FD_FIXED	(1U << 3)
-#define IORING_ASYNC_CANCEL_USERDATA	(1U << 4)
-#define IORING_ASYNC_CANCEL_OP	(1U << 5)
+enum {
+	IORING_ASYNC_CANCEL_ALL = (1U << 0),
+	IORING_ASYNC_CANCEL_FD = (1U << 1),
+	IORING_ASYNC_CANCEL_ANY = (1U << 2),
+	IORING_ASYNC_CANCEL_FD_FIXED = (1U << 3),
+	IORING_ASYNC_CANCEL_USERDATA = (1U << 4),
+	IORING_ASYNC_CANCEL_OP = (1U << 5),
+};
 
 /*
  * send/sendmsg and recv/recvmsg flags (sqe->ioprio)
@@ -434,12 +446,14 @@ enum io_uring_op {
  * IORING_SEND_VECTORIZED	If set, SEND[_ZC] will take a pointer to a io_vec
  *				to allow vectorized send operations.
  */
-#define IORING_RECVSEND_POLL_FIRST	(1U << 0)
-#define IORING_RECV_MULTISHOT		(1U << 1)
-#define IORING_RECVSEND_FIXED_BUF	(1U << 2)
-#define IORING_SEND_ZC_REPORT_USAGE	(1U << 3)
-#define IORING_RECVSEND_BUNDLE		(1U << 4)
-#define IORING_SEND_VECTORIZED		(1U << 5)
+enum {
+	IORING_RECVSEND_POLL_FIRST = (1U << 0),
+	IORING_RECV_MULTISHOT = (1U << 1),
+	IORING_RECVSEND_FIXED_BUF = (1U << 2),
+	IORING_SEND_ZC_REPORT_USAGE = (1U << 3),
+	IORING_RECVSEND_BUNDLE = (1U << 4),
+	IORING_SEND_VECTORIZED = (1U << 5),
+};
 
 /*
  * cqe.res for IORING_CQE_F_NOTIF if
@@ -448,14 +462,16 @@ enum io_uring_op {
  * It should be treated as a flag, all other
  * bits of cqe.res should be treated as reserved!
  */
-#define IORING_NOTIF_USAGE_ZC_COPIED    (1U << 31)
+enum { IORING_NOTIF_USAGE_ZC_COPIED = (1U << 31) };
 
 /*
  * accept flags stored in sqe->ioprio
  */
-#define IORING_ACCEPT_MULTISHOT	(1U << 0)
-#define IORING_ACCEPT_DONTWAIT	(1U << 1)
-#define IORING_ACCEPT_POLL_FIRST	(1U << 2)
+enum {
+	IORING_ACCEPT_MULTISHOT = (1U << 0),
+	IORING_ACCEPT_DONTWAIT = (1U << 1),
+	IORING_ACCEPT_POLL_FIRST = (1U << 2),
+};
 
 /*
  * IORING_OP_MSG_RING command types, stored in sqe->addr
@@ -471,28 +487,30 @@ enum io_uring_msg_ring_flags {
  * IORING_MSG_RING_CQE_SKIP	Don't post a CQE to the target ring. Not
  *				applicable for IORING_MSG_DATA, obviously.
  */
-#define IORING_MSG_RING_CQE_SKIP	(1U << 0)
+enum { IORING_MSG_RING_CQE_SKIP = (1U << 0) };
 /* Pass through the flags from sqe->file_index to cqe->flags */
-#define IORING_MSG_RING_FLAGS_PASS	(1U << 1)
+enum { IORING_MSG_RING_FLAGS_PASS = (1U << 1) };
 
 /*
  * IORING_OP_FIXED_FD_INSTALL flags (sqe->install_fd_flags)
  *
  * IORING_FIXED_FD_NO_CLOEXEC	Don't mark the fd as O_CLOEXEC
  */
-#define IORING_FIXED_FD_NO_CLOEXEC	(1U << 0)
+enum { IORING_FIXED_FD_NO_CLOEXEC = (1U << 0) };
 
 /*
  * IORING_OP_NOP flags (sqe->nop_flags)
  *
  * IORING_NOP_INJECT_RESULT	Inject result from sqe->result
  */
-#define IORING_NOP_INJECT_RESULT	(1U << 0)
-#define IORING_NOP_FILE			(1U << 1)
-#define IORING_NOP_FIXED_FILE		(1U << 2)
-#define IORING_NOP_FIXED_BUFFER		(1U << 3)
-#define IORING_NOP_TW			(1U << 4)
-#define IORING_NOP_CQE32		(1U << 5)
+enum {
+	IORING_NOP_INJECT_RESULT = (1U << 0),
+	IORING_NOP_FILE = (1U << 1),
+	IORING_NOP_FIXED_FILE = (1U << 2),
+	IORING_NOP_FIXED_BUFFER = (1U << 3),
+	IORING_NOP_TW = (1U << 4),
+	IORING_NOP_CQE32 = (1U << 5),
+};
 
 /*
  * IO completion data structure (Completion Queue Entry)
@@ -535,24 +553,26 @@ struct io_uring_cqe {
  *			setup in a mixed CQE mode, where both 16b and 32b
  *			CQEs may be posted to the CQ ring.
  */
-#define IORING_CQE_F_BUFFER		(1U << 0)
-#define IORING_CQE_F_MORE		(1U << 1)
-#define IORING_CQE_F_SOCK_NONEMPTY	(1U << 2)
-#define IORING_CQE_F_NOTIF		(1U << 3)
-#define IORING_CQE_F_BUF_MORE		(1U << 4)
-#define IORING_CQE_F_SKIP		(1U << 5)
-#define IORING_CQE_F_32			(1U << 15)
+enum {
+	IORING_CQE_F_BUFFER = (1U << 0),
+	IORING_CQE_F_MORE = (1U << 1),
+	IORING_CQE_F_SOCK_NONEMPTY = (1U << 2),
+	IORING_CQE_F_NOTIF = (1U << 3),
+	IORING_CQE_F_BUF_MORE = (1U << 4),
+	IORING_CQE_F_SKIP = (1U << 5),
+	IORING_CQE_F_32 = (1U << 15),
+};
 
-#define IORING_CQE_BUFFER_SHIFT		16
+enum { IORING_CQE_BUFFER_SHIFT = 16 };
 
 /*
  * Magic offsets for the application to mmap the data it needs
  */
-#define IORING_OFF_SQ_RING		0ULL
-#define IORING_OFF_CQ_RING		0x8000000ULL
-#define IORING_OFF_SQES			0x10000000ULL
-#define IORING_OFF_PBUF_RING		0x80000000ULL
-#define IORING_OFF_PBUF_SHIFT		16
+static const unsigned long long IORING_OFF_SQ_RING __maybe_unused = 0ULL;
+static const unsigned long long IORING_OFF_CQ_RING __maybe_unused = 0x8000000ULL;
+static const unsigned long long IORING_OFF_SQES __maybe_unused = 0x10000000ULL;
+static const unsigned long long IORING_OFF_PBUF_RING __maybe_unused = 0x80000000ULL;
+enum { IORING_OFF_PBUF_SHIFT = 16 };
 #define IORING_OFF_MMAP_MASK		0xf8000000ULL
 
 /*
@@ -573,9 +593,11 @@ struct io_sqring_offsets {
 /*
  * sq_ring->flags
  */
-#define IORING_SQ_NEED_WAKEUP	(1U << 0) /* needs io_uring_enter wakeup */
-#define IORING_SQ_CQ_OVERFLOW	(1U << 1) /* CQ ring is overflown */
-#define IORING_SQ_TASKRUN	(1U << 2) /* task should enter the kernel */
+enum {
+	IORING_SQ_NEED_WAKEUP = (1U << 0), /* needs io_uring_enter wakeup */
+	IORING_SQ_CQ_OVERFLOW = (1U << 1), /* CQ ring is overflown */
+	IORING_SQ_TASKRUN = (1U << 2), /* task should enter the kernel */
+};
 
 struct io_cqring_offsets {
 	__u32 head;
@@ -594,19 +616,21 @@ struct io_cqring_offsets {
  */
 
 /* disable eventfd notifications */
-#define IORING_CQ_EVENTFD_DISABLED	(1U << 0)
+enum { IORING_CQ_EVENTFD_DISABLED = (1U << 0) };
 
 /*
  * io_uring_enter(2) flags
  */
-#define IORING_ENTER_GETEVENTS		(1U << 0)
-#define IORING_ENTER_SQ_WAKEUP		(1U << 1)
-#define IORING_ENTER_SQ_WAIT		(1U << 2)
-#define IORING_ENTER_EXT_ARG		(1U << 3)
-#define IORING_ENTER_REGISTERED_RING	(1U << 4)
-#define IORING_ENTER_ABS_TIMER		(1U << 5)
-#define IORING_ENTER_EXT_ARG_REG	(1U << 6)
-#define IORING_ENTER_NO_IOWAIT		(1U << 7)
+enum {
+	IORING_ENTER_GETEVENTS = (1U << 0),
+	IORING_ENTER_SQ_WAKEUP = (1U << 1),
+	IORING_ENTER_SQ_WAIT = (1U << 2),
+	IORING_ENTER_EXT_ARG = (1U << 3),
+	IORING_ENTER_REGISTERED_RING = (1U << 4),
+	IORING_ENTER_ABS_TIMER = (1U << 5),
+	IORING_ENTER_EXT_ARG_REG = (1U << 6),
+	IORING_ENTER_NO_IOWAIT = (1U << 7),
+};
 
 /*
  * Passed in for io_uring_setup(2). Copied back with updated info on success
@@ -627,24 +651,26 @@ struct io_uring_params {
 /*
  * io_uring_params->features flags
  */
-#define IORING_FEAT_SINGLE_MMAP		(1U << 0)
-#define IORING_FEAT_NODROP		(1U << 1)
-#define IORING_FEAT_SUBMIT_STABLE	(1U << 2)
-#define IORING_FEAT_RW_CUR_POS		(1U << 3)
-#define IORING_FEAT_CUR_PERSONALITY	(1U << 4)
-#define IORING_FEAT_FAST_POLL		(1U << 5)
-#define IORING_FEAT_POLL_32BITS 	(1U << 6)
-#define IORING_FEAT_SQPOLL_NONFIXED	(1U << 7)
-#define IORING_FEAT_EXT_ARG		(1U << 8)
-#define IORING_FEAT_NATIVE_WORKERS	(1U << 9)
-#define IORING_FEAT_RSRC_TAGS		(1U << 10)
-#define IORING_FEAT_CQE_SKIP		(1U << 11)
-#define IORING_FEAT_LINKED_FILE		(1U << 12)
-#define IORING_FEAT_REG_REG_RING	(1U << 13)
-#define IORING_FEAT_RECVSEND_BUNDLE	(1U << 14)
-#define IORING_FEAT_MIN_TIMEOUT		(1U << 15)
-#define IORING_FEAT_RW_ATTR		(1U << 16)
-#define IORING_FEAT_NO_IOWAIT		(1U << 17)
+enum {
+	IORING_FEAT_SINGLE_MMAP = (1U << 0),
+	IORING_FEAT_NODROP = (1U << 1),
+	IORING_FEAT_SUBMIT_STABLE = (1U << 2),
+	IORING_FEAT_RW_CUR_POS = (1U << 3),
+	IORING_FEAT_CUR_PERSONALITY = (1U << 4),
+	IORING_FEAT_FAST_POLL = (1U << 5),
+	IORING_FEAT_POLL_32BITS = (1U << 6),
+	IORING_FEAT_SQPOLL_NONFIXED = (1U << 7),
+	IORING_FEAT_EXT_ARG = (1U << 8),
+	IORING_FEAT_NATIVE_WORKERS = (1U << 9),
+	IORING_FEAT_RSRC_TAGS = (1U << 10),
+	IORING_FEAT_CQE_SKIP = (1U << 11),
+	IORING_FEAT_LINKED_FILE = (1U << 12),
+	IORING_FEAT_REG_REG_RING = (1U << 13),
+	IORING_FEAT_RECVSEND_BUNDLE = (1U << 14),
+	IORING_FEAT_MIN_TIMEOUT = (1U << 15),
+	IORING_FEAT_RW_ATTR = (1U << 16),
+	IORING_FEAT_NO_IOWAIT = (1U << 17),
+};
 
 /*
  * io_uring_register(2) opcodes and arguments
@@ -772,7 +798,7 @@ struct io_uring_mem_region_reg {
  * Register a fully sparse file space, rather than pass in an array of all
  * -1 file descriptors.
  */
-#define IORING_RSRC_REGISTER_SPARSE	(1U << 0)
+enum { IORING_RSRC_REGISTER_SPARSE = (1U << 0) };
 
 struct io_uring_rsrc_register {
 	__u32 nr;
@@ -798,9 +824,9 @@ struct io_uring_rsrc_update2 {
 };
 
 /* Skip updating fd indexes set to this value in the fd table */
-#define IORING_REGISTER_FILES_SKIP	(-2)
+enum { IORING_REGISTER_FILES_SKIP = (-2) };
 
-#define IO_URING_OP_SUPPORTED	(1U << 0)
+enum { IO_URING_OP_SUPPORTED = (1U << 0) };
 
 struct io_uring_probe_op {
 	__u8 op;
@@ -1047,7 +1073,7 @@ enum io_uring_socket_op {
  * SOCKET_URING_OP_TX_TIMESTAMP definitions
  */
 
-#define IORING_TIMESTAMP_HW_SHIFT	16
+enum { IORING_TIMESTAMP_HW_SHIFT = 16 };
 /* The cqe->flags bit from which the timestamp type is stored */
 #define IORING_TIMESTAMP_TYPE_SHIFT	(IORING_TIMESTAMP_HW_SHIFT + 1)
 /* The cqe->flags flag signifying whether it's a hardware timestamp */

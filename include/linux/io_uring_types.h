@@ -111,7 +111,7 @@ struct io_br_sel {
 /*
  * Arbitrary limit, can be raised if need be
  */
-#define IO_RINGFD_REG_MAX 16
+enum { IO_RINGFD_REG_MAX = 16 };
 
 struct io_uring_task {
 	/* submission side */

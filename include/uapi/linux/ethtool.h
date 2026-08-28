@@ -136,18 +136,20 @@ static inline __u32 ethtool_cmd_speed(const struct ethtool_cmd *ep)
  * set if there are known to be no such peripherals present or if
  * the driver only emulates clause 22 registers for compatibility.
  */
-#define ETH_MDIO_SUPPORTS_C22	1
+enum { ETH_MDIO_SUPPORTS_C22 = 1 };
 
 /* Device supports clause 45 register access to PHY or peripherals
  * using the interface defined in <linux/mii.h> and <linux/mdio.h>.
  * This should not be set if there are known to be no such peripherals
  * present.
  */
-#define ETH_MDIO_SUPPORTS_C45	2
+enum { ETH_MDIO_SUPPORTS_C45 = 2 };
 
-#define ETHTOOL_FWVERS_LEN	32
-#define ETHTOOL_BUSINFO_LEN	32
-#define ETHTOOL_EROMVERS_LEN	32
+enum {
+	ETHTOOL_FWVERS_LEN = 32,
+	ETHTOOL_BUSINFO_LEN = 32,
+	ETHTOOL_EROMVERS_LEN = 32,
+};
 
 /**
  * struct ethtool_drvinfo - general driver and device information
@@ -194,7 +196,7 @@ struct ethtool_drvinfo {
 	__u32	regdump_len;
 };
 
-#define SOPASS_MAX	6
+enum { SOPASS_MAX = 6 };
 
 /**
  * struct ethtool_wolinfo - Wake-On-Lan configuration
@@ -219,7 +221,7 @@ struct ethtool_value {
 };
 
 #define PFC_STORM_PREVENTION_AUTO	0xffff
-#define PFC_STORM_PREVENTION_DISABLE	0
+enum { PFC_STORM_PREVENTION_DISABLE = 0 };
 
 enum tunable_id {
 	ETHTOOL_ID_UNSPEC,
@@ -256,13 +258,13 @@ struct ethtool_tunable {
 };
 
 #define DOWNSHIFT_DEV_DEFAULT_COUNT	0xff
-#define DOWNSHIFT_DEV_DISABLE		0
+enum { DOWNSHIFT_DEV_DISABLE = 0 };
 
 /* Time in msecs after which link is reported as down
  * 0 = lowest time supported by the PHY
  * 0xff = off, link down detection according to standard
  */
-#define ETHTOOL_PHY_FAST_LINK_DOWN_ON	0
+enum { ETHTOOL_PHY_FAST_LINK_DOWN_ON = 0 };
 #define ETHTOOL_PHY_FAST_LINK_DOWN_OFF	0xff
 
 /* Energy Detect Power Down (EDPD) is a feature supported by some PHYs, where
@@ -284,7 +286,7 @@ struct ethtool_tunable {
  */
 #define ETHTOOL_PHY_EDPD_DFLT_TX_MSECS		0xffff
 #define ETHTOOL_PHY_EDPD_NO_TX			0xfffe
-#define ETHTOOL_PHY_EDPD_DISABLE		0
+enum { ETHTOOL_PHY_EDPD_DISABLE = 0 };
 
 enum phy_tunable_id {
 	ETHTOOL_PHY_ID_UNSPEC,
@@ -653,7 +655,7 @@ enum ethtool_link_ext_substate_module {
 	ETHTOOL_LINK_EXT_SUBSTATE_MODULE_CMIS_NOT_READY = 1,
 };
 
-#define ETH_GSTRING_LEN		32
+enum { ETH_GSTRING_LEN = 32 };
 
 /**
  * enum ethtool_stringset - string set ID
@@ -1278,7 +1280,7 @@ struct ethtool_ah_espip4_spec {
 	__u8    tos;
 };
 
-#define	ETH_RX_NFC_IP4	1
+enum { ETH_RX_NFC_IP4 = 1 };
 
 /**
  * struct ethtool_usrip4_spec - general flow specification for IPv4
@@ -1425,7 +1427,7 @@ struct ethtool_rx_flow_spec {
  */
 #define ETHTOOL_RX_FLOW_SPEC_RING	0x00000000FFFFFFFFLL
 #define ETHTOOL_RX_FLOW_SPEC_RING_VF	0x000000FF00000000LL
-#define ETHTOOL_RX_FLOW_SPEC_RING_VF_OFF 32
+enum { ETHTOOL_RX_FLOW_SPEC_RING_VF_OFF = 32 };
 static inline __u64 ethtool_get_flow_spec_ring(__u64 ring_cookie)
 {
 	return ETHTOOL_RX_FLOW_SPEC_RING & ring_cookie;
@@ -1575,6 +1577,10 @@ struct ethtool_rxfh {
 };
 #define ETH_RXFH_CONTEXT_ALLOC		0xffffffff
 #define ETH_RXFH_INDIR_NO_CHANGE	0xffffffff
+enum {
+	ETHTOOL_RXNTUPLE_ACTION_DROP = (-1), /* drop packet */
+	ETHTOOL_RXNTUPLE_ACTION_CLEAR = (-2), /* clear filter */
+};
 
 /**
  * struct ethtool_rx_ntuple_flow_spec - specification for RX flow filter
@@ -1611,8 +1617,6 @@ struct ethtool_rx_ntuple_flow_spec {
 	__u64		data_mask;
 
 	__s32		action;
-#define ETHTOOL_RXNTUPLE_ACTION_DROP	(-1)	/* drop packet */
-#define ETHTOOL_RXNTUPLE_ACTION_CLEAR	(-2)	/* clear filter */
 };
 
 /**
@@ -1625,7 +1629,7 @@ struct ethtool_rx_ntuple {
 	struct ethtool_rx_ntuple_flow_spec	fs;
 };
 
-#define ETHTOOL_FLASH_MAX_FILENAME	128
+enum { ETHTOOL_FLASH_MAX_FILENAME = 128 };
 enum ethtool_flash_op_type {
 	ETHTOOL_FLASH_ALL_REGIONS	= 0,
 };
@@ -1659,7 +1663,7 @@ struct ethtool_dump {
 	__u8	data[];
 };
 
-#define ETH_FW_DUMP_DISABLE 0
+enum { ETH_FW_DUMP_DISABLE = 0 };
 
 /* for returning and changing feature sets */
 
@@ -1778,7 +1782,7 @@ enum ethtool_sfeatures_retval_bits {
 #define ETHTOOL_F_WISH          (1 << ETHTOOL_F_WISH__BIT)
 #define ETHTOOL_F_COMPAT        (1 << ETHTOOL_F_COMPAT__BIT)
 
-#define MAX_NUM_QUEUE		4096
+enum { MAX_NUM_QUEUE = 4096 };
 
 /**
  * struct ethtool_per_queue_op - apply sub command to the queues in mask.
@@ -1861,99 +1865,121 @@ enum ethtool_fec_config_bits {
 #define ETHTOOL_FEC_LLRS		(1 << ETHTOOL_FEC_LLRS_BIT)
 
 /* CMDs currently supported */
-#define ETHTOOL_GSET		0x00000001 /* DEPRECATED, Get settings.
+enum {
+	ETHTOOL_GSET = 0x00000001, /* DEPRECATED, Get settings.
 					    * Please use ETHTOOL_GLINKSETTINGS
 					    */
-#define ETHTOOL_SSET		0x00000002 /* DEPRECATED, Set settings.
+	ETHTOOL_SSET = 0x00000002, /* DEPRECATED, Set settings.
 					    * Please use ETHTOOL_SLINKSETTINGS
 					    */
-#define ETHTOOL_GDRVINFO	0x00000003 /* Get driver info. */
-#define ETHTOOL_GREGS		0x00000004 /* Get NIC registers. */
-#define ETHTOOL_GWOL		0x00000005 /* Get wake-on-lan options. */
-#define ETHTOOL_SWOL		0x00000006 /* Set wake-on-lan options. */
-#define ETHTOOL_GMSGLVL		0x00000007 /* Get driver message level */
-#define ETHTOOL_SMSGLVL		0x00000008 /* Set driver msg level. */
-#define ETHTOOL_NWAY_RST	0x00000009 /* Restart autonegotiation. */
+	ETHTOOL_GDRVINFO = 0x00000003, /* Get driver info. */
+	ETHTOOL_GREGS = 0x00000004, /* Get NIC registers. */
+	ETHTOOL_GWOL = 0x00000005, /* Get wake-on-lan options. */
+	ETHTOOL_SWOL = 0x00000006, /* Set wake-on-lan options. */
+	ETHTOOL_GMSGLVL = 0x00000007, /* Get driver message level */
+	ETHTOOL_SMSGLVL = 0x00000008, /* Set driver msg level. */
+	ETHTOOL_NWAY_RST = 0x00000009, /* Restart autonegotiation. */
+};
 /* Get link status for host, i.e. whether the interface *and* the
  * physical port (if there is one) are up (ethtool_value). */
-#define ETHTOOL_GLINK		0x0000000a
-#define ETHTOOL_GEEPROM		0x0000000b /* Get EEPROM data */
-#define ETHTOOL_SEEPROM		0x0000000c /* Set EEPROM data. */
+enum {
+	ETHTOOL_GLINK = 0x0000000a,
+	ETHTOOL_GEEPROM = 0x0000000b, /* Get EEPROM data */
+	ETHTOOL_SEEPROM = 0x0000000c, /* Set EEPROM data. */
+};
 #define ETHTOOL_GCOALESCE	0x0000000e /* Get coalesce config */
 #define ETHTOOL_SCOALESCE	0x0000000f /* Set coalesce config. */
-#define ETHTOOL_GRINGPARAM	0x00000010 /* Get ring parameters */
-#define ETHTOOL_SRINGPARAM	0x00000011 /* Set ring parameters. */
-#define ETHTOOL_GPAUSEPARAM	0x00000012 /* Get pause parameters */
-#define ETHTOOL_SPAUSEPARAM	0x00000013 /* Set pause parameters. */
-#define ETHTOOL_GRXCSUM		0x00000014 /* Get RX hw csum enable (ethtool_value) */
-#define ETHTOOL_SRXCSUM		0x00000015 /* Set RX hw csum enable (ethtool_value) */
-#define ETHTOOL_GTXCSUM		0x00000016 /* Get TX hw csum enable (ethtool_value) */
-#define ETHTOOL_STXCSUM		0x00000017 /* Set TX hw csum enable (ethtool_value) */
-#define ETHTOOL_GSG		0x00000018 /* Get scatter-gather enable
+enum {
+	ETHTOOL_GRINGPARAM = 0x00000010, /* Get ring parameters */
+	ETHTOOL_SRINGPARAM = 0x00000011, /* Set ring parameters. */
+	ETHTOOL_GPAUSEPARAM = 0x00000012, /* Get pause parameters */
+	ETHTOOL_SPAUSEPARAM = 0x00000013, /* Set pause parameters. */
+	ETHTOOL_GRXCSUM = 0x00000014, /* Get RX hw csum enable (ethtool_value) */
+	ETHTOOL_SRXCSUM = 0x00000015, /* Set RX hw csum enable (ethtool_value) */
+	ETHTOOL_GTXCSUM = 0x00000016, /* Get TX hw csum enable (ethtool_value) */
+	ETHTOOL_STXCSUM = 0x00000017, /* Set TX hw csum enable (ethtool_value) */
+	ETHTOOL_GSG = 0x00000018, /* Get scatter-gather enable
 					    * (ethtool_value) */
-#define ETHTOOL_SSG		0x00000019 /* Set scatter-gather enable
+	ETHTOOL_SSG = 0x00000019, /* Set scatter-gather enable
 					    * (ethtool_value). */
-#define ETHTOOL_TEST		0x0000001a /* execute NIC self-test. */
-#define ETHTOOL_GSTRINGS	0x0000001b /* get specified string set */
-#define ETHTOOL_PHYS_ID		0x0000001c /* identify the NIC */
-#define ETHTOOL_GSTATS		0x0000001d /* get NIC-specific statistics */
+	ETHTOOL_TEST = 0x0000001a, /* execute NIC self-test. */
+	ETHTOOL_GSTRINGS = 0x0000001b, /* get specified string set */
+	ETHTOOL_PHYS_ID = 0x0000001c, /* identify the NIC */
+	ETHTOOL_GSTATS = 0x0000001d, /* get NIC-specific statistics */
+};
 #define ETHTOOL_GTSO		0x0000001e /* Get TSO enable (ethtool_value) */
 #define ETHTOOL_STSO		0x0000001f /* Set TSO enable (ethtool_value) */
-#define ETHTOOL_GPERMADDR	0x00000020 /* Get permanent hardware address */
-#define ETHTOOL_GUFO		0x00000021 /* Get UFO enable (ethtool_value) */
-#define ETHTOOL_SUFO		0x00000022 /* Set UFO enable (ethtool_value) */
-#define ETHTOOL_GGSO		0x00000023 /* Get GSO enable (ethtool_value) */
-#define ETHTOOL_SGSO		0x00000024 /* Set GSO enable (ethtool_value) */
-#define ETHTOOL_GFLAGS		0x00000025 /* Get flags bitmap(ethtool_value) */
-#define ETHTOOL_SFLAGS		0x00000026 /* Set flags bitmap(ethtool_value) */
-#define ETHTOOL_GPFLAGS		0x00000027 /* Get driver-private flags bitmap */
-#define ETHTOOL_SPFLAGS		0x00000028 /* Set driver-private flags bitmap */
+enum {
+	ETHTOOL_GPERMADDR = 0x00000020, /* Get permanent hardware address */
+	ETHTOOL_GUFO = 0x00000021, /* Get UFO enable (ethtool_value) */
+	ETHTOOL_SUFO = 0x00000022, /* Set UFO enable (ethtool_value) */
+	ETHTOOL_GGSO = 0x00000023, /* Get GSO enable (ethtool_value) */
+	ETHTOOL_SGSO = 0x00000024, /* Set GSO enable (ethtool_value) */
+	ETHTOOL_GFLAGS = 0x00000025, /* Get flags bitmap(ethtool_value) */
+	ETHTOOL_SFLAGS = 0x00000026, /* Set flags bitmap(ethtool_value) */
+	ETHTOOL_GPFLAGS = 0x00000027, /* Get driver-private flags bitmap */
+	ETHTOOL_SPFLAGS = 0x00000028, /* Set driver-private flags bitmap */
+};
 
-#define ETHTOOL_GRXFH		0x00000029 /* Get RX flow hash configuration */
-#define ETHTOOL_SRXFH		0x0000002a /* Set RX flow hash configuration */
-#define ETHTOOL_GGRO		0x0000002b /* Get GRO enable (ethtool_value) */
-#define ETHTOOL_SGRO		0x0000002c /* Set GRO enable (ethtool_value) */
-#define ETHTOOL_GRXRINGS	0x0000002d /* Get RX rings available for LB */
+enum {
+	ETHTOOL_GRXFH = 0x00000029, /* Get RX flow hash configuration */
+	ETHTOOL_SRXFH = 0x0000002a, /* Set RX flow hash configuration */
+	ETHTOOL_GGRO = 0x0000002b, /* Get GRO enable (ethtool_value) */
+	ETHTOOL_SGRO = 0x0000002c, /* Set GRO enable (ethtool_value) */
+	ETHTOOL_GRXRINGS = 0x0000002d, /* Get RX rings available for LB */
+};
 #define ETHTOOL_GRXCLSRLCNT	0x0000002e /* Get RX class rule count */
 #define ETHTOOL_GRXCLSRULE	0x0000002f /* Get RX classification rule */
-#define ETHTOOL_GRXCLSRLALL	0x00000030 /* Get all RX classification rule */
-#define ETHTOOL_SRXCLSRLDEL	0x00000031 /* Delete RX classification rule */
-#define ETHTOOL_SRXCLSRLINS	0x00000032 /* Insert RX classification rule */
-#define ETHTOOL_FLASHDEV	0x00000033 /* Flash firmware to device */
-#define ETHTOOL_RESET		0x00000034 /* Reset hardware */
-#define ETHTOOL_SRXNTUPLE	0x00000035 /* Add an n-tuple filter to device */
-#define ETHTOOL_GRXNTUPLE	0x00000036 /* deprecated */
-#define ETHTOOL_GSSET_INFO	0x00000037 /* Get string set info */
-#define ETHTOOL_GRXFHINDIR	0x00000038 /* Get RX flow hash indir'n table */
-#define ETHTOOL_SRXFHINDIR	0x00000039 /* Set RX flow hash indir'n table */
+enum {
+	ETHTOOL_GRXCLSRLALL = 0x00000030, /* Get all RX classification rule */
+	ETHTOOL_SRXCLSRLDEL = 0x00000031, /* Delete RX classification rule */
+	ETHTOOL_SRXCLSRLINS = 0x00000032, /* Insert RX classification rule */
+	ETHTOOL_FLASHDEV = 0x00000033, /* Flash firmware to device */
+	ETHTOOL_RESET = 0x00000034, /* Reset hardware */
+	ETHTOOL_SRXNTUPLE = 0x00000035, /* Add an n-tuple filter to device */
+	ETHTOOL_GRXNTUPLE = 0x00000036, /* deprecated */
+	ETHTOOL_GSSET_INFO = 0x00000037, /* Get string set info */
+	ETHTOOL_GRXFHINDIR = 0x00000038, /* Get RX flow hash indir'n table */
+	ETHTOOL_SRXFHINDIR = 0x00000039, /* Set RX flow hash indir'n table */
+};
 
-#define ETHTOOL_GFEATURES	0x0000003a /* Get device offload settings */
-#define ETHTOOL_SFEATURES	0x0000003b /* Change device offload settings */
-#define ETHTOOL_GCHANNELS	0x0000003c /* Get no of channels */
-#define ETHTOOL_SCHANNELS	0x0000003d /* Set no of channels */
+enum {
+	ETHTOOL_GFEATURES = 0x0000003a, /* Get device offload settings */
+	ETHTOOL_SFEATURES = 0x0000003b, /* Change device offload settings */
+	ETHTOOL_GCHANNELS = 0x0000003c, /* Get no of channels */
+	ETHTOOL_SCHANNELS = 0x0000003d, /* Set no of channels */
+};
 #define ETHTOOL_SET_DUMP	0x0000003e /* Set dump settings */
 #define ETHTOOL_GET_DUMP_FLAG	0x0000003f /* Get dump settings */
-#define ETHTOOL_GET_DUMP_DATA	0x00000040 /* Get dump data */
-#define ETHTOOL_GET_TS_INFO	0x00000041 /* Get time stamping and PHC info */
-#define ETHTOOL_GMODULEINFO	0x00000042 /* Get plug-in module information */
-#define ETHTOOL_GMODULEEEPROM	0x00000043 /* Get plug-in module eeprom */
-#define ETHTOOL_GEEE		0x00000044 /* Get EEE settings */
-#define ETHTOOL_SEEE		0x00000045 /* Set EEE settings */
+enum {
+	ETHTOOL_GET_DUMP_DATA = 0x00000040, /* Get dump data */
+	ETHTOOL_GET_TS_INFO = 0x00000041, /* Get time stamping and PHC info */
+	ETHTOOL_GMODULEINFO = 0x00000042, /* Get plug-in module information */
+	ETHTOOL_GMODULEEEPROM = 0x00000043, /* Get plug-in module eeprom */
+	ETHTOOL_GEEE = 0x00000044, /* Get EEE settings */
+	ETHTOOL_SEEE = 0x00000045, /* Set EEE settings */
+};
 
-#define ETHTOOL_GRSSH		0x00000046 /* Get RX flow hash configuration */
-#define ETHTOOL_SRSSH		0x00000047 /* Set RX flow hash configuration */
-#define ETHTOOL_GTUNABLE	0x00000048 /* Get tunable configuration */
-#define ETHTOOL_STUNABLE	0x00000049 /* Set tunable configuration */
-#define ETHTOOL_GPHYSTATS	0x0000004a /* get PHY-specific statistics */
+enum {
+	ETHTOOL_GRSSH = 0x00000046, /* Get RX flow hash configuration */
+	ETHTOOL_SRSSH = 0x00000047, /* Set RX flow hash configuration */
+	ETHTOOL_GTUNABLE = 0x00000048, /* Get tunable configuration */
+	ETHTOOL_STUNABLE = 0x00000049, /* Set tunable configuration */
+	ETHTOOL_GPHYSTATS = 0x0000004a, /* get PHY-specific statistics */
+};
 
-#define ETHTOOL_PERQUEUE	0x0000004b /* Set per queue options */
+enum { ETHTOOL_PERQUEUE = 0x0000004b }; /* Set per queue options */
 
-#define ETHTOOL_GLINKSETTINGS	0x0000004c /* Get ethtool_link_settings */
-#define ETHTOOL_SLINKSETTINGS	0x0000004d /* Set ethtool_link_settings */
+enum {
+	ETHTOOL_GLINKSETTINGS = 0x0000004c, /* Get ethtool_link_settings */
+	ETHTOOL_SLINKSETTINGS = 0x0000004d, /* Set ethtool_link_settings */
+};
 #define ETHTOOL_PHY_GTUNABLE	0x0000004e /* Get PHY tunable configuration */
 #define ETHTOOL_PHY_STUNABLE	0x0000004f /* Set PHY tunable configuration */
-#define ETHTOOL_GFECPARAM	0x00000050 /* Get FEC settings */
-#define ETHTOOL_SFECPARAM	0x00000051 /* Set FEC settings */
+enum {
+	ETHTOOL_GFECPARAM = 0x00000050, /* Get FEC settings */
+	ETHTOOL_SFECPARAM = 0x00000051, /* Set FEC settings */
+};
 
 /* compatibility with older code */
 #define SPARC_ETH_GSET		ETHTOOL_GSET
@@ -2191,26 +2217,28 @@ enum ethtool_link_mode_bit_indices {
  * Update drivers/net/phy/phy.c:phy_speed_to_str() and
  * drivers/net/bonding/bond_3ad.c:__get_link_speed() when adding new values.
  */
-#define SPEED_10		10
-#define SPEED_100		100
-#define SPEED_1000		1000
-#define SPEED_2500		2500
-#define SPEED_5000		5000
-#define SPEED_10000		10000
-#define SPEED_14000		14000
-#define SPEED_20000		20000
-#define SPEED_25000		25000
-#define SPEED_40000		40000
-#define SPEED_50000		50000
-#define SPEED_56000		56000
-#define SPEED_80000		80000
-#define SPEED_100000		100000
-#define SPEED_200000		200000
-#define SPEED_400000		400000
-#define SPEED_800000		800000
-#define SPEED_1600000		1600000
+enum {
+	SPEED_10 = 10,
+	SPEED_100 = 100,
+	SPEED_1000 = 1000,
+	SPEED_2500 = 2500,
+	SPEED_5000 = 5000,
+	SPEED_10000 = 10000,
+	SPEED_14000 = 14000,
+	SPEED_20000 = 20000,
+	SPEED_25000 = 25000,
+	SPEED_40000 = 40000,
+	SPEED_50000 = 50000,
+	SPEED_56000 = 56000,
+	SPEED_80000 = 80000,
+	SPEED_100000 = 100000,
+	SPEED_200000 = 200000,
+	SPEED_400000 = 400000,
+	SPEED_800000 = 800000,
+	SPEED_1600000 = 1600000,
+};
 
-#define SPEED_UNKNOWN		-1
+enum { SPEED_UNKNOWN = -1 };
 
 static inline int ethtool_validate_speed(__u32 speed)
 {
@@ -2218,8 +2246,10 @@ static inline int ethtool_validate_speed(__u32 speed)
 }
 
 /* Duplex, half or full. */
-#define DUPLEX_HALF		0x00
-#define DUPLEX_FULL		0x01
+enum {
+	DUPLEX_HALF = 0x00,
+	DUPLEX_FULL = 0x01,
+};
 #define DUPLEX_UNKNOWN		0xff
 
 static inline int ethtool_validate_duplex(__u8 duplex)
@@ -2234,17 +2264,19 @@ static inline int ethtool_validate_duplex(__u8 duplex)
 	return 0;
 }
 
-#define MASTER_SLAVE_CFG_UNSUPPORTED		0
-#define MASTER_SLAVE_CFG_UNKNOWN		1
-#define MASTER_SLAVE_CFG_MASTER_PREFERRED	2
-#define MASTER_SLAVE_CFG_SLAVE_PREFERRED	3
-#define MASTER_SLAVE_CFG_MASTER_FORCE		4
-#define MASTER_SLAVE_CFG_SLAVE_FORCE		5
-#define MASTER_SLAVE_STATE_UNSUPPORTED		0
-#define MASTER_SLAVE_STATE_UNKNOWN		1
-#define MASTER_SLAVE_STATE_MASTER		2
-#define MASTER_SLAVE_STATE_SLAVE		3
-#define MASTER_SLAVE_STATE_ERR			4
+enum {
+	MASTER_SLAVE_CFG_UNSUPPORTED = 0,
+	MASTER_SLAVE_CFG_UNKNOWN = 1,
+	MASTER_SLAVE_CFG_MASTER_PREFERRED = 2,
+	MASTER_SLAVE_CFG_SLAVE_PREFERRED = 3,
+	MASTER_SLAVE_CFG_MASTER_FORCE = 4,
+	MASTER_SLAVE_CFG_SLAVE_FORCE = 5,
+	MASTER_SLAVE_STATE_UNSUPPORTED = 0,
+	MASTER_SLAVE_STATE_UNKNOWN = 1,
+	MASTER_SLAVE_STATE_MASTER = 2,
+	MASTER_SLAVE_STATE_SLAVE = 3,
+	MASTER_SLAVE_STATE_ERR = 4,
+};
 
 /* These are used to throttle the rate of data on the phy interface when the
  * native speed of the interface is higher than the link speed. These should
@@ -2252,54 +2284,64 @@ static inline int ethtool_validate_duplex(__u8 duplex)
  * MII or SGMII).
  */
 /* No rate matching performed. */
-#define RATE_MATCH_NONE		0
+enum { RATE_MATCH_NONE = 0 };
 /* The phy sends pause frames to throttle the MAC. */
-#define RATE_MATCH_PAUSE	1
+enum { RATE_MATCH_PAUSE = 1 };
 /* The phy asserts CRS to prevent the MAC from transmitting. */
-#define RATE_MATCH_CRS		2
+enum { RATE_MATCH_CRS = 2 };
 /* The MAC is programmed with a sufficiently-large IPG. */
-#define RATE_MATCH_OPEN_LOOP	3
+enum { RATE_MATCH_OPEN_LOOP = 3 };
 
 /* Which connector port. */
-#define PORT_TP			0x00
-#define PORT_AUI		0x01
-#define PORT_MII		0x02
-#define PORT_FIBRE		0x03
-#define PORT_BNC		0x04
-#define PORT_DA			0x05
+enum {
+	PORT_TP = 0x00,
+	PORT_AUI = 0x01,
+	PORT_MII = 0x02,
+	PORT_FIBRE = 0x03,
+	PORT_BNC = 0x04,
+	PORT_DA = 0x05,
+};
 #define PORT_NONE		0xef
 #define PORT_OTHER		0xff
 
 /* Which transceiver to use. */
-#define XCVR_INTERNAL		0x00 /* PHY and MAC are in the same package */
-#define XCVR_EXTERNAL		0x01 /* PHY and MAC are in different packages */
-#define XCVR_DUMMY1		0x02
-#define XCVR_DUMMY2		0x03
-#define XCVR_DUMMY3		0x04
+enum {
+	XCVR_INTERNAL = 0x00, /* PHY and MAC are in the same package */
+	XCVR_EXTERNAL = 0x01, /* PHY and MAC are in different packages */
+	XCVR_DUMMY1 = 0x02,
+	XCVR_DUMMY2 = 0x03,
+	XCVR_DUMMY3 = 0x04,
+};
 
 /* Enable or disable autonegotiation. */
-#define AUTONEG_DISABLE		0x00
-#define AUTONEG_ENABLE		0x01
+enum {
+	AUTONEG_DISABLE = 0x00,
+	AUTONEG_ENABLE = 0x01,
+};
 
 /* MDI or MDI-X status/control - if MDI/MDI_X/AUTO is set then
  * the driver is required to renegotiate link
  */
-#define ETH_TP_MDI_INVALID	0x00 /* status: unknown; control: unsupported */
-#define ETH_TP_MDI		0x01 /* status: MDI;     control: force MDI */
-#define ETH_TP_MDI_X		0x02 /* status: MDI-X;   control: force MDI-X */
-#define ETH_TP_MDI_AUTO		0x03 /*                  control: auto-select */
+enum {
+	ETH_TP_MDI_INVALID = 0x00, /* status: unknown; control: unsupported */
+	ETH_TP_MDI = 0x01, /* status: MDI;     control: force MDI */
+	ETH_TP_MDI_X = 0x02, /* status: MDI-X;   control: force MDI-X */
+	ETH_TP_MDI_AUTO = 0x03, /*                  control: auto-select */
+};
 
 /* Wake-On-Lan options. */
-#define WAKE_PHY		(1 << 0)
-#define WAKE_UCAST		(1 << 1)
-#define WAKE_MCAST		(1 << 2)
-#define WAKE_BCAST		(1 << 3)
-#define WAKE_ARP		(1 << 4)
-#define WAKE_MAGIC		(1 << 5)
-#define WAKE_MAGICSECURE	(1 << 6) /* only meaningful if WAKE_MAGIC */
-#define WAKE_FILTER		(1 << 7)
+enum {
+	WAKE_PHY = (1 << 0),
+	WAKE_UCAST = (1 << 1),
+	WAKE_MCAST = (1 << 2),
+	WAKE_BCAST = (1 << 3),
+	WAKE_ARP = (1 << 4),
+	WAKE_MAGIC = (1 << 5),
+	WAKE_MAGICSECURE = (1 << 6), /* only meaningful if WAKE_MAGIC */
+	WAKE_FILTER = (1 << 7),
+};
 
-#define WOL_MODE_COUNT		8
+enum { WOL_MODE_COUNT = 8 };
 
 /* RSS hash function data
  * XOR the corresponding source and destination fields of each specified
@@ -2307,11 +2349,11 @@ static inline int ethtool_validate_duplex(__u8 duplex)
  * calculation. Note that this XORing reduces the input set entropy and could
  * be exploited to reduce the RSS queue spread.
  */
-#define	RXH_XFRM_SYM_XOR	(1 << 0)
+enum { RXH_XFRM_SYM_XOR = (1 << 0) };
 /* Similar to SYM_XOR, except that one copy of the XOR'ed fields is replaced by
  * an OR of the same fields
  */
-#define	RXH_XFRM_SYM_OR_XOR	(1 << 1)
+enum { RXH_XFRM_SYM_OR_XOR = (1 << 1) };
 #define	RXH_XFRM_NO_CHANGE	0xff
 
 enum {
@@ -2385,44 +2427,52 @@ enum {
 };
 
 /* Flag to enable additional fields in struct ethtool_rx_flow_spec */
-#define	FLOW_EXT	0x80000000
-#define	FLOW_MAC_EXT	0x40000000
+enum {
+	FLOW_EXT = 0x80000000,
+	FLOW_MAC_EXT = 0x40000000,
+};
 /* Flag to enable RSS spreading of traffic matching rule (nfc only) */
-#define	FLOW_RSS	0x20000000
+enum { FLOW_RSS = 0x20000000 };
 
 /* L2-L4 network traffic flow hash options */
-#define	RXH_L2DA	(1 << 1)
-#define	RXH_VLAN	(1 << 2)
-#define	RXH_L3_PROTO	(1 << 3)
-#define	RXH_IP_SRC	(1 << 4)
-#define	RXH_IP_DST	(1 << 5)
-#define	RXH_L4_B_0_1	(1 << 6) /* src port in case of TCP/UDP/SCTP */
-#define	RXH_L4_B_2_3	(1 << 7) /* dst port in case of TCP/UDP/SCTP */
-#define	RXH_GTP_TEID	(1 << 8) /* teid in case of GTP */
-#define	RXH_IP6_FL	(1 << 9) /* IPv6 flow label */
-#define	RXH_DISCARD	(1 << 31)
+enum {
+	RXH_L2DA = (1 << 1),
+	RXH_VLAN = (1 << 2),
+	RXH_L3_PROTO = (1 << 3),
+	RXH_IP_SRC = (1 << 4),
+	RXH_IP_DST = (1 << 5),
+	RXH_L4_B_0_1 = (1 << 6), /* src port in case of TCP/UDP/SCTP */
+	RXH_L4_B_2_3 = (1 << 7), /* dst port in case of TCP/UDP/SCTP */
+	RXH_GTP_TEID = (1 << 8), /* teid in case of GTP */
+	RXH_IP6_FL = (1 << 9), /* IPv6 flow label */
+	RXH_DISCARD = (1 << 31),
+};
 
 #define	RX_CLS_FLOW_DISC	0xffffffffffffffffULL
 #define RX_CLS_FLOW_WAKE	0xfffffffffffffffeULL
 
 /* Special RX classification rule insert location values */
-#define RX_CLS_LOC_SPECIAL	0x80000000	/* flag */
+enum { RX_CLS_LOC_SPECIAL = 0x80000000 }; /* flag */
 #define RX_CLS_LOC_ANY		0xffffffff
 #define RX_CLS_LOC_FIRST	0xfffffffe
 #define RX_CLS_LOC_LAST		0xfffffffd
 
 /* EEPROM Standards for plug in modules */
-#define ETH_MODULE_SFF_8079		0x1
-#define ETH_MODULE_SFF_8079_LEN		256
-#define ETH_MODULE_SFF_8472		0x2
-#define ETH_MODULE_SFF_8472_LEN		512
-#define ETH_MODULE_SFF_8636		0x3
-#define ETH_MODULE_SFF_8636_LEN		256
-#define ETH_MODULE_SFF_8436		0x4
-#define ETH_MODULE_SFF_8436_LEN		256
+enum {
+	ETH_MODULE_SFF_8079 = 0x1,
+	ETH_MODULE_SFF_8079_LEN = 256,
+	ETH_MODULE_SFF_8472 = 0x2,
+	ETH_MODULE_SFF_8472_LEN = 512,
+	ETH_MODULE_SFF_8636 = 0x3,
+	ETH_MODULE_SFF_8636_LEN = 256,
+	ETH_MODULE_SFF_8436 = 0x4,
+	ETH_MODULE_SFF_8436_LEN = 256,
+};
 
-#define ETH_MODULE_SFF_8636_MAX_LEN     640
-#define ETH_MODULE_SFF_8436_MAX_LEN     640
+enum {
+	ETH_MODULE_SFF_8636_MAX_LEN = 640,
+	ETH_MODULE_SFF_8436_MAX_LEN = 640,
+};
 
 /* Reset flags */
 /* The reset() operation must clear the flags for the components which
@@ -2453,7 +2503,7 @@ enum ethtool_reset_flags {
 	ETH_RESET_ALL		= 0xffffffff,	/* All components used by this
 						 * interface, even if shared */
 };
-#define ETH_RESET_SHARED_SHIFT	16
+enum { ETH_RESET_SHARED_SHIFT = 16 };
 
 
 /**

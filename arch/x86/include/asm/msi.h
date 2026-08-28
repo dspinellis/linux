@@ -57,7 +57,7 @@ typedef struct x86_msi_addr_hi {
 } __attribute__ ((packed)) arch_msi_msg_addr_hi_t;
 #define arch_msi_msg_addr_hi	x86_msi_addr_hi
 
-#define X86_MSI_BASE_ADDRESS_HIGH	(0)
+enum { X86_MSI_BASE_ADDRESS_HIGH = (0) };
 
 struct msi_msg;
 u32 x86_msi_msg_get_destid(struct msi_msg *msg, bool extid);

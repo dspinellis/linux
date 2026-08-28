@@ -19,7 +19,7 @@
 DEFINE_PER_CPU_PAGE_ALIGNED(struct debug_store, cpu_debug_store);
 
 /* The size of a BTS record in bytes: */
-#define BTS_RECORD_SIZE		24
+enum { BTS_RECORD_SIZE = 24 };
 
 #define PEBS_FIXUP_SIZE		PAGE_SIZE
 
@@ -266,7 +266,7 @@ void __init intel_pmu_pebs_data_source_lnl(void)
 /* Version for Panthercove and later */
 
 /* L2 hit */
-#define PNC_PEBS_DATA_SOURCE_MAX	16
+enum { PNC_PEBS_DATA_SOURCE_MAX = 16 };
 static u64 pnc_pebs_l2_hit_data_source[PNC_PEBS_DATA_SOURCE_MAX] = {
 	P(OP, LOAD) | P(LVL, NA) | LEVEL(NA) | P(SNOOP, NA),	/* 0x00: non-cache access */
 	OP_LH               | LEVEL(L0) | P(SNOOP, NONE),	/* 0x01: L0 hit */
@@ -289,7 +289,7 @@ static u64 pnc_pebs_l2_hit_data_source[PNC_PEBS_DATA_SOURCE_MAX] = {
 /* Version for Arctic Wolf and later */
 
 /* L2 hit */
-#define ARW_PEBS_DATA_SOURCE_MAX	16
+enum { ARW_PEBS_DATA_SOURCE_MAX = 16 };
 static u64 arw_pebs_l2_hit_data_source[ARW_PEBS_DATA_SOURCE_MAX] = {
 	P(OP, LOAD) | P(LVL, NA) | LEVEL(NA) | P(SNOOP, NA),	/* 0x00: non-cache access */
 	OP_LH | P(LVL, L1)  | LEVEL(L1) | P(SNOOP, NONE),	/* 0x01: L1 hit */
@@ -310,7 +310,7 @@ static u64 arw_pebs_l2_hit_data_source[ARW_PEBS_DATA_SOURCE_MAX] = {
 };
 
 /* L2 miss */
-#define OMR_DATA_SOURCE_MAX		16
+enum { OMR_DATA_SOURCE_MAX = 16 };
 static u64 omr_data_source[OMR_DATA_SOURCE_MAX] = {
 	P(OP, LOAD) | P(LVL, NA) | LEVEL(NA) | P(SNOOP, NA),	/* 0x00: invalid */
 	0,							/* 0x01: Reserved */

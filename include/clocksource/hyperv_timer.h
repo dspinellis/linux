@@ -18,7 +18,7 @@
 #include <hyperv/hvhdk.h>
 
 #define HV_MAX_MAX_DELTA_TICKS 0xffffffff
-#define HV_MIN_DELTA_TICKS 1
+enum { HV_MIN_DELTA_TICKS = 1 };
 
 #ifdef CONFIG_HYPERV_TIMER
 

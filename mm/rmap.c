@@ -733,7 +733,7 @@ void try_to_unmap_flush_dirty(void)
  * Bits 0-14 of mm->tlb_flush_batched record pending generations.
  * Bits 16-30 of mm->tlb_flush_batched bit record flushed generations.
  */
-#define TLB_FLUSH_BATCH_FLUSHED_SHIFT	16
+enum { TLB_FLUSH_BATCH_FLUSHED_SHIFT = 16 };
 #define TLB_FLUSH_BATCH_PENDING_MASK			\
 	((1 << (TLB_FLUSH_BATCH_FLUSHED_SHIFT - 1)) - 1)
 #define TLB_FLUSH_BATCH_PENDING_LARGE			\

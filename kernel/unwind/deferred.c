@@ -20,7 +20,7 @@
  * does, then it will get -EINVAL.
  */
 #if defined(CONFIG_ARCH_HAVE_NMI_SAFE_CMPXCHG)
-# define CAN_USE_IN_NMI		1
+enum { CAN_USE_IN_NMI = 1 };
 static inline bool try_assign_cnt(struct unwind_task_info *info, u32 cnt)
 {
 	u32 old = 0;

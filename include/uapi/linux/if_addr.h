@@ -42,20 +42,22 @@ enum {
 #define IFA_MAX (__IFA_MAX - 1)
 
 /* ifa_flags */
-#define IFA_F_SECONDARY		0x01
+enum { IFA_F_SECONDARY = 0x01 };
 #define IFA_F_TEMPORARY		IFA_F_SECONDARY
 
-#define	IFA_F_NODAD		0x02
-#define IFA_F_OPTIMISTIC	0x04
-#define IFA_F_DADFAILED		0x08
-#define	IFA_F_HOMEADDRESS	0x10
-#define IFA_F_DEPRECATED	0x20
-#define IFA_F_TENTATIVE		0x40
-#define IFA_F_PERMANENT		0x80
-#define IFA_F_MANAGETEMPADDR	0x100
-#define IFA_F_NOPREFIXROUTE	0x200
-#define IFA_F_MCAUTOJOIN	0x400
-#define IFA_F_STABLE_PRIVACY	0x800
+enum {
+	IFA_F_NODAD = 0x02,
+	IFA_F_OPTIMISTIC = 0x04,
+	IFA_F_DADFAILED = 0x08,
+	IFA_F_HOMEADDRESS = 0x10,
+	IFA_F_DEPRECATED = 0x20,
+	IFA_F_TENTATIVE = 0x40,
+	IFA_F_PERMANENT = 0x80,
+	IFA_F_MANAGETEMPADDR = 0x100,
+	IFA_F_NOPREFIXROUTE = 0x200,
+	IFA_F_MCAUTOJOIN = 0x400,
+	IFA_F_STABLE_PRIVACY = 0x800,
+};
 
 struct ifa_cacheinfo {
 	__u32	ifa_prefered;
@@ -71,9 +73,11 @@ struct ifa_cacheinfo {
 #endif
 
 /* ifa_proto */
-#define IFAPROT_UNSPEC		0
-#define IFAPROT_KERNEL_LO	1	/* loopback */
-#define IFAPROT_KERNEL_RA	2	/* set by kernel from router announcement */
-#define IFAPROT_KERNEL_LL	3	/* link-local set by kernel */
+enum {
+	IFAPROT_UNSPEC = 0,
+	IFAPROT_KERNEL_LO = 1, /* loopback */
+	IFAPROT_KERNEL_RA = 2, /* set by kernel from router announcement */
+	IFAPROT_KERNEL_LL = 3, /* link-local set by kernel */
+};
 
 #endif

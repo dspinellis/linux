@@ -5,17 +5,19 @@
 #include <crypto/hash.h>
 #include <linux/types.h>
 
-#define MD5_DIGEST_SIZE		16
-#define MD5_HMAC_BLOCK_SIZE	64
-#define MD5_BLOCK_SIZE		64
-#define MD5_BLOCK_WORDS		16
-#define MD5_HASH_WORDS		4
-#define MD5_STATE_SIZE		24
+enum {
+	MD5_DIGEST_SIZE = 16,
+	MD5_HMAC_BLOCK_SIZE = 64,
+	MD5_BLOCK_SIZE = 64,
+	MD5_BLOCK_WORDS = 16,
+	MD5_HASH_WORDS = 4,
+	MD5_STATE_SIZE = 24,
+};
 
-#define MD5_H0	0x67452301UL
+static const unsigned long MD5_H0 __maybe_unused = 0x67452301UL;
 #define MD5_H1	0xefcdab89UL
 #define MD5_H2	0x98badcfeUL
-#define MD5_H3	0x10325476UL
+static const unsigned long MD5_H3 __maybe_unused = 0x10325476UL;
 
 #define CRYPTO_MD5_STATESIZE \
 	CRYPTO_HASH_STATESIZE(MD5_STATE_SIZE, MD5_HMAC_BLOCK_SIZE)

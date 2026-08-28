@@ -31,27 +31,27 @@
  * to a non-existent mouse.
  */
 
-#define I8042_CTL_TIMEOUT	10000
+enum { I8042_CTL_TIMEOUT = 10000 };
 
 /*
  * Return codes.
  */
 
-#define I8042_RET_CTL_TEST	0x55
+enum { I8042_RET_CTL_TEST = 0x55 };
 
 /*
  * Expected maximum internal i8042 buffer size. This is used for flushing
  * the i8042 buffers.
  */
 
-#define I8042_BUFFER_SIZE	16
+enum { I8042_BUFFER_SIZE = 16 };
 
 /*
  * Number of AUX ports on controllers supporting active multiplexing
  * specification
  */
 
-#define I8042_NUM_MUX_PORTS	4
+enum { I8042_NUM_MUX_PORTS = 4 };
 
 /*
  * Debug.

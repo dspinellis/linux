@@ -15,10 +15,12 @@
 #include "logips2pp.h"
 
 /* Logitech mouse types */
-#define PS2PP_KIND_WHEEL	1
-#define PS2PP_KIND_MX		2
-#define PS2PP_KIND_TP3		3
-#define PS2PP_KIND_TRACKMAN	4
+enum {
+	PS2PP_KIND_WHEEL = 1,
+	PS2PP_KIND_MX = 2,
+	PS2PP_KIND_TP3 = 3,
+	PS2PP_KIND_TRACKMAN = 4,
+};
 
 /* Logitech mouse features */
 #define PS2PP_WHEEL		BIT(0)

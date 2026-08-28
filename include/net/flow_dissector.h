@@ -86,7 +86,7 @@ struct flow_dissector_mpls_lse {
 		mpls_label:20;
 };
 
-#define FLOW_DIS_MPLS_MAX 7
+enum { FLOW_DIS_MPLS_MAX = 7 };
 struct flow_dissector_key_mpls {
 	struct flow_dissector_mpls_lse ls[FLOW_DIS_MPLS_MAX]; /* Label Stack */
 	u8 used_lses; /* One bit set for each Label Stack Entry in use */
@@ -98,7 +98,7 @@ static inline void dissector_set_mpls_lse(struct flow_dissector_key_mpls *mpls,
 	mpls->used_lses |= 1 << lse_index;
 }
 
-#define FLOW_DIS_TUN_OPTS_MAX 255
+enum { FLOW_DIS_TUN_OPTS_MAX = 255 };
 /**
  * struct flow_dissector_key_enc_opts:
  * @data: tunnel option data
@@ -340,7 +340,7 @@ struct flow_dissector_key_cfm {
 };
 
 #define FLOW_DIS_CFM_MDL_MASK GENMASK(7, 5)
-#define FLOW_DIS_CFM_MDL_MAX 7
+enum { FLOW_DIS_CFM_MDL_MAX = 7 };
 
 enum flow_dissector_key_id {
 	FLOW_DISSECTOR_KEY_CONTROL, /* struct flow_dissector_key_control */
@@ -432,7 +432,7 @@ extern struct flow_dissector flow_keys_basic_dissector;
  * the 32 bit skb->hash is not large enough. The size is limited to 16 bytes so
  * that it can be used in CB of skb (see sch_choke for an example).
  */
-#define FLOW_KEYS_DIGEST_LEN	16
+enum { FLOW_KEYS_DIGEST_LEN = 16 };
 struct flow_keys_digest {
 	u8	data[FLOW_KEYS_DIGEST_LEN];
 };

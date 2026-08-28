@@ -14,7 +14,7 @@
 #include <linux/string.h>
 
 /* Set this bit for virtual address instead of SG list. */
-#define CRYPTO_AHASH_REQ_VIRT	0x00000001
+enum { CRYPTO_AHASH_REQ_VIRT = 0x00000001 };
 
 #define CRYPTO_AHASH_REQ_PRIVATE \
 	CRYPTO_AHASH_REQ_VIRT
@@ -175,7 +175,7 @@ struct shash_desc {
 	void *__ctx[] __aligned(ARCH_SLAB_MINALIGN);
 };
 
-#define HASH_MAX_DIGESTSIZE	 64
+enum { HASH_MAX_DIGESTSIZE = 64 };
 
 /*
  * The size of a core hash state and a partial block.  The final byte
@@ -188,7 +188,7 @@ struct shash_desc {
 #define HASH_MAX_STATESIZE	 HASH_STATE_AND_BLOCK(200, 144)
 
 /* This needs to match arch/s390/crypto/sha.h. */
-#define S390_SHA_CTX_SIZE	216
+enum { S390_SHA_CTX_SIZE = 216 };
 
 /*
  * Worst case is hmac(sha3-224-s390).  Its context is a nested 'shash_desc'

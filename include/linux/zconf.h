@@ -42,7 +42,7 @@
 
 /* default memLevel */
 #if MAX_MEM_LEVEL >= 8
-#  define DEF_MEM_LEVEL 8
+enum { DEF_MEM_LEVEL = 8 };
 #else
 #  define DEF_MEM_LEVEL  MAX_MEM_LEVEL
 #endif

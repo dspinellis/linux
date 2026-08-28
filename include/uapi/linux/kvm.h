@@ -19,7 +19,7 @@
 #include <linux/kvm_types.h>
 #endif
 
-#define KVM_API_VERSION 12
+enum { KVM_API_VERSION = 12 };
 
 /*
  * Backwards-compatible definitions.
@@ -53,9 +53,9 @@ struct kvm_userspace_memory_region2 {
  * userspace, other bits are reserved for kvm internal use which are defined
  * in include/linux/kvm_host.h.
  */
-#define KVM_MEM_LOG_DIRTY_PAGES	(1UL << 0)
-#define KVM_MEM_READONLY	(1UL << 1)
-#define KVM_MEM_GUEST_MEMFD	(1UL << 2)
+static const unsigned long KVM_MEM_LOG_DIRTY_PAGES __maybe_unused = (1UL << 0);
+static const unsigned long KVM_MEM_READONLY __maybe_unused = (1UL << 1);
+static const unsigned long KVM_MEM_GUEST_MEMFD __maybe_unused = (1UL << 2);
 
 /* for KVM_IRQ_LINE */
 struct kvm_irq_level {
@@ -93,12 +93,14 @@ struct kvm_pit_config {
 	__u32 pad[15];
 };
 
-#define KVM_PIT_SPEAKER_DUMMY     1
+enum {
+	KVM_PIT_SPEAKER_DUMMY = 1,
+	KVM_EXIT_HYPERV_SYNIC = 1,
+	KVM_EXIT_HYPERV_HCALL = 2,
+	KVM_EXIT_HYPERV_SYNDBG = 3,
+};
 
 struct kvm_hyperv_exit {
-#define KVM_EXIT_HYPERV_SYNIC          1
-#define KVM_EXIT_HYPERV_HCALL          2
-#define KVM_EXIT_HYPERV_SYNDBG         3
 	__u32 type;
 	__u32 pad1;
 	union {
@@ -125,9 +127,9 @@ struct kvm_hyperv_exit {
 		} syndbg;
 	} u;
 };
+enum { KVM_EXIT_XEN_HCALL = 1 };
 
 struct kvm_xen_exit {
-#define KVM_EXIT_XEN_HCALL          1
 	__u32 type;
 	union {
 		struct {
@@ -146,66 +148,70 @@ struct kvm_exit_snp_req_certs {
 	__u64 ret;
 };
 
-#define KVM_S390_GET_SKEYS_NONE   1
-#define KVM_S390_SKEYS_MAX        1048576
+enum {
+	KVM_S390_GET_SKEYS_NONE = 1,
+	KVM_S390_SKEYS_MAX = 1048576,
+};
 
-#define KVM_EXIT_UNKNOWN          0
-#define KVM_EXIT_EXCEPTION        1
-#define KVM_EXIT_IO               2
-#define KVM_EXIT_HYPERCALL        3
-#define KVM_EXIT_DEBUG            4
-#define KVM_EXIT_HLT              5
-#define KVM_EXIT_MMIO             6
-#define KVM_EXIT_IRQ_WINDOW_OPEN  7
-#define KVM_EXIT_SHUTDOWN         8
-#define KVM_EXIT_FAIL_ENTRY       9
-#define KVM_EXIT_INTR             10
-#define KVM_EXIT_SET_TPR          11
-#define KVM_EXIT_TPR_ACCESS       12
-#define KVM_EXIT_S390_SIEIC       13
-#define KVM_EXIT_S390_RESET       14
-#define KVM_EXIT_DCR              15 /* deprecated */
-#define KVM_EXIT_NMI              16
-#define KVM_EXIT_INTERNAL_ERROR   17
-#define KVM_EXIT_OSI              18
-#define KVM_EXIT_PAPR_HCALL	  19
-#define KVM_EXIT_S390_UCONTROL	  20
-#define KVM_EXIT_WATCHDOG         21
-#define KVM_EXIT_S390_TSCH        22
-#define KVM_EXIT_EPR              23
-#define KVM_EXIT_SYSTEM_EVENT     24
-#define KVM_EXIT_S390_STSI        25
-#define KVM_EXIT_IOAPIC_EOI       26
-#define KVM_EXIT_HYPERV           27
-#define KVM_EXIT_ARM_NISV         28
-#define KVM_EXIT_X86_RDMSR        29
-#define KVM_EXIT_X86_WRMSR        30
-#define KVM_EXIT_DIRTY_RING_FULL  31
-#define KVM_EXIT_AP_RESET_HOLD    32
-#define KVM_EXIT_X86_BUS_LOCK     33
-#define KVM_EXIT_XEN              34
-#define KVM_EXIT_RISCV_SBI        35
-#define KVM_EXIT_RISCV_CSR        36
-#define KVM_EXIT_NOTIFY           37
-#define KVM_EXIT_LOONGARCH_IOCSR  38
-#define KVM_EXIT_MEMORY_FAULT     39
-#define KVM_EXIT_TDX              40
-#define KVM_EXIT_ARM_SEA          41
-#define KVM_EXIT_ARM_LDST64B      42
-#define KVM_EXIT_SNP_REQ_CERTS    43
+enum {
+	KVM_EXIT_UNKNOWN = 0,
+	KVM_EXIT_EXCEPTION = 1,
+	KVM_EXIT_IO = 2,
+	KVM_EXIT_HYPERCALL = 3,
+	KVM_EXIT_DEBUG = 4,
+	KVM_EXIT_HLT = 5,
+	KVM_EXIT_MMIO = 6,
+	KVM_EXIT_IRQ_WINDOW_OPEN = 7,
+	KVM_EXIT_SHUTDOWN = 8,
+	KVM_EXIT_FAIL_ENTRY = 9,
+	KVM_EXIT_INTR = 10,
+	KVM_EXIT_SET_TPR = 11,
+	KVM_EXIT_TPR_ACCESS = 12,
+	KVM_EXIT_S390_SIEIC = 13,
+	KVM_EXIT_S390_RESET = 14,
+	KVM_EXIT_DCR = 15, /* deprecated */
+	KVM_EXIT_NMI = 16,
+	KVM_EXIT_INTERNAL_ERROR = 17,
+	KVM_EXIT_OSI = 18,
+	KVM_EXIT_PAPR_HCALL = 19,
+	KVM_EXIT_S390_UCONTROL = 20,
+	KVM_EXIT_WATCHDOG = 21,
+	KVM_EXIT_S390_TSCH = 22,
+	KVM_EXIT_EPR = 23,
+	KVM_EXIT_SYSTEM_EVENT = 24,
+	KVM_EXIT_S390_STSI = 25,
+	KVM_EXIT_IOAPIC_EOI = 26,
+	KVM_EXIT_HYPERV = 27,
+	KVM_EXIT_ARM_NISV = 28,
+	KVM_EXIT_X86_RDMSR = 29,
+	KVM_EXIT_X86_WRMSR = 30,
+	KVM_EXIT_DIRTY_RING_FULL = 31,
+	KVM_EXIT_AP_RESET_HOLD = 32,
+	KVM_EXIT_X86_BUS_LOCK = 33,
+	KVM_EXIT_XEN = 34,
+	KVM_EXIT_RISCV_SBI = 35,
+	KVM_EXIT_RISCV_CSR = 36,
+	KVM_EXIT_NOTIFY = 37,
+	KVM_EXIT_LOONGARCH_IOCSR = 38,
+	KVM_EXIT_MEMORY_FAULT = 39,
+	KVM_EXIT_TDX = 40,
+	KVM_EXIT_ARM_SEA = 41,
+	KVM_EXIT_ARM_LDST64B = 42,
+	KVM_EXIT_SNP_REQ_CERTS = 43,
+};
 
 /* For KVM_EXIT_INTERNAL_ERROR */
 /* Emulate instruction failed. */
-#define KVM_INTERNAL_ERROR_EMULATION	1
+enum { KVM_INTERNAL_ERROR_EMULATION = 1 };
 /* Encounter unexpected simultaneous exceptions. */
-#define KVM_INTERNAL_ERROR_SIMUL_EX	2
+enum { KVM_INTERNAL_ERROR_SIMUL_EX = 2 };
 /* Encounter unexpected vm-exit due to delivery event. */
-#define KVM_INTERNAL_ERROR_DELIVERY_EV	3
+enum { KVM_INTERNAL_ERROR_DELIVERY_EV = 3 };
 /* Encounter unexpected vm-exit reason */
-#define KVM_INTERNAL_ERROR_UNEXPECTED_EXIT_REASON	4
+enum { KVM_INTERNAL_ERROR_UNEXPECTED_EXIT_REASON = 4 };
 
 /* Flags that describe what fields in emulation_failure hold valid data. */
-#define KVM_INTERNAL_ERROR_EMULATION_FLAG_INSTRUCTION_BYTES (1ULL << 0)
+static const unsigned long long KVM_INTERNAL_ERROR_EMULATION_FLAG_INSTRUCTION_BYTES __maybe_unused = (1ULL << 0);
 
 /*
  * struct kvm_run can be modified by userspace at any time, so KVM must be
@@ -219,6 +225,24 @@ struct kvm_exit_snp_req_certs {
 #else
 #define HINT_UNSAFE_IN_KVM(_symbol) _symbol
 #endif
+enum {
+	KVM_EXIT_IO_IN = 0,
+	KVM_EXIT_IO_OUT = 1,
+	KVM_SYSTEM_EVENT_SHUTDOWN = 1,
+	KVM_SYSTEM_EVENT_RESET = 2,
+	KVM_SYSTEM_EVENT_CRASH = 3,
+	KVM_SYSTEM_EVENT_WAKEUP = 4,
+	KVM_SYSTEM_EVENT_SUSPEND = 5,
+	KVM_SYSTEM_EVENT_SEV_TERM = 6,
+	KVM_SYSTEM_EVENT_TDX_FATAL = 7,
+	KVM_MSR_EXIT_REASON_INVAL = (1 << 0),
+	KVM_MSR_EXIT_REASON_UNKNOWN = (1 << 1),
+	KVM_MSR_EXIT_REASON_FILTER = (1 << 2),
+	KVM_NOTIFY_CONTEXT_INVALID = (1 << 0),
+};
+static const unsigned long long KVM_MEMORY_EXIT_FLAG_PRIVATE __maybe_unused = (1ULL << 3);
+static const unsigned long long KVM_EXIT_ARM_SEA_FLAG_GPA_VALID __maybe_unused = (1ULL << 0);
+enum { SYNC_REGS_SIZE_BYTES = 2048 };
 
 /* for KVM_RUN, returned by mmap(vcpu_fd, offset=0) */
 struct kvm_run {
@@ -259,8 +283,6 @@ struct kvm_run {
 		} ex;
 		/* KVM_EXIT_IO */
 		struct {
-#define KVM_EXIT_IO_IN  0
-#define KVM_EXIT_IO_OUT 1
 			__u8 direction;
 			__u8 size; /* bytes */
 			__u16 port;
@@ -384,13 +406,6 @@ struct kvm_run {
 		} epr;
 		/* KVM_EXIT_SYSTEM_EVENT */
 		struct {
-#define KVM_SYSTEM_EVENT_SHUTDOWN       1
-#define KVM_SYSTEM_EVENT_RESET          2
-#define KVM_SYSTEM_EVENT_CRASH          3
-#define KVM_SYSTEM_EVENT_WAKEUP         4
-#define KVM_SYSTEM_EVENT_SUSPEND        5
-#define KVM_SYSTEM_EVENT_SEV_TERM       6
-#define KVM_SYSTEM_EVENT_TDX_FATAL      7
 			__u32 type;
 			__u32 ndata;
 			union {
@@ -424,9 +439,6 @@ struct kvm_run {
 		struct {
 			__u8 error; /* user -> kernel */
 			__u8 pad[7];
-#define KVM_MSR_EXIT_REASON_INVAL	(1 << 0)
-#define KVM_MSR_EXIT_REASON_UNKNOWN	(1 << 1)
-#define KVM_MSR_EXIT_REASON_FILTER	(1 << 2)
 #define KVM_MSR_EXIT_REASON_VALID_MASK	(KVM_MSR_EXIT_REASON_INVAL   |	\
 					 KVM_MSR_EXIT_REASON_UNKNOWN |	\
 					 KVM_MSR_EXIT_REASON_FILTER)
@@ -452,12 +464,10 @@ struct kvm_run {
 		} riscv_csr;
 		/* KVM_EXIT_NOTIFY */
 		struct {
-#define KVM_NOTIFY_CONTEXT_INVALID	(1 << 0)
 			__u32 flags;
 		} notify;
 		/* KVM_EXIT_MEMORY_FAULT */
 		struct {
-#define KVM_MEMORY_EXIT_FLAG_PRIVATE	(1ULL << 3)
 			__u64 flags;
 			__u64 gpa;
 			__u64 size;
@@ -489,7 +499,6 @@ struct kvm_run {
 		} tdx;
 		/* KVM_EXIT_ARM_SEA */
 		struct {
-#define KVM_EXIT_ARM_SEA_FLAG_GPA_VALID	(1ULL << 0)
 			__u64 flags;
 			__u64 esr;
 			__u64 gva;
@@ -504,7 +513,6 @@ struct kvm_run {
 	/* 2048 is the size of the char array used to bound/pad the size
 	 * of the union that holds sync regs.
 	 */
-	#define SYNC_REGS_SIZE_BYTES 2048
 	/*
 	 * shared registers between kvm and userspace.
 	 * kvm_valid_regs specifies the register classes set by the host
@@ -611,17 +619,19 @@ struct kvm_vapic_addr {
 /* for KVM_SET_MP_STATE */
 
 /* not all states are valid on all architectures */
-#define KVM_MP_STATE_RUNNABLE          0
-#define KVM_MP_STATE_UNINITIALIZED     1
-#define KVM_MP_STATE_INIT_RECEIVED     2
-#define KVM_MP_STATE_HALTED            3
-#define KVM_MP_STATE_SIPI_RECEIVED     4
-#define KVM_MP_STATE_STOPPED           5
-#define KVM_MP_STATE_CHECK_STOP        6
-#define KVM_MP_STATE_OPERATING         7
-#define KVM_MP_STATE_LOAD              8
-#define KVM_MP_STATE_AP_RESET_HOLD     9
-#define KVM_MP_STATE_SUSPENDED         10
+enum {
+	KVM_MP_STATE_RUNNABLE = 0,
+	KVM_MP_STATE_UNINITIALIZED = 1,
+	KVM_MP_STATE_INIT_RECEIVED = 2,
+	KVM_MP_STATE_HALTED = 3,
+	KVM_MP_STATE_SIPI_RECEIVED = 4,
+	KVM_MP_STATE_STOPPED = 5,
+	KVM_MP_STATE_CHECK_STOP = 6,
+	KVM_MP_STATE_OPERATING = 7,
+	KVM_MP_STATE_LOAD = 8,
+	KVM_MP_STATE_AP_RESET_HOLD = 9,
+	KVM_MP_STATE_SUSPENDED = 10,
+};
 
 struct kvm_mp_state {
 	__u32 mp_state;
@@ -629,8 +639,10 @@ struct kvm_mp_state {
 
 /* for KVM_SET_GUEST_DEBUG */
 
-#define KVM_GUESTDBG_ENABLE		0x00000001
-#define KVM_GUESTDBG_SINGLESTEP		0x00000002
+enum {
+	KVM_GUESTDBG_ENABLE = 0x00000001,
+	KVM_GUESTDBG_SINGLESTEP = 0x00000002,
+};
 
 struct kvm_guest_debug {
 	__u32 control;
@@ -664,11 +676,13 @@ struct kvm_ioeventfd {
 	__u8  pad[36];
 };
 
-#define KVM_X86_DISABLE_EXITS_MWAIT          (1 << 0)
-#define KVM_X86_DISABLE_EXITS_HLT            (1 << 1)
-#define KVM_X86_DISABLE_EXITS_PAUSE          (1 << 2)
-#define KVM_X86_DISABLE_EXITS_CSTATE         (1 << 3)
-#define KVM_X86_DISABLE_EXITS_APERFMPERF     (1 << 4)
+enum {
+	KVM_X86_DISABLE_EXITS_MWAIT = (1 << 0),
+	KVM_X86_DISABLE_EXITS_HLT = (1 << 1),
+	KVM_X86_DISABLE_EXITS_PAUSE = (1 << 2),
+	KVM_X86_DISABLE_EXITS_CSTATE = (1 << 3),
+	KVM_X86_DISABLE_EXITS_APERFMPERF = (1 << 4),
+};
 
 /* for KVM_ENABLE_CAP */
 struct kvm_enable_cap {
@@ -682,18 +696,22 @@ struct kvm_enable_cap {
 #define KVMIO 0xAE
 
 /* machine type bits, to be used as argument to KVM_CREATE_VM */
-#define KVM_VM_S390_UCONTROL	1
+enum { KVM_VM_S390_UCONTROL = 1 };
 
 /* on ppc, 0 indicate default, 1 should force HV and 2 PR */
-#define KVM_VM_PPC_HV 1
-#define KVM_VM_PPC_PR 2
+enum {
+	KVM_VM_PPC_HV = 1,
+	KVM_VM_PPC_PR = 2,
+};
 
 /* on MIPS, 0 indicates auto, 1 forces VZ ASE, 2 forces trap & emulate */
-#define KVM_VM_MIPS_AUTO	0
-#define KVM_VM_MIPS_VZ		1
-#define KVM_VM_MIPS_TE		2
+enum {
+	KVM_VM_MIPS_AUTO = 0,
+	KVM_VM_MIPS_VZ = 1,
+	KVM_VM_MIPS_TE = 2,
+};
 
-#define KVM_S390_SIE_PAGE_OFFSET 1
+enum { KVM_S390_SIE_PAGE_OFFSET = 1 };
 
 /*
  * On arm64, machine type can be used to request the physical
@@ -705,7 +723,7 @@ struct kvm_enable_cap {
 #define KVM_VM_TYPE_ARM_IPA_SIZE(x)		\
 	((x) & KVM_VM_TYPE_ARM_IPA_SIZE_MASK)
 
-#define KVM_VM_TYPE_ARM_PROTECTED	(1UL << 31)
+static const unsigned long KVM_VM_TYPE_ARM_PROTECTED __maybe_unused = (1UL << 31);
 #define KVM_VM_TYPE_ARM_MASK		(KVM_VM_TYPE_ARM_IPA_SIZE_MASK | \
 					 KVM_VM_TYPE_ARM_PROTECTED)
 
@@ -733,269 +751,285 @@ struct kvm_enable_cap {
 /*
  * Extension capability list.
  */
-#define KVM_CAP_IRQCHIP	  0
-#define KVM_CAP_HLT	  1
-#define KVM_CAP_MMU_SHADOW_CACHE_CONTROL 2
-#define KVM_CAP_USER_MEMORY 3
-#define KVM_CAP_SET_TSS_ADDR 4
-#define KVM_CAP_VAPIC 6
-#define KVM_CAP_EXT_CPUID 7
-#define KVM_CAP_CLOCKSOURCE 8
-#define KVM_CAP_NR_VCPUS 9       /* returns recommended max vcpus per vm */
-#define KVM_CAP_NR_MEMSLOTS 10   /* returns max memory slots per vm */
-#define KVM_CAP_PIT 11
-#define KVM_CAP_NOP_IO_DELAY 12
-#define KVM_CAP_PV_MMU 13
-#define KVM_CAP_MP_STATE 14
-#define KVM_CAP_COALESCED_MMIO 15
-#define KVM_CAP_SYNC_MMU 16  /* Changes to host mmap are reflected in guest */
-#define KVM_CAP_IOMMU 18
+enum {
+	KVM_CAP_IRQCHIP = 0,
+	KVM_CAP_HLT = 1,
+	KVM_CAP_MMU_SHADOW_CACHE_CONTROL = 2,
+	KVM_CAP_USER_MEMORY = 3,
+	KVM_CAP_SET_TSS_ADDR = 4,
+	KVM_CAP_VAPIC = 6,
+	KVM_CAP_EXT_CPUID = 7,
+	KVM_CAP_CLOCKSOURCE = 8,
+	KVM_CAP_NR_VCPUS = 9, /* returns recommended max vcpus per vm */
+	KVM_CAP_NR_MEMSLOTS = 10, /* returns max memory slots per vm */
+	KVM_CAP_PIT = 11,
+	KVM_CAP_NOP_IO_DELAY = 12,
+	KVM_CAP_PV_MMU = 13,
+	KVM_CAP_MP_STATE = 14,
+	KVM_CAP_COALESCED_MMIO = 15,
+	KVM_CAP_SYNC_MMU = 16, /* Changes to host mmap are reflected in guest */
+	KVM_CAP_IOMMU = 18,
+};
 /* Bug in KVM_SET_USER_MEMORY_REGION fixed: */
-#define KVM_CAP_DESTROY_MEMORY_REGION_WORKS 21
-#define KVM_CAP_USER_NMI 22
-#define KVM_CAP_SET_GUEST_DEBUG 23
+enum {
+	KVM_CAP_DESTROY_MEMORY_REGION_WORKS = 21,
+	KVM_CAP_USER_NMI = 22,
+	KVM_CAP_SET_GUEST_DEBUG = 23,
+};
 #ifdef __KVM_HAVE_PIT
-#define KVM_CAP_REINJECT_CONTROL 24
+enum { KVM_CAP_REINJECT_CONTROL = 24 };
 #endif
-#define KVM_CAP_IRQ_ROUTING 25
-#define KVM_CAP_IRQ_INJECT_STATUS 26
-#define KVM_CAP_ASSIGN_DEV_IRQ 29
+enum {
+	KVM_CAP_IRQ_ROUTING = 25,
+	KVM_CAP_IRQ_INJECT_STATUS = 26,
+	KVM_CAP_ASSIGN_DEV_IRQ = 29,
+};
 /* Another bug in KVM_SET_USER_MEMORY_REGION fixed: */
-#define KVM_CAP_JOIN_MEMORY_REGIONS_WORKS 30
+enum { KVM_CAP_JOIN_MEMORY_REGIONS_WORKS = 30 };
 #ifdef __KVM_HAVE_MCE
-#define KVM_CAP_MCE 31
+enum { KVM_CAP_MCE = 31 };
 #endif
-#define KVM_CAP_IRQFD 32
+enum { KVM_CAP_IRQFD = 32 };
 #ifdef __KVM_HAVE_PIT
-#define KVM_CAP_PIT2 33
+enum { KVM_CAP_PIT2 = 33 };
 #endif
-#define KVM_CAP_SET_BOOT_CPU_ID 34
+enum { KVM_CAP_SET_BOOT_CPU_ID = 34 };
 #ifdef __KVM_HAVE_PIT_STATE2
-#define KVM_CAP_PIT_STATE2 35
+enum { KVM_CAP_PIT_STATE2 = 35 };
 #endif
-#define KVM_CAP_IOEVENTFD 36
-#define KVM_CAP_SET_IDENTITY_MAP_ADDR 37
+enum {
+	KVM_CAP_IOEVENTFD = 36,
+	KVM_CAP_SET_IDENTITY_MAP_ADDR = 37,
+};
 #ifdef __KVM_HAVE_XEN_HVM
-#define KVM_CAP_XEN_HVM 38
+enum { KVM_CAP_XEN_HVM = 38 };
 #endif
-#define KVM_CAP_ADJUST_CLOCK 39
-#define KVM_CAP_INTERNAL_ERROR_DATA 40
+enum {
+	KVM_CAP_ADJUST_CLOCK = 39,
+	KVM_CAP_INTERNAL_ERROR_DATA = 40,
+};
 #ifdef __KVM_HAVE_VCPU_EVENTS
-#define KVM_CAP_VCPU_EVENTS 41
+enum { KVM_CAP_VCPU_EVENTS = 41 };
 #endif
-#define KVM_CAP_S390_PSW 42
-#define KVM_CAP_PPC_SEGSTATE 43
-#define KVM_CAP_HYPERV 44
-#define KVM_CAP_HYPERV_VAPIC 45
-#define KVM_CAP_HYPERV_SPIN 46
-#define KVM_CAP_PCI_SEGMENT 47
-#define KVM_CAP_PPC_PAIRED_SINGLES 48
-#define KVM_CAP_INTR_SHADOW 49
+enum {
+	KVM_CAP_S390_PSW = 42,
+	KVM_CAP_PPC_SEGSTATE = 43,
+	KVM_CAP_HYPERV = 44,
+	KVM_CAP_HYPERV_VAPIC = 45,
+	KVM_CAP_HYPERV_SPIN = 46,
+	KVM_CAP_PCI_SEGMENT = 47,
+	KVM_CAP_PPC_PAIRED_SINGLES = 48,
+	KVM_CAP_INTR_SHADOW = 49,
+};
 #ifdef __KVM_HAVE_DEBUGREGS
-#define KVM_CAP_DEBUGREGS 50
+enum { KVM_CAP_DEBUGREGS = 50 };
 #endif
-#define KVM_CAP_X86_ROBUST_SINGLESTEP 51
-#define KVM_CAP_PPC_OSI 52
-#define KVM_CAP_PPC_UNSET_IRQ 53
-#define KVM_CAP_ENABLE_CAP 54
+enum {
+	KVM_CAP_X86_ROBUST_SINGLESTEP = 51,
+	KVM_CAP_PPC_OSI = 52,
+	KVM_CAP_PPC_UNSET_IRQ = 53,
+	KVM_CAP_ENABLE_CAP = 54,
+};
 #ifdef __KVM_HAVE_XSAVE
-#define KVM_CAP_XSAVE 55
+enum { KVM_CAP_XSAVE = 55 };
 #endif
 #ifdef __KVM_HAVE_XCRS
-#define KVM_CAP_XCRS 56
+enum { KVM_CAP_XCRS = 56 };
 #endif
-#define KVM_CAP_PPC_GET_PVINFO 57
-#define KVM_CAP_PPC_IRQ_LEVEL 58
-#define KVM_CAP_ASYNC_PF 59
-#define KVM_CAP_TSC_CONTROL 60
-#define KVM_CAP_GET_TSC_KHZ 61
-#define KVM_CAP_PPC_BOOKE_SREGS 62
-#define KVM_CAP_SPAPR_TCE 63
-#define KVM_CAP_PPC_SMT 64
-#define KVM_CAP_PPC_RMA	65
-#define KVM_CAP_MAX_VCPUS 66       /* returns max vcpus per vm */
-#define KVM_CAP_PPC_HIOR 67
-#define KVM_CAP_PPC_PAPR 68
-#define KVM_CAP_SW_TLB 69
-#define KVM_CAP_ONE_REG 70
-#define KVM_CAP_S390_GMAP 71
-#define KVM_CAP_TSC_DEADLINE_TIMER 72
-#define KVM_CAP_S390_UCONTROL 73
-#define KVM_CAP_SYNC_REGS 74
-#define KVM_CAP_PCI_2_3 75
-#define KVM_CAP_KVMCLOCK_CTRL 76
-#define KVM_CAP_SIGNAL_MSI 77
-#define KVM_CAP_PPC_GET_SMMU_INFO 78
-#define KVM_CAP_S390_COW 79
-#define KVM_CAP_PPC_ALLOC_HTAB 80
-#define KVM_CAP_READONLY_MEM 81
-#define KVM_CAP_IRQFD_RESAMPLE 82
-#define KVM_CAP_PPC_BOOKE_WATCHDOG 83
-#define KVM_CAP_PPC_HTAB_FD 84
-#define KVM_CAP_S390_CSS_SUPPORT 85
-#define KVM_CAP_PPC_EPR 86
-#define KVM_CAP_ARM_PSCI 87
-#define KVM_CAP_ARM_SET_DEVICE_ADDR 88
-#define KVM_CAP_DEVICE_CTRL 89
-#define KVM_CAP_IRQ_MPIC 90
-#define KVM_CAP_PPC_RTAS 91
-#define KVM_CAP_IRQ_XICS 92
-#define KVM_CAP_ARM_EL1_32BIT 93
-#define KVM_CAP_SPAPR_MULTITCE 94
-#define KVM_CAP_EXT_EMUL_CPUID 95
-#define KVM_CAP_HYPERV_TIME 96
-#define KVM_CAP_IOAPIC_POLARITY_IGNORED 97
-#define KVM_CAP_ENABLE_CAP_VM 98
-#define KVM_CAP_S390_IRQCHIP 99
-#define KVM_CAP_IOEVENTFD_NO_LENGTH 100
-#define KVM_CAP_VM_ATTRIBUTES 101
-#define KVM_CAP_ARM_PSCI_0_2 102
-#define KVM_CAP_PPC_FIXUP_HCALL 103
-#define KVM_CAP_PPC_ENABLE_HCALL 104
-#define KVM_CAP_CHECK_EXTENSION_VM 105
-#define KVM_CAP_S390_USER_SIGP 106
-#define KVM_CAP_S390_VECTOR_REGISTERS 107
-#define KVM_CAP_S390_MEM_OP 108
-#define KVM_CAP_S390_USER_STSI 109
-#define KVM_CAP_S390_SKEYS 110
-#define KVM_CAP_MIPS_FPU 111
-#define KVM_CAP_MIPS_MSA 112
-#define KVM_CAP_S390_INJECT_IRQ 113
-#define KVM_CAP_S390_IRQ_STATE 114
-#define KVM_CAP_PPC_HWRNG 115
-#define KVM_CAP_DISABLE_QUIRKS 116
-#define KVM_CAP_X86_SMM 117
-#define KVM_CAP_MULTI_ADDRESS_SPACE 118
-#define KVM_CAP_GUEST_DEBUG_HW_BPS 119
-#define KVM_CAP_GUEST_DEBUG_HW_WPS 120
-#define KVM_CAP_SPLIT_IRQCHIP 121
-#define KVM_CAP_IOEVENTFD_ANY_LENGTH 122
-#define KVM_CAP_HYPERV_SYNIC 123
-#define KVM_CAP_S390_RI 124
-#define KVM_CAP_SPAPR_TCE_64 125
-#define KVM_CAP_ARM_PMU_V3 126
-#define KVM_CAP_VCPU_ATTRIBUTES 127
-#define KVM_CAP_MAX_VCPU_ID 128
-#define KVM_CAP_X2APIC_API 129
-#define KVM_CAP_S390_USER_INSTR0 130
-#define KVM_CAP_MSI_DEVID 131
-#define KVM_CAP_PPC_HTM 132
-#define KVM_CAP_SPAPR_RESIZE_HPT 133
-#define KVM_CAP_PPC_MMU_RADIX 134
-#define KVM_CAP_PPC_MMU_HASH_V3 135
-#define KVM_CAP_IMMEDIATE_EXIT 136
-#define KVM_CAP_MIPS_VZ 137
-#define KVM_CAP_MIPS_TE 138
-#define KVM_CAP_MIPS_64BIT 139
-#define KVM_CAP_S390_GS 140
-#define KVM_CAP_S390_AIS 141
-#define KVM_CAP_SPAPR_TCE_VFIO 142
-#define KVM_CAP_X86_DISABLE_EXITS 143
-#define KVM_CAP_ARM_USER_IRQ 144
-#define KVM_CAP_S390_CMMA_MIGRATION 145
-#define KVM_CAP_PPC_FWNMI 146
-#define KVM_CAP_PPC_SMT_POSSIBLE 147
-#define KVM_CAP_HYPERV_SYNIC2 148
-#define KVM_CAP_HYPERV_VP_INDEX 149
-#define KVM_CAP_S390_AIS_MIGRATION 150
-#define KVM_CAP_PPC_GET_CPU_CHAR 151
-#define KVM_CAP_S390_BPB 152
-#define KVM_CAP_GET_MSR_FEATURES 153
-#define KVM_CAP_HYPERV_EVENTFD 154
-#define KVM_CAP_HYPERV_TLBFLUSH 155
-#define KVM_CAP_S390_HPAGE_1M 156
-#define KVM_CAP_NESTED_STATE 157
-#define KVM_CAP_ARM_INJECT_SERROR_ESR 158
-#define KVM_CAP_MSR_PLATFORM_INFO 159
-#define KVM_CAP_PPC_NESTED_HV 160
-#define KVM_CAP_HYPERV_SEND_IPI 161
-#define KVM_CAP_COALESCED_PIO 162
-#define KVM_CAP_HYPERV_ENLIGHTENED_VMCS 163
-#define KVM_CAP_EXCEPTION_PAYLOAD 164
-#define KVM_CAP_ARM_VM_IPA_SIZE 165
-#define KVM_CAP_MANUAL_DIRTY_LOG_PROTECT 166 /* Obsolete */
-#define KVM_CAP_HYPERV_CPUID 167
-#define KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2 168
-#define KVM_CAP_PPC_IRQ_XIVE 169
-#define KVM_CAP_ARM_SVE 170
-#define KVM_CAP_ARM_PTRAUTH_ADDRESS 171
-#define KVM_CAP_ARM_PTRAUTH_GENERIC 172
-#define KVM_CAP_PMU_EVENT_FILTER 173
-#define KVM_CAP_ARM_IRQ_LINE_LAYOUT_2 174
-#define KVM_CAP_HYPERV_DIRECT_TLBFLUSH 175
-#define KVM_CAP_PPC_GUEST_DEBUG_SSTEP 176
-#define KVM_CAP_ARM_NISV_TO_USER 177
-#define KVM_CAP_ARM_INJECT_EXT_DABT 178
-#define KVM_CAP_S390_VCPU_RESETS 179
-#define KVM_CAP_S390_PROTECTED 180
-#define KVM_CAP_PPC_SECURE_GUEST 181
-#define KVM_CAP_HALT_POLL 182
-#define KVM_CAP_ASYNC_PF_INT 183
-#define KVM_CAP_LAST_CPU 184
-#define KVM_CAP_SMALLER_MAXPHYADDR 185
-#define KVM_CAP_S390_DIAG318 186
-#define KVM_CAP_STEAL_TIME 187
-#define KVM_CAP_X86_USER_SPACE_MSR 188
-#define KVM_CAP_X86_MSR_FILTER 189
-#define KVM_CAP_ENFORCE_PV_FEATURE_CPUID 190
-#define KVM_CAP_SYS_HYPERV_CPUID 191
-#define KVM_CAP_DIRTY_LOG_RING 192
-#define KVM_CAP_X86_BUS_LOCK_EXIT 193
-#define KVM_CAP_PPC_DAWR1 194
-#define KVM_CAP_SET_GUEST_DEBUG2 195
-#define KVM_CAP_SGX_ATTRIBUTE 196
-#define KVM_CAP_VM_COPY_ENC_CONTEXT_FROM 197
-#define KVM_CAP_PTP_KVM 198
-#define KVM_CAP_HYPERV_ENFORCE_CPUID 199
-#define KVM_CAP_SREGS2 200
-#define KVM_CAP_EXIT_HYPERCALL 201
-#define KVM_CAP_PPC_RPT_INVALIDATE 202
-#define KVM_CAP_BINARY_STATS_FD 203
-#define KVM_CAP_EXIT_ON_EMULATION_FAILURE 204
-#define KVM_CAP_ARM_MTE 205
-#define KVM_CAP_VM_MOVE_ENC_CONTEXT_FROM 206
-#define KVM_CAP_VM_GPA_BITS 207
-#define KVM_CAP_XSAVE2 208
-#define KVM_CAP_SYS_ATTRIBUTES 209
-#define KVM_CAP_PPC_AIL_MODE_3 210
-#define KVM_CAP_S390_MEM_OP_EXTENSION 211
-#define KVM_CAP_PMU_CAPABILITY 212
-#define KVM_CAP_DISABLE_QUIRKS2 213
-#define KVM_CAP_VM_TSC_CONTROL 214
-#define KVM_CAP_SYSTEM_EVENT_DATA 215
-#define KVM_CAP_ARM_SYSTEM_SUSPEND 216
-#define KVM_CAP_S390_PROTECTED_DUMP 217
-#define KVM_CAP_X86_TRIPLE_FAULT_EVENT 218
-#define KVM_CAP_X86_NOTIFY_VMEXIT 219
-#define KVM_CAP_VM_DISABLE_NX_HUGE_PAGES 220
-#define KVM_CAP_S390_ZPCI_OP 221
-#define KVM_CAP_S390_CPU_TOPOLOGY 222
-#define KVM_CAP_DIRTY_LOG_RING_ACQ_REL 223
-#define KVM_CAP_S390_PROTECTED_ASYNC_DISABLE 224
-#define KVM_CAP_DIRTY_LOG_RING_WITH_BITMAP 225
-#define KVM_CAP_PMU_EVENT_MASKED_EVENTS 226
-#define KVM_CAP_COUNTER_OFFSET 227
-#define KVM_CAP_ARM_EAGER_SPLIT_CHUNK_SIZE 228
-#define KVM_CAP_ARM_SUPPORTED_BLOCK_SIZES 229
-#define KVM_CAP_ARM_SUPPORTED_REG_MASK_RANGES 230
-#define KVM_CAP_USER_MEMORY2 231
-#define KVM_CAP_MEMORY_FAULT_INFO 232
-#define KVM_CAP_MEMORY_ATTRIBUTES 233
-#define KVM_CAP_GUEST_MEMFD 234
-#define KVM_CAP_VM_TYPES 235
-#define KVM_CAP_PRE_FAULT_MEMORY 236
-#define KVM_CAP_X86_APIC_BUS_CYCLES_NS 237
-#define KVM_CAP_X86_GUEST_MODE 238
-#define KVM_CAP_ARM_WRITABLE_IMP_ID_REGS 239
-#define KVM_CAP_ARM_EL2 240
-#define KVM_CAP_ARM_EL2_E2H0 241
-#define KVM_CAP_RISCV_MP_STATE_RESET 242
-#define KVM_CAP_ARM_CACHEABLE_PFNMAP_SUPPORTED 243
-#define KVM_CAP_GUEST_MEMFD_FLAGS 244
-#define KVM_CAP_ARM_SEA_TO_USER 245
-#define KVM_CAP_S390_USER_OPEREXEC 246
-#define KVM_CAP_S390_KEYOP 247
-#define KVM_CAP_S390_VSIE_ESAMODE 248
+enum {
+	KVM_CAP_PPC_GET_PVINFO = 57,
+	KVM_CAP_PPC_IRQ_LEVEL = 58,
+	KVM_CAP_ASYNC_PF = 59,
+	KVM_CAP_TSC_CONTROL = 60,
+	KVM_CAP_GET_TSC_KHZ = 61,
+	KVM_CAP_PPC_BOOKE_SREGS = 62,
+	KVM_CAP_SPAPR_TCE = 63,
+	KVM_CAP_PPC_SMT = 64,
+	KVM_CAP_PPC_RMA = 65,
+	KVM_CAP_MAX_VCPUS = 66, /* returns max vcpus per vm */
+	KVM_CAP_PPC_HIOR = 67,
+	KVM_CAP_PPC_PAPR = 68,
+	KVM_CAP_SW_TLB = 69,
+	KVM_CAP_ONE_REG = 70,
+	KVM_CAP_S390_GMAP = 71,
+	KVM_CAP_TSC_DEADLINE_TIMER = 72,
+	KVM_CAP_S390_UCONTROL = 73,
+	KVM_CAP_SYNC_REGS = 74,
+	KVM_CAP_PCI_2_3 = 75,
+	KVM_CAP_KVMCLOCK_CTRL = 76,
+	KVM_CAP_SIGNAL_MSI = 77,
+	KVM_CAP_PPC_GET_SMMU_INFO = 78,
+	KVM_CAP_S390_COW = 79,
+	KVM_CAP_PPC_ALLOC_HTAB = 80,
+	KVM_CAP_READONLY_MEM = 81,
+	KVM_CAP_IRQFD_RESAMPLE = 82,
+	KVM_CAP_PPC_BOOKE_WATCHDOG = 83,
+	KVM_CAP_PPC_HTAB_FD = 84,
+	KVM_CAP_S390_CSS_SUPPORT = 85,
+	KVM_CAP_PPC_EPR = 86,
+	KVM_CAP_ARM_PSCI = 87,
+	KVM_CAP_ARM_SET_DEVICE_ADDR = 88,
+	KVM_CAP_DEVICE_CTRL = 89,
+	KVM_CAP_IRQ_MPIC = 90,
+	KVM_CAP_PPC_RTAS = 91,
+	KVM_CAP_IRQ_XICS = 92,
+	KVM_CAP_ARM_EL1_32BIT = 93,
+	KVM_CAP_SPAPR_MULTITCE = 94,
+	KVM_CAP_EXT_EMUL_CPUID = 95,
+	KVM_CAP_HYPERV_TIME = 96,
+	KVM_CAP_IOAPIC_POLARITY_IGNORED = 97,
+	KVM_CAP_ENABLE_CAP_VM = 98,
+	KVM_CAP_S390_IRQCHIP = 99,
+	KVM_CAP_IOEVENTFD_NO_LENGTH = 100,
+	KVM_CAP_VM_ATTRIBUTES = 101,
+	KVM_CAP_ARM_PSCI_0_2 = 102,
+	KVM_CAP_PPC_FIXUP_HCALL = 103,
+	KVM_CAP_PPC_ENABLE_HCALL = 104,
+	KVM_CAP_CHECK_EXTENSION_VM = 105,
+	KVM_CAP_S390_USER_SIGP = 106,
+	KVM_CAP_S390_VECTOR_REGISTERS = 107,
+	KVM_CAP_S390_MEM_OP = 108,
+	KVM_CAP_S390_USER_STSI = 109,
+	KVM_CAP_S390_SKEYS = 110,
+	KVM_CAP_MIPS_FPU = 111,
+	KVM_CAP_MIPS_MSA = 112,
+	KVM_CAP_S390_INJECT_IRQ = 113,
+	KVM_CAP_S390_IRQ_STATE = 114,
+	KVM_CAP_PPC_HWRNG = 115,
+	KVM_CAP_DISABLE_QUIRKS = 116,
+	KVM_CAP_X86_SMM = 117,
+	KVM_CAP_MULTI_ADDRESS_SPACE = 118,
+	KVM_CAP_GUEST_DEBUG_HW_BPS = 119,
+	KVM_CAP_GUEST_DEBUG_HW_WPS = 120,
+	KVM_CAP_SPLIT_IRQCHIP = 121,
+	KVM_CAP_IOEVENTFD_ANY_LENGTH = 122,
+	KVM_CAP_HYPERV_SYNIC = 123,
+	KVM_CAP_S390_RI = 124,
+	KVM_CAP_SPAPR_TCE_64 = 125,
+	KVM_CAP_ARM_PMU_V3 = 126,
+	KVM_CAP_VCPU_ATTRIBUTES = 127,
+	KVM_CAP_MAX_VCPU_ID = 128,
+	KVM_CAP_X2APIC_API = 129,
+	KVM_CAP_S390_USER_INSTR0 = 130,
+	KVM_CAP_MSI_DEVID = 131,
+	KVM_CAP_PPC_HTM = 132,
+	KVM_CAP_SPAPR_RESIZE_HPT = 133,
+	KVM_CAP_PPC_MMU_RADIX = 134,
+	KVM_CAP_PPC_MMU_HASH_V3 = 135,
+	KVM_CAP_IMMEDIATE_EXIT = 136,
+	KVM_CAP_MIPS_VZ = 137,
+	KVM_CAP_MIPS_TE = 138,
+	KVM_CAP_MIPS_64BIT = 139,
+	KVM_CAP_S390_GS = 140,
+	KVM_CAP_S390_AIS = 141,
+	KVM_CAP_SPAPR_TCE_VFIO = 142,
+	KVM_CAP_X86_DISABLE_EXITS = 143,
+	KVM_CAP_ARM_USER_IRQ = 144,
+	KVM_CAP_S390_CMMA_MIGRATION = 145,
+	KVM_CAP_PPC_FWNMI = 146,
+	KVM_CAP_PPC_SMT_POSSIBLE = 147,
+	KVM_CAP_HYPERV_SYNIC2 = 148,
+	KVM_CAP_HYPERV_VP_INDEX = 149,
+	KVM_CAP_S390_AIS_MIGRATION = 150,
+	KVM_CAP_PPC_GET_CPU_CHAR = 151,
+	KVM_CAP_S390_BPB = 152,
+	KVM_CAP_GET_MSR_FEATURES = 153,
+	KVM_CAP_HYPERV_EVENTFD = 154,
+	KVM_CAP_HYPERV_TLBFLUSH = 155,
+	KVM_CAP_S390_HPAGE_1M = 156,
+	KVM_CAP_NESTED_STATE = 157,
+	KVM_CAP_ARM_INJECT_SERROR_ESR = 158,
+	KVM_CAP_MSR_PLATFORM_INFO = 159,
+	KVM_CAP_PPC_NESTED_HV = 160,
+	KVM_CAP_HYPERV_SEND_IPI = 161,
+	KVM_CAP_COALESCED_PIO = 162,
+	KVM_CAP_HYPERV_ENLIGHTENED_VMCS = 163,
+	KVM_CAP_EXCEPTION_PAYLOAD = 164,
+	KVM_CAP_ARM_VM_IPA_SIZE = 165,
+	KVM_CAP_MANUAL_DIRTY_LOG_PROTECT = 166, /* Obsolete */
+	KVM_CAP_HYPERV_CPUID = 167,
+	KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2 = 168,
+	KVM_CAP_PPC_IRQ_XIVE = 169,
+	KVM_CAP_ARM_SVE = 170,
+	KVM_CAP_ARM_PTRAUTH_ADDRESS = 171,
+	KVM_CAP_ARM_PTRAUTH_GENERIC = 172,
+	KVM_CAP_PMU_EVENT_FILTER = 173,
+	KVM_CAP_ARM_IRQ_LINE_LAYOUT_2 = 174,
+	KVM_CAP_HYPERV_DIRECT_TLBFLUSH = 175,
+	KVM_CAP_PPC_GUEST_DEBUG_SSTEP = 176,
+	KVM_CAP_ARM_NISV_TO_USER = 177,
+	KVM_CAP_ARM_INJECT_EXT_DABT = 178,
+	KVM_CAP_S390_VCPU_RESETS = 179,
+	KVM_CAP_S390_PROTECTED = 180,
+	KVM_CAP_PPC_SECURE_GUEST = 181,
+	KVM_CAP_HALT_POLL = 182,
+	KVM_CAP_ASYNC_PF_INT = 183,
+	KVM_CAP_LAST_CPU = 184,
+	KVM_CAP_SMALLER_MAXPHYADDR = 185,
+	KVM_CAP_S390_DIAG318 = 186,
+	KVM_CAP_STEAL_TIME = 187,
+	KVM_CAP_X86_USER_SPACE_MSR = 188,
+	KVM_CAP_X86_MSR_FILTER = 189,
+	KVM_CAP_ENFORCE_PV_FEATURE_CPUID = 190,
+	KVM_CAP_SYS_HYPERV_CPUID = 191,
+	KVM_CAP_DIRTY_LOG_RING = 192,
+	KVM_CAP_X86_BUS_LOCK_EXIT = 193,
+	KVM_CAP_PPC_DAWR1 = 194,
+	KVM_CAP_SET_GUEST_DEBUG2 = 195,
+	KVM_CAP_SGX_ATTRIBUTE = 196,
+	KVM_CAP_VM_COPY_ENC_CONTEXT_FROM = 197,
+	KVM_CAP_PTP_KVM = 198,
+	KVM_CAP_HYPERV_ENFORCE_CPUID = 199,
+	KVM_CAP_SREGS2 = 200,
+	KVM_CAP_EXIT_HYPERCALL = 201,
+	KVM_CAP_PPC_RPT_INVALIDATE = 202,
+	KVM_CAP_BINARY_STATS_FD = 203,
+	KVM_CAP_EXIT_ON_EMULATION_FAILURE = 204,
+	KVM_CAP_ARM_MTE = 205,
+	KVM_CAP_VM_MOVE_ENC_CONTEXT_FROM = 206,
+	KVM_CAP_VM_GPA_BITS = 207,
+	KVM_CAP_XSAVE2 = 208,
+	KVM_CAP_SYS_ATTRIBUTES = 209,
+	KVM_CAP_PPC_AIL_MODE_3 = 210,
+	KVM_CAP_S390_MEM_OP_EXTENSION = 211,
+	KVM_CAP_PMU_CAPABILITY = 212,
+	KVM_CAP_DISABLE_QUIRKS2 = 213,
+	KVM_CAP_VM_TSC_CONTROL = 214,
+	KVM_CAP_SYSTEM_EVENT_DATA = 215,
+	KVM_CAP_ARM_SYSTEM_SUSPEND = 216,
+	KVM_CAP_S390_PROTECTED_DUMP = 217,
+	KVM_CAP_X86_TRIPLE_FAULT_EVENT = 218,
+	KVM_CAP_X86_NOTIFY_VMEXIT = 219,
+	KVM_CAP_VM_DISABLE_NX_HUGE_PAGES = 220,
+	KVM_CAP_S390_ZPCI_OP = 221,
+	KVM_CAP_S390_CPU_TOPOLOGY = 222,
+	KVM_CAP_DIRTY_LOG_RING_ACQ_REL = 223,
+	KVM_CAP_S390_PROTECTED_ASYNC_DISABLE = 224,
+	KVM_CAP_DIRTY_LOG_RING_WITH_BITMAP = 225,
+	KVM_CAP_PMU_EVENT_MASKED_EVENTS = 226,
+	KVM_CAP_COUNTER_OFFSET = 227,
+	KVM_CAP_ARM_EAGER_SPLIT_CHUNK_SIZE = 228,
+	KVM_CAP_ARM_SUPPORTED_BLOCK_SIZES = 229,
+	KVM_CAP_ARM_SUPPORTED_REG_MASK_RANGES = 230,
+	KVM_CAP_USER_MEMORY2 = 231,
+	KVM_CAP_MEMORY_FAULT_INFO = 232,
+	KVM_CAP_MEMORY_ATTRIBUTES = 233,
+	KVM_CAP_GUEST_MEMFD = 234,
+	KVM_CAP_VM_TYPES = 235,
+	KVM_CAP_PRE_FAULT_MEMORY = 236,
+	KVM_CAP_X86_APIC_BUS_CYCLES_NS = 237,
+	KVM_CAP_X86_GUEST_MODE = 238,
+	KVM_CAP_ARM_WRITABLE_IMP_ID_REGS = 239,
+	KVM_CAP_ARM_EL2 = 240,
+	KVM_CAP_ARM_EL2_E2H0 = 241,
+	KVM_CAP_RISCV_MP_STATE_RESET = 242,
+	KVM_CAP_ARM_CACHEABLE_PFNMAP_SUPPORTED = 243,
+	KVM_CAP_GUEST_MEMFD_FLAGS = 244,
+	KVM_CAP_ARM_SEA_TO_USER = 245,
+	KVM_CAP_S390_USER_OPEREXEC = 246,
+	KVM_CAP_S390_KEYOP = 247,
+	KVM_CAP_S390_VSIE_ESAMODE = 248,
+};
 
 struct kvm_irq_routing_irqchip {
 	__u32 irqchip;
@@ -1034,11 +1068,13 @@ struct kvm_irq_routing_xen_evtchn {
 #define KVM_IRQ_ROUTING_XEN_EVTCHN_PRIO_2LEVEL ((__u32)(-1))
 
 /* gsi routing entry types */
-#define KVM_IRQ_ROUTING_IRQCHIP 1
-#define KVM_IRQ_ROUTING_MSI 2
-#define KVM_IRQ_ROUTING_S390_ADAPTER 3
-#define KVM_IRQ_ROUTING_HV_SINT 4
-#define KVM_IRQ_ROUTING_XEN_EVTCHN 5
+enum {
+	KVM_IRQ_ROUTING_IRQCHIP = 1,
+	KVM_IRQ_ROUTING_MSI = 2,
+	KVM_IRQ_ROUTING_S390_ADAPTER = 3,
+	KVM_IRQ_ROUTING_HV_SINT = 4,
+	KVM_IRQ_ROUTING_XEN_EVTCHN = 5,
+};
 
 struct kvm_irq_routing_entry {
 	__u32 gsi;
@@ -1061,7 +1097,7 @@ struct kvm_irq_routing {
 	__DECLARE_FLEX_ARRAY(struct kvm_irq_routing_entry, entries);
 };
 
-#define KVM_IRQFD_FLAG_DEASSIGN (1 << 0)
+enum { KVM_IRQFD_FLAG_DEASSIGN = (1 << 0) };
 /*
  * Available with KVM_CAP_IRQFD_RESAMPLE
  *
@@ -1069,7 +1105,7 @@ struct kvm_irq_routing {
  * the irqfd to operate in resampling mode for level triggered interrupt
  * emulation.  See Documentation/virt/kvm/api.rst.
  */
-#define KVM_IRQFD_FLAG_RESAMPLE (1 << 1)
+enum { KVM_IRQFD_FLAG_RESAMPLE = (1 << 1) };
 
 struct kvm_irqfd {
 	__u32 fd;
@@ -1082,9 +1118,11 @@ struct kvm_irqfd {
 /* For KVM_CAP_ADJUST_CLOCK */
 
 /* Do not use 1, KVM_CHECK_EXTENSION returned it before we had flags.  */
-#define KVM_CLOCK_TSC_STABLE		2
-#define KVM_CLOCK_REALTIME		(1 << 2)
-#define KVM_CLOCK_HOST_TSC		(1 << 3)
+enum {
+	KVM_CLOCK_TSC_STABLE = 2,
+	KVM_CLOCK_REALTIME = (1 << 2),
+	KVM_CLOCK_HOST_TSC = (1 << 3),
+};
 
 struct kvm_clock_data {
 	__u64 clock;
@@ -1097,8 +1135,10 @@ struct kvm_clock_data {
 
 /* For KVM_CAP_SW_TLB */
 
-#define KVM_MMU_FSL_BOOKE_NOHV		0
-#define KVM_MMU_FSL_BOOKE_HV		1
+enum {
+	KVM_MMU_FSL_BOOKE_NOHV = 0,
+	KVM_MMU_FSL_BOOKE_HV = 1,
+};
 
 struct kvm_config_tlb {
 	__u64 params;
@@ -1115,37 +1155,37 @@ struct kvm_dirty_tlb {
 /* Available with KVM_CAP_ONE_REG */
 
 #define KVM_REG_ARCH_MASK	0xff00000000000000ULL
-#define KVM_REG_GENERIC		0x0000000000000000ULL
+static const unsigned long long KVM_REG_GENERIC __maybe_unused = 0x0000000000000000ULL;
 
 /*
  * Architecture specific registers are to be defined in arch headers and
  * ORed with the arch identifier.
  */
-#define KVM_REG_PPC		0x1000000000000000ULL
-#define KVM_REG_X86		0x2000000000000000ULL
-#define KVM_REG_IA64		0x3000000000000000ULL
-#define KVM_REG_ARM		0x4000000000000000ULL
-#define KVM_REG_S390		0x5000000000000000ULL
-#define KVM_REG_ARM64		0x6000000000000000ULL
-#define KVM_REG_MIPS		0x7000000000000000ULL
-#define KVM_REG_RISCV		0x8000000000000000ULL
-#define KVM_REG_LOONGARCH	0x9000000000000000ULL
+static const unsigned long long KVM_REG_PPC __maybe_unused = 0x1000000000000000ULL;
+static const unsigned long long KVM_REG_X86 __maybe_unused = 0x2000000000000000ULL;
+static const unsigned long long KVM_REG_IA64 __maybe_unused = 0x3000000000000000ULL;
+static const unsigned long long KVM_REG_ARM __maybe_unused = 0x4000000000000000ULL;
+static const unsigned long long KVM_REG_S390 __maybe_unused = 0x5000000000000000ULL;
+static const unsigned long long KVM_REG_ARM64 __maybe_unused = 0x6000000000000000ULL;
+static const unsigned long long KVM_REG_MIPS __maybe_unused = 0x7000000000000000ULL;
+static const unsigned long long KVM_REG_RISCV __maybe_unused = 0x8000000000000000ULL;
+static const unsigned long long KVM_REG_LOONGARCH __maybe_unused = 0x9000000000000000ULL;
 
-#define KVM_REG_SIZE_SHIFT	52
+enum { KVM_REG_SIZE_SHIFT = 52 };
 #define KVM_REG_SIZE_MASK	0x00f0000000000000ULL
 
 #define KVM_REG_SIZE(id)		\
 	(1U << (((id) & KVM_REG_SIZE_MASK) >> KVM_REG_SIZE_SHIFT))
 
-#define KVM_REG_SIZE_U8		0x0000000000000000ULL
-#define KVM_REG_SIZE_U16	0x0010000000000000ULL
-#define KVM_REG_SIZE_U32	0x0020000000000000ULL
-#define KVM_REG_SIZE_U64	0x0030000000000000ULL
-#define KVM_REG_SIZE_U128	0x0040000000000000ULL
-#define KVM_REG_SIZE_U256	0x0050000000000000ULL
-#define KVM_REG_SIZE_U512	0x0060000000000000ULL
-#define KVM_REG_SIZE_U1024	0x0070000000000000ULL
-#define KVM_REG_SIZE_U2048	0x0080000000000000ULL
+static const unsigned long long KVM_REG_SIZE_U8 __maybe_unused = 0x0000000000000000ULL;
+static const unsigned long long KVM_REG_SIZE_U16 __maybe_unused = 0x0010000000000000ULL;
+static const unsigned long long KVM_REG_SIZE_U32 __maybe_unused = 0x0020000000000000ULL;
+static const unsigned long long KVM_REG_SIZE_U64 __maybe_unused = 0x0030000000000000ULL;
+static const unsigned long long KVM_REG_SIZE_U128 __maybe_unused = 0x0040000000000000ULL;
+static const unsigned long long KVM_REG_SIZE_U256 __maybe_unused = 0x0050000000000000ULL;
+static const unsigned long long KVM_REG_SIZE_U512 __maybe_unused = 0x0060000000000000ULL;
+static const unsigned long long KVM_REG_SIZE_U1024 __maybe_unused = 0x0070000000000000ULL;
+static const unsigned long long KVM_REG_SIZE_U2048 __maybe_unused = 0x0080000000000000ULL;
 
 struct kvm_reg_list {
 	__u64 n; /* number of regs */
@@ -1157,7 +1197,7 @@ struct kvm_one_reg {
 	__u64 addr;
 };
 
-#define KVM_MSI_VALID_DEVID	(1U << 0)
+enum { KVM_MSI_VALID_DEVID = (1U << 0) };
 struct kvm_msi {
 	__u32 address_lo;
 	__u32 address_hi;
@@ -1175,7 +1215,7 @@ struct kvm_arm_device_addr {
 /*
  * Device control API, available with KVM_CAP_DEVICE_CTRL
  */
-#define KVM_CREATE_DEVICE_TEST		1
+enum { KVM_CREATE_DEVICE_TEST = 1 };
 
 struct kvm_create_device {
 	__u32	type;	/* in: KVM_DEV_TYPE_xxx */
@@ -1190,17 +1230,19 @@ struct kvm_device_attr {
 	__u64	addr;		/* userspace address of attr data */
 };
 
-#define  KVM_DEV_VFIO_FILE			1
+enum { KVM_DEV_VFIO_FILE = 1 };
 
-#define   KVM_DEV_VFIO_FILE_ADD			1
-#define   KVM_DEV_VFIO_FILE_DEL			2
+enum {
+	KVM_DEV_VFIO_FILE_ADD = 1,
+	KVM_DEV_VFIO_FILE_DEL = 2,
+};
 
 /* KVM_DEV_VFIO_GROUP aliases are for compile time uapi compatibility */
 #define  KVM_DEV_VFIO_GROUP	KVM_DEV_VFIO_FILE
 
 #define   KVM_DEV_VFIO_GROUP_ADD	KVM_DEV_VFIO_FILE_ADD
 #define   KVM_DEV_VFIO_GROUP_DEL	KVM_DEV_VFIO_FILE_DEL
-#define   KVM_DEV_VFIO_GROUP_SET_SPAPR_TCE		3
+enum { KVM_DEV_VFIO_GROUP_SET_SPAPR_TCE = 3 };
 
 enum kvm_device_type {
 	KVM_DEV_TYPE_FSL_MPIC_20	= 1,
@@ -1245,9 +1287,11 @@ struct kvm_vfio_spapr_tce {
 	__s32	tablefd;
 };
 
-#define KVM_S390_KEYOP_ISKE 0x01
-#define KVM_S390_KEYOP_RRBE 0x02
-#define KVM_S390_KEYOP_SSKE 0x03
+enum {
+	KVM_S390_KEYOP_ISKE = 0x01,
+	KVM_S390_KEYOP_RRBE = 0x02,
+	KVM_S390_KEYOP_SSKE = 0x03,
+};
 struct kvm_s390_keyop {
 	__u64 guest_addr;
 	__u8  key;
@@ -1376,8 +1420,8 @@ struct kvm_s390_keyop {
 /* valid for virtual machine (for floating interrupt)_and_ vcpu */
 #define KVM_S390_INTERRUPT        _IOW(KVMIO,  0x94, struct kvm_s390_interrupt)
 /* store status for s390 */
-#define KVM_S390_STORE_STATUS_NOADDR    (-1ul)
-#define KVM_S390_STORE_STATUS_PREFIXED  (-2ul)
+static const unsigned long KVM_S390_STORE_STATUS_NOADDR __maybe_unused = (-1ul);
+static const unsigned long KVM_S390_STORE_STATUS_PREFIXED __maybe_unused = (-2ul);
 #define KVM_S390_STORE_STATUS	  _IOW(KVMIO,  0x95, unsigned long)
 /* initial ipl psw for s390 */
 #define KVM_S390_SET_INITIAL_PSW  _IOW(KVMIO,  0x96, struct kvm_s390_psw)
@@ -1489,8 +1533,10 @@ struct kvm_enc_region {
 #define KVM_GET_SREGS2             _IOR(KVMIO,  0xcc, struct kvm_sregs2)
 #define KVM_SET_SREGS2             _IOW(KVMIO,  0xcd, struct kvm_sregs2)
 
-#define KVM_DIRTY_LOG_MANUAL_PROTECT_ENABLE    (1 << 0)
-#define KVM_DIRTY_LOG_INITIALLY_SET            (1 << 1)
+enum {
+	KVM_DIRTY_LOG_MANUAL_PROTECT_ENABLE = (1 << 0),
+	KVM_DIRTY_LOG_INITIALLY_SET = (1 << 1),
+};
 
 /*
  * Arch needs to define the macro after implementing the dirty ring
@@ -1526,7 +1572,7 @@ struct kvm_enc_region {
  */
 #define KVM_DIRTY_GFN_F_DIRTY           _BITUL(0)
 #define KVM_DIRTY_GFN_F_RESET           _BITUL(1)
-#define KVM_DIRTY_GFN_F_MASK            0x3
+enum { KVM_DIRTY_GFN_F_MASK = 0x3 };
 
 /*
  * KVM dirty rings should be mapped at KVM_DIRTY_LOG_PAGE_OFFSET of
@@ -1540,10 +1586,12 @@ struct kvm_dirty_gfn {
 	__u64 offset;
 };
 
-#define KVM_BUS_LOCK_DETECTION_OFF             (1 << 0)
-#define KVM_BUS_LOCK_DETECTION_EXIT            (1 << 1)
+enum {
+	KVM_BUS_LOCK_DETECTION_OFF = (1 << 0),
+	KVM_BUS_LOCK_DETECTION_EXIT = (1 << 1),
+};
 
-#define KVM_PMU_CAP_DISABLE                    (1 << 0)
+enum { KVM_PMU_CAP_DISABLE = (1 << 0) };
 
 /**
  * struct kvm_stats_header - Header of per vm/vcpu binary statistics data.
@@ -1573,7 +1621,7 @@ struct kvm_stats_header {
 	__u32 data_offset;
 };
 
-#define KVM_STATS_TYPE_SHIFT		0
+enum { KVM_STATS_TYPE_SHIFT = 0 };
 #define KVM_STATS_TYPE_MASK		(0xF << KVM_STATS_TYPE_SHIFT)
 #define KVM_STATS_TYPE_CUMULATIVE	(0x0 << KVM_STATS_TYPE_SHIFT)
 #define KVM_STATS_TYPE_INSTANT		(0x1 << KVM_STATS_TYPE_SHIFT)
@@ -1582,7 +1630,7 @@ struct kvm_stats_header {
 #define KVM_STATS_TYPE_LOG_HIST		(0x4 << KVM_STATS_TYPE_SHIFT)
 #define KVM_STATS_TYPE_MAX		KVM_STATS_TYPE_LOG_HIST
 
-#define KVM_STATS_UNIT_SHIFT		4
+enum { KVM_STATS_UNIT_SHIFT = 4 };
 #define KVM_STATS_UNIT_MASK		(0xF << KVM_STATS_UNIT_SHIFT)
 #define KVM_STATS_UNIT_NONE		(0x0 << KVM_STATS_UNIT_SHIFT)
 #define KVM_STATS_UNIT_BYTES		(0x1 << KVM_STATS_UNIT_SHIFT)
@@ -1591,7 +1639,7 @@ struct kvm_stats_header {
 #define KVM_STATS_UNIT_BOOLEAN		(0x4 << KVM_STATS_UNIT_SHIFT)
 #define KVM_STATS_UNIT_MAX		KVM_STATS_UNIT_BOOLEAN
 
-#define KVM_STATS_BASE_SHIFT		8
+enum { KVM_STATS_BASE_SHIFT = 8 };
 #define KVM_STATS_BASE_MASK		(0xF << KVM_STATS_BASE_SHIFT)
 #define KVM_STATS_BASE_POW10		(0x0 << KVM_STATS_BASE_SHIFT)
 #define KVM_STATS_BASE_POW2		(0x1 << KVM_STATS_BASE_SHIFT)
@@ -1632,8 +1680,8 @@ struct kvm_stats_desc {
 #define KVM_S390_PV_CPU_COMMAND	_IOWR(KVMIO, 0xd0, struct kvm_pv_cmd)
 
 /* Available with KVM_CAP_X86_NOTIFY_VMEXIT */
-#define KVM_X86_NOTIFY_VMEXIT_ENABLED		(1ULL << 0)
-#define KVM_X86_NOTIFY_VMEXIT_USER		(1ULL << 1)
+static const unsigned long long KVM_X86_NOTIFY_VMEXIT_ENABLED __maybe_unused = (1ULL << 0);
+static const unsigned long long KVM_X86_NOTIFY_VMEXIT_USER __maybe_unused = (1ULL << 1);
 
 /* Available with KVM_CAP_S390_ZPCI_OP */
 #define KVM_S390_ZPCI_OP         _IOW(KVMIO,  0xd1, struct kvm_s390_zpci_op)
@@ -1648,11 +1696,11 @@ struct kvm_memory_attributes {
 	__u64 flags;
 };
 
-#define KVM_MEMORY_ATTRIBUTE_PRIVATE           (1ULL << 3)
+static const unsigned long long KVM_MEMORY_ATTRIBUTE_PRIVATE __maybe_unused = (1ULL << 3);
 
 #define KVM_CREATE_GUEST_MEMFD	_IOWR(KVMIO,  0xd4, struct kvm_create_guest_memfd)
-#define GUEST_MEMFD_FLAG_MMAP		(1ULL << 0)
-#define GUEST_MEMFD_FLAG_INIT_SHARED	(1ULL << 1)
+static const unsigned long long GUEST_MEMFD_FLAG_MMAP __maybe_unused = (1ULL << 0);
+static const unsigned long long GUEST_MEMFD_FLAG_INIT_SHARED __maybe_unused = (1ULL << 1);
 
 struct kvm_create_guest_memfd {
 	__u64 size;

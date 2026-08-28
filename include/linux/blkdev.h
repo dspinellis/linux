@@ -53,12 +53,14 @@ extern const struct class block_class;
  * Maximum number of blkcg policies allowed to be registered concurrently.
  * Defined here to simplify include dependency.
  */
-#define BLKCG_MAX_POLS		6
+enum { BLKCG_MAX_POLS = 6 };
 
-#define DISK_MAX_PARTS			256
-#define DISK_NAME_LEN			32
+enum {
+	DISK_MAX_PARTS = 256,
+	DISK_NAME_LEN = 32,
+};
 
-#define PARTITION_META_INFO_VOLNAMELTH	64
+enum { PARTITION_META_INFO_VOLNAMELTH = 64 };
 /*
  * Enough for the string representation of any kind of UUID plus NULL.
  * EFI UUID is 36 characters. MSDOS UUID is 11 characters.
@@ -142,6 +144,16 @@ typedef unsigned int __bitwise blk_mode_t;
 #define BLK_OPEN_RESTRICT_WRITES	((__force blk_mode_t)(1 << 5))
 /* return partition scanning errors */
 #define BLK_OPEN_STRICT_SCAN	((__force blk_mode_t)(1 << 6))
+enum {
+	GD_NEED_PART_SCAN = 0,
+	GD_READ_ONLY = 1,
+	GD_DEAD = 2,
+	GD_NATIVE_CAPACITY = 3,
+	GD_ADDED = 4,
+	GD_SUPPRESS_PART_SCAN = 5,
+	GD_OWNS_QUEUE = 6,
+	GD_ZONE_APPEND_USED = 7,
+};
 
 struct gendisk {
 	/*
@@ -168,14 +180,6 @@ struct gendisk {
 
 	int flags;
 	unsigned long state;
-#define GD_NEED_PART_SCAN		0
-#define GD_READ_ONLY			1
-#define GD_DEAD				2
-#define GD_NATIVE_CAPACITY		3
-#define GD_ADDED			4
-#define GD_SUPPRESS_PART_SCAN		5
-#define GD_OWNS_QUEUE			6
-#define GD_ZONE_APPEND_USED		7
 
 	struct mutex open_mutex;	/* open/close mutex */
 	unsigned open_partitions;	/* number of open partitions */
@@ -1043,7 +1047,7 @@ blk_status_t errno_to_blk_status(int errno);
 const char *blk_status_to_str(blk_status_t status);
 
 /* only poll the hardware once, don't continue until a completion was found */
-#define BLK_POLL_ONESHOT		(1 << 0)
+enum { BLK_POLL_ONESHOT = (1 << 0) };
 int bio_poll(struct bio *bio, struct io_comp_batch *iob, unsigned int flags);
 int iocb_bio_iopoll(struct kiocb *kiocb, struct io_comp_batch *iob,
 			unsigned int flags);
@@ -1273,9 +1277,11 @@ void __blkdev_issue_discard(struct block_device *bdev, sector_t sector,
 int blkdev_issue_secure_erase(struct block_device *bdev, sector_t sector,
 		sector_t nr_sects, gfp_t gfp);
 
-#define BLKDEV_ZERO_NOUNMAP	(1 << 0)  /* do not free blocks */
-#define BLKDEV_ZERO_NOFALLBACK	(1 << 1)  /* don't write explicit zeroes */
-#define BLKDEV_ZERO_KILLABLE	(1 << 2)  /* interruptible by fatal signals */
+enum {
+	BLKDEV_ZERO_NOUNMAP = (1 << 0), /* do not free blocks */
+	BLKDEV_ZERO_NOFALLBACK = (1 << 1), /* don't write explicit zeroes */
+	BLKDEV_ZERO_KILLABLE = (1 << 2), /* interruptible by fatal signals */
+};
 
 extern int __blkdev_issue_zeroout(struct block_device *bdev, sector_t sector,
 		sector_t nr_sects, gfp_t gfp_mask, struct bio **biop,
@@ -1735,12 +1741,14 @@ int lookup_bdev(const char *pathname, dev_t *dev);
 
 void blkdev_show(struct seq_file *seqf, off_t offset);
 
-#define BDEVNAME_SIZE	32	/* Largest string for a blockdev identifier */
-#define BDEVT_SIZE	10	/* Largest string for MAJ:MIN for blkdev */
+enum {
+	BDEVNAME_SIZE = 32, /* Largest string for a blockdev identifier */
+	BDEVT_SIZE = 10, /* Largest string for MAJ:MIN for blkdev */
+};
 #ifdef CONFIG_BLOCK
 #define BLKDEV_MAJOR_MAX	512
 #else
-#define BLKDEV_MAJOR_MAX	0
+enum { BLKDEV_MAJOR_MAX = 0 };
 #endif
 
 struct blk_holder_ops {

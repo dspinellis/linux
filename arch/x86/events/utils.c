@@ -216,7 +216,7 @@ int branch_type_fused(unsigned long from, unsigned long to, int abort,
 	return get_branch_type(from, to, abort, true, offset);
 }
 
-#define X86_BR_TYPE_MAP_MAX	16
+enum { X86_BR_TYPE_MAP_MAX = 16 };
 
 static int branch_map[X86_BR_TYPE_MAP_MAX] = {
 	PERF_BR_CALL,		/* X86_BR_CALL */

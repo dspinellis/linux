@@ -3,7 +3,7 @@
 #define _KERNEL_TIME_MIGRATION_H
 
 /* Per group capacity. Must be a power of 2! */
-#define TMIGR_CHILDREN_PER_GROUP 8
+enum { TMIGR_CHILDREN_PER_GROUP = 8 };
 
 /**
  * struct tmigr_event - a timer event associated to a CPU

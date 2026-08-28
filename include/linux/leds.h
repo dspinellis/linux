@@ -87,6 +87,17 @@ enum led_default_state led_init_default_state_get(struct fwnode_handle *fwnode);
 struct led_hw_trigger_type {
 	int dummy;
 };
+enum {
+	LED_BLINK_SW = 0,
+	LED_BLINK_ONESHOT = 1,
+	LED_BLINK_ONESHOT_STOP = 2,
+	LED_BLINK_INVERT = 3,
+	LED_BLINK_BRIGHTNESS_CHANGE = 4,
+	LED_BLINK_DISABLE = 5,
+	LED_SET_BRIGHTNESS_OFF = 6,
+	LED_SET_BRIGHTNESS = 7,
+	LED_SET_BLINK = 8,
+};
 
 struct led_classdev {
 	const char		*name;
@@ -113,16 +124,7 @@ struct led_classdev {
 	/* set_brightness_work / blink_timer flags, atomic, private. */
 	unsigned long		work_flags;
 
-#define LED_BLINK_SW			0
-#define LED_BLINK_ONESHOT		1
-#define LED_BLINK_ONESHOT_STOP		2
-#define LED_BLINK_INVERT		3
-#define LED_BLINK_BRIGHTNESS_CHANGE 	4
-#define LED_BLINK_DISABLE		5
 	/* Brightness off also disables hw-blinking so it is a separate action */
-#define LED_SET_BRIGHTNESS_OFF		6
-#define LED_SET_BRIGHTNESS		7
-#define LED_SET_BLINK			8
 
 	/* Set LED brightness level
 	 * Must not sleep. Use brightness_set_blocking for drivers
@@ -688,14 +690,16 @@ struct gpio_led {
 #define LEDS_GPIO_DEFSTATE_OFF		LEDS_DEFSTATE_OFF
 #define LEDS_GPIO_DEFSTATE_ON		LEDS_DEFSTATE_ON
 #define LEDS_GPIO_DEFSTATE_KEEP		LEDS_DEFSTATE_KEEP
+enum {
+	GPIO_LED_NO_BLINK_LOW = 0, /* No blink GPIO state low */
+	GPIO_LED_NO_BLINK_HIGH = 1, /* No blink GPIO state high */
+	GPIO_LED_BLINK = 2, /* Please, blink */
+};
 
 struct gpio_led_platform_data {
 	int 		num_leds;
 	const struct gpio_led *leds;
 
-#define GPIO_LED_NO_BLINK_LOW	0	/* No blink GPIO state low */
-#define GPIO_LED_NO_BLINK_HIGH	1	/* No blink GPIO state high */
-#define GPIO_LED_BLINK		2	/* Please, blink */
 	gpio_blink_set_t	gpio_blink_set;
 };
 

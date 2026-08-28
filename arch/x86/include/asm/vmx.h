@@ -103,36 +103,40 @@ struct vmcs {
 #define PIN_BASED_VMX_PREEMPTION_TIMER          VMCS_CONTROL_BIT(PREEMPTION_TIMER)
 #define PIN_BASED_POSTED_INTR                   VMCS_CONTROL_BIT(POSTED_INTR)
 
-#define PIN_BASED_ALWAYSON_WITHOUT_TRUE_MSR	0x00000016
+enum { PIN_BASED_ALWAYSON_WITHOUT_TRUE_MSR = 0x00000016 };
 
-#define VM_EXIT_SAVE_DEBUG_CONTROLS             0x00000004
-#define VM_EXIT_HOST_ADDR_SPACE_SIZE            0x00000200
-#define VM_EXIT_LOAD_IA32_PERF_GLOBAL_CTRL      0x00001000
-#define VM_EXIT_ACK_INTR_ON_EXIT                0x00008000
-#define VM_EXIT_SAVE_IA32_PAT			0x00040000
-#define VM_EXIT_LOAD_IA32_PAT			0x00080000
-#define VM_EXIT_SAVE_IA32_EFER                  0x00100000
-#define VM_EXIT_LOAD_IA32_EFER                  0x00200000
-#define VM_EXIT_SAVE_VMX_PREEMPTION_TIMER       0x00400000
-#define VM_EXIT_CLEAR_BNDCFGS                   0x00800000
-#define VM_EXIT_PT_CONCEAL_PIP			0x01000000
-#define VM_EXIT_CLEAR_IA32_RTIT_CTL		0x02000000
-#define VM_EXIT_LOAD_CET_STATE                  0x10000000
-#define VM_EXIT_SAVE_IA32_PERF_GLOBAL_CTRL	0x40000000
+enum {
+	VM_EXIT_SAVE_DEBUG_CONTROLS = 0x00000004,
+	VM_EXIT_HOST_ADDR_SPACE_SIZE = 0x00000200,
+	VM_EXIT_LOAD_IA32_PERF_GLOBAL_CTRL = 0x00001000,
+	VM_EXIT_ACK_INTR_ON_EXIT = 0x00008000,
+	VM_EXIT_SAVE_IA32_PAT = 0x00040000,
+	VM_EXIT_LOAD_IA32_PAT = 0x00080000,
+	VM_EXIT_SAVE_IA32_EFER = 0x00100000,
+	VM_EXIT_LOAD_IA32_EFER = 0x00200000,
+	VM_EXIT_SAVE_VMX_PREEMPTION_TIMER = 0x00400000,
+	VM_EXIT_CLEAR_BNDCFGS = 0x00800000,
+	VM_EXIT_PT_CONCEAL_PIP = 0x01000000,
+	VM_EXIT_CLEAR_IA32_RTIT_CTL = 0x02000000,
+	VM_EXIT_LOAD_CET_STATE = 0x10000000,
+	VM_EXIT_SAVE_IA32_PERF_GLOBAL_CTRL = 0x40000000,
+};
 
 #define VM_EXIT_ALWAYSON_WITHOUT_TRUE_MSR	0x00036dff
 
-#define VM_ENTRY_LOAD_DEBUG_CONTROLS            0x00000004
-#define VM_ENTRY_IA32E_MODE                     0x00000200
-#define VM_ENTRY_SMM                            0x00000400
-#define VM_ENTRY_DEACT_DUAL_MONITOR             0x00000800
-#define VM_ENTRY_LOAD_IA32_PERF_GLOBAL_CTRL     0x00002000
-#define VM_ENTRY_LOAD_IA32_PAT			0x00004000
-#define VM_ENTRY_LOAD_IA32_EFER                 0x00008000
-#define VM_ENTRY_LOAD_BNDCFGS                   0x00010000
-#define VM_ENTRY_PT_CONCEAL_PIP			0x00020000
-#define VM_ENTRY_LOAD_IA32_RTIT_CTL		0x00040000
-#define VM_ENTRY_LOAD_CET_STATE                 0x00100000
+enum {
+	VM_ENTRY_LOAD_DEBUG_CONTROLS = 0x00000004,
+	VM_ENTRY_IA32E_MODE = 0x00000200,
+	VM_ENTRY_SMM = 0x00000400,
+	VM_ENTRY_DEACT_DUAL_MONITOR = 0x00000800,
+	VM_ENTRY_LOAD_IA32_PERF_GLOBAL_CTRL = 0x00002000,
+	VM_ENTRY_LOAD_IA32_PAT = 0x00004000,
+	VM_ENTRY_LOAD_IA32_EFER = 0x00008000,
+	VM_ENTRY_LOAD_BNDCFGS = 0x00010000,
+	VM_ENTRY_PT_CONCEAL_PIP = 0x00020000,
+	VM_ENTRY_LOAD_IA32_RTIT_CTL = 0x00040000,
+	VM_ENTRY_LOAD_CET_STATE = 0x00100000,
+};
 
 #define VM_ENTRY_ALWAYSON_WITHOUT_TRUE_MSR	0x000011ff
 
@@ -140,7 +144,7 @@ struct vmcs {
 #define VMFUNC_CONTROL_BIT(x)	BIT((VMX_FEATURE_##x & 0x1f) - 28)
 
 #define VMX_VMFUNC_EPTP_SWITCHING               VMFUNC_CONTROL_BIT(EPTP_SWITCHING)
-#define VMFUNC_EPTP_ENTRIES  512
+enum { VMFUNC_EPTP_ENTRIES = 512 };
 
 #define VMX_BASIC_32BIT_PHYS_ADDR_ONLY		BIT_ULL(48)
 #define VMX_BASIC_DUAL_MONITOR_TREATMENT	BIT_ULL(49)
@@ -177,7 +181,7 @@ static inline u64 vmx_basic_encode_vmcs_info(u32 revision, u16 size, u8 memtype)
 #define VMX_MISC_VMXOFF_BLOCK_SMI		BIT_ULL(28)
 #define VMX_MISC_VMWRITE_SHADOW_RO_FIELDS	BIT_ULL(29)
 #define VMX_MISC_ZERO_LEN_INS			BIT_ULL(30)
-#define VMX_MISC_MSR_LIST_MULTIPLIER		512
+enum { VMX_MISC_MSR_LIST_MULTIPLIER = 512 };
 
 static inline int vmx_misc_preemption_timer_rate(u64 vmx_misc)
 {
@@ -408,10 +412,12 @@ enum vmcs_field {
  * Interruption-information format
  */
 #define INTR_INFO_VECTOR_MASK           0xff            /* 7:0 */
-#define INTR_INFO_INTR_TYPE_MASK        0x700           /* 10:8 */
-#define INTR_INFO_DELIVER_CODE_MASK     0x800           /* 11 */
-#define INTR_INFO_UNBLOCK_NMI		0x1000		/* 12 */
-#define INTR_INFO_VALID_MASK            0x80000000      /* 31 */
+enum {
+	INTR_INFO_INTR_TYPE_MASK = 0x700, /* 10:8 */
+	INTR_INFO_DELIVER_CODE_MASK = 0x800, /* 11 */
+	INTR_INFO_UNBLOCK_NMI = 0x1000, /* 12 */
+	INTR_INFO_VALID_MASK = 0x80000000, /* 31 */
+};
 #define INTR_INFO_RESVD_BITS_MASK       0x7ffff000
 
 #define VECTORING_INFO_VECTOR_MASK           	INTR_INFO_VECTOR_MASK
@@ -429,50 +435,62 @@ enum vmcs_field {
 #define INTR_TYPE_OTHER_EVENT		(EVENT_TYPE_OTHER << 8)		/* other event */
 
 /* GUEST_INTERRUPTIBILITY_INFO flags. */
-#define GUEST_INTR_STATE_STI		0x00000001
-#define GUEST_INTR_STATE_MOV_SS		0x00000002
-#define GUEST_INTR_STATE_SMI		0x00000004
-#define GUEST_INTR_STATE_NMI		0x00000008
-#define GUEST_INTR_STATE_ENCLAVE_INTR	0x00000010
+enum {
+	GUEST_INTR_STATE_STI = 0x00000001,
+	GUEST_INTR_STATE_MOV_SS = 0x00000002,
+	GUEST_INTR_STATE_SMI = 0x00000004,
+	GUEST_INTR_STATE_NMI = 0x00000008,
+	GUEST_INTR_STATE_ENCLAVE_INTR = 0x00000010,
+};
 
 /* GUEST_ACTIVITY_STATE flags */
-#define GUEST_ACTIVITY_ACTIVE		0
-#define GUEST_ACTIVITY_HLT		1
-#define GUEST_ACTIVITY_SHUTDOWN		2
-#define GUEST_ACTIVITY_WAIT_SIPI	3
+enum {
+	GUEST_ACTIVITY_ACTIVE = 0,
+	GUEST_ACTIVITY_HLT = 1,
+	GUEST_ACTIVITY_SHUTDOWN = 2,
+	GUEST_ACTIVITY_WAIT_SIPI = 3,
+};
 
 /*
  * Exit Qualifications for MOV for Control Register Access
  */
-#define CONTROL_REG_ACCESS_NUM          0x7     /* 2:0, number of control reg.*/
-#define CONTROL_REG_ACCESS_TYPE         0x30    /* 5:4, access type */
+enum {
+	CONTROL_REG_ACCESS_NUM = 0x7, /* 2:0, number of control reg.*/
+	CONTROL_REG_ACCESS_TYPE = 0x30, /* 5:4, access type */
+};
 #define CONTROL_REG_ACCESS_REG          0xf00   /* 10:8, general purpose reg. */
-#define LMSW_SOURCE_DATA_SHIFT 16
+enum { LMSW_SOURCE_DATA_SHIFT = 16 };
 #define LMSW_SOURCE_DATA  (0xFFFF << LMSW_SOURCE_DATA_SHIFT) /* 16:31 lmsw source */
-#define REG_EAX                         (0 << 8)
-#define REG_ECX                         (1 << 8)
-#define REG_EDX                         (2 << 8)
-#define REG_EBX                         (3 << 8)
-#define REG_ESP                         (4 << 8)
-#define REG_EBP                         (5 << 8)
-#define REG_ESI                         (6 << 8)
-#define REG_EDI                         (7 << 8)
-#define REG_R8                         (8 << 8)
-#define REG_R9                         (9 << 8)
-#define REG_R10                        (10 << 8)
-#define REG_R11                        (11 << 8)
-#define REG_R12                        (12 << 8)
-#define REG_R13                        (13 << 8)
-#define REG_R14                        (14 << 8)
-#define REG_R15                        (15 << 8)
+enum {
+	REG_EAX = (0 << 8),
+	REG_ECX = (1 << 8),
+	REG_EDX = (2 << 8),
+	REG_EBX = (3 << 8),
+	REG_ESP = (4 << 8),
+	REG_EBP = (5 << 8),
+	REG_ESI = (6 << 8),
+	REG_EDI = (7 << 8),
+	REG_R8 = (8 << 8),
+	REG_R9 = (9 << 8),
+	REG_R10 = (10 << 8),
+	REG_R11 = (11 << 8),
+	REG_R12 = (12 << 8),
+	REG_R13 = (13 << 8),
+	REG_R14 = (14 << 8),
+	REG_R15 = (15 << 8),
+};
 
 /*
  * Exit Qualifications for MOV for Debug Register Access
  */
-#define DEBUG_REG_ACCESS_NUM            0x7     /* 2:0, number of debug reg. */
-#define DEBUG_REG_ACCESS_TYPE           0x10    /* 4, direction of access */
-#define TYPE_MOV_TO_DR                  (0 << 4)
-#define TYPE_MOV_FROM_DR                (1 << 4)
+enum {
+	DEBUG_REG_ACCESS_NUM = 0x7, /* 2:0, number of debug reg. */
+	DEBUG_REG_ACCESS_TYPE = 0x10, /* 4, direction of access */
+};
+enum {
+	TYPE_MOV_TO_DR = (0 << 4),
+	TYPE_MOV_FROM_DR = (1 << 4),
+};
 #define DEBUG_REG_ACCESS_REG(eq)        (((eq) >> 8) & 0xf) /* 11:8, general purpose reg. */
 
 
@@ -481,33 +499,41 @@ enum vmcs_field {
  */
 #define APIC_ACCESS_OFFSET              0xfff   /* 11:0, offset within the APIC page */
 #define APIC_ACCESS_TYPE                0xf000  /* 15:12, access type */
-#define TYPE_LINEAR_APIC_INST_READ      (0 << 12)
-#define TYPE_LINEAR_APIC_INST_WRITE     (1 << 12)
-#define TYPE_LINEAR_APIC_INST_FETCH     (2 << 12)
-#define TYPE_LINEAR_APIC_EVENT          (3 << 12)
-#define TYPE_PHYSICAL_APIC_EVENT        (10 << 12)
-#define TYPE_PHYSICAL_APIC_INST         (15 << 12)
+enum {
+	TYPE_LINEAR_APIC_INST_READ = (0 << 12),
+	TYPE_LINEAR_APIC_INST_WRITE = (1 << 12),
+	TYPE_LINEAR_APIC_INST_FETCH = (2 << 12),
+	TYPE_LINEAR_APIC_EVENT = (3 << 12),
+	TYPE_PHYSICAL_APIC_EVENT = (10 << 12),
+	TYPE_PHYSICAL_APIC_INST = (15 << 12),
+};
 
 /* segment AR in VMCS -- these are different from what LAR reports */
-#define VMX_SEGMENT_AR_L_MASK (1 << 13)
+enum { VMX_SEGMENT_AR_L_MASK = (1 << 13) };
 
-#define VMX_AR_TYPE_ACCESSES_MASK 1
-#define VMX_AR_TYPE_READABLE_MASK (1 << 1)
-#define VMX_AR_TYPE_WRITEABLE_MASK (1 << 2)
-#define VMX_AR_TYPE_CODE_MASK (1 << 3)
+enum {
+	VMX_AR_TYPE_ACCESSES_MASK = 1,
+	VMX_AR_TYPE_READABLE_MASK = (1 << 1),
+	VMX_AR_TYPE_WRITEABLE_MASK = (1 << 2),
+	VMX_AR_TYPE_CODE_MASK = (1 << 3),
+};
 #define VMX_AR_TYPE_MASK 0x0f
-#define VMX_AR_TYPE_BUSY_64_TSS 11
-#define VMX_AR_TYPE_BUSY_32_TSS 11
-#define VMX_AR_TYPE_BUSY_16_TSS 3
-#define VMX_AR_TYPE_LDT 2
+enum {
+	VMX_AR_TYPE_BUSY_64_TSS = 11,
+	VMX_AR_TYPE_BUSY_32_TSS = 11,
+	VMX_AR_TYPE_BUSY_16_TSS = 3,
+	VMX_AR_TYPE_LDT = 2,
+};
 
-#define VMX_AR_UNUSABLE_MASK (1 << 16)
-#define VMX_AR_S_MASK (1 << 4)
-#define VMX_AR_P_MASK (1 << 7)
-#define VMX_AR_L_MASK (1 << 13)
-#define VMX_AR_DB_MASK (1 << 14)
-#define VMX_AR_G_MASK (1 << 15)
-#define VMX_AR_DPL_SHIFT 5
+enum {
+	VMX_AR_UNUSABLE_MASK = (1 << 16),
+	VMX_AR_S_MASK = (1 << 4),
+	VMX_AR_P_MASK = (1 << 7),
+	VMX_AR_L_MASK = (1 << 13),
+	VMX_AR_DB_MASK = (1 << 14),
+	VMX_AR_G_MASK = (1 << 15),
+	VMX_AR_DPL_SHIFT = 5,
+};
 #define VMX_AR_DPL(ar) (((ar) >> VMX_AR_DPL_SHIFT) & 3)
 
 #define VMX_AR_RESERVD_MASK 0xfffe0f00
@@ -516,50 +542,54 @@ enum vmcs_field {
 #define APIC_ACCESS_PAGE_PRIVATE_MEMSLOT	(KVM_USER_MEM_SLOTS + 1)
 #define IDENTITY_PAGETABLE_PRIVATE_MEMSLOT	(KVM_USER_MEM_SLOTS + 2)
 
-#define VMX_NR_VPIDS				(1 << 16)
-#define VMX_VPID_EXTENT_INDIVIDUAL_ADDR		0
-#define VMX_VPID_EXTENT_SINGLE_CONTEXT		1
-#define VMX_VPID_EXTENT_ALL_CONTEXT		2
-#define VMX_VPID_EXTENT_SINGLE_NON_GLOBAL	3
+enum {
+	VMX_NR_VPIDS = (1 << 16),
+	VMX_VPID_EXTENT_INDIVIDUAL_ADDR = 0,
+	VMX_VPID_EXTENT_SINGLE_CONTEXT = 1,
+	VMX_VPID_EXTENT_ALL_CONTEXT = 2,
+	VMX_VPID_EXTENT_SINGLE_NON_GLOBAL = 3,
+};
 
-#define VMX_EPT_EXTENT_CONTEXT			1
-#define VMX_EPT_EXTENT_GLOBAL			2
-#define VMX_EPT_EXTENT_SHIFT			24
+enum {
+	VMX_EPT_EXTENT_CONTEXT = 1,
+	VMX_EPT_EXTENT_GLOBAL = 2,
+	VMX_EPT_EXTENT_SHIFT = 24,
+};
 
-#define VMX_EPT_EXECUTE_ONLY_BIT		(1ull)
-#define VMX_EPT_PAGE_WALK_4_BIT			(1ull << 6)
-#define VMX_EPT_PAGE_WALK_5_BIT			(1ull << 7)
-#define VMX_EPTP_UC_BIT				(1ull << 8)
-#define VMX_EPTP_WB_BIT				(1ull << 14)
-#define VMX_EPT_2MB_PAGE_BIT			(1ull << 16)
-#define VMX_EPT_1GB_PAGE_BIT			(1ull << 17)
-#define VMX_EPT_INVEPT_BIT			(1ull << 20)
-#define VMX_EPT_AD_BIT				    (1ull << 21)
-#define VMX_EPT_EXTENT_CONTEXT_BIT		(1ull << 25)
-#define VMX_EPT_EXTENT_GLOBAL_BIT		(1ull << 26)
+static const unsigned long long VMX_EPT_EXECUTE_ONLY_BIT __maybe_unused = (1ull);
+static const unsigned long long VMX_EPT_PAGE_WALK_4_BIT __maybe_unused = (1ull << 6);
+static const unsigned long long VMX_EPT_PAGE_WALK_5_BIT __maybe_unused = (1ull << 7);
+static const unsigned long long VMX_EPTP_UC_BIT __maybe_unused = (1ull << 8);
+static const unsigned long long VMX_EPTP_WB_BIT __maybe_unused = (1ull << 14);
+static const unsigned long long VMX_EPT_2MB_PAGE_BIT __maybe_unused = (1ull << 16);
+static const unsigned long long VMX_EPT_1GB_PAGE_BIT __maybe_unused = (1ull << 17);
+static const unsigned long long VMX_EPT_INVEPT_BIT __maybe_unused = (1ull << 20);
+static const unsigned long long VMX_EPT_AD_BIT __maybe_unused = (1ull << 21);
+static const unsigned long long VMX_EPT_EXTENT_CONTEXT_BIT __maybe_unused = (1ull << 25);
+static const unsigned long long VMX_EPT_EXTENT_GLOBAL_BIT __maybe_unused = (1ull << 26);
 
-#define VMX_VPID_INVVPID_BIT                    (1ull << 0) /* (32 - 32) */
-#define VMX_VPID_EXTENT_INDIVIDUAL_ADDR_BIT     (1ull << 8) /* (40 - 32) */
-#define VMX_VPID_EXTENT_SINGLE_CONTEXT_BIT      (1ull << 9) /* (41 - 32) */
-#define VMX_VPID_EXTENT_GLOBAL_CONTEXT_BIT      (1ull << 10) /* (42 - 32) */
-#define VMX_VPID_EXTENT_SINGLE_NON_GLOBAL_BIT   (1ull << 11) /* (43 - 32) */
+static const unsigned long long VMX_VPID_INVVPID_BIT __maybe_unused = (1ull << 0); /* (32 - 32) */
+static const unsigned long long VMX_VPID_EXTENT_INDIVIDUAL_ADDR_BIT __maybe_unused = (1ull << 8); /* (40 - 32) */
+static const unsigned long long VMX_VPID_EXTENT_SINGLE_CONTEXT_BIT __maybe_unused = (1ull << 9); /* (41 - 32) */
+static const unsigned long long VMX_VPID_EXTENT_GLOBAL_CONTEXT_BIT __maybe_unused = (1ull << 10); /* (42 - 32) */
+static const unsigned long long VMX_VPID_EXTENT_SINGLE_NON_GLOBAL_BIT __maybe_unused = (1ull << 11); /* (43 - 32) */
 
-#define VMX_EPT_MT_EPTE_SHIFT			3
-#define VMX_EPTP_PWL_MASK			0x38ull
-#define VMX_EPTP_PWL_4				0x18ull
-#define VMX_EPTP_PWL_5				0x20ull
-#define VMX_EPTP_AD_ENABLE_BIT			(1ull << 6)
+enum { VMX_EPT_MT_EPTE_SHIFT = 3 };
+static const unsigned long long VMX_EPTP_PWL_MASK __maybe_unused = 0x38ull;
+static const unsigned long long VMX_EPTP_PWL_4 __maybe_unused = 0x18ull;
+static const unsigned long long VMX_EPTP_PWL_5 __maybe_unused = 0x20ull;
+static const unsigned long long VMX_EPTP_AD_ENABLE_BIT __maybe_unused = (1ull << 6);
 /* The EPTP memtype is encoded in bits 2:0, i.e. doesn't need to be shifted. */
-#define VMX_EPTP_MT_MASK			0x7ull
+static const unsigned long long VMX_EPTP_MT_MASK __maybe_unused = 0x7ull;
 #define VMX_EPTP_MT_WB				X86_MEMTYPE_WB
 #define VMX_EPTP_MT_UC				X86_MEMTYPE_UC
 #define VMX_EPT_READABLE_MASK			0x1ull
 #define VMX_EPT_WRITABLE_MASK			0x2ull
 #define VMX_EPT_EXECUTABLE_MASK			0x4ull
-#define VMX_EPT_IPAT_BIT    			(1ull << 6)
-#define VMX_EPT_ACCESS_BIT			(1ull << 8)
-#define VMX_EPT_DIRTY_BIT			(1ull << 9)
-#define VMX_EPT_SUPPRESS_VE_BIT			(1ull << 63)
+static const unsigned long long VMX_EPT_IPAT_BIT __maybe_unused = (1ull << 6);
+static const unsigned long long VMX_EPT_ACCESS_BIT __maybe_unused = (1ull << 8);
+static const unsigned long long VMX_EPT_DIRTY_BIT __maybe_unused = (1ull << 9);
+static const unsigned long long VMX_EPT_SUPPRESS_VE_BIT __maybe_unused = (1ull << 63);
 #define VMX_EPT_RWX_MASK                        (VMX_EPT_READABLE_MASK |       \
 						 VMX_EPT_WRITABLE_MASK |       \
 						 VMX_EPT_EXECUTABLE_MASK)

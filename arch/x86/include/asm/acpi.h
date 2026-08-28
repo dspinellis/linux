@@ -184,9 +184,11 @@ void __iomem *x86_acpi_os_ioremap(acpi_physical_address phys, acpi_size size);
 
 #else /* !CONFIG_ACPI */
 
-#define acpi_lapic 0
-#define acpi_ioapic 0
-#define acpi_disable_cmcff 0
+enum {
+	acpi_lapic = 0,
+	acpi_ioapic = 0,
+	acpi_disable_cmcff = 0,
+};
 static inline void acpi_noirq_set(void) { }
 static inline void acpi_disable_pci(void) { }
 static inline void disable_acpi(void) { }
@@ -202,7 +204,7 @@ static inline u64 x86_default_get_root_pointer(void)
 
 #endif /* !CONFIG_ACPI */
 
-#define ARCH_HAS_POWER_INIT	1
+enum { ARCH_HAS_POWER_INIT = 1 };
 
 #ifdef CONFIG_ACPI_NUMA
 extern int x86_acpi_numa_init(void);

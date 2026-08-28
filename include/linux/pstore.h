@@ -227,7 +227,7 @@ struct pstore_ftrace_record {
 #define PSTORE_CPU_IN_IP 0x3
 #endif
 
-#define TS_CPU_SHIFT 8
+enum { TS_CPU_SHIFT = 8 };
 #define TS_CPU_MASK (BIT(TS_CPU_SHIFT) - 1)
 
 /*

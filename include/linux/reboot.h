@@ -9,10 +9,12 @@
 struct device;
 struct sys_off_handler;
 
-#define SYS_DOWN	0x0001	/* Notify of system down */
+enum { SYS_DOWN = 0x0001 }; /* Notify of system down */
 #define SYS_RESTART	SYS_DOWN
-#define SYS_HALT	0x0002	/* Notify of system halt */
-#define SYS_POWER_OFF	0x0003	/* Notify of system power off */
+enum {
+	SYS_HALT = 0x0002, /* Notify of system halt */
+	SYS_POWER_OFF = 0x0003, /* Notify of system power off */
+};
 
 enum reboot_mode {
 	REBOOT_UNDEFINED = -1,
@@ -83,11 +85,13 @@ void do_kernel_power_off(void);
  *
  * SYS_OFF_PRIO_FIRMWARE:	Use this if handler uses firmware call.
  */
-#define SYS_OFF_PRIO_PLATFORM		-256
-#define SYS_OFF_PRIO_LOW		-128
-#define SYS_OFF_PRIO_DEFAULT		0
-#define SYS_OFF_PRIO_HIGH		192
-#define SYS_OFF_PRIO_FIRMWARE		224
+enum {
+	SYS_OFF_PRIO_PLATFORM = -256,
+	SYS_OFF_PRIO_LOW = -128,
+	SYS_OFF_PRIO_DEFAULT = 0,
+	SYS_OFF_PRIO_HIGH = 192,
+	SYS_OFF_PRIO_FIRMWARE = 224,
+};
 
 enum sys_off_mode {
 	/**

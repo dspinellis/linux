@@ -42,7 +42,7 @@ struct nfs4_acl {
 	struct nfs4_ace	aces[];
 };
 
-#define NFS4_MAXLABELLEN	2048
+enum { NFS4_MAXLABELLEN = 2048 };
 
 struct nfs4_label {
 	uint32_t	lfs;
@@ -299,9 +299,11 @@ enum nfsstat4 {
 };
 
 /* error codes for internal client use */
-#define NFS4ERR_RESET_TO_MDS   12001
-#define NFS4ERR_RESET_TO_PNFS  12002
-#define NFS4ERR_FATAL_IOERROR  12003
+enum {
+	NFS4ERR_RESET_TO_MDS = 12001,
+	NFS4ERR_RESET_TO_PNFS = 12002,
+	NFS4ERR_FATAL_IOERROR = 12003,
+};
 
 static inline bool seqid_mutating_err(u32 err)
 {
@@ -604,17 +606,19 @@ enum {
 #define FATTR4_WORD2_POSIX_ACCESS_ACL	BIT(FATTR4_POSIX_ACCESS_ACL - 64)
 
 /* MDS threshold bitmap bits */
-#define THRESHOLD_RD                    (1UL << 0)
-#define THRESHOLD_WR                    (1UL << 1)
-#define THRESHOLD_RD_IO                 (1UL << 2)
-#define THRESHOLD_WR_IO                 (1UL << 3)
+static const unsigned long THRESHOLD_RD __maybe_unused = (1UL << 0);
+static const unsigned long THRESHOLD_WR __maybe_unused = (1UL << 1);
+static const unsigned long THRESHOLD_RD_IO __maybe_unused = (1UL << 2);
+static const unsigned long THRESHOLD_WR_IO __maybe_unused = (1UL << 3);
 
-#define NFSPROC4_NULL 0
-#define NFSPROC4_COMPOUND 1
-#define NFS4_VERSION 4
-#define NFS4_MINOR_VERSION 0
+enum {
+	NFSPROC4_NULL = 0,
+	NFSPROC4_COMPOUND = 1,
+	NFS4_VERSION = 4,
+	NFS4_MINOR_VERSION = 0,
+};
 
-#define NFS4_DEBUG 1
+enum { NFS4_DEBUG = 1 };
 
 /*
  * Index of predefined Linux client operations
@@ -707,11 +711,13 @@ struct nfs4_sessionid {
 };
 
 /* Create Session Flags */
-#define SESSION4_PERSIST	0x001
-#define SESSION4_BACK_CHAN	0x002
-#define SESSION4_RDMA		0x004
+enum {
+	SESSION4_PERSIST = 0x001,
+	SESSION4_BACK_CHAN = 0x002,
+	SESSION4_RDMA = 0x004,
+};
 
-#define SESSION4_FLAG_MASK_A	0x007
+enum { SESSION4_FLAG_MASK_A = 0x007 };
 
 enum state_protect_how4 {
 	SP4_NONE	= 0,
@@ -789,8 +795,10 @@ enum scsi_designator_type {
 };
 
 #define NFL4_UFLG_MASK			0x0000003F
-#define NFL4_UFLG_DENSE			0x00000001
-#define NFL4_UFLG_COMMIT_THRU_MDS	0x00000002
+enum {
+	NFL4_UFLG_DENSE = 0x00000001,
+	NFL4_UFLG_COMMIT_THRU_MDS = 0x00000002,
+};
 #define NFL4_UFLG_STRIPE_UNIT_SIZE_MASK	0xFFFFFFC0
 
 /* Encoded in the loh_body field of type layouthint4 */
@@ -801,7 +809,7 @@ enum filelayout_hint_care4 {
 	NFLH4_CARE_STRIPE_COUNT		= 0x00000080
 };
 
-#define NFS4_DEVICEID4_SIZE 16
+enum { NFS4_DEVICEID4_SIZE = 16 };
 
 struct nfs4_deviceid {
 	char data[NFS4_DEVICEID4_SIZE];

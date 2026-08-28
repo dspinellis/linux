@@ -4,44 +4,48 @@
 
 #include <linux/wait.h>
 
-#define KG_SHIFT	0
-#define KG_CTRL		2
-#define KG_ALT		3
-#define KG_ALTGR	1
-#define KG_SHIFTL	4
-#define KG_KANASHIFT	4
-#define KG_SHIFTR	5
-#define KG_CTRLL	6
-#define KG_CTRLR	7
-#define KG_CAPSSHIFT	8
+enum {
+	KG_SHIFT = 0,
+	KG_CTRL = 2,
+	KG_ALT = 3,
+	KG_ALTGR = 1,
+	KG_SHIFTL = 4,
+	KG_KANASHIFT = 4,
+	KG_SHIFTR = 5,
+	KG_CTRLL = 6,
+	KG_CTRLR = 7,
+	KG_CAPSSHIFT = 8,
+};
 
-#define NR_SHIFT	9
+enum { NR_SHIFT = 9 };
 
 #define NR_KEYS		256
-#define MAX_NR_KEYMAPS	256
+enum { MAX_NR_KEYMAPS = 256 };
 /* This means 128Kb if all keymaps are allocated. Only the superuser
 	may increase the number of keymaps beyond MAX_NR_OF_USER_KEYMAPS. */
-#define MAX_NR_OF_USER_KEYMAPS 256 	/* should be at least 7 */
+enum { MAX_NR_OF_USER_KEYMAPS = 256 }; /* should be at least 7 */
 
 
-#define MAX_NR_FUNC	256	/* max nr of strings assigned to keys */
+enum { MAX_NR_FUNC = 256 }; /* max nr of strings assigned to keys */
 
-#define KT_LATIN	0	/* we depend on this being zero */
-#define KT_FN		1
-#define KT_SPEC		2
-#define KT_PAD		3
-#define KT_DEAD		4
-#define KT_CONS		5
-#define KT_CUR		6
-#define KT_SHIFT	7
-#define KT_META		8
-#define KT_ASCII	9
-#define KT_LOCK		10
-#define KT_LETTER	11	/* symbol that can be acted upon by CapsLock */
-#define KT_SLOCK	12
-#define KT_DEAD2	13
-#define KT_BRL		14
-#define KT_CSI		15	/* CSI sequences with modifier support */
+enum {
+	KT_LATIN = 0, /* we depend on this being zero */
+	KT_FN = 1,
+	KT_SPEC = 2,
+	KT_PAD = 3,
+	KT_DEAD = 4,
+	KT_CONS = 5,
+	KT_CUR = 6,
+	KT_SHIFT = 7,
+	KT_META = 8,
+	KT_ASCII = 9,
+	KT_LOCK = 10,
+	KT_LETTER = 11, /* symbol that can be acted upon by CapsLock */
+	KT_SLOCK = 12,
+	KT_DEAD2 = 13,
+	KT_BRL = 14,
+	KT_CSI = 15, /* CSI sequences with modifier support */
+};
 
 #define K(t,v)		(((t)<<8)|(v))
 #define KTYP(x)		((x) >> 8)
@@ -350,7 +354,7 @@
 #define K_PPARENL	K(KT_PAD,18)	/* key-pad left parenthesis */
 #define K_PPARENR	K(KT_PAD,19)	/* key-pad right parenthesis */
 
-#define NR_PAD		20
+enum { NR_PAD = 20 };
 
 #define K_DGRAVE	K(KT_DEAD,0)
 #define K_DACUTE	K(KT_DEAD,1)
@@ -380,7 +384,7 @@
 #define K_DCURRENCY	K(KT_DEAD,25)
 #define K_DGREEK	K(KT_DEAD,26)
 
-#define NR_DEAD		27
+enum { NR_DEAD = 27 };
 
 #define K_DOWN		K(KT_CUR,0)
 #define K_LEFT		K(KT_CUR,1)
@@ -424,7 +428,7 @@
 #define K_HEXe		K(KT_ASCII,24)
 #define K_HEXf		K(KT_ASCII,25)
 
-#define NR_ASCII	26
+enum { NR_ASCII = 26 };
 
 #define K_SHIFTLOCK	K(KT_LOCK,KG_SHIFT)
 #define K_CTRLLOCK	K(KT_LOCK,KG_CTRL)
@@ -446,7 +450,7 @@
 #define K_CTRLR_SLOCK	K(KT_SLOCK,KG_CTRLR)
 #define K_CAPSSHIFT_SLOCK	K(KT_SLOCK,KG_CAPSSHIFT)
 
-#define NR_LOCK		9
+enum { NR_LOCK = 9 };
 
 #define K_BRL_BLANK     K(KT_BRL, 0)
 #define K_BRL_DOT1      K(KT_BRL, 1)
@@ -460,7 +464,7 @@
 #define K_BRL_DOT9      K(KT_BRL, 9)
 #define K_BRL_DOT10     K(KT_BRL, 10)
 
-#define NR_BRL		11
+enum { NR_BRL = 11 };
 
 /* KT_CSI keys: value is the CSI parameter number for ESC [ <value> ~ */
 #define K_CSI_HOME	K(KT_CSI, 1)	/* ESC [ 1 ~ */
@@ -490,5 +494,5 @@
 #define K_CSI_F19	K(KT_CSI, 33)	/* ESC [ 33 ~ */
 #define K_CSI_F20	K(KT_CSI, 34)	/* ESC [ 34 ~ */
 
-#define MAX_DIACR	256
+enum { MAX_DIACR = 256 };
 #endif /* _UAPI__LINUX_KEYBOARD_H */

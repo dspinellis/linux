@@ -30,12 +30,12 @@ static u32 ibs_caps;
 #include <asm/amd/ibs.h>
 
 /* attr.config2 */
-#define IBS_SW_FILTER_MASK	1
+enum { IBS_SW_FILTER_MASK = 1 };
 
 /* attr.config1 */
 #define IBS_OP_CONFIG1_LDLAT_MASK		(0xFFFULL <<  0)
-#define IBS_OP_CONFIG1_STRMST_MASK		    (1ULL << 12)
-#define IBS_OP_CONFIG1_STRMST_SHIFT			    (12)
+static const unsigned long long IBS_OP_CONFIG1_STRMST_MASK __maybe_unused = (1ULL << 12);
+enum { IBS_OP_CONFIG1_STRMST_SHIFT = (12) };
 
 #define IBS_FETCH_CONFIG1_FETCHLAT_MASK		(0x7FFULL <<  0)
 

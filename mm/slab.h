@@ -702,7 +702,7 @@ static inline void debugfs_slab_release(struct kmem_cache *s) { }
 #endif
 
 #ifdef CONFIG_PRINTK
-#define KS_ADDRS_COUNT 16
+enum { KS_ADDRS_COUNT = 16 };
 struct kmem_obj_info {
 	void *kp_ptr;
 	struct slab *kp_slab;

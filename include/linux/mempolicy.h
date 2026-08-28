@@ -18,7 +18,7 @@
 
 struct mm_struct;
 
-#define NO_INTERLEAVE_INDEX (-1UL)	/* use task il_prev for interleaving */
+static const unsigned long NO_INTERLEAVE_INDEX __maybe_unused = (-1UL); /* use task il_prev for interleaving */
 
 #ifdef CONFIG_NUMA
 

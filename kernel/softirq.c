@@ -541,7 +541,7 @@ asmlinkage __visible void do_softirq(void)
  * should not be able to lock up the box.
  */
 #define MAX_SOFTIRQ_TIME  msecs_to_jiffies(2)
-#define MAX_SOFTIRQ_RESTART 10
+enum { MAX_SOFTIRQ_RESTART = 10 };
 
 #ifdef CONFIG_TRACE_IRQFLAGS
 /*

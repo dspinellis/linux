@@ -50,10 +50,12 @@ struct hidraw_devinfo {
 
 #define HIDIOCTL_LAST		_IOC_NR(HIDIOCREVOKE)
 
-#define HIDRAW_FIRST_MINOR 0
-#define HIDRAW_MAX_DEVICES 64
+enum {
+	HIDRAW_FIRST_MINOR = 0,
+	HIDRAW_MAX_DEVICES = 64,
+};
 /* number of reports to buffer */
-#define HIDRAW_BUFFER_SIZE 64
+enum { HIDRAW_BUFFER_SIZE = 64 };
 
 
 /* kernel-only API declarations */

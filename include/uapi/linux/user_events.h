@@ -80,7 +80,7 @@ struct user_unreg {
 	__u64	disable_addr;
 } __attribute__((__packed__));
 
-#define DIAG_IOC_MAGIC '*'
+enum { DIAG_IOC_MAGIC = '*' };
 
 /* Request to register a user_event */
 #define DIAG_IOCSREG _IOWR(DIAG_IOC_MAGIC, 0, struct user_reg *)

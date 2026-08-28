@@ -58,25 +58,31 @@
 #endif
 
 /* Constants for Huffman coding */
-#define MAX_GROUPS		6
-#define GROUP_SIZE   		50	/* 64 would have been more efficient */
-#define MAX_HUFCODE_BITS 	20	/* Longest Huffman code allowed */
-#define MAX_SYMBOLS 		258	/* 256 literals + RUNA + RUNB */
-#define SYMBOL_RUNA		0
-#define SYMBOL_RUNB		1
+enum { MAX_GROUPS = 6 };
+enum { GROUP_SIZE = 50 }; /* 64 would have been more efficient */
+enum {
+	MAX_HUFCODE_BITS = 20, /* Longest Huffman code allowed */
+	MAX_SYMBOLS = 258, /* 256 literals + RUNA + RUNB */
+};
+enum {
+	SYMBOL_RUNA = 0,
+	SYMBOL_RUNB = 1,
+};
 
 /* Status return values */
-#define RETVAL_OK			0
-#define RETVAL_LAST_BLOCK		(-1)
-#define RETVAL_NOT_BZIP_DATA		(-2)
-#define RETVAL_UNEXPECTED_INPUT_EOF	(-3)
-#define RETVAL_UNEXPECTED_OUTPUT_EOF	(-4)
-#define RETVAL_DATA_ERROR		(-5)
-#define RETVAL_OUT_OF_MEMORY		(-6)
-#define RETVAL_OBSOLETE_INPUT		(-7)
+enum {
+	RETVAL_OK = 0,
+	RETVAL_LAST_BLOCK = (-1),
+	RETVAL_NOT_BZIP_DATA = (-2),
+	RETVAL_UNEXPECTED_INPUT_EOF = (-3),
+	RETVAL_UNEXPECTED_OUTPUT_EOF = (-4),
+	RETVAL_DATA_ERROR = (-5),
+	RETVAL_OUT_OF_MEMORY = (-6),
+	RETVAL_OBSOLETE_INPUT = (-7),
+};
 
 /* Other housekeeping constants */
-#define BZIP2_IOBUF_SIZE		4096
+enum { BZIP2_IOBUF_SIZE = 4096 };
 
 /* This is what we know about each Huffman coding group */
 struct group_data {

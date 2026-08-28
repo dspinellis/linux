@@ -164,8 +164,8 @@ out:
 /*
  * Flags held in the low bits of a struct folio pointer on the mlock_fbatch.
  */
-#define LRU_FOLIO 0x1
-#define NEW_FOLIO 0x2
+enum { LRU_FOLIO = 0x1 };
+enum { NEW_FOLIO = 0x2 };
 static inline struct folio *mlock_lru(struct folio *folio)
 {
 	return (struct folio *)((unsigned long)folio + LRU_FOLIO);

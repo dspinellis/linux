@@ -70,7 +70,7 @@ MODULE_PARM_DESC(terminal, "Enable break codes on an IBM Terminal keyboard conne
  * are loadable via a userland utility.
  */
 
-#define ATKBD_KEYMAP_SIZE	512
+enum { ATKBD_KEYMAP_SIZE = 512 };
 
 static const unsigned short atkbd_set2_keycode[ATKBD_KEYMAP_SIZE] = {
 #ifdef CONFIG_KEYBOARD_ATKBD_HP_KEYCODES
@@ -146,7 +146,7 @@ static const u8 atkbd_unxlate_table[128] = {
 
 #define ATKBD_RET_ACK		0xfa
 #define ATKBD_RET_NAK		0xfe
-#define ATKBD_RET_BAT		0xaa
+enum { ATKBD_RET_BAT = 0xaa };
 #define ATKBD_RET_EMUL0		0xe0
 #define ATKBD_RET_EMUL1		0xe1
 #define ATKBD_RET_RELEASE	0xf0
@@ -154,8 +154,10 @@ static const u8 atkbd_unxlate_table[128] = {
 #define ATKBD_RET_HANGEUL	0xf2
 #define ATKBD_RET_ERR		0xff
 
-#define ATKBD_KEY_UNKNOWN	0
-#define ATKBD_KEY_NULL		255
+enum {
+	ATKBD_KEY_UNKNOWN = 0,
+	ATKBD_KEY_NULL = 255,
+};
 
 #define ATKBD_SCR_1		0xfffe
 #define ATKBD_SCR_2		0xfffd
@@ -167,15 +169,19 @@ static const u8 atkbd_unxlate_table[128] = {
 
 #define ATKBD_SPECIAL		ATKBD_SCR_RIGHT
 
-#define ATKBD_LED_EVENT_BIT	0
-#define ATKBD_REP_EVENT_BIT	1
+enum {
+	ATKBD_LED_EVENT_BIT = 0,
+	ATKBD_REP_EVENT_BIT = 1,
+};
 
-#define ATKBD_XL_ERR		0x01
-#define ATKBD_XL_BAT		0x02
-#define ATKBD_XL_ACK		0x04
-#define ATKBD_XL_NAK		0x08
-#define ATKBD_XL_HANGEUL	0x10
-#define ATKBD_XL_HANJA		0x20
+enum {
+	ATKBD_XL_ERR = 0x01,
+	ATKBD_XL_BAT = 0x02,
+	ATKBD_XL_ACK = 0x04,
+	ATKBD_XL_NAK = 0x08,
+	ATKBD_XL_HANGEUL = 0x10,
+	ATKBD_XL_HANJA = 0x20,
+};
 
 static const struct {
 	unsigned short keycode;

@@ -13,10 +13,12 @@
 #include <linux/dmi.h>
 #include <linux/io.h>
 
-#define IO_DELAY_TYPE_0X80	0
-#define IO_DELAY_TYPE_0XED	1
-#define IO_DELAY_TYPE_UDELAY	2
-#define IO_DELAY_TYPE_NONE	3
+enum {
+	IO_DELAY_TYPE_0X80 = 0,
+	IO_DELAY_TYPE_0XED = 1,
+	IO_DELAY_TYPE_UDELAY = 2,
+	IO_DELAY_TYPE_NONE = 3,
+};
 
 #if defined(CONFIG_IO_DELAY_0X80)
 #define DEFAULT_IO_DELAY_TYPE	IO_DELAY_TYPE_0X80

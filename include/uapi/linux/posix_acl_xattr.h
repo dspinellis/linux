@@ -21,7 +21,7 @@
 #include <linux/types.h>
 
 /* Supported ACL a_version fields */
-#define POSIX_ACL_XATTR_VERSION	0x0002
+enum { POSIX_ACL_XATTR_VERSION = 0x0002 };
 
 /* An undefined entry e_id value */
 #define ACL_UNDEFINED_ID	(-1)

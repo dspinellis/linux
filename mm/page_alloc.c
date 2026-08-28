@@ -92,7 +92,7 @@ typedef int __bitwise fpi_t;
 
 /* prevent >1 _updater_ of zone percpu pageset ->high and ->batch fields */
 static DEFINE_MUTEX(pcp_batch_high_lock);
-#define MIN_PERCPU_PAGELIST_HIGH_FRACTION (8)
+enum { MIN_PERCPU_PAGELIST_HIGH_FRACTION = (8) };
 
 /*
  * Locking a pcp requires a PCP lookup followed by a spinlock. To avoid
@@ -4129,7 +4129,7 @@ out:
  * Maximum number of compaction retries with a progress before OOM
  * killer is consider as the only way to move forward.
  */
-#define MAX_COMPACT_RETRIES 16
+enum { MAX_COMPACT_RETRIES = 16 };
 
 #ifdef CONFIG_COMPACTION
 /* Try memory compaction for high-order allocations before reclaim */
@@ -5760,8 +5760,10 @@ static void build_zonelists(pg_data_t *pgdat)
  */
 static void per_cpu_pages_init(struct per_cpu_pages *pcp, struct per_cpu_zonestat *pzstats);
 /* These effectively disable the pcplists in the boot pageset completely */
-#define BOOT_PAGESET_HIGH	0
-#define BOOT_PAGESET_BATCH	1
+enum {
+	BOOT_PAGESET_HIGH = 0,
+	BOOT_PAGESET_BATCH = 1,
+};
 static DEFINE_PER_CPU(struct per_cpu_pages, boot_pageset);
 static DEFINE_PER_CPU(struct per_cpu_zonestat, boot_zonestats);
 

@@ -90,8 +90,10 @@ struct IO_APIC_route_entry {
 struct irq_alloc_info;
 struct ioapic_domain_cfg;
 
-#define	IOAPIC_MAP_ALLOC		0x1
-#define	IOAPIC_MAP_CHECK		0x2
+enum {
+	IOAPIC_MAP_ALLOC = 0x1,
+	IOAPIC_MAP_CHECK = 0x2,
+};
 
 #ifdef CONFIG_X86_IO_APIC
 

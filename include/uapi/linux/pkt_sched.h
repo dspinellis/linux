@@ -18,14 +18,16 @@
    filler or even bulk.
  */
 
-#define TC_PRIO_BESTEFFORT		0
-#define TC_PRIO_FILLER			1
-#define TC_PRIO_BULK			2
-#define TC_PRIO_INTERACTIVE_BULK	4
-#define TC_PRIO_INTERACTIVE		6
-#define TC_PRIO_CONTROL			7
+enum {
+	TC_PRIO_BESTEFFORT = 0,
+	TC_PRIO_FILLER = 1,
+	TC_PRIO_BULK = 2,
+	TC_PRIO_INTERACTIVE_BULK = 4,
+	TC_PRIO_INTERACTIVE = 6,
+	TC_PRIO_CONTROL = 7,
+};
 
-#define TC_PRIO_MAX			15
+enum { TC_PRIO_MAX = 15 };
 
 /* Generic queue statistics, available for all the elements.
    Particular schedulers may have also their private records.
@@ -71,7 +73,7 @@ struct tc_estimator {
 #define TC_H_MIN(h) ((h)&TC_H_MIN_MASK)
 #define TC_H_MAKE(maj,min) (((maj)&TC_H_MAJ_MASK)|((min)&TC_H_MIN_MASK))
 
-#define TC_H_UNSPEC	(0U)
+enum { TC_H_UNSPEC = (0U) };
 #define TC_H_ROOT	(0xFFFFFFFFU)
 #define TC_H_INGRESS    (0xFFFFFFF1U)
 #define TC_H_CLSACT	TC_H_INGRESS
@@ -97,7 +99,7 @@ struct tc_ratespec {
 	__u32		rate;
 };
 
-#define TC_RTAB_SIZE	1024
+enum { TC_RTAB_SIZE = 1024 };
 
 struct tc_sizespec {
 	unsigned char	cell_log;
@@ -134,7 +136,7 @@ struct tc_fifo_qopt {
  * Memory allocation grows linearly with SKBPRIO_MAX_PRIORITY.
  */
 
-#define SKBPRIO_MAX_PRIORITY 64
+enum { SKBPRIO_MAX_PRIORITY = 64 };
 
 struct tc_skbprio_qopt {
 	__u32	limit;		/* Queue length in packets. */
@@ -142,8 +144,10 @@ struct tc_skbprio_qopt {
 
 /* PRIO section */
 
-#define TCQ_PRIO_BANDS	16
-#define TCQ_MIN_PRIO_BANDS 2
+enum {
+	TCQ_PRIO_BANDS = 16,
+	TCQ_MIN_PRIO_BANDS = 2,
+};
 
 struct tc_prio_qopt {
 	int	bands;			/* Number of bands */
@@ -159,10 +163,12 @@ struct tc_multiq_qopt {
 
 /* PLUG section */
 
-#define TCQ_PLUG_BUFFER                0
-#define TCQ_PLUG_RELEASE_ONE           1
-#define TCQ_PLUG_RELEASE_INDEFINITE    2
-#define TCQ_PLUG_LIMIT                 3
+enum {
+	TCQ_PLUG_BUFFER = 0,
+	TCQ_PLUG_RELEASE_ONE = 1,
+	TCQ_PLUG_RELEASE_INDEFINITE = 2,
+	TCQ_PLUG_LIMIT = 3,
+};
 
 struct tc_plug_qopt {
 	/* TCQ_PLUG_BUFFER: Inset a plug into the queue and
@@ -263,6 +269,12 @@ enum {
 };
 
 #define TCA_RED_MAX (__TCA_RED_MAX - 1)
+enum {
+	TC_RED_ECN = 1,
+	TC_RED_HARDDROP = 2,
+	TC_RED_ADAPTATIVE = 4,
+	TC_RED_NODROP = 8,
+};
 
 struct tc_red_qopt {
 	__u32		limit;		/* HARD maximal queue length (bytes)	*/
@@ -285,10 +297,6 @@ struct tc_red_qopt {
 	 * passing both recent and historic flags in one value.
 	 */
 	unsigned char	flags;
-#define TC_RED_ECN		1
-#define TC_RED_HARDDROP		2
-#define TC_RED_ADAPTATIVE	4
-#define TC_RED_NODROP		8
 };
 
 #define TC_RED_HISTORIC_FLAGS (TC_RED_ECN | TC_RED_HARDDROP | TC_RED_ADAPTATIVE)
@@ -302,7 +310,7 @@ struct tc_red_xstats {
 
 /* GRED section */
 
-#define MAX_DPs 16
+enum { MAX_DPs = 16 };
 
 enum {
        TCA_GRED_UNSPEC,
@@ -402,9 +410,11 @@ struct tc_choke_xstats {
 };
 
 /* HTB section */
-#define TC_HTB_NUMPRIO		8
-#define TC_HTB_MAXDEPTH		8
-#define TC_HTB_PROTOVER		3 /* the same as HTB and TC's major */
+enum {
+	TC_HTB_NUMPRIO = 8,
+	TC_HTB_MAXDEPTH = 8,
+	TC_HTB_PROTOVER = 3, /* the same as HTB and TC's major */
+};
 
 struct tc_htb_opt {
 	struct tc_ratespec 	rate;
@@ -566,8 +576,10 @@ struct tc_netem_gemodel {
 	__u32 k1;
 };
 
-#define NETEM_DIST_SCALE	8192
-#define NETEM_DIST_MAX		16384
+enum {
+	NETEM_DIST_SCALE = 8192,
+	NETEM_DIST_MAX = 16384,
+};
 
 /* DRR */
 
@@ -584,8 +596,10 @@ struct tc_drr_stats {
 };
 
 /* MQPRIO */
-#define TC_QOPT_BITMASK 15
-#define TC_QOPT_MAX_QUEUE 16
+enum {
+	TC_QOPT_BITMASK = 15,
+	TC_QOPT_MAX_QUEUE = 16,
+};
 
 enum {
 	TC_MQPRIO_HW_OFFLOAD_NONE,	/* no offload requested */
@@ -624,10 +638,12 @@ struct tc_mqprio_qopt {
 	__u16	offset[TC_QOPT_MAX_QUEUE];
 };
 
-#define TC_MQPRIO_F_MODE		0x1
-#define TC_MQPRIO_F_SHAPER		0x2
-#define TC_MQPRIO_F_MIN_RATE		0x4
-#define TC_MQPRIO_F_MAX_RATE		0x8
+enum {
+	TC_MQPRIO_F_MODE = 0x1,
+	TC_MQPRIO_F_SHAPER = 0x2,
+	TC_MQPRIO_F_MIN_RATE = 0x4,
+	TC_MQPRIO_F_MAX_RATE = 0x8,
+};
 
 enum {
 	TCA_MQPRIO_TC_ENTRY_UNSPEC,
@@ -735,7 +751,7 @@ struct tc_codel_xstats {
 
 /* FQ_CODEL */
 
-#define FQ_CODEL_QUANTUM_MAX (1 << 20)
+enum { FQ_CODEL_QUANTUM_MAX = (1 << 20) };
 
 enum {
 	TCA_FQ_CODEL_UNSPEC,
@@ -843,8 +859,10 @@ enum {
 
 #define TCA_FQ_MAX	(__TCA_FQ_MAX - 1)
 
-#define FQ_BANDS 3
-#define FQ_MIN_WEIGHT 16384
+enum {
+	FQ_BANDS = 3,
+	FQ_MIN_WEIGHT = 16384,
+};
 
 struct tc_fq_qd_stats {
 	__u64	gc_flows;
@@ -1071,7 +1089,7 @@ enum {
 	__TCA_CAKE_TIN_STATS_MAX
 };
 #define TCA_CAKE_TIN_STATS_MAX (__TCA_CAKE_TIN_STATS_MAX - 1)
-#define TC_CAKE_MAX_TINS (8)
+enum { TC_CAKE_MAX_TINS = (8) };
 
 enum {
 	CAKE_FLOW_NONE = 0,
@@ -1197,7 +1215,7 @@ enum {
 
 /* ETS */
 
-#define TCQ_ETS_MAX_BANDS 16
+enum { TCQ_ETS_MAX_BANDS = 16 };
 
 enum {
 	TCA_ETS_UNSPEC,

@@ -7,6 +7,26 @@
 #include <linux/keyboard.h>
 
 extern char *func_table[MAX_NR_FUNC];
+enum {
+	LED_SHOW_FLAGS = 0, /* traditional state */
+	LED_SHOW_IOCTL = 1, /* only change leds upon ioctl */
+};
+enum {
+	VC_SCROLLOCK = 0, /* scroll-lock mode */
+	VC_NUMLOCK = 1, /* numeric lock mode */
+	VC_CAPSLOCK = 2, /* capslock mode */
+	VC_KANALOCK = 3, /* kanalock mode */
+	VC_XLATE = 0, /* translate keycodes using keymap */
+	VC_MEDIUMRAW = 1, /* medium raw (keycode) mode */
+	VC_RAW = 2, /* raw (scancode) mode */
+	VC_UNICODE = 3, /* Unicode mode */
+	VC_OFF = 4, /* disabled mode */
+	VC_APPLIC = 0, /* application key mode */
+	VC_CKMODE = 1, /* cursor key mode */
+	VC_REPEAT = 2, /* keyboard repeat */
+	VC_CRLF = 3, /* 0 - enter sends CR, 1 - enter sends CRLF */
+	VC_META = 4, /* 0 - meta, 1 - meta=prefix with ESC */
+};
 
 /*
  * kbd->xxx contains the VC-local things (flag settings etc..)
@@ -33,29 +53,13 @@ struct kbd_struct {
 	unsigned char slockstate; 	/* for `sticky' Shift, Ctrl, etc. */
 
 	unsigned char ledmode:1;
-#define LED_SHOW_FLAGS 0        /* traditional state */
-#define LED_SHOW_IOCTL 1        /* only change leds upon ioctl */
 
 	unsigned char ledflagstate:4;	/* flags, not lights */
 	unsigned char default_ledflagstate:4;
-#define VC_SCROLLOCK	0	/* scroll-lock mode */
-#define VC_NUMLOCK	1	/* numeric lock mode */
-#define VC_CAPSLOCK	2	/* capslock mode */
-#define VC_KANALOCK	3	/* kanalock mode */
 
 	unsigned char kbdmode:3;	/* one 3-bit value */
-#define VC_XLATE	0	/* translate keycodes using keymap */
-#define VC_MEDIUMRAW	1	/* medium raw (keycode) mode */
-#define VC_RAW		2	/* raw (scancode) mode */
-#define VC_UNICODE	3	/* Unicode mode */
-#define VC_OFF		4	/* disabled mode */
 
 	unsigned char modeflags:5;
-#define VC_APPLIC	0	/* application key mode */
-#define VC_CKMODE	1	/* cursor key mode */
-#define VC_REPEAT	2	/* keyboard repeat */
-#define VC_CRLF		3	/* 0 - enter sends CR, 1 - enter sends CRLF */
-#define VC_META		4	/* 0 - meta, 1 - meta=prefix with ESC */
 };
 
 extern int kbd_init(void);
@@ -121,7 +125,7 @@ static inline void chg_vc_kbd_led(struct kbd_struct * kbd, int flag)
 
 #define U(x) ((x) ^ 0xf000)
 
-#define BRL_UC_ROW 0x2800
+enum { BRL_UC_ROW = 0x2800 };
 
 /* keyboard.c */
 

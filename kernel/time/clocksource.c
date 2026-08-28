@@ -148,14 +148,16 @@ static atomic_t watchdog_reset_pending;
 #define WATCHDOG_NUMA_MAX_TIMEOUT_NS	((u64)(500U * NSEC_PER_USEC))
 
 /* Shift values to calculate the approximate $N ppm of a given delta. */
-#define SHIFT_500PPM			11
-#define SHIFT_4000PPM			8
+enum {
+	SHIFT_500PPM = 11,
+	SHIFT_4000PPM = 8,
+};
 
 /* Number of attempts to read the watchdog */
-#define WATCHDOG_FREQ_RETRIES		3
+enum { WATCHDOG_FREQ_RETRIES = 3 };
 
 /* Five reads local and remote for inter CPU skew detection */
-#define WATCHDOG_REMOTE_MAX_SEQ		10
+enum { WATCHDOG_REMOTE_MAX_SEQ = 10 };
 
 static inline void clocksource_watchdog_lock(unsigned long *flags)
 {

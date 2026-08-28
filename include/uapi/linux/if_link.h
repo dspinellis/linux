@@ -1224,8 +1224,10 @@ enum macvlan_macaddr_mode {
 	MACVLAN_MACADDR_SET,
 };
 
-#define MACVLAN_FLAG_NOPROMISC	1
-#define MACVLAN_FLAG_NODST	2 /* skip dst macvlan if matching src macvlan */
+enum {
+	MACVLAN_FLAG_NOPROMISC = 1,
+	MACVLAN_FLAG_NODST = 2, /* skip dst macvlan if matching src macvlan */
+};
 
 /* VRF section */
 enum {
@@ -1311,8 +1313,10 @@ enum ipvlan_mode {
 	IPVLAN_MODE_MAX
 };
 
-#define IPVLAN_F_PRIVATE	0x01
-#define IPVLAN_F_VEPA		0x02
+enum {
+	IPVLAN_F_PRIVATE = 0x01,
+	IPVLAN_F_VEPA = 0x02,
+};
 
 /* Tunnel RTM header */
 struct tunnel_msg {
@@ -1372,7 +1376,7 @@ enum {
 /* VXLAN section */
 
 /* include statistics in the dump */
-#define TUNNEL_MSG_FLAG_STATS	0x01
+enum { TUNNEL_MSG_FLAG_STATS = 0x01 };
 
 #define TUNNEL_MSG_VALID_USER_FLAGS TUNNEL_MSG_FLAG_STATS
 
@@ -1674,7 +1678,7 @@ enum {
 };
 
 #define IFLA_VF_VLAN_INFO_MAX (__IFLA_VF_VLAN_INFO_MAX - 1)
-#define MAX_VLAN_LIST_LEN 1
+enum { MAX_VLAN_LIST_LEN = 1 };
 
 struct ifla_vf_vlan_info {
 	__u32 vf;
@@ -1778,9 +1782,11 @@ enum {
 
 #define IFLA_PORT_MAX (__IFLA_PORT_MAX - 1)
 
-#define PORT_PROFILE_MAX	40
-#define PORT_UUID_MAX		16
-#define PORT_SELF_VF		-1
+enum {
+	PORT_PROFILE_MAX = 40,
+	PORT_UUID_MAX = 16,
+	PORT_SELF_VF = -1,
+};
 
 enum {
 	PORT_REQUEST_PREASSOCIATE = 0,
@@ -1930,11 +1936,13 @@ enum {
 
 /* XDP section */
 
-#define XDP_FLAGS_UPDATE_IF_NOEXIST	(1U << 0)
-#define XDP_FLAGS_SKB_MODE		(1U << 1)
-#define XDP_FLAGS_DRV_MODE		(1U << 2)
-#define XDP_FLAGS_HW_MODE		(1U << 3)
-#define XDP_FLAGS_REPLACE		(1U << 4)
+enum {
+	XDP_FLAGS_UPDATE_IF_NOEXIST = (1U << 0),
+	XDP_FLAGS_SKB_MODE = (1U << 1),
+	XDP_FLAGS_DRV_MODE = (1U << 2),
+	XDP_FLAGS_HW_MODE = (1U << 3),
+	XDP_FLAGS_REPLACE = (1U << 4),
+};
 #define XDP_FLAGS_MODES			(XDP_FLAGS_SKB_MODE | \
 					 XDP_FLAGS_DRV_MODE | \
 					 XDP_FLAGS_HW_MODE)
@@ -1995,12 +2003,14 @@ enum {
 
 /* rmnet section */
 
-#define RMNET_FLAGS_INGRESS_DEAGGREGATION         (1U << 0)
-#define RMNET_FLAGS_INGRESS_MAP_COMMANDS          (1U << 1)
-#define RMNET_FLAGS_INGRESS_MAP_CKSUMV4           (1U << 2)
-#define RMNET_FLAGS_EGRESS_MAP_CKSUMV4            (1U << 3)
-#define RMNET_FLAGS_INGRESS_MAP_CKSUMV5           (1U << 4)
-#define RMNET_FLAGS_EGRESS_MAP_CKSUMV5            (1U << 5)
+enum {
+	RMNET_FLAGS_INGRESS_DEAGGREGATION = (1U << 0),
+	RMNET_FLAGS_INGRESS_MAP_COMMANDS = (1U << 1),
+	RMNET_FLAGS_INGRESS_MAP_CKSUMV4 = (1U << 2),
+	RMNET_FLAGS_EGRESS_MAP_CKSUMV4 = (1U << 3),
+	RMNET_FLAGS_INGRESS_MAP_CKSUMV5 = (1U << 4),
+	RMNET_FLAGS_EGRESS_MAP_CKSUMV5 = (1U << 5),
+};
 
 enum {
 	IFLA_RMNET_UNSPEC,

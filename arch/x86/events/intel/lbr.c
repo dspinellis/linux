@@ -15,23 +15,25 @@
  *
  * Hardware branch filter (not available on all CPUs)
  */
-#define LBR_KERNEL_BIT		0 /* do not capture at ring0 */
-#define LBR_USER_BIT		1 /* do not capture at ring > 0 */
-#define LBR_JCC_BIT		2 /* do not capture conditional branches */
-#define LBR_REL_CALL_BIT	3 /* do not capture relative calls */
-#define LBR_IND_CALL_BIT	4 /* do not capture indirect calls */
-#define LBR_RETURN_BIT		5 /* do not capture near returns */
-#define LBR_IND_JMP_BIT		6 /* do not capture indirect jumps */
-#define LBR_REL_JMP_BIT		7 /* do not capture relative jumps */
-#define LBR_FAR_BIT		8 /* do not capture far branches */
-#define LBR_CALL_STACK_BIT	9 /* enable call stack */
+enum {
+	LBR_KERNEL_BIT = 0, /* do not capture at ring0 */
+	LBR_USER_BIT = 1, /* do not capture at ring > 0 */
+	LBR_JCC_BIT = 2, /* do not capture conditional branches */
+	LBR_REL_CALL_BIT = 3, /* do not capture relative calls */
+	LBR_IND_CALL_BIT = 4, /* do not capture indirect calls */
+	LBR_RETURN_BIT = 5, /* do not capture near returns */
+	LBR_IND_JMP_BIT = 6, /* do not capture indirect jumps */
+	LBR_REL_JMP_BIT = 7, /* do not capture relative jumps */
+	LBR_FAR_BIT = 8, /* do not capture far branches */
+	LBR_CALL_STACK_BIT = 9, /* enable call stack */
+};
 
 /*
  * Following bit only exists in Linux; we mask it out before writing it to
  * the actual MSR. But it helps the constraint perf code to understand
  * that this is a separate configuration.
  */
-#define LBR_NO_INFO_BIT	       63 /* don't read LBR_INFO. */
+enum { LBR_NO_INFO_BIT = 63 }; /* don't read LBR_INFO. */
 
 #define LBR_KERNEL	(1 << LBR_KERNEL_BIT)
 #define LBR_USER	(1 << LBR_USER_BIT)
@@ -48,8 +50,10 @@
 #define LBR_PLM (LBR_KERNEL | LBR_USER)
 
 #define LBR_SEL_MASK	0x3ff	/* valid bits in LBR_SELECT */
-#define LBR_NOT_SUPP	-1	/* LBR filter not supported */
-#define LBR_IGN		0	/* ignored */
+enum {
+	LBR_NOT_SUPP = -1, /* LBR filter not supported */
+	LBR_IGN = 0, /* ignored */
+};
 
 #define LBR_ANY		 \
 	(LBR_JCC	|\
@@ -71,16 +75,18 @@
  *
  * Hardware branch filter for Arch LBR
  */
-#define ARCH_LBR_KERNEL_BIT		1  /* capture at ring0 */
-#define ARCH_LBR_USER_BIT		2  /* capture at ring > 0 */
-#define ARCH_LBR_CALL_STACK_BIT		3  /* enable call stack */
-#define ARCH_LBR_JCC_BIT		16 /* capture conditional branches */
-#define ARCH_LBR_REL_JMP_BIT		17 /* capture relative jumps */
-#define ARCH_LBR_IND_JMP_BIT		18 /* capture indirect jumps */
-#define ARCH_LBR_REL_CALL_BIT		19 /* capture relative calls */
-#define ARCH_LBR_IND_CALL_BIT		20 /* capture indirect calls */
-#define ARCH_LBR_RETURN_BIT		21 /* capture near returns */
-#define ARCH_LBR_OTHER_BRANCH_BIT	22 /* capture other branches */
+enum {
+	ARCH_LBR_KERNEL_BIT = 1, /* capture at ring0 */
+	ARCH_LBR_USER_BIT = 2, /* capture at ring > 0 */
+	ARCH_LBR_CALL_STACK_BIT = 3, /* enable call stack */
+	ARCH_LBR_JCC_BIT = 16, /* capture conditional branches */
+	ARCH_LBR_REL_JMP_BIT = 17, /* capture relative jumps */
+	ARCH_LBR_IND_JMP_BIT = 18, /* capture indirect jumps */
+	ARCH_LBR_REL_CALL_BIT = 19, /* capture relative calls */
+	ARCH_LBR_IND_CALL_BIT = 20, /* capture indirect calls */
+	ARCH_LBR_RETURN_BIT = 21, /* capture near returns */
+	ARCH_LBR_OTHER_BRANCH_BIT = 22, /* capture other branches */
+};
 
 #define ARCH_LBR_KERNEL			(1ULL << ARCH_LBR_KERNEL_BIT)
 #define ARCH_LBR_USER			(1ULL << ARCH_LBR_USER_BIT)

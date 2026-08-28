@@ -94,15 +94,17 @@ struct kprobe {
 };
 
 /* Kprobe status flags */
-#define KPROBE_FLAG_GONE	1 /* breakpoint has already gone */
-#define KPROBE_FLAG_DISABLED	2 /* probe is temporarily disabled */
-#define KPROBE_FLAG_OPTIMIZED	4 /*
+enum {
+	KPROBE_FLAG_GONE = 1, /* breakpoint has already gone */
+	KPROBE_FLAG_DISABLED = 2, /* probe is temporarily disabled */
+	KPROBE_FLAG_OPTIMIZED = 4, /*
 				   * probe is really optimized.
 				   * NOTE:
 				   * this flag is only for optimized_kprobe.
 				   */
-#define KPROBE_FLAG_FTRACE	8 /* probe is using ftrace */
-#define KPROBE_FLAG_ON_FUNC_ENTRY	16 /* probe is on the function entry */
+	KPROBE_FLAG_FTRACE = 8, /* probe is using ftrace */
+	KPROBE_FLAG_ON_FUNC_ENTRY = 16, /* probe is on the function entry */
+};
 
 /* Has this kprobe gone ? */
 static inline bool kprobe_gone(struct kprobe *p)
@@ -157,7 +159,7 @@ struct kretprobe {
 #endif
 };
 
-#define KRETPROBE_MAX_DATA_SIZE	4096
+enum { KRETPROBE_MAX_DATA_SIZE = 4096 };
 
 struct kretprobe_instance {
 #ifdef CONFIG_KRETPROBE_ON_RETHOOK

@@ -54,8 +54,8 @@
  * used in kvm, other bits are visible for userspace which are defined in
  * include/uapi/linux/kvm.h.
  */
-#define KVM_MEMSLOT_INVALID			(1UL << 16)
-#define KVM_MEMSLOT_GMEM_ONLY			(1UL << 17)
+static const unsigned long KVM_MEMSLOT_INVALID __maybe_unused = (1UL << 16);
+static const unsigned long KVM_MEMSLOT_GMEM_ONLY __maybe_unused = (1UL << 17);
 
 /*
  * Bit 63 of the memslot generation number is an "update in-progress flag",
@@ -79,7 +79,7 @@
 #define KVM_MEMSLOT_GEN_UPDATE_IN_PROGRESS	BIT_ULL(63)
 
 /* Two fragments for cross MMIO pages. */
-#define KVM_MAX_MMIO_FRAGMENTS	2
+enum { KVM_MAX_MMIO_FRAGMENTS = 2 };
 
 #ifndef KVM_MAX_NR_ADDRESS_SPACES
 #define KVM_MAX_NR_ADDRESS_SPACES	1
@@ -92,7 +92,7 @@
  */
 #define KVM_PFN_ERR_MASK	(0x7ffULL << 52)
 #define KVM_PFN_ERR_NOSLOT_MASK	(0xfffULL << 52)
-#define KVM_PFN_NOSLOT		(0x1ULL << 63)
+static const unsigned long long KVM_PFN_NOSLOT __maybe_unused = (0x1ULL << 63);
 
 #define KVM_PFN_ERR_FAULT	(KVM_PFN_ERR_MASK)
 #define KVM_PFN_ERR_HWPOISON	(KVM_PFN_ERR_MASK + 1)
@@ -165,9 +165,11 @@ static inline bool kvm_is_error_gpa(gpa_t gpa)
  */
 #define KVM_REQ_TLB_FLUSH		(0 | KVM_REQUEST_WAIT | KVM_REQUEST_NO_WAKEUP)
 #define KVM_REQ_VM_DEAD			(1 | KVM_REQUEST_WAIT | KVM_REQUEST_NO_WAKEUP)
-#define KVM_REQ_UNBLOCK			2
-#define KVM_REQ_DIRTY_RING_SOFT_FULL	3
-#define KVM_REQUEST_ARCH_BASE		8
+enum {
+	KVM_REQ_UNBLOCK = 2,
+	KVM_REQ_DIRTY_RING_SOFT_FULL = 3,
+	KVM_REQUEST_ARCH_BASE = 8,
+};
 
 /*
  * KVM_REQ_OUTSIDE_GUEST_MODE exists is purely as way to force the vCPU to
@@ -189,9 +191,11 @@ bool kvm_make_vcpus_request_mask(struct kvm *kvm, unsigned int req,
 				 unsigned long *vcpu_bitmap);
 bool kvm_make_all_cpus_request(struct kvm *kvm, unsigned int req);
 
-#define KVM_USERSPACE_IRQ_SOURCE_ID		0
-#define KVM_IRQFD_RESAMPLE_IRQ_SOURCE_ID	1
-#define KVM_PIT_IRQ_SOURCE_ID			2
+enum {
+	KVM_USERSPACE_IRQ_SOURCE_ID = 0,
+	KVM_IRQFD_RESAMPLE_IRQ_SOURCE_ID = 1,
+	KVM_PIT_IRQ_SOURCE_ID = 2,
+};
 
 extern struct mutex kvm_lock;
 extern struct list_head vm_list;
@@ -202,7 +206,7 @@ struct kvm_io_range {
 	struct kvm_io_device *dev;
 };
 
-#define NR_IOBUS_DEVS 1000
+enum { NR_IOBUS_DEVS = 1000 };
 
 struct kvm_io_bus {
 	int dev_count;
@@ -572,7 +576,7 @@ static inline int kvm_vcpu_exiting_guest_mode(struct kvm_vcpu *vcpu)
  * Some of the bitops functions do not support too long bitmaps.
  * This number must be determined not to exceed such limits.
  */
-#define KVM_MEM_MAX_NR_PAGES ((1UL << 31) - 1)
+static const unsigned long KVM_MEM_MAX_NR_PAGES __maybe_unused = ((1UL << 31) - 1);
 
 /*
  * Since at idle each memslot belongs to two memslot sets it has to contain
@@ -2500,10 +2504,10 @@ static inline void kvm_account_pgtable_pages(void *virt, int nr)
  * kick the vcpu to the userspace to avoid dirty ring full.  This
  * value can be tuned to higher if e.g. PML is enabled on the host.
  */
-#define  KVM_DIRTY_RING_RSVD_ENTRIES  64
+enum { KVM_DIRTY_RING_RSVD_ENTRIES = 64 };
 
 /* Max number of entries allowed for each kvm dirty ring */
-#define  KVM_DIRTY_RING_MAX_ENTRIES  65536
+enum { KVM_DIRTY_RING_MAX_ENTRIES = 65536 };
 
 static inline void kvm_prepare_memory_fault_exit(struct kvm_vcpu *vcpu,
 						 gpa_t gpa, gpa_t size,

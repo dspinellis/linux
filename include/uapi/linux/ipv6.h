@@ -10,7 +10,7 @@
 
 /* The latest drafts declared increase in minimal mtu up to 1280. */
 
-#define IPV6_MIN_MTU	1280
+enum { IPV6_MIN_MTU = 1280 };
 
 /*
  *	Advanced API
@@ -38,11 +38,13 @@ struct in6_ifreq {
 	int		ifr6_ifindex; 
 };
 
-#define IPV6_SRCRT_STRICT	0x01	/* Deprecated; will be removed */
-#define IPV6_SRCRT_TYPE_0	0	/* Deprecated; will be removed */
-#define IPV6_SRCRT_TYPE_2	2	/* IPv6 type 2 Routing Header	*/
-#define IPV6_SRCRT_TYPE_3	3	/* RPL Segment Routing with IPv6 */
-#define IPV6_SRCRT_TYPE_4	4	/* Segment Routing with IPv6 */
+enum {
+	IPV6_SRCRT_STRICT = 0x01, /* Deprecated; will be removed */
+	IPV6_SRCRT_TYPE_0 = 0, /* Deprecated; will be removed */
+	IPV6_SRCRT_TYPE_2 = 2, /* IPv6 type 2 Routing Header	*/
+	IPV6_SRCRT_TYPE_3 = 3, /* RPL Segment Routing with IPv6 */
+	IPV6_SRCRT_TYPE_4 = 4, /* Segment Routing with IPv6 */
+};
 
 /*
  *	routing header
@@ -72,7 +74,7 @@ struct ipv6_opt_hdr {
 #define ipv6_hopopt_hdr  ipv6_opt_hdr
 
 /* Router Alert option values (RFC2711) */
-#define IPV6_OPT_ROUTERALERT_MLD	0x0000	/* MLD(RFC2710) */
+enum { IPV6_OPT_ROUTERALERT_MLD = 0x0000 }; /* MLD(RFC2710) */
 
 /*
  *	routing header type 0 (used in cmsghdr struct)

@@ -141,7 +141,7 @@ static inline unsigned int skb_ipv6_payload_len(const struct sk_buff *skb)
 	return ipv6_payload_len(skb, ipv6_hdr(skb));
 }
 
-#define IPV6_MAXPLEN		65535
+enum { IPV6_MAXPLEN = 65535 };
 
 static inline void ipv6_set_payload_len(struct ipv6hdr *ip6, unsigned int len)
 {
@@ -152,6 +152,19 @@ static inline void ipv6_set_payload_len(struct ipv6hdr *ip6, unsigned int len)
    This structure contains results of exthdrs parsing
    as offsets from skb->nh.
  */
+enum {
+	IP6SKB_XFRM_TRANSFORMED = 1,
+	IP6SKB_FORWARDED = 2,
+	IP6SKB_REROUTED = 4,
+	IP6SKB_ROUTERALERT = 8,
+	IP6SKB_FRAGMENTED = 16,
+	IP6SKB_HOPBYHOP = 32,
+	IP6SKB_L3SLAVE = 64,
+	IP6SKB_JUMBOGRAM = 128,
+	IP6SKB_SEG6 = 256,
+	IP6SKB_MULTIPATH = 1024,
+	IP6SKB_MCROUTE = 2048,
+};
 
 struct inet6_skb_parm {
 	int			iif;
@@ -168,17 +181,6 @@ struct inet6_skb_parm {
 	__u16			frag_max_size;
 	__u16			srhoff;
 
-#define IP6SKB_XFRM_TRANSFORMED	1
-#define IP6SKB_FORWARDED	2
-#define IP6SKB_REROUTED		4
-#define IP6SKB_ROUTERALERT	8
-#define IP6SKB_FRAGMENTED      16
-#define IP6SKB_HOPBYHOP        32
-#define IP6SKB_L3SLAVE         64
-#define IP6SKB_JUMBOGRAM      128
-#define IP6SKB_SEG6	      256
-#define IP6SKB_MULTIPATH      1024
-#define IP6SKB_MCROUTE        2048
 };
 
 #if defined(CONFIG_NET_L3_MASTER_DEV)

@@ -168,8 +168,10 @@ RB_DECLARE_CALLBACKS(RBSTATIC, RBNAME,					      \
 		     RBSTRUCT, RBFIELD, RBAUGMENTED, RBNAME ## _compute_max)
 
 
-#define	RB_RED		0
-#define	RB_BLACK	1
+enum {
+	RB_RED = 0,
+	RB_BLACK = 1,
+};
 
 #define __rb_parent(pc)    ((struct rb_node *)(pc & ~3))
 

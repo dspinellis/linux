@@ -196,7 +196,7 @@ struct pneigh_entry {
  *	neighbour table manipulation
  */
 
-#define NEIGH_NUM_HASH_RND	4
+enum { NEIGH_NUM_HASH_RND = 4 };
 
 struct neigh_hash_table {
 	struct hlist_head	*hash_heads;
@@ -272,7 +272,7 @@ static inline void *neighbour_priv(const struct neighbour *n)
 
 /* In-kernel representation for NDA_FLAGS_EXT flags: */
 #define NTF_OLD_MASK		0xff
-#define NTF_EXT_SHIFT		8
+enum { NTF_EXT_SHIFT = 8 };
 #define NTF_EXT_MASK		(NTF_EXT_MANAGED | NTF_EXT_EXT_VALIDATED)
 
 #define NTF_MANAGED		(NTF_EXT_MANAGED << NTF_EXT_SHIFT)
@@ -408,6 +408,11 @@ void neigh_for_each(struct neigh_table *tbl,
 void __neigh_for_each_release(struct neigh_table *tbl,
 			      int (*cb)(struct neighbour *));
 int neigh_xmit(int fam, struct net_device *, const void *, struct sk_buff *);
+enum {
+	NEIGH_SEQ_NEIGH_ONLY = 0x00000001,
+	NEIGH_SEQ_IS_PNEIGH = 0x00000002,
+	NEIGH_SEQ_SKIP_NOARP = 0x00000004,
+};
 
 struct neigh_seq_state {
 	struct seq_net_private p;
@@ -417,9 +422,6 @@ struct neigh_seq_state {
 				struct neighbour *n, loff_t *pos);
 	unsigned int bucket;
 	unsigned int flags;
-#define NEIGH_SEQ_NEIGH_ONLY	0x00000001
-#define NEIGH_SEQ_IS_PNEIGH	0x00000002
-#define NEIGH_SEQ_SKIP_NOARP	0x00000004
 };
 void *neigh_seq_start(struct seq_file *, loff_t *, struct neigh_table *,
 		      unsigned int);
@@ -589,7 +591,7 @@ struct neighbour_cb {
 	unsigned int flags;
 };
 
-#define LOCALLY_ENQUEUED 0x1
+enum { LOCALLY_ENQUEUED = 0x1 };
 
 #define NEIGH_CB(skb)	((struct neighbour_cb *)(skb)->cb)
 

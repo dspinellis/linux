@@ -19,18 +19,20 @@
 #include <linux/sunrpc/xdr.h>
 #include <linux/sunrpc/msg_prot.h>
 
-#define RPC_MIN_SLOT_TABLE	(2U)
-#define RPC_DEF_SLOT_TABLE	(16U)
-#define RPC_MAX_SLOT_TABLE_LIMIT	(65536U)
+enum {
+	RPC_MIN_SLOT_TABLE = (2U),
+	RPC_DEF_SLOT_TABLE = (16U),
+	RPC_MAX_SLOT_TABLE_LIMIT = (65536U),
+};
 #define RPC_MAX_SLOT_TABLE	RPC_MAX_SLOT_TABLE_LIMIT
 
-#define RPC_CWNDSHIFT		(8U)
+enum { RPC_CWNDSHIFT = (8U) };
 #define RPC_CWNDSCALE		(1U << RPC_CWNDSHIFT)
 #define RPC_INITCWND		RPC_CWNDSCALE
 #define RPC_MAXCWND(xprt)	((xprt)->max_reqs << RPC_CWNDSHIFT)
 #define RPCXPRT_CONGESTED(xprt) ((xprt)->cong >= (xprt)->cwnd)
 
-#define RPC_GSS_SEQNO_ARRAY_SIZE 3U
+enum { RPC_GSS_SEQNO_ARRAY_SIZE = 3U };
 
 enum rpc_display_format_t {
 	RPC_DISPLAY_ADDR = 0,
@@ -198,7 +200,7 @@ struct rpc_xprt_ops {
  * except that they may not collide with these values (17 and 6,
  * respectively).
  */
-#define XPRT_TRANSPORT_BC       (1 << 31)
+enum { XPRT_TRANSPORT_BC = (1 << 31) };
 enum xprt_transports {
 	XPRT_TRANSPORT_UDP	= IPPROTO_UDP,
 	XPRT_TRANSPORT_TCP	= IPPROTO_TCP,
@@ -343,8 +345,10 @@ static inline int bc_prealloc(struct rpc_rqst *req)
 }
 #endif /* CONFIG_SUNRPC_BACKCHANNEL */
 
-#define XPRT_CREATE_INFINITE_SLOTS	(1U)
-#define XPRT_CREATE_NO_IDLE_TIMEOUT	(1U << 1)
+enum {
+	XPRT_CREATE_INFINITE_SLOTS = (1U),
+	XPRT_CREATE_NO_IDLE_TIMEOUT = (1U << 1),
+};
 
 struct xprt_create {
 	int			ident;		/* XPRT_TRANSPORT identifier */
@@ -451,19 +455,21 @@ void			xprt_release_write(struct rpc_xprt *, struct rpc_task *);
 /*
  * Reserved bit positions in xprt->state
  */
-#define XPRT_LOCKED		(0)
-#define XPRT_CONNECTED		(1)
-#define XPRT_CONNECTING		(2)
-#define XPRT_CLOSE_WAIT		(3)
-#define XPRT_BOUND		(4)
-#define XPRT_BINDING		(5)
-#define XPRT_CLOSING		(6)
-#define XPRT_OFFLINE		(7)
-#define XPRT_REMOVE		(8)
-#define XPRT_CONGESTED		(9)
-#define XPRT_CWND_WAIT		(10)
-#define XPRT_WRITE_SPACE	(11)
-#define XPRT_SND_IS_COOKIE	(12)
+enum {
+	XPRT_LOCKED = (0),
+	XPRT_CONNECTED = (1),
+	XPRT_CONNECTING = (2),
+	XPRT_CLOSE_WAIT = (3),
+	XPRT_BOUND = (4),
+	XPRT_BINDING = (5),
+	XPRT_CLOSING = (6),
+	XPRT_OFFLINE = (7),
+	XPRT_REMOVE = (8),
+	XPRT_CONGESTED = (9),
+	XPRT_CWND_WAIT = (10),
+	XPRT_WRITE_SPACE = (11),
+	XPRT_SND_IS_COOKIE = (12),
+};
 
 static inline void xprt_set_connected(struct rpc_xprt *xprt)
 {

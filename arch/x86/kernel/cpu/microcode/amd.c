@@ -52,12 +52,14 @@ struct ucode_patch {
 
 static LIST_HEAD(microcode_cache);
 
-#define UCODE_MAGIC			0x00414d44
-#define UCODE_EQUIV_CPU_TABLE_TYPE	0x00000000
-#define UCODE_UCODE_TYPE		0x00000001
+enum {
+	UCODE_MAGIC = 0x00414d44,
+	UCODE_EQUIV_CPU_TABLE_TYPE = 0x00000000,
+	UCODE_UCODE_TYPE = 0x00000001,
+};
 
-#define SECTION_HDR_SIZE		8
-#define CONTAINER_HDR_SZ		12
+enum { SECTION_HDR_SIZE = 8 };
+enum { CONTAINER_HDR_SZ = 12 };
 
 struct equiv_cpu_entry {
 	u32	installed_cpu;
@@ -455,6 +457,8 @@ static bool __verify_patch_section(const u8 *buf, size_t buf_size, u32 *sh_psize
 
 	return true;
 }
+enum { F1XH_MPB_MAX_SIZE = 2048 };
+enum { F14H_MPB_MAX_SIZE = 1824 };
 
 /*
  * Check whether the passed remaining file @buf_size is large enough to contain
@@ -470,8 +474,6 @@ static bool __verify_patch_size(u32 sh_psize, size_t buf_size)
 	if (family >= 0x15)
 		goto ret;
 
-#define F1XH_MPB_MAX_SIZE 2048
-#define F14H_MPB_MAX_SIZE 1824
 
 	switch (family) {
 	case 0x10 ... 0x12:

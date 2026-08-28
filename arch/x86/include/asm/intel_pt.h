@@ -2,8 +2,10 @@
 #ifndef _ASM_X86_INTEL_PT_H
 #define _ASM_X86_INTEL_PT_H
 
-#define PT_CPUID_LEAVES		2
-#define PT_CPUID_REGS_NUM	4 /* number of registers (eax, ebx, ecx, edx) */
+enum {
+	PT_CPUID_LEAVES = 2,
+	PT_CPUID_REGS_NUM = 4, /* number of registers (eax, ebx, ecx, edx) */
+};
 
 enum pt_capabilities {
 	PT_CAP_max_subleaf = 0,

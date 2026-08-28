@@ -21,14 +21,14 @@
 #include <linux/ratelimit.h>
 #include "tty.h"
 
-#define MIN_TTYB_SIZE	256
+enum { MIN_TTYB_SIZE = 256 };
 #define TTYB_ALIGN_MASK	0xff
 
 /*
  * Byte threshold to limit memory consumption for flip buffers.
  * The actual memory limit is > 2x this amount.
  */
-#define TTYB_DEFAULT_MEM_LIMIT	(640 * 1024UL)
+static const unsigned long TTYB_DEFAULT_MEM_LIMIT __maybe_unused = (640 * 1024UL);
 
 /*
  * We default to dicing tty buffer allocations to this many characters

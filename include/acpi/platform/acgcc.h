@@ -40,7 +40,7 @@
 
 /* GCC supports __VA_ARGS__ in macros */
 
-#define COMPILER_VA_MACRO               1
+enum { COMPILER_VA_MACRO = 1 };
 
 /* GCC supports native multiply/shift on 32-bit platforms */
 

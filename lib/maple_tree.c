@@ -81,13 +81,13 @@
 #define PTR_FMT "%p"
 #endif
 
-#define MA_ROOT_PARENT 1
+enum { MA_ROOT_PARENT = 1 };
 
 /*
  * Maple state flags
  * * MA_STATE_PREALLOC		- Preallocated nodes, WARN_ON allocation
  */
-#define MA_STATE_PREALLOC	1
+enum { MA_STATE_PREALLOC = 1 };
 
 #define ma_parent_ptr(x) ((struct maple_pnode *)(x))
 #define mas_tree_parent(x) ((unsigned long)(x->tree) | MA_ROOT_PARENT)
@@ -301,11 +301,11 @@ static inline void mte_set_node_dead(struct maple_enode *mn)
 }
 
 /* Bit 1 indicates the root is a node */
-#define MAPLE_ROOT_NODE			0x02
+enum { MAPLE_ROOT_NODE = 0x02 };
 /* maple_type stored bit 3-6 */
-#define MAPLE_ENODE_TYPE_SHIFT		0x03
+enum { MAPLE_ENODE_TYPE_SHIFT = 0x03 };
 /* Bit 2 means a NULL somewhere below */
-#define MAPLE_ENODE_NULL		0x04
+enum { MAPLE_ENODE_NULL = 0x04 };
 
 static inline struct maple_enode *mt_mk_node(const struct maple_node *node,
 					     enum maple_type type)
@@ -387,17 +387,19 @@ static __always_inline bool mt_is_alloc(struct maple_tree *mt)
  *  0b110 : 64 bit values, type in 0-2, slot in 3-7
  */
 
-#define MAPLE_PARENT_ROOT		0x01
+enum { MAPLE_PARENT_ROOT = 0x01 };
 
-#define MAPLE_PARENT_SLOT_SHIFT		0x03
+enum { MAPLE_PARENT_SLOT_SHIFT = 0x03 };
 #define MAPLE_PARENT_SLOT_MASK		0xF8
 
-#define MAPLE_PARENT_16B_SLOT_SHIFT	0x02
+enum { MAPLE_PARENT_16B_SLOT_SHIFT = 0x02 };
 #define MAPLE_PARENT_16B_SLOT_MASK	0xFC
 
-#define MAPLE_PARENT_RANGE64		0x06
-#define MAPLE_PARENT_RANGE32		0x02
-#define MAPLE_PARENT_NOT_RANGE16	0x02
+enum {
+	MAPLE_PARENT_RANGE64 = 0x06,
+	MAPLE_PARENT_RANGE32 = 0x02,
+	MAPLE_PARENT_NOT_RANGE16 = 0x02,
+};
 
 /*
  * mte_parent_shift() - Get the parent shift for the slot storage.

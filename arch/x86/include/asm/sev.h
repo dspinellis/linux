@@ -17,9 +17,9 @@
 #include <asm/set_memory.h>
 #include <asm/svm.h>
 
-#define GHCB_PROTOCOL_MIN	1ULL
-#define GHCB_PROTOCOL_MAX	2ULL
-#define GHCB_DEFAULT_USAGE	0ULL
+static const unsigned long long GHCB_PROTOCOL_MIN __maybe_unused = 1ULL;
+static const unsigned long long GHCB_PROTOCOL_MAX __maybe_unused = 2ULL;
+static const unsigned long long GHCB_DEFAULT_USAGE __maybe_unused = 0ULL;
 
 #define	VMGEXIT()			{ asm volatile("rep; vmmcall\n\r"); }
 
@@ -54,7 +54,7 @@ struct es_em_ctxt {
  * defined in OVMF UEFI firmware header:
  * https://github.com/tianocore/edk2/blob/master/OvmfPkg/Include/Guid/ConfidentialComputingSevSnpBlob.h
  */
-#define CC_BLOB_SEV_HDR_MAGIC	0x45444d41
+enum { CC_BLOB_SEV_HDR_MAGIC = 0x45444d41 };
 struct cc_blob_sev_info {
 	u32 magic;
 	u16 version;
@@ -105,7 +105,7 @@ struct snp_cpuid_fn {
  * Section 8.14.2.6. Also noted there is the SNP firmware-enforced limit
  * of 64 entries per CPUID table.
  */
-#define SNP_CPUID_COUNT_MAX 64
+enum { SNP_CPUID_COUNT_MAX = 64 };
 
 struct snp_cpuid_table {
 	u32 count;
@@ -115,20 +115,22 @@ struct snp_cpuid_table {
 } __packed;
 
 /* PVALIDATE return codes */
-#define PVALIDATE_FAIL_SIZEMISMATCH	6
+enum { PVALIDATE_FAIL_SIZEMISMATCH = 6 };
 
 /* Software defined (when rFlags.CF = 1) */
-#define PVALIDATE_FAIL_NOUPDATE		255
+enum { PVALIDATE_FAIL_NOUPDATE = 255 };
 
 /* RMUPDATE detected 4K page and 2MB page overlap. */
-#define RMPUPDATE_FAIL_OVERLAP		4
+enum { RMPUPDATE_FAIL_OVERLAP = 4 };
 
 /* PSMASH failed due to concurrent access by another CPU */
-#define PSMASH_FAIL_INUSE		3
+enum { PSMASH_FAIL_INUSE = 3 };
 
 /* RMP page size */
-#define RMP_PG_SIZE_4K			0
-#define RMP_PG_SIZE_2M			1
+enum {
+	RMP_PG_SIZE_4K = 0,
+	RMP_PG_SIZE_2M = 1,
+};
 #define RMP_TO_PG_LEVEL(level)		(((level) == RMP_PG_SIZE_4K) ? PG_LEVEL_4K : PG_LEVEL_2M)
 #define PG_LEVEL_TO_RMP(level)		(((level) == PG_LEVEL_4K) ? RMP_PG_SIZE_4K : RMP_PG_SIZE_2M)
 
@@ -151,10 +153,10 @@ struct snp_req_data {
 	unsigned int data_npages;
 };
 
-#define MAX_AUTHTAG_LEN		32
-#define AUTHTAG_LEN		16
-#define AAD_LEN			48
-#define MSG_HDR_VER		1
+enum { MAX_AUTHTAG_LEN = 32 };
+enum { AUTHTAG_LEN = 16 };
+enum { AAD_LEN = 48 };
+enum { MSG_HDR_VER = 1 };
 
 #define SNP_REQ_MAX_RETRY_DURATION      (60*HZ)
 #define SNP_REQ_RETRY_DELAY             (2*HZ)
@@ -208,7 +210,7 @@ struct snp_guest_msg {
 	u8 payload[PAGE_SIZE - sizeof(struct snp_guest_msg_hdr)];
 } __packed;
 
-#define SNP_TSC_INFO_REQ_SZ	128
+enum { SNP_TSC_INFO_REQ_SZ = 128 };
 
 struct snp_tsc_info_req {
 	u8 rsvd[SNP_TSC_INFO_REQ_SZ];
@@ -269,7 +271,7 @@ struct secrets_os_area {
 	u8 guest_usage[32];
 } __packed;
 
-#define VMPCK_KEY_LEN		32
+enum { VMPCK_KEY_LEN = 32 };
 
 /* See the SNP spec version 0.9 for secrets page format */
 struct snp_secrets_page {
@@ -332,16 +334,18 @@ struct svsm_ca {
 	u8 svsm_buffer[PAGE_SIZE - 8];
 };
 
-#define SVSM_SUCCESS				0
-#define SVSM_ERR_INCOMPLETE			0x80000000
-#define SVSM_ERR_UNSUPPORTED_PROTOCOL		0x80000001
-#define SVSM_ERR_UNSUPPORTED_CALL		0x80000002
-#define SVSM_ERR_INVALID_ADDRESS		0x80000003
-#define SVSM_ERR_INVALID_FORMAT			0x80000004
-#define SVSM_ERR_INVALID_PARAMETER		0x80000005
-#define SVSM_ERR_INVALID_REQUEST		0x80000006
-#define SVSM_ERR_BUSY				0x80000007
-#define SVSM_PVALIDATE_FAIL_SIZEMISMATCH	0x80001006
+enum {
+	SVSM_SUCCESS = 0,
+	SVSM_ERR_INCOMPLETE = 0x80000000,
+	SVSM_ERR_UNSUPPORTED_PROTOCOL = 0x80000001,
+	SVSM_ERR_UNSUPPORTED_CALL = 0x80000002,
+	SVSM_ERR_INVALID_ADDRESS = 0x80000003,
+	SVSM_ERR_INVALID_FORMAT = 0x80000004,
+	SVSM_ERR_INVALID_PARAMETER = 0x80000005,
+	SVSM_ERR_INVALID_REQUEST = 0x80000006,
+	SVSM_ERR_BUSY = 0x80000007,
+	SVSM_PVALIDATE_FAIL_SIZEMISMATCH = 0x80001006,
+};
 
 /*
  * The SVSM PVALIDATE related structures
@@ -422,18 +426,24 @@ struct svsm_call {
 };
 
 #define SVSM_CORE_CALL(x)		((0ULL << 32) | (x))
-#define SVSM_CORE_REMAP_CA		0
-#define SVSM_CORE_PVALIDATE		1
-#define SVSM_CORE_CREATE_VCPU		2
-#define SVSM_CORE_DELETE_VCPU		3
+enum {
+	SVSM_CORE_REMAP_CA = 0,
+	SVSM_CORE_PVALIDATE = 1,
+	SVSM_CORE_CREATE_VCPU = 2,
+	SVSM_CORE_DELETE_VCPU = 3,
+};
 
 #define SVSM_ATTEST_CALL(x)		((1ULL << 32) | (x))
-#define SVSM_ATTEST_SERVICES		0
-#define SVSM_ATTEST_SINGLE_SERVICE	1
+enum {
+	SVSM_ATTEST_SERVICES = 0,
+	SVSM_ATTEST_SINGLE_SERVICE = 1,
+};
 
 #define SVSM_VTPM_CALL(x)		((2ULL << 32) | (x))
-#define SVSM_VTPM_QUERY			0
-#define SVSM_VTPM_CMD			1
+enum {
+	SVSM_VTPM_QUERY = 0,
+	SVSM_VTPM_CMD = 1,
+};
 
 #ifdef CONFIG_AMD_MEM_ENCRYPT
 
@@ -599,7 +609,7 @@ static inline void sev_evict_cache(void *va, int npages)
 
 #else	/* !CONFIG_AMD_MEM_ENCRYPT */
 
-#define snp_vmpl 0
+enum { snp_vmpl = 0 };
 static inline void sev_es_ist_enter(struct pt_regs *regs) { }
 static inline void sev_es_ist_exit(void) { }
 static inline int sev_es_setup_ap_jump_table(struct real_mode_header *rmh) { return 0; }

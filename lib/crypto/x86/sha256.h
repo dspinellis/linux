@@ -31,7 +31,7 @@ DEFINE_X86_SHA256_FN(sha256_blocks_avx, sha256_transform_avx);
 DEFINE_X86_SHA256_FN(sha256_blocks_avx2, sha256_transform_rorx);
 DEFINE_X86_SHA256_FN(sha256_blocks_ni, sha256_ni_transform);
 
-#define PHE_ALIGNMENT 16
+enum { PHE_ALIGNMENT = 16 };
 static void sha256_blocks_phe(struct sha256_block_state *state,
 			      const u8 *data, size_t nblocks)
 {

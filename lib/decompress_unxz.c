@@ -245,7 +245,7 @@ void *memmove(void *dest, const void *src, size_t size)
 #endif /* XZ_PREBOOT */
 
 /* Size of the input and output buffers in multi-call mode */
-#define XZ_IOBUF_SIZE 4096
+enum { XZ_IOBUF_SIZE = 4096 };
 
 /*
  * This function implements the API defined in <linux/decompress/generic.h>.

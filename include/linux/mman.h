@@ -65,7 +65,7 @@ extern struct percpu_counter vm_committed_as;
 extern s32 vm_committed_as_batch;
 extern void mm_compute_batch(int overcommit_policy);
 #else
-#define vm_committed_as_batch 0
+enum { vm_committed_as_batch = 0 };
 static inline void mm_compute_batch(int overcommit_policy)
 {
 }

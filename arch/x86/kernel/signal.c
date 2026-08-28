@@ -83,7 +83,7 @@ static inline u32 sig_prepare_pkru(void)
  */
 
 /* x86 ABI requires 16-byte alignment */
-#define FRAME_ALIGNMENT	16UL
+static const unsigned long FRAME_ALIGNMENT __maybe_unused = 16UL;
 
 #define MAX_FRAME_PADDING	(FRAME_ALIGNMENT - 1)
 
@@ -189,7 +189,7 @@ get_sigframe(struct ksignal *ksig, struct pt_regs *regs, size_t frame_size,
  * If a signal frame starts at an unaligned address, extra space is required.
  * This is the max alignment padding, conservatively.
  */
-#define MAX_XSAVE_PADDING	63UL
+static const unsigned long MAX_XSAVE_PADDING __maybe_unused = 63UL;
 
 /*
  * The frame data is composed of the following areas and laid out as:

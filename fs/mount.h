@@ -41,6 +41,7 @@ struct mountpoint {
 	struct dentry *m_dentry;
 	struct hlist_head m_list;
 };
+enum { WRITE_HOLD = 1 }; /* ... for use by mnt_hold_writers() */
 
 struct mount {
 	struct hlist_node mnt_hash;
@@ -63,7 +64,6 @@ struct mount {
 	struct mount *mnt_next_for_sb;	/* the next two fields are hlist_node, */
 	struct mount * __aligned(1) *mnt_pprev_for_sb;
 					/* except that LSB of pprev is stolen */
-#define WRITE_HOLD 1			/* ... for use by mnt_hold_writers() */
 	const char *mnt_devname;	/* Name of device e.g. /dev/dsk/hda1 */
 	struct list_head mnt_list;
 	struct list_head mnt_expire;	/* link in fs-specific expiry list */

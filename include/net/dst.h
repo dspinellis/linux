@@ -22,6 +22,19 @@
 #include <linux/indirect_call_wrapper.h>
 
 struct sk_buff;
+enum {
+	DST_NOXFRM = 0x0002,
+	DST_NOPOLICY = 0x0004,
+	DST_NOCOUNT = 0x0008,
+	DST_FAKE_RTABLE = 0x0010,
+	DST_XFRM_TUNNEL = 0x0020,
+	DST_XFRM_QUEUE = 0x0040,
+	DST_METADATA = 0x0080,
+	DST_OBSOLETE_NONE = 0,
+	DST_OBSOLETE_DEAD = 2,
+	DST_OBSOLETE_FORCE_CHK = -1,
+	DST_OBSOLETE_KILL = -2,
+};
 
 struct dst_entry {
 	union {
@@ -40,13 +53,6 @@ struct dst_entry {
 	int			(*output)(struct net *net, struct sock *sk, struct sk_buff *skb);
 
 	unsigned short		flags;
-#define DST_NOXFRM		0x0002
-#define DST_NOPOLICY		0x0004
-#define DST_NOCOUNT		0x0008
-#define DST_FAKE_RTABLE		0x0010
-#define DST_XFRM_TUNNEL		0x0020
-#define DST_XFRM_QUEUE		0x0040
-#define DST_METADATA		0x0080
 
 	/* A non-zero value of dst->obsolete forces by-hand validation
 	 * of the route entry.  Positive values are set by the generic
@@ -57,10 +63,6 @@ struct dst_entry {
 	 * force invocation of the dst_ops->check() method.
 	 */
 	short			obsolete;
-#define DST_OBSOLETE_NONE	0
-#define DST_OBSOLETE_DEAD	2
-#define DST_OBSOLETE_FORCE_CHK	-1
-#define DST_OBSOLETE_KILL	-2
 	unsigned short		header_len;	/* more space at head required */
 	unsigned short		trailer_len;	/* space to reserve at tail */
 
@@ -105,9 +107,9 @@ extern const struct dst_metrics dst_default_metrics;
 
 u32 *dst_cow_metrics_generic(struct dst_entry *dst, unsigned long old);
 
-#define DST_METRICS_READ_ONLY		0x1UL
-#define DST_METRICS_REFCOUNTED		0x2UL
-#define DST_METRICS_FLAGS		0x3UL
+static const unsigned long DST_METRICS_READ_ONLY __maybe_unused = 0x1UL;
+static const unsigned long DST_METRICS_REFCOUNTED __maybe_unused = 0x2UL;
+static const unsigned long DST_METRICS_FLAGS __maybe_unused = 0x3UL;
 #define __DST_METRICS_PTR(Y)	\
 	((u32 *)((Y) & ~DST_METRICS_FLAGS))
 #define DST_METRICS_PTR(X)	__DST_METRICS_PTR((X)->_metrics)
@@ -201,7 +203,7 @@ static inline void dst_metric_set(struct dst_entry *dst, int metric, u32 val)
 }
 
 /* Kernel-internal feature bits that are unallocated in user space. */
-#define DST_FEATURE_ECN_CA	(1U << 31)
+enum { DST_FEATURE_ECN_CA = (1U << 31) };
 
 #define DST_FEATURE_MASK	(DST_FEATURE_ECN_CA)
 #define DST_FEATURE_ECN_MASK	(DST_FEATURE_ECN_CA | RTAX_FEATURE_ECN)

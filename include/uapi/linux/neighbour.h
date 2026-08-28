@@ -43,34 +43,42 @@ enum {
  *	Neighbor Cache Entry Flags
  */
 
-#define NTF_USE		(1 << 0)
-#define NTF_SELF	(1 << 1)
-#define NTF_MASTER	(1 << 2)
-#define NTF_PROXY	(1 << 3)	/* == ATF_PUBL */
-#define NTF_EXT_LEARNED	(1 << 4)
-#define NTF_OFFLOADED   (1 << 5)
-#define NTF_STICKY	(1 << 6)
-#define NTF_ROUTER	(1 << 7)
+enum {
+	NTF_USE = (1 << 0),
+	NTF_SELF = (1 << 1),
+	NTF_MASTER = (1 << 2),
+	NTF_PROXY = (1 << 3), /* == ATF_PUBL */
+	NTF_EXT_LEARNED = (1 << 4),
+	NTF_OFFLOADED = (1 << 5),
+	NTF_STICKY = (1 << 6),
+	NTF_ROUTER = (1 << 7),
+};
 /* Extended flags under NDA_FLAGS_EXT: */
-#define NTF_EXT_MANAGED		(1 << 0)
-#define NTF_EXT_LOCKED		(1 << 1)
-#define NTF_EXT_EXT_VALIDATED	(1 << 2)
+enum {
+	NTF_EXT_MANAGED = (1 << 0),
+	NTF_EXT_LOCKED = (1 << 1),
+	NTF_EXT_EXT_VALIDATED = (1 << 2),
+};
 
 /*
  *	Neighbor Cache Entry States.
  */
 
-#define NUD_INCOMPLETE	0x01
-#define NUD_REACHABLE	0x02
-#define NUD_STALE	0x04
-#define NUD_DELAY	0x08
-#define NUD_PROBE	0x10
-#define NUD_FAILED	0x20
+enum {
+	NUD_INCOMPLETE = 0x01,
+	NUD_REACHABLE = 0x02,
+	NUD_STALE = 0x04,
+	NUD_DELAY = 0x08,
+	NUD_PROBE = 0x10,
+	NUD_FAILED = 0x20,
+};
 
 /* Dummy states */
-#define NUD_NOARP	0x40
-#define NUD_PERMANENT	0x80
-#define NUD_NONE	0x00
+enum {
+	NUD_NOARP = 0x40,
+	NUD_PERMANENT = 0x80,
+	NUD_NONE = 0x00,
+};
 
 /* NUD_NOARP & NUD_PERMANENT are pseudostates, they never change and make no
  * address resolution or NUD.

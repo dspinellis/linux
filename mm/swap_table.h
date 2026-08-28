@@ -58,14 +58,14 @@ struct swap_table {
 #endif
 
 /* NULL Entry, all 0 */
-#define SWP_TB_NULL		0UL
+static const unsigned long SWP_TB_NULL __maybe_unused = 0UL;
 
 /* Swapped out: shadow */
-#define SWP_TB_SHADOW_MARK	0b1UL
+static const unsigned long SWP_TB_SHADOW_MARK __maybe_unused = 0b1UL;
 
 /* Cached: PFN */
 #define SWP_TB_PFN_BITS		(SWAP_CACHE_PFN_BITS + SWP_TB_PFN_MARK_BITS)
-#define SWP_TB_PFN_MARK		0b10UL
+static const unsigned long SWP_TB_PFN_MARK __maybe_unused = 0b10UL;
 #define SWP_TB_PFN_MARK_BITS	2
 #define SWP_TB_PFN_MARK_MASK	(BIT(SWP_TB_PFN_MARK_BITS) - 1)
 
@@ -76,7 +76,7 @@ struct swap_table {
 #define SWP_TB_COUNT_MAX       ((1 << SWP_TB_COUNT_BITS) - 1)
 
 /* Bad slot: ends with 0b1000 and rests of bits are all 1 */
-#define SWP_TB_BAD		((~0UL) << 3)
+static const unsigned long SWP_TB_BAD __maybe_unused = ((~0UL) << 3);
 
 /* Macro for shadow offset calculation */
 #define SWAP_COUNT_SHIFT	SWP_TB_COUNT_BITS

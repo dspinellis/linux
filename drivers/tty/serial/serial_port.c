@@ -18,7 +18,7 @@
 
 #include "serial_base.h"
 
-#define SERIAL_PORT_AUTOSUSPEND_DELAY_MS	500
+enum { SERIAL_PORT_AUTOSUSPEND_DELAY_MS = 500 };
 
 /* Only considers pending TX for now. Caller must take care of locking */
 static int __serial_port_busy(struct uart_port *port)

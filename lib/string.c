@@ -107,7 +107,7 @@ EXPORT_SYMBOL(strncpy);
 #ifdef __BIG_ENDIAN
 # define ALLBUTLAST_BYTE_MASK (~255ul)
 #else
-# define ALLBUTLAST_BYTE_MASK (~0ul >> 8)
+static const unsigned long ALLBUTLAST_BYTE_MASK __maybe_unused = (~0ul >> 8);
 #endif
 
 ssize_t sized_strscpy(char *dest, const char *src, size_t count)

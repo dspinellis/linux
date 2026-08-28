@@ -11,9 +11,11 @@
 /* rtnetlink families. Values up to 127 are reserved for real address
  * families, values above 128 may be used arbitrarily.
  */
-#define RTNL_FAMILY_IPMR		128
-#define RTNL_FAMILY_IP6MR		129
-#define RTNL_FAMILY_MAX			129
+enum {
+	RTNL_FAMILY_IPMR = 128,
+	RTNL_FAMILY_IP6MR = 129,
+	RTNL_FAMILY_MAX = 129,
+};
 
 /****
  *		Routing/neighbour discovery messages.
@@ -223,7 +225,7 @@ struct rtattr {
 
 /* Macros to handle rtattributes */
 
-#define RTA_ALIGNTO	4U
+enum { RTA_ALIGNTO = 4U };
 #define RTA_ALIGN(len) ( ((len)+RTA_ALIGNTO-1) & ~(RTA_ALIGNTO-1) )
 #define RTA_OK(rta,len) ((len) >= (int)sizeof(struct rtattr) && \
 			 (rta)->rta_len >= sizeof(struct rtattr) && \
@@ -281,12 +283,14 @@ enum {
 
 /* rtm_protocol */
 
-#define RTPROT_UNSPEC		0
-#define RTPROT_REDIRECT		1	/* Route installed by ICMP redirects;
+enum {
+	RTPROT_UNSPEC = 0,
+	RTPROT_REDIRECT = 1, /* Route installed by ICMP redirects;
 					   not used by current IPv4 */
-#define RTPROT_KERNEL		2	/* Route installed by kernel		*/
-#define RTPROT_BOOT		3	/* Route installed during boot		*/
-#define RTPROT_STATIC		4	/* Route installed by administrator	*/
+	RTPROT_KERNEL = 2, /* Route installed by kernel		*/
+	RTPROT_BOOT = 3, /* Route installed during boot		*/
+	RTPROT_STATIC = 4, /* Route installed by administrator	*/
+};
 
 /* Values of protocol >= RTPROT_STATIC are not interpreted by kernel;
    they are just passed from user and back as is.
@@ -295,25 +299,27 @@ enum {
    avoid conflicts.
  */
 
-#define RTPROT_GATED		8	/* Apparently, GateD */
-#define RTPROT_RA		9	/* RDISC/ND router advertisements */
-#define RTPROT_MRT		10	/* Merit MRT */
-#define RTPROT_ZEBRA		11	/* Zebra */
-#define RTPROT_BIRD		12	/* BIRD */
-#define RTPROT_DNROUTED		13	/* DECnet routing daemon */
-#define RTPROT_XORP		14	/* XORP */
-#define RTPROT_NTK		15	/* Netsukuku */
-#define RTPROT_DHCP		16	/* DHCP client */
-#define RTPROT_MROUTED		17	/* Multicast daemon */
-#define RTPROT_KEEPALIVED	18	/* Keepalived daemon */
-#define RTPROT_BABEL		42	/* Babel daemon */
-#define RTPROT_OVN		84	/* OVN daemon */
-#define RTPROT_OPENR		99	/* Open Routing (Open/R) Routes */
-#define RTPROT_BGP		186	/* BGP Routes */
-#define RTPROT_ISIS		187	/* ISIS Routes */
-#define RTPROT_OSPF		188	/* OSPF Routes */
-#define RTPROT_RIP		189	/* RIP Routes */
-#define RTPROT_EIGRP		192	/* EIGRP Routes */
+enum {
+	RTPROT_GATED = 8, /* Apparently, GateD */
+	RTPROT_RA = 9, /* RDISC/ND router advertisements */
+	RTPROT_MRT = 10, /* Merit MRT */
+	RTPROT_ZEBRA = 11, /* Zebra */
+	RTPROT_BIRD = 12, /* BIRD */
+	RTPROT_DNROUTED = 13, /* DECnet routing daemon */
+	RTPROT_XORP = 14, /* XORP */
+	RTPROT_NTK = 15, /* Netsukuku */
+	RTPROT_DHCP = 16, /* DHCP client */
+	RTPROT_MROUTED = 17, /* Multicast daemon */
+	RTPROT_KEEPALIVED = 18, /* Keepalived daemon */
+	RTPROT_BABEL = 42, /* Babel daemon */
+	RTPROT_OVN = 84, /* OVN daemon */
+	RTPROT_OPENR = 99, /* Open Routing (Open/R) Routes */
+	RTPROT_BGP = 186, /* BGP Routes */
+	RTPROT_ISIS = 187, /* ISIS Routes */
+	RTPROT_OSPF = 188, /* OSPF Routes */
+	RTPROT_RIP = 189, /* RIP Routes */
+	RTPROT_EIGRP = 192, /* EIGRP Routes */
+};
 
 /* rtm_scope
 
@@ -337,19 +343,21 @@ enum rt_scope_t {
 
 /* rtm_flags */
 
-#define RTM_F_NOTIFY		0x100	/* Notify user of route change	*/
-#define RTM_F_CLONED		0x200	/* This route is cloned		*/
-#define RTM_F_EQUALIZE		0x400	/* Multipath equalizer: NI	*/
-#define RTM_F_PREFIX		0x800	/* Prefix addresses		*/
-#define RTM_F_LOOKUP_TABLE	0x1000	/* set rtm_table to FIB lookup result */
-#define RTM_F_FIB_MATCH	        0x2000	/* return full fib lookup match */
-#define RTM_F_OFFLOAD		0x4000	/* route is offloaded */
-#define RTM_F_TRAP		0x8000	/* route is trapping packets */
-#define RTM_F_OFFLOAD_FAILED	0x20000000 /* route offload failed, this value
+enum {
+	RTM_F_NOTIFY = 0x100, /* Notify user of route change	*/
+	RTM_F_CLONED = 0x200, /* This route is cloned		*/
+	RTM_F_EQUALIZE = 0x400, /* Multipath equalizer: NI	*/
+	RTM_F_PREFIX = 0x800, /* Prefix addresses		*/
+	RTM_F_LOOKUP_TABLE = 0x1000, /* set rtm_table to FIB lookup result */
+	RTM_F_FIB_MATCH = 0x2000, /* return full fib lookup match */
+	RTM_F_OFFLOAD = 0x4000, /* route is offloaded */
+	RTM_F_TRAP = 0x8000, /* route is trapping packets */
+	RTM_F_OFFLOAD_FAILED = 0x20000000, /* route offload failed, this value
 					    * is chosen to avoid conflicts with
 					    * other flags defined in
 					    * include/uapi/linux/ipv6_route.h
 					    */
+};
 
 /* Reserved table identifiers */
 
@@ -425,20 +433,22 @@ struct rtnexthop {
 
 /* rtnh_flags */
 
-#define RTNH_F_DEAD		1	/* Nexthop is dead (used by multipath)	*/
-#define RTNH_F_PERVASIVE	2	/* Do recursive gateway lookup	*/
-#define RTNH_F_ONLINK		4	/* Gateway is forced on link	*/
-#define RTNH_F_OFFLOAD		8	/* Nexthop is offloaded */
-#define RTNH_F_LINKDOWN		16	/* carrier-down on nexthop */
-#define RTNH_F_UNRESOLVED	32	/* The entry is unresolved (ipmr) */
-#define RTNH_F_TRAP		64	/* Nexthop is trapping packets */
+enum {
+	RTNH_F_DEAD = 1, /* Nexthop is dead (used by multipath)	*/
+	RTNH_F_PERVASIVE = 2, /* Do recursive gateway lookup	*/
+	RTNH_F_ONLINK = 4, /* Gateway is forced on link	*/
+	RTNH_F_OFFLOAD = 8, /* Nexthop is offloaded */
+	RTNH_F_LINKDOWN = 16, /* carrier-down on nexthop */
+	RTNH_F_UNRESOLVED = 32, /* The entry is unresolved (ipmr) */
+	RTNH_F_TRAP = 64, /* Nexthop is trapping packets */
+};
 
 #define RTNH_COMPARE_MASK	(RTNH_F_DEAD | RTNH_F_LINKDOWN | \
 				 RTNH_F_OFFLOAD | RTNH_F_TRAP)
 
 /* Macros to handle hexthops */
 
-#define RTNH_ALIGNTO	4
+enum { RTNH_ALIGNTO = 4 };
 #define RTNH_ALIGN(len) ( ((len)+RTNH_ALIGNTO-1) & ~(RTNH_ALIGNTO-1) )
 #define RTNH_OK(rtnh,len) ((rtnh)->rtnh_len >= sizeof(struct rtnexthop) && \
 			   ((int)(rtnh)->rtnh_len) <= (len))
@@ -454,6 +464,7 @@ struct rtvia {
 };
 
 /* RTM_CACHEINFO */
+enum { RTNETLINK_HAVE_PEERINFO = 1 };
 
 struct rta_cacheinfo {
 	__u32	rta_clntref;
@@ -462,7 +473,6 @@ struct rta_cacheinfo {
 	__u32	rta_error;
 	__u32	rta_used;
 
-#define RTNETLINK_HAVE_PEERINFO 1
 	__u32	rta_id;
 	__u32	rta_ts;
 	__u32	rta_tsage;
@@ -512,11 +522,13 @@ enum {
 
 #define RTAX_MAX (__RTAX_MAX - 1)
 
-#define RTAX_FEATURE_ECN		(1 << 0)
-#define RTAX_FEATURE_SACK		(1 << 1) /* unused */
-#define RTAX_FEATURE_TIMESTAMP		(1 << 2) /* unused */
-#define RTAX_FEATURE_ALLFRAG		(1 << 3) /* unused */
-#define RTAX_FEATURE_TCP_USEC_TS	(1 << 4)
+enum {
+	RTAX_FEATURE_ECN = (1 << 0),
+	RTAX_FEATURE_SACK = (1 << 1), /* unused */
+	RTAX_FEATURE_TIMESTAMP = (1 << 2), /* unused */
+	RTAX_FEATURE_ALLFRAG = (1 << 3), /* unused */
+	RTAX_FEATURE_TCP_USEC_TS = (1 << 4),
+};
 
 #define RTAX_FEATURE_MASK	(RTAX_FEATURE_ECN |		\
 				 RTAX_FEATURE_SACK |		\
@@ -655,7 +667,7 @@ enum {
 
 #define TCA_MAX (__TCA_MAX - 1)
 
-#define TCA_DUMP_FLAGS_TERSE (1 << 0) /* Means that in dump user gets only basic
+enum { TCA_DUMP_FLAGS_TERSE = (1 << 0) }; /* Means that in dump user gets only basic
 				       * data necessary to identify the objects
 				       * (handle, cookie, etc.) and stats.
 				       */
@@ -827,19 +839,21 @@ enum {
  * includes essential action info (kind, index, etc.)
  *
  */
-#define TCA_FLAG_LARGE_DUMP_ON		(1 << 0)
+enum { TCA_FLAG_LARGE_DUMP_ON = (1 << 0) };
 #define TCA_ACT_FLAG_LARGE_DUMP_ON	TCA_FLAG_LARGE_DUMP_ON
-#define TCA_ACT_FLAG_TERSE_DUMP		(1 << 1)
+enum { TCA_ACT_FLAG_TERSE_DUMP = (1 << 1) };
 
 /* New extended info filters for IFLA_EXT_MASK */
-#define RTEXT_FILTER_VF		(1 << 0)
-#define RTEXT_FILTER_BRVLAN	(1 << 1)
-#define RTEXT_FILTER_BRVLAN_COMPRESSED	(1 << 2)
-#define	RTEXT_FILTER_SKIP_STATS	(1 << 3)
-#define RTEXT_FILTER_MRP	(1 << 4)
-#define RTEXT_FILTER_CFM_CONFIG	(1 << 5)
-#define RTEXT_FILTER_CFM_STATUS	(1 << 6)
-#define RTEXT_FILTER_MST	(1 << 7)
+enum {
+	RTEXT_FILTER_VF = (1 << 0),
+	RTEXT_FILTER_BRVLAN = (1 << 1),
+	RTEXT_FILTER_BRVLAN_COMPRESSED = (1 << 2),
+	RTEXT_FILTER_SKIP_STATS = (1 << 3),
+	RTEXT_FILTER_MRP = (1 << 4),
+	RTEXT_FILTER_CFM_CONFIG = (1 << 5),
+	RTEXT_FILTER_CFM_STATUS = (1 << 6),
+	RTEXT_FILTER_MST = (1 << 7),
+};
 
 /* End of information exported to user level */
 

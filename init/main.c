@@ -160,7 +160,7 @@ static bool bootconfig_found;
 static size_t initargs_offs;
 #else
 # define bootconfig_found false
-# define initargs_offs 0
+enum { initargs_offs = 0 };
 #endif
 
 static char *execute_command;

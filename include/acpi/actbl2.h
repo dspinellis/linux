@@ -110,14 +110,16 @@ struct acpi_aest_hdr {
 
 /* Values for Type above */
 
-#define ACPI_AEST_PROCESSOR_ERROR_NODE      0
-#define ACPI_AEST_MEMORY_ERROR_NODE         1
-#define ACPI_AEST_SMMU_ERROR_NODE           2
-#define ACPI_AEST_VENDOR_ERROR_NODE         3
-#define ACPI_AEST_GIC_ERROR_NODE            4
-#define ACPI_AEST_PCIE_ERROR_NODE           5
-#define ACPI_AEST_PROXY_ERROR_NODE          6
-#define ACPI_AEST_NODE_TYPE_RESERVED        7 /* 7 and above are reserved */
+enum {
+	ACPI_AEST_PROCESSOR_ERROR_NODE = 0,
+	ACPI_AEST_MEMORY_ERROR_NODE = 1,
+	ACPI_AEST_SMMU_ERROR_NODE = 2,
+	ACPI_AEST_VENDOR_ERROR_NODE = 3,
+	ACPI_AEST_GIC_ERROR_NODE = 4,
+	ACPI_AEST_PCIE_ERROR_NODE = 5,
+	ACPI_AEST_PROXY_ERROR_NODE = 6,
+	ACPI_AEST_NODE_TYPE_RESERVED = 7, /* 7 and above are reserved */
+};
 
 /*
  * AEST subtables (Error nodes)
@@ -137,10 +139,12 @@ typedef struct acpi_aest_processor {
 
 /* Values for resource_type above, related structs below */
 
-#define ACPI_AEST_CACHE_RESOURCE            0
-#define ACPI_AEST_TLB_RESOURCE              1
-#define ACPI_AEST_GENERIC_RESOURCE          2
-#define ACPI_AEST_RESOURCE_RESERVED         3	/* 3 and above are reserved */
+enum {
+	ACPI_AEST_CACHE_RESOURCE = 0,
+	ACPI_AEST_TLB_RESOURCE = 1,
+	ACPI_AEST_GENERIC_RESOURCE = 2,
+	ACPI_AEST_RESOURCE_RESERVED = 3, /* 3 and above are reserved */
+};
 
 /* 0R: Processor Cache Resource Substructure */
 
@@ -152,10 +156,12 @@ typedef struct acpi_aest_processor_cache {
 
 /* Values for cache_type above */
 
-#define ACPI_AEST_CACHE_DATA                0
-#define ACPI_AEST_CACHE_INSTRUCTION         1
-#define ACPI_AEST_CACHE_UNIFIED             2
-#define ACPI_AEST_CACHE_RESERVED            3	/* 3 and above are reserved */
+enum {
+	ACPI_AEST_CACHE_DATA = 0,
+	ACPI_AEST_CACHE_INSTRUCTION = 1,
+	ACPI_AEST_CACHE_UNIFIED = 2,
+	ACPI_AEST_CACHE_RESERVED = 3, /* 3 and above are reserved */
+};
 
 /* 1R: Processor TLB Resource Substructure */
 
@@ -212,11 +218,13 @@ typedef struct acpi_aest_gic {
 
 /* Values for interface_type above */
 
-#define ACPI_AEST_GIC_CPU                   0
-#define ACPI_AEST_GIC_DISTRIBUTOR           1
-#define ACPI_AEST_GIC_REDISTRIBUTOR         2
-#define ACPI_AEST_GIC_ITS                   3
-#define ACPI_AEST_GIC_RESERVED              4	/* 4 and above are reserved */
+enum {
+	ACPI_AEST_GIC_CPU = 0,
+	ACPI_AEST_GIC_DISTRIBUTOR = 1,
+	ACPI_AEST_GIC_REDISTRIBUTOR = 2,
+	ACPI_AEST_GIC_ITS = 3,
+	ACPI_AEST_GIC_RESERVED = 4, /* 4 and above are reserved */
+};
 
 /* 5: PCIe Error */
 
@@ -257,9 +265,11 @@ struct acpi_aest_node_interface_header {
 	u32 error_record_count;
 };
 
-#define ACPI_AEST_NODE_GROUP_FORMAT_4K          0
-#define ACPI_AEST_NODE_GROUP_FORMAT_16K         1
-#define ACPI_AEST_NODE_GROUP_FORMAT_64K         2
+enum {
+	ACPI_AEST_NODE_GROUP_FORMAT_4K = 0,
+	ACPI_AEST_NODE_GROUP_FORMAT_16K = 1,
+	ACPI_AEST_NODE_GROUP_FORMAT_64K = 2,
+};
 
 struct acpi_aest_node_interface_common {
 	u32 error_node_device;
@@ -292,10 +302,12 @@ struct acpi_aest_node_interface_64k {
 
 /* Values for Type field above */
 
-#define ACPI_AEST_NODE_SYSTEM_REGISTER			0
-#define ACPI_AEST_NODE_MEMORY_MAPPED			1
-#define ACPI_AEST_NODE_SINGLE_RECORD_MEMORY_MAPPED	2
-#define ACPI_AEST_XFACE_RESERVED			3   /* 2 and above are reserved */
+enum {
+	ACPI_AEST_NODE_SYSTEM_REGISTER = 0,
+	ACPI_AEST_NODE_MEMORY_MAPPED = 1,
+	ACPI_AEST_NODE_SINGLE_RECORD_MEMORY_MAPPED = 2,
+	ACPI_AEST_XFACE_RESERVED = 3, /* 2 and above are reserved */
+};
 
 /* Node Interrupt Structure */
 
@@ -321,9 +333,11 @@ struct acpi_aest_node_interrupt_v2 {
 
 /* Values for Type field above */
 
-#define ACPI_AEST_NODE_FAULT_HANDLING       0
-#define ACPI_AEST_NODE_ERROR_RECOVERY       1
-#define ACPI_AEST_XRUPT_RESERVED            2	/* 2 and above are reserved */
+enum {
+	ACPI_AEST_NODE_FAULT_HANDLING = 0,
+	ACPI_AEST_NODE_ERROR_RECOVERY = 1,
+	ACPI_AEST_XRUPT_RESERVED = 2, /* 2 and above are reserved */
+};
 
 /*******************************************************************************
  * AGDI - Arm Generic Diagnostic Dump and Reset Device Interface
@@ -342,7 +356,7 @@ struct acpi_table_agdi {
 
 /* Mask for Flags field above */
 
-#define ACPI_AGDI_SIGNALING_MODE (1)
+enum { ACPI_AGDI_SIGNALING_MODE = (1) };
 
 /*******************************************************************************
  *
@@ -358,7 +372,7 @@ struct acpi_table_apmt {
 	struct acpi_table_header header;	/* Common ACPI table header */
 };
 
-#define ACPI_APMT_NODE_ID_LENGTH                4
+enum { ACPI_APMT_NODE_ID_LENGTH = 4 };
 
 /*
  * APMT subtables
@@ -381,22 +395,30 @@ struct acpi_apmt_node {
 
 /* Masks for Flags field above */
 
-#define ACPI_APMT_FLAGS_DUAL_PAGE               (1<<0)
-#define ACPI_APMT_FLAGS_AFFINITY                (1<<1)
-#define ACPI_APMT_FLAGS_ATOMIC                  (1<<2)
+enum {
+	ACPI_APMT_FLAGS_DUAL_PAGE = (1<<0),
+	ACPI_APMT_FLAGS_AFFINITY = (1<<1),
+	ACPI_APMT_FLAGS_ATOMIC = (1<<2),
+};
 
 /* Values for Flags dual page field above */
 
-#define ACPI_APMT_FLAGS_DUAL_PAGE_NSUPP         (0<<0)
-#define ACPI_APMT_FLAGS_DUAL_PAGE_SUPP          (1<<0)
+enum {
+	ACPI_APMT_FLAGS_DUAL_PAGE_NSUPP = (0<<0),
+	ACPI_APMT_FLAGS_DUAL_PAGE_SUPP = (1<<0),
+};
 
 /* Values for Flags processor affinity field above */
-#define ACPI_APMT_FLAGS_AFFINITY_PROC           (0<<1)
-#define ACPI_APMT_FLAGS_AFFINITY_PROC_CONTAINER (1<<1)
+enum {
+	ACPI_APMT_FLAGS_AFFINITY_PROC = (0<<1),
+	ACPI_APMT_FLAGS_AFFINITY_PROC_CONTAINER = (1<<1),
+};
 
 /* Values for Flags 64-bit atomic field above */
-#define ACPI_APMT_FLAGS_ATOMIC_NSUPP            (0<<2)
-#define ACPI_APMT_FLAGS_ATOMIC_SUPP             (1<<2)
+enum {
+	ACPI_APMT_FLAGS_ATOMIC_NSUPP = (0<<2),
+	ACPI_APMT_FLAGS_ATOMIC_SUPP = (1<<2),
+};
 
 /* Values for Type field above */
 
@@ -411,17 +433,21 @@ enum acpi_apmt_node_type {
 
 /* Masks for ovflw_irq_flags field above */
 
-#define ACPI_APMT_OVFLW_IRQ_FLAGS_MODE          (1<<0)
-#define ACPI_APMT_OVFLW_IRQ_FLAGS_TYPE          (1<<1)
+enum {
+	ACPI_APMT_OVFLW_IRQ_FLAGS_MODE = (1<<0),
+	ACPI_APMT_OVFLW_IRQ_FLAGS_TYPE = (1<<1),
+};
 
 /* Values for ovflw_irq_flags mode field above */
 
-#define ACPI_APMT_OVFLW_IRQ_FLAGS_MODE_LEVEL    (0<<0)
-#define ACPI_APMT_OVFLW_IRQ_FLAGS_MODE_EDGE     (1<<0)
+enum {
+	ACPI_APMT_OVFLW_IRQ_FLAGS_MODE_LEVEL = (0<<0),
+	ACPI_APMT_OVFLW_IRQ_FLAGS_MODE_EDGE = (1<<0),
+};
 
 /* Values for ovflw_irq_flags type field above */
 
-#define ACPI_APMT_OVFLW_IRQ_FLAGS_TYPE_WIRED    (0<<1)
+enum { ACPI_APMT_OVFLW_IRQ_FLAGS_TYPE_WIRED = (0<<1) };
 
 /*******************************************************************************
  *
@@ -695,7 +721,7 @@ struct acpi_iort_id_mapping {
 
 /* Masks for Flags field above for IORT subtable */
 
-#define ACPI_IORT_ID_SINGLE_MAPPING (1)
+enum { ACPI_IORT_ID_SINGLE_MAPPING = (1) };
 
 struct acpi_iort_memory_access {
 	u32 cache_coherency;
@@ -706,21 +732,27 @@ struct acpi_iort_memory_access {
 
 /* Values for cache_coherency field above */
 
-#define ACPI_IORT_NODE_COHERENT         0x00000001	/* The device node is fully coherent */
-#define ACPI_IORT_NODE_NOT_COHERENT     0x00000000	/* The device node is not coherent */
+enum {
+	ACPI_IORT_NODE_COHERENT = 0x00000001, /* The device node is fully coherent */
+	ACPI_IORT_NODE_NOT_COHERENT = 0x00000000, /* The device node is not coherent */
+};
 
 /* Masks for Hints field above */
 
-#define ACPI_IORT_HT_TRANSIENT          (1)
-#define ACPI_IORT_HT_WRITE              (1<<1)
-#define ACPI_IORT_HT_READ               (1<<2)
-#define ACPI_IORT_HT_OVERRIDE           (1<<3)
+enum {
+	ACPI_IORT_HT_TRANSIENT = (1),
+	ACPI_IORT_HT_WRITE = (1<<1),
+	ACPI_IORT_HT_READ = (1<<2),
+	ACPI_IORT_HT_OVERRIDE = (1<<3),
+};
 
 /* Masks for memory_flags field above */
 
-#define ACPI_IORT_MF_COHERENCY          (1)
-#define ACPI_IORT_MF_ATTRIBUTES         (1<<1)
-#define ACPI_IORT_MF_CANWBS             (1<<2)
+enum {
+	ACPI_IORT_MF_COHERENCY = (1),
+	ACPI_IORT_MF_ATTRIBUTES = (1<<1),
+	ACPI_IORT_MF_CANWBS = (1<<2),
+};
 
 /*
  * IORT node specific subtables
@@ -739,8 +771,10 @@ struct acpi_iort_named_component {
 
 /* Masks for Flags field above */
 
-#define ACPI_IORT_NC_STALL_SUPPORTED    (1)
-#define ACPI_IORT_NC_PASID_BITS         (31<<1)
+enum {
+	ACPI_IORT_NC_STALL_SUPPORTED = (1),
+	ACPI_IORT_NC_PASID_BITS = (31<<1),
+};
 
 struct acpi_iort_root_complex {
 	u64 memory_properties;	/* Memory access properties */
@@ -753,9 +787,11 @@ struct acpi_iort_root_complex {
 
 /* Masks for ats_attribute field above */
 
-#define ACPI_IORT_ATS_SUPPORTED         (1)	/* The root complex ATS support */
-#define ACPI_IORT_PRI_SUPPORTED         (1<<1)	/* The root complex PRI support */
-#define ACPI_IORT_PASID_FWD_SUPPORTED   (1<<2)	/* The root complex PASID forward support */
+enum {
+	ACPI_IORT_ATS_SUPPORTED = (1), /* The root complex ATS support */
+	ACPI_IORT_PRI_SUPPORTED = (1<<1), /* The root complex PRI support */
+	ACPI_IORT_PASID_FWD_SUPPORTED = (1<<2), /* The root complex PASID forward support */
+};
 
 /* Masks for pasid_capabilities field above */
 #define ACPI_IORT_PASID_MAX_WIDTH       (0x1F)	/* Bits 0-4 */
@@ -775,17 +811,21 @@ struct acpi_iort_smmu {
 
 /* Values for Model field above */
 
-#define ACPI_IORT_SMMU_V1               0x00000000	/* Generic SMMUv1 */
-#define ACPI_IORT_SMMU_V2               0x00000001	/* Generic SMMUv2 */
-#define ACPI_IORT_SMMU_CORELINK_MMU400  0x00000002	/* ARM Corelink MMU-400 */
-#define ACPI_IORT_SMMU_CORELINK_MMU500  0x00000003	/* ARM Corelink MMU-500 */
-#define ACPI_IORT_SMMU_CORELINK_MMU401  0x00000004	/* ARM Corelink MMU-401 */
-#define ACPI_IORT_SMMU_CAVIUM_THUNDERX  0x00000005	/* Cavium thunder_x SMMUv2 */
+enum {
+	ACPI_IORT_SMMU_V1 = 0x00000000, /* Generic SMMUv1 */
+	ACPI_IORT_SMMU_V2 = 0x00000001, /* Generic SMMUv2 */
+	ACPI_IORT_SMMU_CORELINK_MMU400 = 0x00000002, /* ARM Corelink MMU-400 */
+	ACPI_IORT_SMMU_CORELINK_MMU500 = 0x00000003, /* ARM Corelink MMU-500 */
+	ACPI_IORT_SMMU_CORELINK_MMU401 = 0x00000004, /* ARM Corelink MMU-401 */
+	ACPI_IORT_SMMU_CAVIUM_THUNDERX = 0x00000005, /* Cavium thunder_x SMMUv2 */
+};
 
 /* Masks for Flags field above */
 
-#define ACPI_IORT_SMMU_DVM_SUPPORTED    (1)
-#define ACPI_IORT_SMMU_COHERENT_WALK    (1<<1)
+enum {
+	ACPI_IORT_SMMU_DVM_SUPPORTED = (1),
+	ACPI_IORT_SMMU_COHERENT_WALK = (1<<1),
+};
 
 /* Global interrupt format */
 
@@ -812,16 +852,20 @@ struct acpi_iort_smmu_v3 {
 
 /* Values for Model field above */
 
-#define ACPI_IORT_SMMU_V3_GENERIC           0x00000000	/* Generic SMMUv3 */
-#define ACPI_IORT_SMMU_V3_HISILICON_HI161X  0x00000001	/* hi_silicon Hi161x SMMUv3 */
-#define ACPI_IORT_SMMU_V3_CAVIUM_CN99XX     0x00000002	/* Cavium CN99xx SMMUv3 */
+enum {
+	ACPI_IORT_SMMU_V3_GENERIC = 0x00000000, /* Generic SMMUv3 */
+	ACPI_IORT_SMMU_V3_HISILICON_HI161X = 0x00000001, /* hi_silicon Hi161x SMMUv3 */
+	ACPI_IORT_SMMU_V3_CAVIUM_CN99XX = 0x00000002, /* Cavium CN99xx SMMUv3 */
+};
 
 /* Masks for Flags field above */
 
-#define ACPI_IORT_SMMU_V3_COHACC_OVERRIDE   (1)
-#define ACPI_IORT_SMMU_V3_HTTU_OVERRIDE     (3<<1)
-#define ACPI_IORT_SMMU_V3_PXM_VALID         (1<<3)
-#define ACPI_IORT_SMMU_V3_DEVICEID_VALID    (1<<4)
+enum {
+	ACPI_IORT_SMMU_V3_COHACC_OVERRIDE = (1),
+	ACPI_IORT_SMMU_V3_HTTU_OVERRIDE = (3<<1),
+	ACPI_IORT_SMMU_V3_PXM_VALID = (1<<3),
+	ACPI_IORT_SMMU_V3_DEVICEID_VALID = (1<<4),
+};
 
 struct acpi_iort_pmcg {
 	u64 page0_base_address;
@@ -837,8 +881,10 @@ struct acpi_iort_rmr {
 };
 
 /* Masks for Flags field above */
-#define ACPI_IORT_RMR_REMAP_PERMITTED      (1)
-#define ACPI_IORT_RMR_ACCESS_PRIVILEGE     (1<<1)
+enum {
+	ACPI_IORT_RMR_REMAP_PERMITTED = (1),
+	ACPI_IORT_RMR_ACCESS_PRIVILEGE = (1<<1),
+};
 
 /*
  * Macro to access the Access Attributes in flags field above:
@@ -848,12 +894,14 @@ struct acpi_iort_rmr {
 
 /* Values for above Access Attributes */
 
-#define ACPI_IORT_RMR_ATTR_DEVICE_NGNRNE   0x00
-#define ACPI_IORT_RMR_ATTR_DEVICE_NGNRE    0x01
-#define ACPI_IORT_RMR_ATTR_DEVICE_NGRE     0x02
-#define ACPI_IORT_RMR_ATTR_DEVICE_GRE      0x03
-#define ACPI_IORT_RMR_ATTR_NORMAL_NC       0x04
-#define ACPI_IORT_RMR_ATTR_NORMAL_IWB_OWB  0x05
+enum {
+	ACPI_IORT_RMR_ATTR_DEVICE_NGNRNE = 0x00,
+	ACPI_IORT_RMR_ATTR_DEVICE_NGNRE = 0x01,
+	ACPI_IORT_RMR_ATTR_DEVICE_NGRE = 0x02,
+	ACPI_IORT_RMR_ATTR_DEVICE_GRE = 0x03,
+	ACPI_IORT_RMR_ATTR_NORMAL_NC = 0x04,
+	ACPI_IORT_RMR_ATTR_NORMAL_IWB_OWB = 0x05,
+};
 
 struct acpi_iort_rmr_desc {
 	u64 base_address;
@@ -954,7 +1002,7 @@ struct acpi_table_ivrs {
 
 #define ACPI_IVRS_PHYSICAL_SIZE     0x00007F00	/* 7 bits, physical address size */
 #define ACPI_IVRS_VIRTUAL_SIZE      0x003F8000	/* 7 bits, virtual address size */
-#define ACPI_IVRS_ATS_RESERVED      0x00400000	/* ATS address translation range reserved */
+enum { ACPI_IVRS_ATS_RESERVED = 0x00400000 }; /* ATS address translation range reserved */
 
 /* IVRS subtable header */
 
@@ -978,18 +1026,22 @@ enum acpi_ivrs_type {
 
 /* Masks for Flags field above for IVHD subtable */
 
-#define ACPI_IVHD_TT_ENABLE         (1)
-#define ACPI_IVHD_PASS_PW           (1<<1)
-#define ACPI_IVHD_RES_PASS_PW       (1<<2)
-#define ACPI_IVHD_ISOC              (1<<3)
-#define ACPI_IVHD_IOTLB             (1<<4)
+enum {
+	ACPI_IVHD_TT_ENABLE = (1),
+	ACPI_IVHD_PASS_PW = (1<<1),
+	ACPI_IVHD_RES_PASS_PW = (1<<2),
+	ACPI_IVHD_ISOC = (1<<3),
+	ACPI_IVHD_IOTLB = (1<<4),
+};
 
 /* Masks for Flags field above for IVMD subtable */
 
-#define ACPI_IVMD_UNITY             (1)
-#define ACPI_IVMD_READ              (1<<1)
-#define ACPI_IVMD_WRITE             (1<<2)
-#define ACPI_IVMD_EXCLUSION_RANGE   (1<<3)
+enum {
+	ACPI_IVMD_UNITY = (1),
+	ACPI_IVMD_READ = (1<<1),
+	ACPI_IVMD_WRITE = (1<<2),
+	ACPI_IVMD_EXCLUSION_RANGE = (1<<3),
+};
 
 /*
  * IVRS subtables, correspond to Type in struct acpi_ivrs_header
@@ -1038,7 +1090,7 @@ struct acpi_ivrs_de_header {
 
 /* Length of device entry is in the top two bits of Type field above */
 
-#define ACPI_IVHD_ENTRY_LENGTH      0xC0
+enum { ACPI_IVHD_ENTRY_LENGTH = 0xC0 };
 
 /* Values for device entry Type field above */
 
@@ -1068,12 +1120,14 @@ enum acpi_ivrs_device_entry_type {
 
 /* Values for Data field above */
 
-#define ACPI_IVHD_INIT_PASS         (1)
-#define ACPI_IVHD_EINT_PASS         (1<<1)
-#define ACPI_IVHD_NMI_PASS          (1<<2)
-#define ACPI_IVHD_SYSTEM_MGMT       (3<<4)
-#define ACPI_IVHD_LINT0_PASS        (1<<6)
-#define ACPI_IVHD_LINT1_PASS        (1<<7)
+enum {
+	ACPI_IVHD_INIT_PASS = (1),
+	ACPI_IVHD_EINT_PASS = (1<<1),
+	ACPI_IVHD_NMI_PASS = (1<<2),
+	ACPI_IVHD_SYSTEM_MGMT = (3<<4),
+	ACPI_IVHD_LINT0_PASS = (1<<6),
+	ACPI_IVHD_LINT1_PASS = (1<<7),
+};
 
 /* Types 0-4: 4-byte device entry */
 
@@ -1099,7 +1153,7 @@ struct acpi_ivrs_device8b {
 
 /* Values for extended_data above */
 
-#define ACPI_IVHD_ATS_DISABLED      (1<<31)
+enum { ACPI_IVHD_ATS_DISABLED = (1<<31) };
 
 /* Type 72: 8-byte device entry */
 
@@ -1112,8 +1166,10 @@ struct acpi_ivrs_device8c {
 
 /* Values for Variety field above */
 
-#define ACPI_IVHD_IOAPIC            1
-#define ACPI_IVHD_HPET              2
+enum {
+	ACPI_IVHD_IOAPIC = 1,
+	ACPI_IVHD_HPET = 2,
+};
 
 /* Type 240: variable-length device entry */
 
@@ -1127,9 +1183,11 @@ struct acpi_ivrs_device_hid {
 
 /* Values for uid_type above */
 
-#define ACPI_IVRS_UID_NOT_PRESENT   0
-#define ACPI_IVRS_UID_IS_INTEGER    1
-#define ACPI_IVRS_UID_IS_STRING     2
+enum {
+	ACPI_IVRS_UID_NOT_PRESENT = 0,
+	ACPI_IVRS_UID_IS_INTEGER = 1,
+	ACPI_IVRS_UID_IS_STRING = 2,
+};
 
 /* 0x20, 0x21, 0x22: I/O Virtualization Memory Definition Block (IVMD) */
 
@@ -1197,7 +1255,7 @@ enum acpi_keyp_protocol_type {
 	ACPI_KEYP_PROTO_TYPE_RESERVED
 };
 
-#define ACPI_KEYP_F_TVM_USABLE      (1)
+enum { ACPI_KEYP_F_TVM_USABLE = (1) };
 
 /*******************************************************************************
  *
@@ -1230,8 +1288,10 @@ enum acpi_lpit_type {
 
 /* Masks for Flags field above  */
 
-#define ACPI_LPIT_STATE_DISABLED    (1)
-#define ACPI_LPIT_NO_COUNTER        (1<<1)
+enum {
+	ACPI_LPIT_STATE_DISABLED = (1),
+	ACPI_LPIT_NO_COUNTER = (1<<1),
+};
 
 /*
  * LPIT subtables, correspond to Type in struct acpi_lpit_header
@@ -1263,12 +1323,14 @@ struct acpi_table_madt {
 
 /* Masks for Flags field above */
 
-#define ACPI_MADT_PCAT_COMPAT       (1)	/* 00: System also has dual 8259s */
+enum { ACPI_MADT_PCAT_COMPAT = (1) }; /* 00: System also has dual 8259s */
 
 /* Values for PCATCompat flag */
 
-#define ACPI_MADT_DUAL_PIC          1
-#define ACPI_MADT_MULTIPLE_APIC     0
+enum {
+	ACPI_MADT_DUAL_PIC = 1,
+	ACPI_MADT_MULTIPLE_APIC = 0,
+};
 
 /* Values for MADT subtable type in struct acpi_subtable_header */
 
@@ -1404,7 +1466,7 @@ struct acpi_madt_interrupt_source {
 
 /* Masks for Flags field above */
 
-#define ACPI_MADT_CPEI_OVERRIDE     (1)
+enum { ACPI_MADT_CPEI_OVERRIDE = (1) };
 
 /* 9: Processor Local X2APIC (ACPI 4.0) */
 
@@ -1454,10 +1516,12 @@ struct acpi_madt_generic_interrupt {
 /* Masks for Flags field above */
 
 /* ACPI_MADT_ENABLED                    (1)      Processor is usable if set */
-#define ACPI_MADT_PERFORMANCE_IRQ_MODE  (1<<1)	/* 01: Performance Interrupt Mode */
-#define ACPI_MADT_VGIC_IRQ_MODE         (1<<2)	/* 02: VGIC Maintenance Interrupt mode */
-#define ACPI_MADT_GICC_ONLINE_CAPABLE   (1<<3)	/* 03: Processor is online capable  */
-#define ACPI_MADT_GICC_NON_COHERENT     (1<<4)	/* 04: GIC redistributor is not coherent */
+enum {
+	ACPI_MADT_PERFORMANCE_IRQ_MODE = (1<<1), /* 01: Performance Interrupt Mode */
+	ACPI_MADT_VGIC_IRQ_MODE = (1<<2), /* 02: VGIC Maintenance Interrupt mode */
+	ACPI_MADT_GICC_ONLINE_CAPABLE = (1<<3), /* 03: Processor is online capable  */
+	ACPI_MADT_GICC_NON_COHERENT = (1<<4), /* 04: GIC redistributor is not coherent */
+};
 
 /* 12: Generic Distributor (ACPI 5.0 + ACPI 6.0 changes) */
 
@@ -1497,7 +1561,7 @@ struct acpi_madt_generic_msi_frame {
 
 /* Masks for Flags field above */
 
-#define ACPI_MADT_OVERRIDE_SPI_VALUES   (1)
+enum { ACPI_MADT_OVERRIDE_SPI_VALUES = (1) };
 
 /* 14: Generic Redistributor (ACPI 5.1) */
 
@@ -1509,7 +1573,7 @@ struct acpi_madt_generic_redistributor {
 	u32 length;
 };
 
-#define ACPI_MADT_GICR_NON_COHERENT     (1)
+enum { ACPI_MADT_GICR_NON_COHERENT = (1) };
 
 /* 15: Generic Translator (ACPI 6.0) */
 
@@ -1522,7 +1586,7 @@ struct acpi_madt_generic_translator {
 	u32 reserved2;
 };
 
-#define ACPI_MADT_ITS_NON_COHERENT      (1)
+enum { ACPI_MADT_ITS_NON_COHERENT = (1) };
 
 /* 16: Multiprocessor wakeup (ACPI 6.4) */
 
@@ -1542,11 +1606,15 @@ enum acpi_madt_multiproc_wakeup_version {
 	ACPI_MADT_MP_WAKEUP_VERSION_RESERVED = 2, /* 2 and greater are reserved */
 };
 
-#define ACPI_MADT_MP_WAKEUP_SIZE_V0	16
-#define ACPI_MADT_MP_WAKEUP_SIZE_V1	24
+enum {
+	ACPI_MADT_MP_WAKEUP_SIZE_V0 = 16,
+	ACPI_MADT_MP_WAKEUP_SIZE_V1 = 24,
+};
 
-#define ACPI_MULTIPROC_WAKEUP_MB_OS_SIZE        2032
-#define ACPI_MULTIPROC_WAKEUP_MB_FIRMWARE_SIZE  2048
+enum {
+	ACPI_MULTIPROC_WAKEUP_MB_OS_SIZE = 2032,
+	ACPI_MULTIPROC_WAKEUP_MB_FIRMWARE_SIZE = 2048,
+};
 
 struct acpi_madt_multiproc_wakeup_mailbox {
 	u16 command;
@@ -1557,8 +1625,10 @@ struct acpi_madt_multiproc_wakeup_mailbox {
 	u8 reserved_firmware[ACPI_MULTIPROC_WAKEUP_MB_FIRMWARE_SIZE];	/* reserved for firmware use */
 };
 
-#define ACPI_MP_WAKE_COMMAND_WAKEUP	1
-#define ACPI_MP_WAKE_COMMAND_TEST	2
+enum {
+	ACPI_MP_WAKE_COMMAND_WAKEUP = 1,
+	ACPI_MP_WAKE_COMMAND_TEST = 2,
+};
 
 /* 17: CPU Core Interrupt Controller (ACPI 6.5) */
 
@@ -1763,7 +1833,7 @@ struct acpi_madt_gicv5_irs {
 	u64 setlpi_base_address;
 };
 
-#define ACPI_MADT_IRS_NON_COHERENT      (1)
+enum { ACPI_MADT_IRS_NON_COHERENT = (1) };
 
 /* 29: Arm GICv5 ITS Config Frame (ACPI 6.7) */
 struct acpi_madt_gicv5_translator {
@@ -1774,7 +1844,7 @@ struct acpi_madt_gicv5_translator {
 	u64 base_address;
 };
 
-#define ACPI_MADT_GICV5_ITS_NON_COHERENT      (1)
+enum { ACPI_MADT_GICV5_ITS_NON_COHERENT = (1) };
 
 /* 30: Arm GICv5 ITS Translate Frame (ACPI 6.7) */
 struct acpi_madt_gicv5_translate_frame {
@@ -1798,25 +1868,33 @@ struct acpi_madt_oem_data {
 
 /* MADT Local APIC flags */
 
-#define ACPI_MADT_ENABLED           (1)	/* 00: Processor is usable if set */
-#define ACPI_MADT_ONLINE_CAPABLE    (2)	/* 01: System HW supports enabling processor at runtime */
+enum {
+	ACPI_MADT_ENABLED = (1), /* 00: Processor is usable if set */
+	ACPI_MADT_ONLINE_CAPABLE = (2), /* 01: System HW supports enabling processor at runtime */
+};
 
 /* MADT MPS INTI flags (inti_flags) */
 
-#define ACPI_MADT_POLARITY_MASK     (3)	/* 00-01: Polarity of APIC I/O input signals */
-#define ACPI_MADT_TRIGGER_MASK      (3<<2)	/* 02-03: Trigger mode of APIC input signals */
+enum {
+	ACPI_MADT_POLARITY_MASK = (3), /* 00-01: Polarity of APIC I/O input signals */
+	ACPI_MADT_TRIGGER_MASK = (3<<2), /* 02-03: Trigger mode of APIC input signals */
+};
 
 /* Values for MPS INTI flags */
 
-#define ACPI_MADT_POLARITY_CONFORMS       0
-#define ACPI_MADT_POLARITY_ACTIVE_HIGH    1
-#define ACPI_MADT_POLARITY_RESERVED       2
-#define ACPI_MADT_POLARITY_ACTIVE_LOW     3
+enum {
+	ACPI_MADT_POLARITY_CONFORMS = 0,
+	ACPI_MADT_POLARITY_ACTIVE_HIGH = 1,
+	ACPI_MADT_POLARITY_RESERVED = 2,
+	ACPI_MADT_POLARITY_ACTIVE_LOW = 3,
+};
 
-#define ACPI_MADT_TRIGGER_CONFORMS        (0)
-#define ACPI_MADT_TRIGGER_EDGE            (1<<2)
-#define ACPI_MADT_TRIGGER_RESERVED        (2<<2)
-#define ACPI_MADT_TRIGGER_LEVEL           (3<<2)
+enum {
+	ACPI_MADT_TRIGGER_CONFORMS = (0),
+	ACPI_MADT_TRIGGER_EDGE = (1<<2),
+	ACPI_MADT_TRIGGER_RESERVED = (2<<2),
+	ACPI_MADT_TRIGGER_LEVEL = (3<<2),
+};
 
 /*******************************************************************************
  *
@@ -2024,9 +2102,11 @@ struct acpi_mpst_power_node {
 
 /* Values for Flags field above */
 
-#define ACPI_MPST_ENABLED               1
-#define ACPI_MPST_POWER_MANAGED         2
-#define ACPI_MPST_HOT_PLUG_CAPABLE      4
+enum {
+	ACPI_MPST_ENABLED = 1,
+	ACPI_MPST_POWER_MANAGED = 2,
+	ACPI_MPST_HOT_PLUG_CAPABLE = 4,
+};
 
 /* Memory Power State Structure (follows POWER_NODE above) */
 
@@ -2060,9 +2140,11 @@ struct acpi_mpst_power_data {
 
 /* Values for Flags field above */
 
-#define ACPI_MPST_PRESERVE              1
-#define ACPI_MPST_AUTOENTRY             2
-#define ACPI_MPST_AUTOEXIT              4
+enum {
+	ACPI_MPST_PRESERVE = 1,
+	ACPI_MPST_AUTOENTRY = 2,
+	ACPI_MPST_AUTOEXIT = 4,
+};
 
 /* Shared Memory Region (not part of an ACPI table) */
 
@@ -2121,7 +2203,7 @@ struct acpi_table_mrrm {
 };
 
 /* Flags */
-#define ACPI_MRRM_FLAGS_REGION_ASSIGNMENT_OS    (1<<0)
+enum { ACPI_MRRM_FLAGS_REGION_ASSIGNMENT_OS = (1<<0) };
 
 /*******************************************************************************
 	*
@@ -2142,8 +2224,10 @@ struct acpi_mrrm_mem_range_entry {
 };
 
 /* Values for region_id_flags above */
-#define ACPI_MRRM_VALID_REGION_ID_FLAGS_LOCAL   (1<<0)
-#define ACPI_MRRM_VALID_REGION_ID_FLAGS_REMOTE  (1<<1)
+enum {
+	ACPI_MRRM_VALID_REGION_ID_FLAGS_LOCAL = (1<<0),
+	ACPI_MRRM_VALID_REGION_ID_FLAGS_REMOTE = (1<<1),
+};
 
 /*******************************************************************************
  *
@@ -2214,9 +2298,11 @@ struct acpi_nfit_system_address {
 
 /* Flags */
 
-#define ACPI_NFIT_ADD_ONLINE_ONLY       (1)	/* 00: Add/Online Operation Only */
-#define ACPI_NFIT_PROXIMITY_VALID       (1<<1)	/* 01: Proximity Domain Valid */
-#define ACPI_NFIT_LOCATION_COOKIE_VALID (1<<2)	/* 02: SPA location cookie valid (ACPI 6.4) */
+enum {
+	ACPI_NFIT_ADD_ONLINE_ONLY = (1), /* 00: Add/Online Operation Only */
+	ACPI_NFIT_PROXIMITY_VALID = (1<<1), /* 01: Proximity Domain Valid */
+	ACPI_NFIT_LOCATION_COOKIE_VALID = (1<<2), /* 02: SPA location cookie valid (ACPI 6.4) */
+};
 
 /* Range Type GUIDs appear in the include/acuuid.h file */
 
@@ -2240,13 +2326,15 @@ struct acpi_nfit_memory_map {
 
 /* Flags */
 
-#define ACPI_NFIT_MEM_SAVE_FAILED       (1)	/* 00: Last SAVE to Memory Device failed */
-#define ACPI_NFIT_MEM_RESTORE_FAILED    (1<<1)	/* 01: Last RESTORE from Memory Device failed */
-#define ACPI_NFIT_MEM_FLUSH_FAILED      (1<<2)	/* 02: Platform flush failed */
-#define ACPI_NFIT_MEM_NOT_ARMED         (1<<3)	/* 03: Memory Device is not armed */
-#define ACPI_NFIT_MEM_HEALTH_OBSERVED   (1<<4)	/* 04: Memory Device observed SMART/health events */
-#define ACPI_NFIT_MEM_HEALTH_ENABLED    (1<<5)	/* 05: SMART/health events enabled */
-#define ACPI_NFIT_MEM_MAP_FAILED        (1<<6)	/* 06: Mapping to SPA failed */
+enum {
+	ACPI_NFIT_MEM_SAVE_FAILED = (1), /* 00: Last SAVE to Memory Device failed */
+	ACPI_NFIT_MEM_RESTORE_FAILED = (1<<1), /* 01: Last RESTORE from Memory Device failed */
+	ACPI_NFIT_MEM_FLUSH_FAILED = (1<<2), /* 02: Platform flush failed */
+	ACPI_NFIT_MEM_NOT_ARMED = (1<<3), /* 03: Memory Device is not armed */
+	ACPI_NFIT_MEM_HEALTH_OBSERVED = (1<<4), /* 04: Memory Device observed SMART/health events */
+	ACPI_NFIT_MEM_HEALTH_ENABLED = (1<<5), /* 05: SMART/health events enabled */
+	ACPI_NFIT_MEM_MAP_FAILED = (1<<6), /* 06: Mapping to SPA failed */
+};
 
 /* 2: Interleave Structure */
 
@@ -2296,11 +2384,11 @@ struct acpi_nfit_control_region {
 
 /* Flags */
 
-#define ACPI_NFIT_CONTROL_BUFFERED          (1)	/* Block Data Windows implementation is buffered */
+enum { ACPI_NFIT_CONTROL_BUFFERED = (1) }; /* Block Data Windows implementation is buffered */
 
 /* valid_fields bits */
 
-#define ACPI_NFIT_CONTROL_MFG_INFO_VALID    (1)	/* Manufacturing fields are valid */
+enum { ACPI_NFIT_CONTROL_MFG_INFO_VALID = (1) }; /* Manufacturing fields are valid */
 
 /* 5: NVDIMM Block Data Window Region Structure */
 
@@ -2336,9 +2424,11 @@ struct acpi_nfit_capabilities {
 
 /* Capabilities Flags */
 
-#define ACPI_NFIT_CAPABILITY_CACHE_FLUSH       (1)	/* 00: Cache Flush to NVDIMM capable */
-#define ACPI_NFIT_CAPABILITY_MEM_FLUSH         (1<<1)	/* 01: Memory Flush to NVDIMM capable */
-#define ACPI_NFIT_CAPABILITY_MEM_MIRRORING     (1<<2)	/* 02: Memory Mirroring capable */
+enum {
+	ACPI_NFIT_CAPABILITY_CACHE_FLUSH = (1), /* 00: Cache Flush to NVDIMM capable */
+	ACPI_NFIT_CAPABILITY_MEM_FLUSH = (1<<1), /* 01: Memory Flush to NVDIMM capable */
+	ACPI_NFIT_CAPABILITY_MEM_MIRRORING = (1<<2), /* 02: Memory Mirroring capable */
+};
 
 /*
  * NFIT/DVDIMM device handle support - used as the _ADR for each NVDIMM
@@ -2355,11 +2445,13 @@ struct nfit_device_handle {
 #define ACPI_NFIT_SOCKET_ID_MASK                0x0000F000
 #define ACPI_NFIT_NODE_ID_MASK                  0x0FFF0000
 
-#define ACPI_NFIT_DIMM_NUMBER_OFFSET            0
-#define ACPI_NFIT_CHANNEL_NUMBER_OFFSET         4
-#define ACPI_NFIT_MEMORY_ID_OFFSET              8
-#define ACPI_NFIT_SOCKET_ID_OFFSET              12
-#define ACPI_NFIT_NODE_ID_OFFSET                16
+enum {
+	ACPI_NFIT_DIMM_NUMBER_OFFSET = 0,
+	ACPI_NFIT_CHANNEL_NUMBER_OFFSET = 4,
+	ACPI_NFIT_MEMORY_ID_OFFSET = 8,
+	ACPI_NFIT_SOCKET_ID_OFFSET = 12,
+	ACPI_NFIT_NODE_ID_OFFSET = 16,
+};
 
 /* Macro to construct a NFIT/NVDIMM device handle */
 
@@ -2426,13 +2518,15 @@ struct acpi_nhlt_endpoint {
  *
  * Only types PDM and SSP are used
  */
-#define ACPI_NHLT_LINKTYPE_HDA			0
-#define ACPI_NHLT_LINKTYPE_DSP			1
-#define ACPI_NHLT_LINKTYPE_PDM			2
-#define ACPI_NHLT_LINKTYPE_SSP			3
-#define ACPI_NHLT_LINKTYPE_SLIMBUS		4
-#define ACPI_NHLT_LINKTYPE_SDW			5
-#define ACPI_NHLT_LINKTYPE_UAOL			6
+enum {
+	ACPI_NHLT_LINKTYPE_HDA = 0,
+	ACPI_NHLT_LINKTYPE_DSP = 1,
+	ACPI_NHLT_LINKTYPE_PDM = 2,
+	ACPI_NHLT_LINKTYPE_SSP = 3,
+	ACPI_NHLT_LINKTYPE_SLIMBUS = 4,
+	ACPI_NHLT_LINKTYPE_SDW = 5,
+	ACPI_NHLT_LINKTYPE_UAOL = 6,
+};
 
 /* Values for device_id field above */
 
@@ -2447,18 +2541,24 @@ struct acpi_nhlt_endpoint {
  *
  * Type PDM used for all SKL+ platforms
  */
-#define ACPI_NHLT_DEVICETYPE_PDM		0
-#define ACPI_NHLT_DEVICETYPE_PDM_SKL		1
+enum {
+	ACPI_NHLT_DEVICETYPE_PDM = 0,
+	ACPI_NHLT_DEVICETYPE_PDM_SKL = 1,
+};
 /* Device types unique to endpoint of link_type=SSP */
-#define ACPI_NHLT_DEVICETYPE_BT			0
-#define ACPI_NHLT_DEVICETYPE_FM			1
-#define ACPI_NHLT_DEVICETYPE_MODEM		2
-#define ACPI_NHLT_DEVICETYPE_CODEC		4
+enum {
+	ACPI_NHLT_DEVICETYPE_BT = 0,
+	ACPI_NHLT_DEVICETYPE_FM = 1,
+	ACPI_NHLT_DEVICETYPE_MODEM = 2,
+	ACPI_NHLT_DEVICETYPE_CODEC = 4,
+};
 
 /* Values for Direction field above */
 
-#define ACPI_NHLT_DIR_RENDER			0
-#define ACPI_NHLT_DIR_CAPTURE			1
+enum {
+	ACPI_NHLT_DIR_RENDER = 0,
+	ACPI_NHLT_DIR_CAPTURE = 1,
+};
 
 struct acpi_nhlt_config {
 	u32 capabilities_size;
@@ -2472,8 +2572,10 @@ struct acpi_nhlt_gendevice_config {
 
 /* Values for config_type field above */
 
-#define ACPI_NHLT_CONFIGTYPE_GENERIC		0
-#define ACPI_NHLT_CONFIGTYPE_MICARRAY		1
+enum {
+	ACPI_NHLT_CONFIGTYPE_GENERIC = 0,
+	ACPI_NHLT_CONFIGTYPE_MICARRAY = 1,
+};
 
 struct acpi_nhlt_micdevice_config {
 	u8 virtual_slot;
@@ -2483,10 +2585,12 @@ struct acpi_nhlt_micdevice_config {
 
 /* Values for array_type field above */
 
-#define ACPI_NHLT_ARRAYTYPE_LINEAR2_SMALL	0xA
-#define ACPI_NHLT_ARRAYTYPE_LINEAR2_BIG		0xB
-#define ACPI_NHLT_ARRAYTYPE_LINEAR4_GEO1	0xC
-#define ACPI_NHLT_ARRAYTYPE_PLANAR4_LSHAPED	0xD
+enum {
+	ACPI_NHLT_ARRAYTYPE_LINEAR2_SMALL = 0xA,
+	ACPI_NHLT_ARRAYTYPE_LINEAR2_BIG = 0xB,
+	ACPI_NHLT_ARRAYTYPE_LINEAR4_GEO1 = 0xC,
+	ACPI_NHLT_ARRAYTYPE_PLANAR4_LSHAPED = 0xD,
+};
 #define ACPI_NHLT_ARRAYTYPE_LINEAR4_GEO2	0xE
 #define ACPI_NHLT_ARRAYTYPE_VENDOR		0xF
 
@@ -2508,23 +2612,27 @@ struct acpi_nhlt_vendor_mic_config {
 
 /* Values for Type field above */
 
-#define ACPI_NHLT_MICTYPE_OMNIDIRECTIONAL	0
-#define ACPI_NHLT_MICTYPE_SUBCARDIOID		1
-#define ACPI_NHLT_MICTYPE_CARDIOID		2
-#define ACPI_NHLT_MICTYPE_SUPERCARDIOID		3
-#define ACPI_NHLT_MICTYPE_HYPERCARDIOID		4
-#define ACPI_NHLT_MICTYPE_8SHAPED		5
-#define ACPI_NHLT_MICTYPE_RESERVED		6
-#define ACPI_NHLT_MICTYPE_VENDORDEFINED		7
+enum {
+	ACPI_NHLT_MICTYPE_OMNIDIRECTIONAL = 0,
+	ACPI_NHLT_MICTYPE_SUBCARDIOID = 1,
+	ACPI_NHLT_MICTYPE_CARDIOID = 2,
+	ACPI_NHLT_MICTYPE_SUPERCARDIOID = 3,
+	ACPI_NHLT_MICTYPE_HYPERCARDIOID = 4,
+	ACPI_NHLT_MICTYPE_8SHAPED = 5,
+	ACPI_NHLT_MICTYPE_RESERVED = 6,
+	ACPI_NHLT_MICTYPE_VENDORDEFINED = 7,
+};
 
 /* Values for Panel field above */
 
-#define ACPI_NHLT_MICLOCATION_TOP		0
-#define ACPI_NHLT_MICLOCATION_BOTTOM		1
-#define ACPI_NHLT_MICLOCATION_LEFT		2
-#define ACPI_NHLT_MICLOCATION_RIGHT		3
-#define ACPI_NHLT_MICLOCATION_FRONT		4
-#define ACPI_NHLT_MICLOCATION_REAR		5
+enum {
+	ACPI_NHLT_MICLOCATION_TOP = 0,
+	ACPI_NHLT_MICLOCATION_BOTTOM = 1,
+	ACPI_NHLT_MICLOCATION_LEFT = 2,
+	ACPI_NHLT_MICLOCATION_RIGHT = 3,
+	ACPI_NHLT_MICLOCATION_FRONT = 4,
+	ACPI_NHLT_MICLOCATION_REAR = 5,
+};
 
 struct acpi_nhlt_vendor_micdevice_config {
 	u8 virtual_slot;
@@ -2591,7 +2699,7 @@ struct acpi_table_pcct {
 
 /* Values for Flags field above */
 
-#define ACPI_PCCT_DOORBELL              1
+enum { ACPI_PCCT_DOORBELL = 1 };
 
 /* Values for subtable type in struct acpi_subtable_header */
 
@@ -2737,8 +2845,10 @@ struct acpi_pcct_hw_reg {
 
 /* Values for doorbell flags above */
 
-#define ACPI_PCCT_INTERRUPT_POLARITY    (1)
-#define ACPI_PCCT_INTERRUPT_MODE        (1<<1)
+enum {
+	ACPI_PCCT_INTERRUPT_POLARITY = (1),
+	ACPI_PCCT_INTERRUPT_MODE = (1<<1),
+};
 
 /*
  * PCC memory structures (not part of the ACPI table)
@@ -2787,9 +2897,11 @@ struct acpi_pdtt_channel {
 
 /* Flags for above */
 
-#define ACPI_PDTT_RUNTIME_TRIGGER           (1)
-#define ACPI_PDTT_WAIT_COMPLETION           (1<<1)
-#define ACPI_PDTT_TRIGGER_ORDER             (1<<2)
+enum {
+	ACPI_PDTT_RUNTIME_TRIGGER = (1),
+	ACPI_PDTT_WAIT_COMPLETION = (1<<1),
+	ACPI_PDTT_TRIGGER_ORDER = (1<<2),
+};
 
 /*******************************************************************************
  *
@@ -2812,9 +2924,11 @@ struct acpi_phat_header {
 
 /* Values for Type field above */
 
-#define ACPI_PHAT_TYPE_FW_VERSION_DATA  0
-#define ACPI_PHAT_TYPE_FW_HEALTH_DATA   1
-#define ACPI_PHAT_TYPE_RESERVED         2	/* 0x02-0xFFFF are reserved */
+enum {
+	ACPI_PHAT_TYPE_FW_VERSION_DATA = 0,
+	ACPI_PHAT_TYPE_FW_HEALTH_DATA = 1,
+	ACPI_PHAT_TYPE_RESERVED = 2, /* 0x02-0xFFFF are reserved */
+};
 
 /*
  * PHAT subtables, correspond to Type in struct acpi_phat_header
@@ -2846,10 +2960,12 @@ struct acpi_phat_health_data {
 
 /* Values for Health field above */
 
-#define ACPI_PHAT_ERRORS_FOUND          0
-#define ACPI_PHAT_NO_ERRORS             1
-#define ACPI_PHAT_UNKNOWN_ERRORS        2
-#define ACPI_PHAT_ADVISORY              3
+enum {
+	ACPI_PHAT_ERRORS_FOUND = 0,
+	ACPI_PHAT_NO_ERRORS = 1,
+	ACPI_PHAT_UNKNOWN_ERRORS = 2,
+	ACPI_PHAT_ADVISORY = 3,
+};
 
 /*******************************************************************************
  *
@@ -2885,17 +3001,21 @@ struct acpi_pmtt_header {
 
 /* Values for Type field above */
 
-#define ACPI_PMTT_TYPE_SOCKET           0
-#define ACPI_PMTT_TYPE_CONTROLLER       1
-#define ACPI_PMTT_TYPE_DIMM             2
-#define ACPI_PMTT_TYPE_RESERVED         3	/* 0x03-0xFE are reserved */
+enum {
+	ACPI_PMTT_TYPE_SOCKET = 0,
+	ACPI_PMTT_TYPE_CONTROLLER = 1,
+	ACPI_PMTT_TYPE_DIMM = 2,
+	ACPI_PMTT_TYPE_RESERVED = 3, /* 0x03-0xFE are reserved */
+};
 #define ACPI_PMTT_TYPE_VENDOR           0xFF
 
 /* Values for Flags field above */
 
-#define ACPI_PMTT_TOP_LEVEL             0x0001
-#define ACPI_PMTT_PHYSICAL              0x0002
-#define ACPI_PMTT_MEMORY_TYPE           0x000C
+enum {
+	ACPI_PMTT_TOP_LEVEL = 0x0001,
+	ACPI_PMTT_PHYSICAL = 0x0002,
+	ACPI_PMTT_MEMORY_TYPE = 0x000C,
+};
 
 /*
  * PMTT subtables, correspond to Type in struct acpi_pmtt_header
@@ -2978,11 +3098,13 @@ struct acpi_pptt_processor {
 
 /* Flags */
 
-#define ACPI_PPTT_PHYSICAL_PACKAGE          (1)
-#define ACPI_PPTT_ACPI_PROCESSOR_ID_VALID   (1<<1)
-#define ACPI_PPTT_ACPI_PROCESSOR_IS_THREAD  (1<<2)	/* ACPI 6.3 */
-#define ACPI_PPTT_ACPI_LEAF_NODE            (1<<3)	/* ACPI 6.3 */
-#define ACPI_PPTT_ACPI_IDENTICAL            (1<<4)	/* ACPI 6.3 */
+enum {
+	ACPI_PPTT_PHYSICAL_PACKAGE = (1),
+	ACPI_PPTT_ACPI_PROCESSOR_ID_VALID = (1<<1),
+	ACPI_PPTT_ACPI_PROCESSOR_IS_THREAD = (1<<2), /* ACPI 6.3 */
+	ACPI_PPTT_ACPI_LEAF_NODE = (1<<3), /* ACPI 6.3 */
+	ACPI_PPTT_ACPI_IDENTICAL = (1<<4), /* ACPI 6.3 */
+};
 
 /* 1: Cache Type Structure */
 
@@ -3015,34 +3137,44 @@ struct acpi_pptt_cache_v1 {
 
 /* Flags */
 
-#define ACPI_PPTT_SIZE_PROPERTY_VALID       (1)	/* Physical property valid */
-#define ACPI_PPTT_NUMBER_OF_SETS_VALID      (1<<1)	/* Number of sets valid */
-#define ACPI_PPTT_ASSOCIATIVITY_VALID       (1<<2)	/* Associativity valid */
-#define ACPI_PPTT_ALLOCATION_TYPE_VALID     (1<<3)	/* Allocation type valid */
-#define ACPI_PPTT_CACHE_TYPE_VALID          (1<<4)	/* Cache type valid */
-#define ACPI_PPTT_WRITE_POLICY_VALID        (1<<5)	/* Write policy valid */
-#define ACPI_PPTT_LINE_SIZE_VALID           (1<<6)	/* Line size valid */
-#define ACPI_PPTT_CACHE_ID_VALID            (1<<7)	/* Cache ID valid */
+enum {
+	ACPI_PPTT_SIZE_PROPERTY_VALID = (1), /* Physical property valid */
+	ACPI_PPTT_NUMBER_OF_SETS_VALID = (1<<1), /* Number of sets valid */
+	ACPI_PPTT_ASSOCIATIVITY_VALID = (1<<2), /* Associativity valid */
+	ACPI_PPTT_ALLOCATION_TYPE_VALID = (1<<3), /* Allocation type valid */
+	ACPI_PPTT_CACHE_TYPE_VALID = (1<<4), /* Cache type valid */
+	ACPI_PPTT_WRITE_POLICY_VALID = (1<<5), /* Write policy valid */
+	ACPI_PPTT_LINE_SIZE_VALID = (1<<6), /* Line size valid */
+	ACPI_PPTT_CACHE_ID_VALID = (1<<7), /* Cache ID valid */
+};
 
 /* Masks for Attributes */
 
-#define ACPI_PPTT_MASK_ALLOCATION_TYPE      (0x03)	/* Allocation type */
-#define ACPI_PPTT_MASK_CACHE_TYPE           (0x0C)	/* Cache type */
-#define ACPI_PPTT_MASK_WRITE_POLICY         (0x10)	/* Write policy */
+enum {
+	ACPI_PPTT_MASK_ALLOCATION_TYPE = (0x03), /* Allocation type */
+	ACPI_PPTT_MASK_CACHE_TYPE = (0x0C), /* Cache type */
+	ACPI_PPTT_MASK_WRITE_POLICY = (0x10), /* Write policy */
+};
 
 /* Attributes describing cache */
-#define ACPI_PPTT_CACHE_READ_ALLOCATE       (0x0)	/* Cache line is allocated on read */
-#define ACPI_PPTT_CACHE_WRITE_ALLOCATE      (0x01)	/* Cache line is allocated on write */
-#define ACPI_PPTT_CACHE_RW_ALLOCATE         (0x02)	/* Cache line is allocated on read and write */
-#define ACPI_PPTT_CACHE_RW_ALLOCATE_ALT     (0x03)	/* Alternate representation of above */
+enum {
+	ACPI_PPTT_CACHE_READ_ALLOCATE = (0x0), /* Cache line is allocated on read */
+	ACPI_PPTT_CACHE_WRITE_ALLOCATE = (0x01), /* Cache line is allocated on write */
+	ACPI_PPTT_CACHE_RW_ALLOCATE = (0x02), /* Cache line is allocated on read and write */
+	ACPI_PPTT_CACHE_RW_ALLOCATE_ALT = (0x03), /* Alternate representation of above */
+};
 
-#define ACPI_PPTT_CACHE_TYPE_DATA           (0x0)	/* Data cache */
-#define ACPI_PPTT_CACHE_TYPE_INSTR          (1<<2)	/* Instruction cache */
-#define ACPI_PPTT_CACHE_TYPE_UNIFIED        (2<<2)	/* Unified I & D cache */
-#define ACPI_PPTT_CACHE_TYPE_UNIFIED_ALT    (3<<2)	/* Alternate representation of above */
+enum {
+	ACPI_PPTT_CACHE_TYPE_DATA = (0x0), /* Data cache */
+	ACPI_PPTT_CACHE_TYPE_INSTR = (1<<2), /* Instruction cache */
+	ACPI_PPTT_CACHE_TYPE_UNIFIED = (2<<2), /* Unified I & D cache */
+	ACPI_PPTT_CACHE_TYPE_UNIFIED_ALT = (3<<2), /* Alternate representation of above */
+};
 
-#define ACPI_PPTT_CACHE_POLICY_WB           (0x0)	/* Cache is write back */
-#define ACPI_PPTT_CACHE_POLICY_WT           (1<<4)	/* Cache is write through */
+enum {
+	ACPI_PPTT_CACHE_POLICY_WB = (0x0), /* Cache is write back */
+	ACPI_PPTT_CACHE_POLICY_WT = (1<<4), /* Cache is write through */
+};
 
 /* 2: ID Structure */
 
@@ -3145,11 +3277,13 @@ struct acpi_rasf_patrol_scrub_parameter {
 
 /* Masks for Flags and Speed fields above */
 
-#define ACPI_RASF_SCRUBBER_RUNNING      1
-#define ACPI_RASF_SPEED                 (7<<1)
-#define ACPI_RASF_SPEED_SLOW            (0<<1)
-#define ACPI_RASF_SPEED_MEDIUM          (4<<1)
-#define ACPI_RASF_SPEED_FAST            (7<<1)
+enum {
+	ACPI_RASF_SCRUBBER_RUNNING = 1,
+	ACPI_RASF_SPEED = (7<<1),
+	ACPI_RASF_SPEED_SLOW = (0<<1),
+	ACPI_RASF_SPEED_MEDIUM = (4<<1),
+	ACPI_RASF_SPEED_FAST = (7<<1),
+};
 
 /* Channel Commands */
 
@@ -3174,7 +3308,7 @@ enum acpi_rasf_patrol_scrub_commands {
 
 /* Channel Command flags */
 
-#define ACPI_RASF_GENERATE_SCI          (1<<15)
+enum { ACPI_RASF_GENERATE_SCI = (1<<15) };
 
 /* Status values */
 
@@ -3190,9 +3324,11 @@ enum acpi_rasf_status {
 
 /* Status flags */
 
-#define ACPI_RASF_COMMAND_COMPLETE      (1)
-#define ACPI_RASF_SCI_DOORBELL          (1<<1)
-#define ACPI_RASF_ERROR                 (1<<2)
+enum {
+	ACPI_RASF_COMMAND_COMPLETE = (1),
+	ACPI_RASF_SCI_DOORBELL = (1<<1),
+	ACPI_RASF_ERROR = (1<<2),
+};
 #define ACPI_RASF_STATUS                (0x1F<<3)
 
 /*******************************************************************************
@@ -3255,7 +3391,7 @@ struct acpi_ras2_patrol_scrub_param {
 
 /* Masks for Flags field above */
 
-#define ACPI_RAS2_SCRUBBER_RUNNING      1
+enum { ACPI_RAS2_SCRUBBER_RUNNING = 1 };
 
 /* RAS2 Parameter Block Structure for LA2PA_TRANSLATION */
 
@@ -3304,7 +3440,7 @@ enum acpi_ras2_la2_pa_translation_status {
 
 /* Channel Command flags */
 
-#define ACPI_RAS2_GENERATE_SCI          (1<<15)
+enum { ACPI_RAS2_GENERATE_SCI = (1<<15) };
 
 /* Status values */
 
@@ -3320,9 +3456,11 @@ enum acpi_ras2_status {
 
 /* Status flags */
 
-#define ACPI_RAS2_COMMAND_COMPLETE      (1)
-#define ACPI_RAS2_SCI_DOORBELL          (1<<1)
-#define ACPI_RAS2_ERROR                 (1<<2)
+enum {
+	ACPI_RAS2_COMMAND_COMPLETE = (1),
+	ACPI_RAS2_SCI_DOORBELL = (1<<1),
+	ACPI_RAS2_ERROR = (1<<2),
+};
 #define ACPI_RAS2_STATUS                (0x1F<<3)
 
 /*******************************************************************************
@@ -3368,7 +3506,7 @@ struct acpi_table_rhct {
 
 /* RHCT Flags */
 
-#define ACPI_RHCT_TIMER_CANNOT_WAKEUP_CPU       (1)
+enum { ACPI_RHCT_TIMER_CANNOT_WAKEUP_CPU = (1) };
 /*
  * RHCT subtables
  */
@@ -3465,8 +3603,10 @@ struct acpi_rimt_iommu {
 };
 
 /* IOMMU Node Flags */
-#define ACPI_RIMT_IOMMU_FLAGS_PCIE      (1)
-#define ACPI_RIMT_IOMMU_FLAGS_PXM_VALID (1 << 1)
+enum {
+	ACPI_RIMT_IOMMU_FLAGS_PCIE = (1),
+	ACPI_RIMT_IOMMU_FLAGS_PXM_VALID = (1 << 1),
+};
 
 /* Interrupt Wire Structure */
 struct acpi_rimt_iommu_wire_gsi {
@@ -3475,8 +3615,10 @@ struct acpi_rimt_iommu_wire_gsi {
 };
 
 /* Interrupt Wire Flags */
-#define ACPI_RIMT_GSI_LEVEL_TRIGGERRED  (1)
-#define ACPI_RIMT_GSI_ACTIVE_HIGH       (1 << 1)
+enum {
+	ACPI_RIMT_GSI_LEVEL_TRIGGERRED = (1),
+	ACPI_RIMT_GSI_ACTIVE_HIGH = (1 << 1),
+};
 
 struct acpi_rimt_id_mapping {
 	u32 source_id_base;	/* Source ID Base */
@@ -3495,8 +3637,10 @@ struct acpi_rimt_pcie_rc {
 };
 
 /* PCIe Root Complex Node Flags */
-#define ACPI_RIMT_PCIE_ATS_SUPPORTED   (1)
-#define ACPI_RIMT_PCIE_PRI_SUPPORTED   (1 << 1)
+enum {
+	ACPI_RIMT_PCIE_ATS_SUPPORTED = (1),
+	ACPI_RIMT_PCIE_PRI_SUPPORTED = (1 << 1),
+};
 
 struct acpi_rimt_platform_device {
 	u16 id_mapping_offset;	/* ID Mapping array offset */
@@ -3558,8 +3702,10 @@ enum acpi_sdev_type {
 
 /* Values for flags above */
 
-#define ACPI_SDEV_HANDOFF_TO_UNSECURE_OS    (1)
-#define ACPI_SDEV_SECURE_COMPONENTS_PRESENT (1<<1)
+enum {
+	ACPI_SDEV_HANDOFF_TO_UNSECURE_OS = (1),
+	ACPI_SDEV_SECURE_COMPONENTS_PRESENT = (1<<1),
+};
 
 /*
  * SDEV subtables

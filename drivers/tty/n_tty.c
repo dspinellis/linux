@@ -54,7 +54,7 @@
  * Until this number of characters is queued in the xmit buffer, select will
  * return "we have room for writes".
  */
-#define WAKEUP_CHARS 256
+enum { WAKEUP_CHARS = 256 };
 
 #define N_TTY_BUF_SIZE 4096
 
@@ -63,8 +63,10 @@
  * unthrottling the TTY driver.  These watermarks are used for
  * controlling the space in the read buffer.
  */
-#define TTY_THRESHOLD_THROTTLE		128 /* now based on remaining room */
-#define TTY_THRESHOLD_UNTHROTTLE	128
+enum {
+	TTY_THRESHOLD_THROTTLE = 128, /* now based on remaining room */
+	TTY_THRESHOLD_UNTHROTTLE = 128,
+};
 
 /*
  * Special byte codes used in the echo buffer to represent operations
@@ -73,12 +75,16 @@
  * codes.
  */
 #define ECHO_OP_START 0xff
-#define ECHO_OP_MOVE_BACK_COL 0x80
-#define ECHO_OP_SET_CANON_COL 0x81
-#define ECHO_OP_ERASE_TAB 0x82
+enum {
+	ECHO_OP_MOVE_BACK_COL = 0x80,
+	ECHO_OP_SET_CANON_COL = 0x81,
+	ECHO_OP_ERASE_TAB = 0x82,
+};
 
-#define ECHO_COMMIT_WATERMARK	256
-#define ECHO_BLOCK		256
+enum {
+	ECHO_COMMIT_WATERMARK = 256,
+	ECHO_BLOCK = 256,
+};
 #define ECHO_DISCARD_WATERMARK	N_TTY_BUF_SIZE - (ECHO_BLOCK + 32)
 
 struct n_tty_data {

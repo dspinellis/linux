@@ -57,14 +57,18 @@ extern const int phy_basic_ports_array[3];
  * or not desired for this PHY.  Set to PHY_MAC_INTERRUPT if
  * the attached MAC driver handles the interrupt
  */
-#define PHY_POLL		-1
-#define PHY_MAC_INTERRUPT	-2
+enum {
+	PHY_POLL = -1,
+	PHY_MAC_INTERRUPT = -2,
+};
 
-#define PHY_IS_INTERNAL		0x00000001
-#define PHY_RST_AFTER_CLK_EN	0x00000002
-#define PHY_POLL_CABLE_TEST	0x00000004
-#define PHY_ALWAYS_CALL_SUSPEND	0x00000008
-#define MDIO_DEVICE_IS_PHY	0x80000000
+enum {
+	PHY_IS_INTERNAL = 0x00000001,
+	PHY_RST_AFTER_CLK_EN = 0x00000002,
+	PHY_POLL_CABLE_TEST = 0x00000004,
+	PHY_ALWAYS_CALL_SUSPEND = 0x00000008,
+};
+enum { MDIO_DEVICE_IS_PHY = 0x80000000 };
 
 /**
  * enum phy_interface_t - Interface Mode definitions
@@ -316,13 +320,13 @@ static inline long rgmii_clock(int speed)
 	}
 }
 
-#define PHY_MAX_ADDR	32
+enum { PHY_MAX_ADDR = 32 };
 
 /* Used when trying to connect to a specific phy (mii bus id:phy device id) */
 #define PHY_ID_FMT "%s:%02x"
 #define PHY_ID_SIZE	(MII_BUS_ID_SIZE + 3)
 
-#define MII_BUS_ID_SIZE	61
+enum { MII_BUS_ID_SIZE = 61 };
 
 struct device;
 struct kernel_hwtstamp_config;
@@ -514,7 +518,7 @@ enum phy_state {
 	PHY_CABLETEST,
 };
 
-#define MDIO_MMD_NUM 32
+enum { MDIO_MMD_NUM = 32 };
 
 /**
  * struct phy_c45_device_ids - 802.3-c45 Device Identifiers
@@ -813,9 +817,11 @@ struct phy_device {
 };
 
 /* Generic phy_device::dev_flags */
-#define PHY_F_NO_IRQ			0x80000000
-#define PHY_F_RXC_ALWAYS_ON		0x40000000
-#define PHY_F_KEEP_PREAMBLE_BEFORE_SFD	0x20000000
+enum {
+	PHY_F_NO_IRQ = 0x80000000,
+	PHY_F_RXC_ALWAYS_ON = 0x40000000,
+	PHY_F_KEEP_PREAMBLE_BEFORE_SFD = 0x20000000,
+};
 
 #define to_phy_device(__dev)	container_of_const(to_mdio_device(__dev), struct phy_device, mdio)
 
@@ -841,7 +847,7 @@ struct phy_tdr_config {
 	u32 step;
 	s8 pair;
 };
-#define PHY_PAIR_ALL -1
+enum { PHY_PAIR_ALL = -1 };
 
 /**
  * enum link_inband_signalling - in-band signalling modes that are supported

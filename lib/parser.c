@@ -18,7 +18,7 @@
  * OCT: "01777777777777777777777" --> 23
  * pick the max one to define NUMBER_BUF_LEN
  */
-#define NUMBER_BUF_LEN 24
+enum { NUMBER_BUF_LEN = 24 };
 
 /**
  * match_one - Determines if a string matches a simple pattern

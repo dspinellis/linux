@@ -2,7 +2,7 @@
 #ifndef _UAPI_LINUX_UTSNAME_H
 #define _UAPI_LINUX_UTSNAME_H
 
-#define __OLD_UTS_LEN 8
+enum { __OLD_UTS_LEN = 8 };
 
 struct oldold_utsname {
 	char sysname[9];
@@ -12,7 +12,7 @@ struct oldold_utsname {
 	char machine[9];
 };
 
-#define __NEW_UTS_LEN 64
+enum { __NEW_UTS_LEN = 64 };
 
 struct old_utsname {
 	char sysname[65];

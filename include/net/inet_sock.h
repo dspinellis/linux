@@ -26,7 +26,7 @@
 #include <net/tcp_states.h>
 #include <net/l3mdev.h>
 
-#define IP_OPTIONS_DATA_FIXED_SIZE 40
+enum { IP_OPTIONS_DATA_FIXED_SIZE = 40 };
 
 /** struct ip_options - IP Options
  *
@@ -250,8 +250,10 @@ struct inet_sock {
 	struct inet_cork_full	cork;
 };
 
-#define IPCORK_OPT		1	/* ip-options has been held in ipcork.opt */
-#define IPCORK_TS_OPT_ID	2	/* ts_opt_id field is valid, overriding sk_tskey */
+enum {
+	IPCORK_OPT = 1, /* ip-options has been held in ipcork.opt */
+	IPCORK_TS_OPT_ID = 2, /* ts_opt_id field is valid, overriding sk_tskey */
+};
 
 enum {
 	INET_FLAGS_PKTINFO	= 0,

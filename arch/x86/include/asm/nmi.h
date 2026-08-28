@@ -21,7 +21,7 @@ extern int panic_on_unrecovered_nmi;
 extern int panic_on_io_nmi;
 
 /* NMI handler flags */
-#define NMI_FLAG_FIRST	1
+enum { NMI_FLAG_FIRST = 1 };
 
 /**
  * enum - NMI types.
@@ -43,8 +43,10 @@ enum {
 };
 
 /* NMI handler return values */
-#define NMI_DONE	0
-#define NMI_HANDLED	1
+enum {
+	NMI_DONE = 0,
+	NMI_HANDLED = 1,
+};
 
 typedef int (*nmi_handler_t)(unsigned int, struct pt_regs *);
 

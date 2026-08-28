@@ -54,36 +54,40 @@ struct fiemap {
 	struct fiemap_extent fm_extents[];
 };
 
-#define FIEMAP_MAX_OFFSET	(~0ULL)
+static const unsigned long long FIEMAP_MAX_OFFSET __maybe_unused = (~0ULL);
 
 /* flags used in fm_flags: */
-#define FIEMAP_FLAG_SYNC	0x00000001 /* sync file data before map */
-#define FIEMAP_FLAG_XATTR	0x00000002 /* map extended attribute tree */
-#define FIEMAP_FLAG_CACHE	0x00000004 /* request caching of the extents */
+enum {
+	FIEMAP_FLAG_SYNC = 0x00000001, /* sync file data before map */
+	FIEMAP_FLAG_XATTR = 0x00000002, /* map extended attribute tree */
+	FIEMAP_FLAG_CACHE = 0x00000004, /* request caching of the extents */
+};
 
 #define FIEMAP_FLAGS_COMPAT	(FIEMAP_FLAG_SYNC | FIEMAP_FLAG_XATTR)
 
 /* flags used in fe_flags: */
-#define FIEMAP_EXTENT_LAST		0x00000001 /* Last extent in file. */
-#define FIEMAP_EXTENT_UNKNOWN		0x00000002 /* Data location unknown. */
-#define FIEMAP_EXTENT_DELALLOC		0x00000004 /* Location still pending.
+enum {
+	FIEMAP_EXTENT_LAST = 0x00000001, /* Last extent in file. */
+	FIEMAP_EXTENT_UNKNOWN = 0x00000002, /* Data location unknown. */
+	FIEMAP_EXTENT_DELALLOC = 0x00000004, /* Location still pending.
 						    * Sets EXTENT_UNKNOWN. */
-#define FIEMAP_EXTENT_ENCODED		0x00000008 /* Data can not be read
+	FIEMAP_EXTENT_ENCODED = 0x00000008, /* Data can not be read
 						    * while fs is unmounted */
-#define FIEMAP_EXTENT_DATA_ENCRYPTED	0x00000080 /* Data is encrypted by fs.
+	FIEMAP_EXTENT_DATA_ENCRYPTED = 0x00000080, /* Data is encrypted by fs.
 						    * Sets EXTENT_NO_BYPASS. */
-#define FIEMAP_EXTENT_NOT_ALIGNED	0x00000100 /* Extent offsets may not be
+	FIEMAP_EXTENT_NOT_ALIGNED = 0x00000100, /* Extent offsets may not be
 						    * block aligned. */
-#define FIEMAP_EXTENT_DATA_INLINE	0x00000200 /* Data mixed with metadata.
+	FIEMAP_EXTENT_DATA_INLINE = 0x00000200, /* Data mixed with metadata.
 						    * Sets EXTENT_NOT_ALIGNED.*/
-#define FIEMAP_EXTENT_DATA_TAIL		0x00000400 /* Multiple files in block.
+	FIEMAP_EXTENT_DATA_TAIL = 0x00000400, /* Multiple files in block.
 						    * Sets EXTENT_NOT_ALIGNED.*/
-#define FIEMAP_EXTENT_UNWRITTEN		0x00000800 /* Space allocated, but
+	FIEMAP_EXTENT_UNWRITTEN = 0x00000800, /* Space allocated, but
 						    * no data (i.e. zero). */
-#define FIEMAP_EXTENT_MERGED		0x00001000 /* File does not natively
+	FIEMAP_EXTENT_MERGED = 0x00001000, /* File does not natively
 						    * support extents. Result
 						    * merged for efficiency. */
-#define FIEMAP_EXTENT_SHARED		0x00002000 /* Space shared with other
+	FIEMAP_EXTENT_SHARED = 0x00002000, /* Space shared with other
 						    * files. */
+};
 
 #endif /* _UAPI_LINUX_FIEMAP_H */

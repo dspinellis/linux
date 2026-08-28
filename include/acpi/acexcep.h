@@ -15,13 +15,15 @@
 /*
  * Exception code classes
  */
-#define AE_CODE_ENVIRONMENTAL           0x0000	/* General ACPICA environment */
-#define AE_CODE_PROGRAMMER              0x1000	/* External ACPICA interface caller */
-#define AE_CODE_ACPI_TABLES             0x2000	/* ACPI tables */
-#define AE_CODE_AML                     0x3000	/* From executing AML code */
-#define AE_CODE_CONTROL                 0x4000	/* Internal control codes */
+enum {
+	AE_CODE_ENVIRONMENTAL = 0x0000, /* General ACPICA environment */
+	AE_CODE_PROGRAMMER = 0x1000, /* External ACPICA interface caller */
+	AE_CODE_ACPI_TABLES = 0x2000, /* ACPI tables */
+	AE_CODE_AML = 0x3000, /* From executing AML code */
+	AE_CODE_CONTROL = 0x4000, /* Internal control codes */
+};
 
-#define AE_CODE_MAX                     0x4000
+enum { AE_CODE_MAX = 0x4000 };
 #define AE_CODE_MASK                    0xF000
 
 /*
@@ -104,7 +106,7 @@ struct acpi_exception_info {
 #define AE_OCTAL_OVERFLOW               EXCEP_ENV (0x0022)
 #define AE_END_OF_TABLE                 EXCEP_ENV (0x0023)
 
-#define AE_CODE_ENV_MAX                 0x0023
+enum { AE_CODE_ENV_MAX = 0x0023 };
 
 /*
  * Programmer exceptions
@@ -119,7 +121,7 @@ struct acpi_exception_info {
 #define AE_MISSING_ARGUMENTS            EXCEP_PGM (0x0008)
 #define AE_BAD_ADDRESS                  EXCEP_PGM (0x0009)
 
-#define AE_CODE_PGM_MAX                 0x0009
+enum { AE_CODE_PGM_MAX = 0x0009 };
 
 /*
  * Acpi table exceptions
@@ -130,7 +132,7 @@ struct acpi_exception_info {
 #define AE_BAD_VALUE                    EXCEP_TBL (0x0004)
 #define AE_INVALID_TABLE_LENGTH         EXCEP_TBL (0x0005)
 
-#define AE_CODE_TBL_MAX                 0x0005
+enum { AE_CODE_TBL_MAX = 0x0005 };
 
 /*
  * AML exceptions. These are caused by problems with
@@ -176,7 +178,7 @@ struct acpi_exception_info {
 #define AE_AML_TOO_FEW_ARGUMENTS        EXCEP_AML (0x0026)
 #define AE_AML_TOO_MANY_ARGUMENTS       EXCEP_AML (0x0027)
 
-#define AE_CODE_AML_MAX                 0x0027
+enum { AE_CODE_AML_MAX = 0x0027 };
 
 /*
  * Internal exceptions used for control
@@ -194,7 +196,7 @@ struct acpi_exception_info {
 #define AE_CTRL_PARSE_CONTINUE          EXCEP_CTL (0x000B)
 #define AE_CTRL_PARSE_PENDING           EXCEP_CTL (0x000C)
 
-#define AE_CODE_CTRL_MAX                0x000C
+enum { AE_CODE_CTRL_MAX = 0x000C };
 
 /* Exception strings for acpi_format_exception */
 

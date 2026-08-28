@@ -630,9 +630,9 @@ enum sk_pacing {
  *   sk_user_data points to psock type. This bit should be set
  *   when sk_user_data is assigned to a psock object.
  */
-#define SK_USER_DATA_NOCOPY	1UL
-#define SK_USER_DATA_BPF	2UL
-#define SK_USER_DATA_PSOCK	4UL
+static const unsigned long SK_USER_DATA_NOCOPY __maybe_unused = 1UL;
+static const unsigned long SK_USER_DATA_BPF __maybe_unused = 2UL;
+static const unsigned long SK_USER_DATA_PSOCK __maybe_unused = 4UL;
 #define SK_USER_DATA_PTRMASK	~(SK_USER_DATA_NOCOPY | SK_USER_DATA_BPF |\
 				  SK_USER_DATA_PSOCK)
 
@@ -726,9 +726,11 @@ void sock_net_set(struct sock *sk, struct net *net)
  * without looking at the other's sk_reuse value.
  */
 
-#define SK_NO_REUSE	0
-#define SK_CAN_REUSE	1
-#define SK_FORCE_REUSE	2
+enum {
+	SK_NO_REUSE = 0,
+	SK_CAN_REUSE = 1,
+	SK_FORCE_REUSE = 2,
+};
 
 int sk_set_peek_off(struct sock *sk, int val);
 
@@ -1447,7 +1449,7 @@ static inline int sk_under_cgroup_hierarchy(struct sock *sk,
 #endif
 }
 
-#define SK_ALLOC_PERCPU_COUNTER_BATCH 16
+enum { SK_ALLOC_PERCPU_COUNTER_BATCH = 16 };
 
 static inline void sk_sockets_allocated_dec(struct sock *sk)
 {
@@ -1518,18 +1520,20 @@ static inline int __sk_prot_rehash(struct sock *sk)
 #define SOCK_DESTROY_TIME (10*HZ)
 
 /* Sockets 0-1023 can't be bound to unless you are superuser */
-#define PROT_SOCK	1024
+enum { PROT_SOCK = 1024 };
 
-#define SHUTDOWN_MASK	3
-#define RCV_SHUTDOWN	1
-#define SEND_SHUTDOWN	2
+enum { SHUTDOWN_MASK = 3 };
+enum { RCV_SHUTDOWN = 1 };
+enum { SEND_SHUTDOWN = 2 };
 
-#define SOCK_BINDADDR_LOCK	4
-#define SOCK_BINDPORT_LOCK	8
+enum {
+	SOCK_BINDADDR_LOCK = 4,
+	SOCK_BINDPORT_LOCK = 8,
+};
 /**
  * define SOCK_CONNECT_BIND - &sock->sk_userlocks flag for auto-bind at connect() time
  */
-#define SOCK_CONNECT_BIND	16
+enum { SOCK_CONNECT_BIND = 16 };
 
 struct socket_alloc {
 	struct socket socket;
@@ -1554,8 +1558,10 @@ int __sk_mem_schedule(struct sock *sk, int size, int kind);
 void __sk_mem_reduce_allocated(struct sock *sk, int amount);
 void __sk_mem_reclaim(struct sock *sk, int amount);
 
-#define SK_MEM_SEND	0
-#define SK_MEM_RECV	1
+enum {
+	SK_MEM_SEND = 0,
+	SK_MEM_RECV = 1,
+};
 
 /* sysctl_mem values are in pages */
 static inline long sk_prot_mem_limits(const struct sock *sk, int index)
@@ -2338,7 +2344,7 @@ static inline int skb_copy_to_page_nocache(struct sock *sk, struct iov_iter *fro
 	return 0;
 }
 
-#define SK_WMEM_ALLOC_BIAS 1
+enum { SK_WMEM_ALLOC_BIAS = 1 };
 /**
  * sk_wmem_alloc_get - returns write allocations
  * @sk: socket
@@ -3054,7 +3060,7 @@ void sk_get_meminfo(const struct sock *sk, u32 *meminfo);
  * platforms.  This makes socket queueing behavior and performance
  * not depend upon such differences.
  */
-#define _SK_MEM_PACKETS		256
+enum { _SK_MEM_PACKETS = 256 };
 #define _SK_MEM_OVERHEAD	SKB_TRUESIZE(256)
 #define SK_WMEM_DEFAULT		(_SK_MEM_OVERHEAD * _SK_MEM_PACKETS)
 #define SK_RMEM_DEFAULT		(_SK_MEM_OVERHEAD * _SK_MEM_PACKETS)

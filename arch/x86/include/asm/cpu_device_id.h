@@ -49,8 +49,10 @@
 #include <asm/processor.h>
 
 /* Centaur FAM6 models */
-#define X86_CENTAUR_FAM6_C7_A		0xa
-#define X86_CENTAUR_FAM6_C7_D		0xd
+enum {
+	X86_CENTAUR_FAM6_C7_A = 0xa,
+	X86_CENTAUR_FAM6_C7_D = 0xd,
+};
 #define X86_CENTAUR_FAM6_NANO		0xf
 
 /* x86_cpu_id::flags */

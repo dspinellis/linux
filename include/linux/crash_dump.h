@@ -9,8 +9,8 @@
 #include <uapi/linux/vmcore.h>
 
 /* For IS_ENABLED(CONFIG_CRASH_DUMP) */
-#define ELFCORE_ADDR_MAX	(-1ULL)
-#define ELFCORE_ADDR_ERR	(-2ULL)
+static const unsigned long long ELFCORE_ADDR_MAX __maybe_unused = (-1ULL);
+static const unsigned long long ELFCORE_ADDR_ERR __maybe_unused = (-2ULL);
 
 extern unsigned long long elfcorehdr_addr;
 extern unsigned long long elfcorehdr_size;

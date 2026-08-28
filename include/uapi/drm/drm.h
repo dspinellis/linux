@@ -64,18 +64,22 @@ typedef size_t   __kernel_size_t;
 typedef unsigned long drm_handle_t;
 
 #endif
+enum {
+	DRM_MIN_ORDER = 5, /**< At least 2^5 bytes = 32 bytes */
+	DRM_MAX_ORDER = 22, /**< Up to 2^22 bytes = 4MB */
+	DRM_RAM_PERCENT = 10, /**< How much system ram can we lock? */
+};
+enum {
+	_DRM_LOCK_HELD = 0x80000000U, /**< Hardware lock is held */
+	_DRM_LOCK_CONT = 0x40000000U, /**< Hardware lock is contended */
+};
 
 #if defined(__cplusplus)
 extern "C" {
 #endif
 
 #define DRM_NAME	"drm"	  /**< Name in kernel, /dev, and /proc */
-#define DRM_MIN_ORDER	5	  /**< At least 2^5 bytes = 32 bytes */
-#define DRM_MAX_ORDER	22	  /**< Up to 2^22 bytes = 4MB */
-#define DRM_RAM_PERCENT 10	  /**< How much system ram can we lock? */
 
-#define _DRM_LOCK_HELD	0x80000000U /**< Hardware lock is held */
-#define _DRM_LOCK_CONT	0x40000000U /**< Hardware lock is contended */
 #define _DRM_LOCK_IS_HELD(lock)	   ((lock) & _DRM_LOCK_HELD)
 #define _DRM_LOCK_IS_CONT(lock)	   ((lock) & _DRM_LOCK_CONT)
 #define _DRM_LOCKING_CONTEXT(lock) ((lock) & ~(_DRM_LOCK_HELD|_DRM_LOCK_CONT))
@@ -485,7 +489,7 @@ enum drm_vblank_seq_type {
 	_DRM_VBLANK_SECONDARY = 0x20000000,	/**< Secondary display controller */
 	_DRM_VBLANK_SIGNAL = 0x40000000	/**< Send signal instead of blocking, unsupported */
 };
-#define _DRM_VBLANK_HIGH_CRTC_SHIFT 1
+enum { _DRM_VBLANK_HIGH_CRTC_SHIFT = 1 };
 
 #define _DRM_VBLANK_TYPES_MASK (_DRM_VBLANK_ABSOLUTE | _DRM_VBLANK_RELATIVE)
 #define _DRM_VBLANK_FLAGS_MASK (_DRM_VBLANK_EVENT | _DRM_VBLANK_SIGNAL | \
@@ -514,8 +518,10 @@ union drm_wait_vblank {
 	struct drm_wait_vblank_reply reply;
 };
 
-#define _DRM_PRE_MODESET 1
-#define _DRM_POST_MODESET 2
+enum {
+	_DRM_PRE_MODESET = 1,
+	_DRM_POST_MODESET = 2,
+};
 
 /*
  * DRM_IOCTL_MODESET_CTL ioctl argument type
@@ -662,7 +668,7 @@ struct drm_gem_change_handle {
  * If set to 1, the driver supports creating dumb buffers via the
  * &DRM_IOCTL_MODE_CREATE_DUMB ioctl.
  */
-#define DRM_CAP_DUMB_BUFFER		0x1
+enum { DRM_CAP_DUMB_BUFFER = 0x1 };
 /**
  * DRM_CAP_VBLANK_HIGH_CRTC
  *
@@ -671,7 +677,7 @@ struct drm_gem_change_handle {
  *
  * Starting kernel version 2.6.39, this capability is always set to 1.
  */
-#define DRM_CAP_VBLANK_HIGH_CRTC	0x2
+enum { DRM_CAP_VBLANK_HIGH_CRTC = 0x2 };
 /**
  * DRM_CAP_DUMB_PREFERRED_DEPTH
  *
@@ -685,7 +691,7 @@ struct drm_gem_change_handle {
  * Note that this preference only applies to dumb buffers, it's irrelevant for
  * other types of buffers.
  */
-#define DRM_CAP_DUMB_PREFERRED_DEPTH	0x3
+enum { DRM_CAP_DUMB_PREFERRED_DEPTH = 0x3 };
 /**
  * DRM_CAP_DUMB_PREFER_SHADOW
  *
@@ -697,7 +703,7 @@ struct drm_gem_change_handle {
  * Note that this preference only applies to dumb buffers, it's irrelevant for
  * other types of buffers.
  */
-#define DRM_CAP_DUMB_PREFER_SHADOW	0x4
+enum { DRM_CAP_DUMB_PREFER_SHADOW = 0x4 };
 /**
  * DRM_CAP_PRIME
  *
@@ -710,7 +716,7 @@ struct drm_gem_change_handle {
  * PRIME buffers are exposed as dma-buf file descriptors.
  * See :ref:`prime_buffer_sharing`.
  */
-#define DRM_CAP_PRIME			0x5
+enum { DRM_CAP_PRIME = 0x5 };
 /**
  * DRM_PRIME_CAP_IMPORT
  *
@@ -719,7 +725,7 @@ struct drm_gem_change_handle {
  *
  * Starting from kernel version 6.6, this bit is always set in &DRM_CAP_PRIME.
  */
-#define  DRM_PRIME_CAP_IMPORT		0x1
+enum { DRM_PRIME_CAP_IMPORT = 0x1 };
 /**
  * DRM_PRIME_CAP_EXPORT
  *
@@ -728,7 +734,7 @@ struct drm_gem_change_handle {
  *
  * Starting from kernel version 6.6, this bit is always set in &DRM_CAP_PRIME.
  */
-#define  DRM_PRIME_CAP_EXPORT		0x2
+enum { DRM_PRIME_CAP_EXPORT = 0x2 };
 /**
  * DRM_CAP_TIMESTAMP_MONOTONIC
  *
@@ -740,14 +746,14 @@ struct drm_gem_change_handle {
  * Starting from kernel version 2.6.39, the default value for this capability
  * is 1. Starting kernel version 4.15, this capability is always set to 1.
  */
-#define DRM_CAP_TIMESTAMP_MONOTONIC	0x6
+enum { DRM_CAP_TIMESTAMP_MONOTONIC = 0x6 };
 /**
  * DRM_CAP_ASYNC_PAGE_FLIP
  *
  * If set to 1, the driver supports &DRM_MODE_PAGE_FLIP_ASYNC for legacy
  * page-flips.
  */
-#define DRM_CAP_ASYNC_PAGE_FLIP		0x7
+enum { DRM_CAP_ASYNC_PAGE_FLIP = 0x7 };
 /**
  * DRM_CAP_CURSOR_WIDTH
  *
@@ -759,20 +765,20 @@ struct drm_gem_change_handle {
  * drivers are free to attach another meaning on top, eg. i915 returns the
  * maximum plane size.
  */
-#define DRM_CAP_CURSOR_WIDTH		0x8
+enum { DRM_CAP_CURSOR_WIDTH = 0x8 };
 /**
  * DRM_CAP_CURSOR_HEIGHT
  *
  * See &DRM_CAP_CURSOR_WIDTH.
  */
-#define DRM_CAP_CURSOR_HEIGHT		0x9
+enum { DRM_CAP_CURSOR_HEIGHT = 0x9 };
 /**
  * DRM_CAP_ADDFB2_MODIFIERS
  *
  * If set to 1, the driver supports supplying modifiers in the
  * &DRM_IOCTL_MODE_ADDFB2 ioctl.
  */
-#define DRM_CAP_ADDFB2_MODIFIERS	0x10
+enum { DRM_CAP_ADDFB2_MODIFIERS = 0x10 };
 /**
  * DRM_CAP_PAGE_FLIP_TARGET
  *
@@ -781,7 +787,7 @@ struct drm_gem_change_handle {
  * &drm_mode_crtc_page_flip_target.flags for the &DRM_IOCTL_MODE_PAGE_FLIP
  * ioctl.
  */
-#define DRM_CAP_PAGE_FLIP_TARGET	0x11
+enum { DRM_CAP_PAGE_FLIP_TARGET = 0x11 };
 /**
  * DRM_CAP_CRTC_IN_VBLANK_EVENT
  *
@@ -791,27 +797,27 @@ struct drm_gem_change_handle {
  *
  * Starting kernel version 4.12, this capability is always set to 1.
  */
-#define DRM_CAP_CRTC_IN_VBLANK_EVENT	0x12
+enum { DRM_CAP_CRTC_IN_VBLANK_EVENT = 0x12 };
 /**
  * DRM_CAP_SYNCOBJ
  *
  * If set to 1, the driver supports sync objects. See :ref:`drm_sync_objects`.
  */
-#define DRM_CAP_SYNCOBJ		0x13
+enum { DRM_CAP_SYNCOBJ = 0x13 };
 /**
  * DRM_CAP_SYNCOBJ_TIMELINE
  *
  * If set to 1, the driver supports timeline operations on sync objects. See
  * :ref:`drm_sync_objects`.
  */
-#define DRM_CAP_SYNCOBJ_TIMELINE	0x14
+enum { DRM_CAP_SYNCOBJ_TIMELINE = 0x14 };
 /**
  * DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP
  *
  * If set to 1, the driver supports &DRM_MODE_PAGE_FLIP_ASYNC for atomic
  * commits.
  */
-#define DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP	0x15
+enum { DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP = 0x15 };
 
 /* DRM_IOCTL_GET_CAP ioctl argument type */
 struct drm_get_cap {
@@ -829,7 +835,7 @@ struct drm_get_cap {
  * This capability is always supported for all drivers starting from kernel
  * version 3.13.
  */
-#define DRM_CLIENT_CAP_STEREO_3D	1
+enum { DRM_CLIENT_CAP_STEREO_3D = 1 };
 
 /**
  * DRM_CLIENT_CAP_UNIVERSAL_PLANES
@@ -840,7 +846,7 @@ struct drm_get_cap {
  * This capability has been introduced in kernel version 3.15. Starting from
  * kernel version 3.17, this capability is always supported for all drivers.
  */
-#define DRM_CLIENT_CAP_UNIVERSAL_PLANES  2
+enum { DRM_CLIENT_CAP_UNIVERSAL_PLANES = 2 };
 
 /**
  * DRM_CLIENT_CAP_ATOMIC
@@ -856,7 +862,7 @@ struct drm_get_cap {
  * kernel version 4.2, this capability is always supported for atomic-capable
  * drivers.
  */
-#define DRM_CLIENT_CAP_ATOMIC	3
+enum { DRM_CLIENT_CAP_ATOMIC = 3 };
 
 /**
  * DRM_CLIENT_CAP_ASPECT_RATIO
@@ -867,7 +873,7 @@ struct drm_get_cap {
  * This capability is always supported for all drivers starting from kernel
  * version 4.18.
  */
-#define DRM_CLIENT_CAP_ASPECT_RATIO    4
+enum { DRM_CLIENT_CAP_ASPECT_RATIO = 4 };
 
 /**
  * DRM_CLIENT_CAP_WRITEBACK_CONNECTORS
@@ -879,7 +885,7 @@ struct drm_get_cap {
  * This capability is always supported for atomic-capable drivers starting from
  * kernel version 4.19.
  */
-#define DRM_CLIENT_CAP_WRITEBACK_CONNECTORS	5
+enum { DRM_CLIENT_CAP_WRITEBACK_CONNECTORS = 5 };
 
 /**
  * DRM_CLIENT_CAP_CURSOR_PLANE_HOTSPOT
@@ -904,7 +910,7 @@ struct drm_get_cap {
  * This capability is always supported for atomic-capable virtualized
  * drivers starting from kernel version 6.6.
  */
-#define DRM_CLIENT_CAP_CURSOR_PLANE_HOTSPOT	6
+enum { DRM_CLIENT_CAP_CURSOR_PLANE_HOTSPOT = 6 };
 
 /**
  * DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE
@@ -919,7 +925,7 @@ struct drm_get_cap {
  *
  * The client must enable &DRM_CLIENT_CAP_ATOMIC first.
  */
-#define DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE	7
+enum { DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE = 7 };
 
 /* DRM_IOCTL_SET_CLIENT_CAP ioctl argument type */
 struct drm_set_client_cap {
@@ -938,10 +944,10 @@ struct drm_prime_handle {
 	/** Returned dmabuf file descriptor */
 	__s32 fd;
 };
+enum { DRM_SYNCOBJ_CREATE_SIGNALED = (1 << 0) };
 
 struct drm_syncobj_create {
 	__u32 handle;
-#define DRM_SYNCOBJ_CREATE_SIGNALED (1 << 0)
 	__u32 flags;
 };
 
@@ -950,10 +956,12 @@ struct drm_syncobj_destroy {
 	__u32 pad;
 };
 
-#define DRM_SYNCOBJ_FD_TO_HANDLE_FLAGS_IMPORT_SYNC_FILE (1 << 0)
-#define DRM_SYNCOBJ_FD_TO_HANDLE_FLAGS_TIMELINE         (1 << 1)
-#define DRM_SYNCOBJ_HANDLE_TO_FD_FLAGS_EXPORT_SYNC_FILE (1 << 0)
-#define DRM_SYNCOBJ_HANDLE_TO_FD_FLAGS_TIMELINE         (1 << 1)
+enum {
+	DRM_SYNCOBJ_FD_TO_HANDLE_FLAGS_IMPORT_SYNC_FILE = (1 << 0),
+	DRM_SYNCOBJ_FD_TO_HANDLE_FLAGS_TIMELINE = (1 << 1),
+	DRM_SYNCOBJ_HANDLE_TO_FD_FLAGS_EXPORT_SYNC_FILE = (1 << 0),
+	DRM_SYNCOBJ_HANDLE_TO_FD_FLAGS_TIMELINE = (1 << 1),
+};
 struct drm_syncobj_handle {
 	__u32 handle;
 	__u32 flags;
@@ -973,10 +981,12 @@ struct drm_syncobj_transfer {
 	__u32 pad;
 };
 
-#define DRM_SYNCOBJ_WAIT_FLAGS_WAIT_ALL (1 << 0)
-#define DRM_SYNCOBJ_WAIT_FLAGS_WAIT_FOR_SUBMIT (1 << 1)
-#define DRM_SYNCOBJ_WAIT_FLAGS_WAIT_AVAILABLE (1 << 2) /* wait for time point to become available */
-#define DRM_SYNCOBJ_WAIT_FLAGS_WAIT_DEADLINE (1 << 3) /* set fence deadline to deadline_nsec */
+enum {
+	DRM_SYNCOBJ_WAIT_FLAGS_WAIT_ALL = (1 << 0),
+	DRM_SYNCOBJ_WAIT_FLAGS_WAIT_FOR_SUBMIT = (1 << 1),
+	DRM_SYNCOBJ_WAIT_FLAGS_WAIT_AVAILABLE = (1 << 2), /* wait for time point to become available */
+	DRM_SYNCOBJ_WAIT_FLAGS_WAIT_DEADLINE = (1 << 3), /* set fence deadline to deadline_nsec */
+};
 struct drm_syncobj_wait {
 	__u64 handles;
 	/* absolute timeout */
@@ -1043,7 +1053,7 @@ struct drm_syncobj_array {
 	__u32 pad;
 };
 
-#define DRM_SYNCOBJ_QUERY_FLAGS_LAST_SUBMITTED (1 << 0) /* last available point on timeline syncobj */
+enum { DRM_SYNCOBJ_QUERY_FLAGS_LAST_SUBMITTED = (1 << 0) }; /* last available point on timeline syncobj */
 struct drm_syncobj_timeline_array {
 	__u64 handles;
 	__u64 points;
@@ -1064,8 +1074,10 @@ struct drm_crtc_get_sequence {
  * when the first pixel of the refresh cycle leaves the display engine
  * for the display
  */
-#define DRM_CRTC_SEQUENCE_RELATIVE		0x00000001	/* sequence is relative to current */
-#define DRM_CRTC_SEQUENCE_NEXT_ON_MISS		0x00000002	/* Use next sequence if we've missed */
+enum {
+	DRM_CRTC_SEQUENCE_RELATIVE = 0x00000001, /* sequence is relative to current */
+	DRM_CRTC_SEQUENCE_NEXT_ON_MISS = 0x00000002, /* Use next sequence if we've missed */
+};
 
 struct drm_crtc_queue_sequence {
 	__u32 crtc_id;
@@ -1074,7 +1086,7 @@ struct drm_crtc_queue_sequence {
 	__u64 user_data;	/* user data passed to event */
 };
 
-#define DRM_CLIENT_NAME_MAX_LEN		64
+enum { DRM_CLIENT_NAME_MAX_LEN = 64 };
 struct drm_set_client_name {
 	__u64 name_len;
 	__u64 name;
@@ -1086,12 +1098,16 @@ struct drm_set_client_name {
 #endif
 
 #include "drm_mode.h"
+enum {
+	DRM_IOCTL_BASE = 'd',
+	DRM_COMMAND_BASE = 0x40,
+	DRM_COMMAND_END = 0xA0,
+};
 
 #if defined(__cplusplus)
 extern "C" {
 #endif
 
-#define DRM_IOCTL_BASE			'd'
 #define DRM_IO(nr)			_IO(DRM_IOCTL_BASE,nr)
 #define DRM_IOR(nr,type)		_IOR(DRM_IOCTL_BASE,nr,type)
 #define DRM_IOW(nr,type)		_IOW(DRM_IOCTL_BASE,nr,type)
@@ -1371,8 +1387,6 @@ extern "C" {
  * \sa drmCommandNone(), drmCommandRead(), drmCommandWrite(), and
  * drmCommandReadWrite().
  */
-#define DRM_COMMAND_BASE                0x40
-#define DRM_COMMAND_END			0xA0
 
 /**
  * struct drm_event - Header for DRM events
@@ -1401,7 +1415,7 @@ struct drm_event {
  *
  * The event payload is a struct drm_event_vblank.
  */
-#define DRM_EVENT_VBLANK 0x01
+enum { DRM_EVENT_VBLANK = 0x01 };
 /**
  * DRM_EVENT_FLIP_COMPLETE - page-flip completion event
  *
@@ -1410,7 +1424,7 @@ struct drm_event {
  *
  * The event payload is a struct drm_event_vblank.
  */
-#define DRM_EVENT_FLIP_COMPLETE 0x02
+enum { DRM_EVENT_FLIP_COMPLETE = 0x02 };
 /**
  * DRM_EVENT_CRTC_SEQUENCE - CRTC sequence event
  *
@@ -1418,7 +1432,7 @@ struct drm_event {
  *
  * The event payload is a struct drm_event_crtc_sequence.
  */
-#define DRM_EVENT_CRTC_SEQUENCE	0x03
+enum { DRM_EVENT_CRTC_SEQUENCE = 0x03 };
 
 struct drm_event_vblank {
 	struct drm_event base;

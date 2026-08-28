@@ -61,8 +61,8 @@
  *  - rwsem is not currently writer owned
  *  - the handoff isn't set.
  */
-#define RWSEM_READER_OWNED	(1UL << 0)
-#define RWSEM_NONSPINNABLE	(1UL << 1)
+static const unsigned long RWSEM_READER_OWNED __maybe_unused = (1UL << 0);
+static const unsigned long RWSEM_NONSPINNABLE __maybe_unused = (1UL << 1);
 #define RWSEM_OWNER_FLAGS_MASK	(RWSEM_READER_OWNED | RWSEM_NONSPINNABLE)
 
 #ifdef CONFIG_DEBUG_RWSEMS
@@ -116,11 +116,11 @@
  * bit. So concurrent setting/clearing of handoff bit is not possible.
  */
 #define RWSEM_WRITER_LOCKED	(1UL << 0)
-#define RWSEM_FLAG_WAITERS	(1UL << 1)
-#define RWSEM_FLAG_HANDOFF	(1UL << 2)
+static const unsigned long RWSEM_FLAG_WAITERS __maybe_unused = (1UL << 1);
+static const unsigned long RWSEM_FLAG_HANDOFF __maybe_unused = (1UL << 2);
 #define RWSEM_FLAG_READFAIL	(1UL << (BITS_PER_LONG - 1))
 
-#define RWSEM_READER_SHIFT	8
+enum { RWSEM_READER_SHIFT = 8 };
 #define RWSEM_READER_BIAS	(1UL << RWSEM_READER_SHIFT)
 #define RWSEM_READER_MASK	(~(RWSEM_READER_BIAS - 1))
 #define RWSEM_WRITER_MASK	RWSEM_WRITER_LOCKED
@@ -362,7 +362,7 @@ enum rwsem_wake_type {
  * waking thread must do and also prevents any potential counter overflow,
  * however unlikely.
  */
-#define MAX_READERS_WAKEUP	0x100
+enum { MAX_READERS_WAKEUP = 0x100 };
 
 static inline
 bool __rwsem_del_waiter(struct rw_semaphore *sem, struct rwsem_waiter *waiter)

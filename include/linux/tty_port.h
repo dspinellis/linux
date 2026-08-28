@@ -124,18 +124,22 @@ struct tty_port {
 };
 
 /* tty_port::iflags bits -- use atomic bit ops */
-#define TTY_PORT_INITIALIZED	0	/* device is initialized */
-#define TTY_PORT_SUSPENDED	1	/* device is suspended */
-#define TTY_PORT_ACTIVE		2	/* device is open */
+enum {
+	TTY_PORT_INITIALIZED = 0, /* device is initialized */
+	TTY_PORT_SUSPENDED = 1, /* device is suspended */
+	TTY_PORT_ACTIVE = 2, /* device is open */
+};
 
 /*
  * uart drivers: use the uart_port::status field and the UPSTAT_* defines
  * for s/w-based flow control steering and carrier detection status
  */
-#define TTY_PORT_CTS_FLOW	3	/* h/w flow control enabled */
-#define TTY_PORT_CHECK_CD	4	/* carrier detect enabled */
-#define TTY_PORT_KOPENED	5	/* device exclusively opened by
+enum {
+	TTY_PORT_CTS_FLOW = 3, /* h/w flow control enabled */
+	TTY_PORT_CHECK_CD = 4, /* carrier detect enabled */
+	TTY_PORT_KOPENED = 5, /* device exclusively opened by
 					   kernel */
+};
 
 void tty_port_init(struct tty_port *port);
 void tty_port_link_wq(struct tty_port *port, struct workqueue_struct *flip_wq);

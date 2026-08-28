@@ -13,63 +13,73 @@
  * unstable. You should use checking functions.
  */
 
-#define INAT_OPCODE_TABLE_SIZE 256
-#define INAT_GROUP_TABLE_SIZE 8
+enum {
+	INAT_OPCODE_TABLE_SIZE = 256,
+	INAT_GROUP_TABLE_SIZE = 8,
+	INAT_PFX_REPE = 2	/* 0xF3 */, /* LPFX2 */
+	INAT_PFX_REPNE = 3	/* 0xF2 */, /* LPFX3 */
+	INAT_PFX_LOCK = 4, /* 0xF0 */
+	INAT_PFX_CS = 5, /* 0x2E */
+	INAT_PFX_DS = 6, /* 0x3E */
+	INAT_PFX_ES = 7, /* 0x26 */
+	INAT_PFX_FS = 8, /* 0x64 */
+	INAT_PFX_GS = 9, /* 0x65 */
+	INAT_PFX_SS = 10, /* 0x36 */
+	INAT_PFX_ADDRSZ = 11, /* 0x67 */
+	INAT_PFX_REX = 12, /* 0x4X */
+	INAT_PFX_VEX2 = 13, /* 2-bytes VEX prefix */
+	INAT_PFX_VEX3 = 14, /* 3-bytes VEX prefix */
+	INAT_PFX_EVEX = 15, /* EVEX prefix */
+	INAT_PFX_REX2 = 16, /* 0xD5 */
+	INAT_PFX_XOP = 17, /* 0x8F */
+	INAT_LSTPFX_MAX = 3,
+	INAT_LGCPFX_MAX = 11,
+	INAT_IMM_BYTE = 1,
+	INAT_IMM_WORD = 2,
+	INAT_IMM_DWORD = 3,
+	INAT_IMM_QWORD = 4,
+	INAT_IMM_PTR = 5,
+	INAT_IMM_VWORD32 = 6,
+	INAT_IMM_VWORD = 7,
+	INAT_PFX_OFFS = 0,
+	INAT_PFX_BITS = 5,
+	INAT_ESC_BITS = 2,
+	INAT_GRP_BITS = 5,
+	INAT_IMM_BITS = 3,
+	INAT_SEG_REG_IGNORE = 0,
+	INAT_SEG_REG_DEFAULT = 1,
+	INAT_SEG_REG_CS = 2,
+	INAT_SEG_REG_SS = 3,
+	INAT_SEG_REG_DS = 4,
+	INAT_SEG_REG_ES = 5,
+	INAT_SEG_REG_FS = 6,
+	INAT_SEG_REG_GS = 7,
+};
 
 /* Legacy last prefixes */
-#define INAT_PFX_OPNDSZ	1	/* 0x66 */ /* LPFX1 */
-#define INAT_PFX_REPE	2	/* 0xF3 */ /* LPFX2 */
-#define INAT_PFX_REPNE	3	/* 0xF2 */ /* LPFX3 */
+enum { INAT_PFX_OPNDSZ = 1	/* 0x66 */ }; /* LPFX1 */
 /* Other Legacy prefixes */
-#define INAT_PFX_LOCK	4	/* 0xF0 */
-#define INAT_PFX_CS	5	/* 0x2E */
-#define INAT_PFX_DS	6	/* 0x3E */
-#define INAT_PFX_ES	7	/* 0x26 */
-#define INAT_PFX_FS	8	/* 0x64 */
-#define INAT_PFX_GS	9	/* 0x65 */
-#define INAT_PFX_SS	10	/* 0x36 */
-#define INAT_PFX_ADDRSZ	11	/* 0x67 */
 /* x86-64 REX prefix */
-#define INAT_PFX_REX	12	/* 0x4X */
 /* AVX VEX prefixes */
-#define INAT_PFX_VEX2	13	/* 2-bytes VEX prefix */
-#define INAT_PFX_VEX3	14	/* 3-bytes VEX prefix */
-#define INAT_PFX_EVEX	15	/* EVEX prefix */
 /* x86-64 REX2 prefix */
-#define INAT_PFX_REX2	16	/* 0xD5 */
 /* AMD XOP prefix */
-#define INAT_PFX_XOP	17	/* 0x8F */
 
-#define INAT_LSTPFX_MAX	3
-#define INAT_LGCPFX_MAX	11
 
 /* Immediate size */
-#define INAT_IMM_BYTE		1
-#define INAT_IMM_WORD		2
-#define INAT_IMM_DWORD		3
-#define INAT_IMM_QWORD		4
-#define INAT_IMM_PTR		5
-#define INAT_IMM_VWORD32	6
-#define INAT_IMM_VWORD		7
 
 /* Legacy prefix */
-#define INAT_PFX_OFFS	0
-#define INAT_PFX_BITS	5
 #define INAT_PFX_MAX    ((1 << INAT_PFX_BITS) - 1)
 #define INAT_PFX_MASK	(INAT_PFX_MAX << INAT_PFX_OFFS)
 /* Escape opcodes */
 #define INAT_ESC_OFFS	(INAT_PFX_OFFS + INAT_PFX_BITS)
-#define INAT_ESC_BITS	2
 #define INAT_ESC_MAX	((1 << INAT_ESC_BITS) - 1)
 #define INAT_ESC_MASK	(INAT_ESC_MAX << INAT_ESC_OFFS)
 /* Group opcodes (1-16) */
 #define INAT_GRP_OFFS	(INAT_ESC_OFFS + INAT_ESC_BITS)
-#define INAT_GRP_BITS	5
 #define INAT_GRP_MAX	((1 << INAT_GRP_BITS) - 1)
 #define INAT_GRP_MASK	(INAT_GRP_MAX << INAT_GRP_OFFS)
 /* Immediates */
 #define INAT_IMM_OFFS	(INAT_GRP_OFFS + INAT_GRP_BITS)
-#define INAT_IMM_BITS	3
 #define INAT_IMM_MASK	(((1 << INAT_IMM_BITS) - 1) << INAT_IMM_OFFS)
 /* Flags */
 #define INAT_FLAG_OFFS	(INAT_IMM_OFFS + INAT_IMM_BITS)
@@ -93,14 +103,6 @@
 #define INAT_MAKE_IMM(imm)	(imm << INAT_IMM_OFFS)
 
 /* Identifiers for segment registers */
-#define INAT_SEG_REG_IGNORE	0
-#define INAT_SEG_REG_DEFAULT	1
-#define INAT_SEG_REG_CS		2
-#define INAT_SEG_REG_SS		3
-#define INAT_SEG_REG_DS		4
-#define INAT_SEG_REG_ES		5
-#define INAT_SEG_REG_FS		6
-#define INAT_SEG_REG_GS		7
 
 /* Attribute search APIs */
 extern insn_attr_t inat_get_opcode_attribute(insn_byte_t opcode);

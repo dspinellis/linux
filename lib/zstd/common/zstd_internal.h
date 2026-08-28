@@ -31,7 +31,7 @@
 #include "fse.h"
 #include "huf.h"
 #include <linux/xxhash.h>                /* XXH_reset, update, digest */
-#define ZSTD_TRACE 0
+enum { ZSTD_TRACE = 0 };
 
 /* ---- static assert (debug) --- */
 #define ZSTD_STATIC_ASSERT(c) DEBUG_STATIC_ASSERT(c)
@@ -53,60 +53,72 @@
 /*-*************************************
 *  Common constants
 ***************************************/
-#define ZSTD_OPT_NUM    (1<<12)
+enum { ZSTD_OPT_NUM = (1<<12) };
 
-#define ZSTD_REP_NUM      3                 /* number of repcodes */
+enum { ZSTD_REP_NUM = 3 }; /* number of repcodes */
 static UNUSED_ATTR const U32 repStartValue[ZSTD_REP_NUM] = { 1, 4, 8 };
 
 #define KB *(1 <<10)
 #define MB *(1 <<20)
 #define GB *(1U<<30)
 
-#define BIT7 128
-#define BIT6  64
-#define BIT5  32
-#define BIT4  16
-#define BIT1   2
-#define BIT0   1
+enum {
+	BIT7 = 128,
+	BIT6 = 64,
+	BIT5 = 32,
+	BIT4 = 16,
+	BIT1 = 2,
+	BIT0 = 1,
+};
 
-#define ZSTD_WINDOWLOG_ABSOLUTEMIN 10
+enum { ZSTD_WINDOWLOG_ABSOLUTEMIN = 10 };
 static UNUSED_ATTR const size_t ZSTD_fcs_fieldSize[4] = { 0, 2, 4, 8 };
 static UNUSED_ATTR const size_t ZSTD_did_fieldSize[4] = { 0, 1, 2, 4 };
 
-#define ZSTD_FRAMEIDSIZE 4   /* magic number size */
+enum { ZSTD_FRAMEIDSIZE = 4 }; /* magic number size */
 
-#define ZSTD_BLOCKHEADERSIZE 3   /* C standard doesn't allow `static const` variable to be init using another `static const` variable */
+enum { ZSTD_BLOCKHEADERSIZE = 3 }; /* C standard doesn't allow `static const` variable to be init using another `static const` variable */
 static UNUSED_ATTR const size_t ZSTD_blockHeaderSize = ZSTD_BLOCKHEADERSIZE;
 typedef enum { bt_raw, bt_rle, bt_compressed, bt_reserved } blockType_e;
 
-#define ZSTD_FRAMECHECKSUMSIZE 4
+enum { ZSTD_FRAMECHECKSUMSIZE = 4 };
+enum {
+	MIN_LITERALS_FOR_4_STREAMS = 6,
+	MINMATCH = 3,
+};
+enum {
+	Litbits = 8,
+	LitHufLog = 11,
+};
+enum {
+	MaxML = 52,
+	MaxLL = 35,
+};
+enum { DefaultMaxOff = 28 };
+enum { MaxOff = 31 };
+enum { MLFSELog = 9 };
+enum { LLFSELog = 9 };
+enum { OffFSELog = 8 };
+enum {
+	MaxMLBits = 16,
+	MaxLLBits = 16,
+};
+enum { ZSTD_MAX_HUF_HEADER_SIZE = 128 }; /* header + <= 127 byte tree description */
 
-#define MIN_SEQUENCES_SIZE 1 /* nbSeq==0 */
-#define MIN_CBLOCK_SIZE (1 /*litCSize*/ + 1 /* RLE or RAW */)   /* for a non-null block */
-#define MIN_LITERALS_FOR_4_STREAMS 6
+enum {
+	MIN_SEQUENCES_SIZE = 1, /* nbSeq==0 */
+	MIN_CBLOCK_SIZE = (1 /*litCSize*/ + 1 /* RLE or RAW */), /* for a non-null block */
+};
 
 typedef enum { set_basic, set_rle, set_compressed, set_repeat } SymbolEncodingType_e;
 
 #define LONGNBSEQ 0x7F00
 
-#define MINMATCH 3
 
-#define Litbits  8
-#define LitHufLog 11
 #define MaxLit ((1<<Litbits) - 1)
-#define MaxML   52
-#define MaxLL   35
-#define DefaultMaxOff 28
-#define MaxOff  31
 #define MaxSeq MAX(MaxLL, MaxML)   /* Assumption : MaxOff < MaxLL,MaxML */
-#define MLFSELog    9
-#define LLFSELog    9
-#define OffFSELog   8
 #define MaxFSELog  MAX(MAX(MLFSELog, LLFSELog), OffFSELog)
-#define MaxMLBits 16
-#define MaxLLBits 16
 
-#define ZSTD_MAX_HUF_HEADER_SIZE 128 /* header + <= 127 byte tree description */
 /* Each table cannot take more than #symbols * FSELog bits */
 #define ZSTD_MAX_FSE_HEADERS_SIZE (((MaxML + 1) * MLFSELog + (MaxLL + 1) * LLFSELog + (MaxOff + 1) * OffFSELog + 7) / 8)
 
@@ -124,7 +136,7 @@ static UNUSED_ATTR const S16 LL_defaultNorm[MaxLL+1] = {
      2, 3, 2, 1, 1, 1, 1, 1,
     -1,-1,-1,-1
 };
-#define LL_DEFAULTNORMLOG 6  /* for static allocation */
+enum { LL_DEFAULTNORMLOG = 6 }; /* for static allocation */
 static UNUSED_ATTR const U32 LL_defaultNormLog = LL_DEFAULTNORMLOG;
 
 static UNUSED_ATTR const U8 ML_bits[MaxML+1] = {
@@ -145,7 +157,7 @@ static UNUSED_ATTR const S16 ML_defaultNorm[MaxML+1] = {
      1, 1, 1, 1, 1, 1,-1,-1,
     -1,-1,-1,-1,-1
 };
-#define ML_DEFAULTNORMLOG 6  /* for static allocation */
+enum { ML_DEFAULTNORMLOG = 6 }; /* for static allocation */
 static UNUSED_ATTR const U32 ML_defaultNormLog = ML_DEFAULTNORMLOG;
 
 static UNUSED_ATTR const S16 OF_defaultNorm[DefaultMaxOff+1] = {
@@ -154,7 +166,7 @@ static UNUSED_ATTR const S16 OF_defaultNorm[DefaultMaxOff+1] = {
      1, 1, 1, 1, 1, 1, 1, 1,
     -1,-1,-1,-1,-1
 };
-#define OF_DEFAULTNORMLOG 5  /* for static allocation */
+enum { OF_DEFAULTNORMLOG = 5 }; /* for static allocation */
 static UNUSED_ATTR const U32 OF_defaultNormLog = OF_DEFAULTNORMLOG;
 
 
@@ -190,8 +202,10 @@ static void ZSTD_copy16(void* dst, const void* src) {
 }
 #define COPY16(d,s) do { ZSTD_copy16(d,s); d+=16; s+=16; } while (0)
 
-#define WILDCOPY_OVERLENGTH 32
-#define WILDCOPY_VECLEN 16
+enum {
+	WILDCOPY_OVERLENGTH = 32,
+	WILDCOPY_VECLEN = 16,
+};
 
 typedef enum {
     ZSTD_no_overlap,
@@ -249,14 +263,14 @@ MEM_STATIC size_t ZSTD_limitCopy(void* dst, size_t dstCapacity, const void* src,
 }
 
 /* define "workspace is too large" as this number of times larger than needed */
-#define ZSTD_WORKSPACETOOLARGE_FACTOR 3
+enum { ZSTD_WORKSPACETOOLARGE_FACTOR = 3 };
 
 /* when workspace is continuously too large
  * during at least this number of times,
  * context's memory usage is considered wasteful,
  * because it's sized to handle a worst case scenario which rarely happens.
  * In which case, resize it down to free some memory */
-#define ZSTD_WORKSPACETOOLARGE_MAXDURATION 128
+enum { ZSTD_WORKSPACETOOLARGE_MAXDURATION = 128 };
 
 /* Controls whether the input/output buffer is buffered or stable. */
 typedef enum {

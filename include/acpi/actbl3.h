@@ -129,7 +129,7 @@ struct acpi_table_spcr {
 
 /* Masks for pci_flags field above */
 
-#define ACPI_SPCR_DO_NOT_DISABLE    (1)
+enum { ACPI_SPCR_DO_NOT_DISABLE = (1) };
 
 /* Values for Interface Type: See the definition of the DBG2 table */
 
@@ -218,7 +218,7 @@ struct acpi_srat_cpu_affinity {
 
 /* Flags */
 
-#define ACPI_SRAT_CPU_USE_AFFINITY  (1)	/* 00: Use affinity structure */
+enum { ACPI_SRAT_CPU_USE_AFFINITY = (1) }; /* 00: Use affinity structure */
 
 /* 1: Memory Affinity */
 
@@ -235,10 +235,12 @@ struct acpi_srat_mem_affinity {
 
 /* Flags */
 
-#define ACPI_SRAT_MEM_ENABLED       (1)	/* 00: Use affinity structure */
-#define ACPI_SRAT_MEM_HOT_PLUGGABLE (1<<1)	/* 01: Memory region is hot pluggable */
-#define ACPI_SRAT_MEM_NON_VOLATILE  (1<<2)	/* 02: Memory region is non-volatile */
-#define ACPI_SRAT_MEM_SPEC_PURPOSE  (1<<3)	/* 03: Memory is intended for specific-purpose usage */
+enum {
+	ACPI_SRAT_MEM_ENABLED = (1), /* 00: Use affinity structure */
+	ACPI_SRAT_MEM_HOT_PLUGGABLE = (1<<1), /* 01: Memory region is hot pluggable */
+	ACPI_SRAT_MEM_NON_VOLATILE = (1<<2), /* 02: Memory region is non-volatile */
+	ACPI_SRAT_MEM_SPEC_PURPOSE = (1<<3), /* 03: Memory is intended for specific-purpose usage */
+};
 
 /* 2: Processor Local X2_APIC Affinity (ACPI 4.0) */
 
@@ -254,7 +256,7 @@ struct acpi_srat_x2apic_cpu_affinity {
 
 /* Flags for struct acpi_srat_cpu_affinity and struct acpi_srat_x2apic_cpu_affinity */
 
-#define ACPI_SRAT_CPU_ENABLED       (1)	/* 00: Use affinity structure */
+enum { ACPI_SRAT_CPU_ENABLED = (1) }; /* 00: Use affinity structure */
 
 /* 3: GICC Affinity (ACPI 5.1) */
 
@@ -268,7 +270,7 @@ struct acpi_srat_gicc_affinity {
 
 /* Flags for struct acpi_srat_gicc_affinity */
 
-#define ACPI_SRAT_GICC_ENABLED     (1)	/* 00: Use affinity structure */
+enum { ACPI_SRAT_GICC_ENABLED = (1) }; /* 00: Use affinity structure */
 
 /* 4: GIC ITS Affinity (ACPI 6.2) */
 
@@ -285,7 +287,7 @@ struct acpi_srat_gic_its_affinity {
  * 6: ACPI_SRAT_TYPE_GENERIC_PORT_AFFINITY
  */
 
-#define ACPI_SRAT_DEVICE_HANDLE_SIZE	16
+enum { ACPI_SRAT_DEVICE_HANDLE_SIZE = 16 };
 
 struct acpi_srat_generic_affinity {
 	struct acpi_subtable_header header;
@@ -299,8 +301,10 @@ struct acpi_srat_generic_affinity {
 
 /* Flags for struct acpi_srat_generic_affinity */
 
-#define ACPI_SRAT_GENERIC_AFFINITY_ENABLED     (1)	/* 00: Use affinity structure */
-#define ACPI_SRAT_ARCHITECTURAL_TRANSACTIONS   (1<<1)	/* ACPI 6.4 */
+enum {
+	ACPI_SRAT_GENERIC_AFFINITY_ENABLED = (1), /* 00: Use affinity structure */
+	ACPI_SRAT_ARCHITECTURAL_TRANSACTIONS = (1<<1), /* ACPI 6.4 */
+};
 
 /* 7: RINTC Affinity Structure(ACPI 6.6) */
 
@@ -315,7 +319,7 @@ struct acpi_srat_rintc_affinity {
 
 /* Flags for struct acpi_srat_rintc_affinity */
 
-#define ACPI_SRAT_RINTC_ENABLED     (1)	/* 00: Use affinity structure */
+enum { ACPI_SRAT_RINTC_ENABLED = (1) }; /* 00: Use affinity structure */
 
 /*******************************************************************************
  *
@@ -358,8 +362,10 @@ struct acpi_table_tcpa_hdr {
  * Values for platform_class above.
  * This is how the client and server subtables are differentiated
  */
-#define ACPI_TCPA_CLIENT_TABLE          0
-#define ACPI_TCPA_SERVER_TABLE          1
+enum {
+	ACPI_TCPA_CLIENT_TABLE = 0,
+	ACPI_TCPA_SERVER_TABLE = 1,
+};
 
 struct acpi_table_tcpa_client {
 	u32 minimum_log_length;	/* Minimum length for the event log area */
@@ -387,16 +393,20 @@ struct acpi_table_tcpa_server {
 
 /* Values for device_flags above */
 
-#define ACPI_TCPA_PCI_DEVICE            (1)
-#define ACPI_TCPA_BUS_PNP               (1<<1)
-#define ACPI_TCPA_ADDRESS_VALID         (1<<2)
+enum {
+	ACPI_TCPA_PCI_DEVICE = (1),
+	ACPI_TCPA_BUS_PNP = (1<<1),
+	ACPI_TCPA_ADDRESS_VALID = (1<<2),
+};
 
 /* Values for interrupt_flags above */
 
-#define ACPI_TCPA_INTERRUPT_MODE        (1)
-#define ACPI_TCPA_INTERRUPT_POLARITY    (1<<1)
-#define ACPI_TCPA_SCI_VIA_GPE           (1<<2)
-#define ACPI_TCPA_GLOBAL_INTERRUPT      (1<<3)
+enum {
+	ACPI_TCPA_INTERRUPT_MODE = (1),
+	ACPI_TCPA_INTERRUPT_POLARITY = (1<<1),
+	ACPI_TCPA_SCI_VIA_GPE = (1<<2),
+	ACPI_TCPA_GLOBAL_INTERRUPT = (1<<3),
+};
 
 /*******************************************************************************
  *
@@ -422,7 +432,7 @@ struct acpi_table_tpm23 {
 
 /* Value for start_method above */
 
-#define ACPI_TPM23_ACPI_START_METHOD                 2
+enum { ACPI_TPM23_ACPI_START_METHOD = 2 };
 
 /*
  * Optional trailer for revision 3. If start method is 2, there is a 4 byte
@@ -453,21 +463,23 @@ struct acpi_tpm2_phy {
 
 /* Values for start_method above */
 
-#define ACPI_TPM2_NOT_ALLOWED                       0
-#define ACPI_TPM2_RESERVED1                         1
-#define ACPI_TPM2_START_METHOD                      2
-#define ACPI_TPM2_RESERVED3                         3
-#define ACPI_TPM2_RESERVED4                         4
-#define ACPI_TPM2_RESERVED5                         5
-#define ACPI_TPM2_MEMORY_MAPPED                     6
-#define ACPI_TPM2_COMMAND_BUFFER                    7
-#define ACPI_TPM2_COMMAND_BUFFER_WITH_START_METHOD  8
-#define ACPI_TPM2_RESERVED9                         9
-#define ACPI_TPM2_RESERVED10                        10
-#define ACPI_TPM2_COMMAND_BUFFER_WITH_ARM_SMC       11	/* V1.2 Rev 8 */
-#define ACPI_TPM2_RESERVED                          12
-#define ACPI_TPM2_COMMAND_BUFFER_WITH_PLUTON        13
-#define ACPI_TPM2_CRB_WITH_ARM_FFA                  15
+enum {
+	ACPI_TPM2_NOT_ALLOWED = 0,
+	ACPI_TPM2_RESERVED1 = 1,
+	ACPI_TPM2_START_METHOD = 2,
+	ACPI_TPM2_RESERVED3 = 3,
+	ACPI_TPM2_RESERVED4 = 4,
+	ACPI_TPM2_RESERVED5 = 5,
+	ACPI_TPM2_MEMORY_MAPPED = 6,
+	ACPI_TPM2_COMMAND_BUFFER = 7,
+	ACPI_TPM2_COMMAND_BUFFER_WITH_START_METHOD = 8,
+	ACPI_TPM2_RESERVED9 = 9,
+	ACPI_TPM2_RESERVED10 = 10,
+	ACPI_TPM2_COMMAND_BUFFER_WITH_ARM_SMC = 11, /* V1.2 Rev 8 */
+	ACPI_TPM2_RESERVED = 12,
+	ACPI_TPM2_COMMAND_BUFFER_WITH_PLUTON = 13,
+	ACPI_TPM2_CRB_WITH_ARM_FFA = 15,
+};
 
 /* Optional trailer appears after any start_method subtables */
 
@@ -493,11 +505,11 @@ struct acpi_tpm2_arm_smc {
 
 /* Values for interrupt_flags above */
 
-#define ACPI_TPM2_INTERRUPT_SUPPORT     (1)
+enum { ACPI_TPM2_INTERRUPT_SUPPORT = (1) };
 
 /* Values for operation_flags above */
 
-#define ACPI_TPM2_IDLE_SUPPORT          (1)
+enum { ACPI_TPM2_IDLE_SUPPORT = (1) };
 
 /*******************************************************************************
  *
@@ -597,8 +609,10 @@ struct acpi_table_waet {
 
 /* Masks for Flags field above */
 
-#define ACPI_WAET_RTC_NO_ACK        (1)	/* RTC requires no int acknowledge */
-#define ACPI_WAET_TIMER_ONE_READ    (1<<1)	/* PM timer requires only one read */
+enum {
+	ACPI_WAET_RTC_NO_ACK = (1), /* RTC requires no int acknowledge */
+	ACPI_WAET_TIMER_ONE_READ = (1<<1), /* PM timer requires only one read */
+};
 
 /*******************************************************************************
  *
@@ -628,8 +642,10 @@ struct acpi_table_wdat {
 
 /* Masks for Flags field above */
 
-#define ACPI_WDAT_ENABLED           (1)
-#define ACPI_WDAT_STOPPED           0x80
+enum {
+	ACPI_WDAT_ENABLED = (1),
+	ACPI_WDAT_STOPPED = 0x80,
+};
 
 /* WDAT Instruction Entries (actions) */
 
@@ -698,18 +714,22 @@ struct acpi_table_wddt {
 
 /* Flags for Status field above */
 
-#define ACPI_WDDT_AVAILABLE     (1)
-#define ACPI_WDDT_ACTIVE        (1<<1)
-#define ACPI_WDDT_TCO_OS_OWNED  (1<<2)
-#define ACPI_WDDT_USER_RESET    (1<<11)
-#define ACPI_WDDT_WDT_RESET     (1<<12)
-#define ACPI_WDDT_POWER_FAIL    (1<<13)
-#define ACPI_WDDT_UNKNOWN_RESET (1<<14)
+enum {
+	ACPI_WDDT_AVAILABLE = (1),
+	ACPI_WDDT_ACTIVE = (1<<1),
+	ACPI_WDDT_TCO_OS_OWNED = (1<<2),
+	ACPI_WDDT_USER_RESET = (1<<11),
+	ACPI_WDDT_WDT_RESET = (1<<12),
+	ACPI_WDDT_POWER_FAIL = (1<<13),
+	ACPI_WDDT_UNKNOWN_RESET = (1<<14),
+};
 
 /* Flags for Capability field above */
 
-#define ACPI_WDDT_AUTO_RESET    (1)
-#define ACPI_WDDT_ALERT_SUPPORT (1<<1)
+enum {
+	ACPI_WDDT_AUTO_RESET = (1),
+	ACPI_WDDT_ALERT_SUPPORT = (1<<1),
+};
 
 /*******************************************************************************
  *
@@ -774,9 +794,11 @@ struct acpi_table_wsmt {
 
 /* Flags for protection_flags field above */
 
-#define ACPI_WSMT_FIXED_COMM_BUFFERS                (1)
-#define ACPI_WSMT_COMM_BUFFER_NESTED_PTR_PROTECTION (2)
-#define ACPI_WSMT_SYSTEM_RESOURCE_PROTECTION        (4)
+enum {
+	ACPI_WSMT_FIXED_COMM_BUFFERS = (1),
+	ACPI_WSMT_COMM_BUFFER_NESTED_PTR_PROTECTION = (2),
+	ACPI_WSMT_SYSTEM_RESOURCE_PROTECTION = (4),
+};
 
 /*******************************************************************************
  *

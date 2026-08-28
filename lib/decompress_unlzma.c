@@ -64,7 +64,7 @@ static long long INIT read_int(unsigned char *ptr, int size)
 
 #include <linux/compiler.h>
 
-#define LZMA_IOBUF_SIZE	0x10000
+enum { LZMA_IOBUF_SIZE = 0x10000 };
 
 struct rc {
 	long (*fill)(void*, unsigned long);
@@ -79,9 +79,11 @@ struct rc {
 };
 
 
-#define RC_TOP_BITS 24
-#define RC_MOVE_BITS 5
-#define RC_MODEL_TOTAL_BITS 11
+enum {
+	RC_TOP_BITS = 24,
+	RC_MOVE_BITS = 5,
+	RC_MODEL_TOTAL_BITS = 11,
+};
 
 
 static long INIT nofill(void *buffer, unsigned long len)
@@ -227,16 +229,20 @@ struct lzma_header {
 } __attribute__ ((packed)) ;
 
 
-#define LZMA_BASE_SIZE 1846
-#define LZMA_LIT_SIZE 768
+enum {
+	LZMA_BASE_SIZE = 1846,
+	LZMA_LIT_SIZE = 768,
+};
 
-#define LZMA_NUM_POS_BITS_MAX 4
+enum { LZMA_NUM_POS_BITS_MAX = 4 };
 
-#define LZMA_LEN_NUM_LOW_BITS 3
-#define LZMA_LEN_NUM_MID_BITS 3
-#define LZMA_LEN_NUM_HIGH_BITS 8
+enum {
+	LZMA_LEN_NUM_LOW_BITS = 3,
+	LZMA_LEN_NUM_MID_BITS = 3,
+	LZMA_LEN_NUM_HIGH_BITS = 8,
+};
 
-#define LZMA_LEN_CHOICE 0
+enum { LZMA_LEN_CHOICE = 0 };
 #define LZMA_LEN_CHOICE_2 (LZMA_LEN_CHOICE + 1)
 #define LZMA_LEN_LOW (LZMA_LEN_CHOICE_2 + 1)
 #define LZMA_LEN_MID (LZMA_LEN_LOW \
@@ -245,21 +251,27 @@ struct lzma_header {
 		       +(1 << (LZMA_NUM_POS_BITS_MAX + LZMA_LEN_NUM_MID_BITS)))
 #define LZMA_NUM_LEN_PROBS (LZMA_LEN_HIGH + (1 << LZMA_LEN_NUM_HIGH_BITS))
 
-#define LZMA_NUM_STATES 12
-#define LZMA_NUM_LIT_STATES 7
+enum {
+	LZMA_NUM_STATES = 12,
+	LZMA_NUM_LIT_STATES = 7,
+};
 
-#define LZMA_START_POS_MODEL_INDEX 4
-#define LZMA_END_POS_MODEL_INDEX 14
+enum {
+	LZMA_START_POS_MODEL_INDEX = 4,
+	LZMA_END_POS_MODEL_INDEX = 14,
+};
 #define LZMA_NUM_FULL_DISTANCES (1 << (LZMA_END_POS_MODEL_INDEX >> 1))
 
-#define LZMA_NUM_POS_SLOT_BITS 6
-#define LZMA_NUM_LEN_TO_POS_STATES 4
+enum {
+	LZMA_NUM_POS_SLOT_BITS = 6,
+	LZMA_NUM_LEN_TO_POS_STATES = 4,
+};
 
-#define LZMA_NUM_ALIGN_BITS 4
+enum { LZMA_NUM_ALIGN_BITS = 4 };
 
-#define LZMA_MATCH_MIN_LEN 2
+enum { LZMA_MATCH_MIN_LEN = 2 };
 
-#define LZMA_IS_MATCH 0
+enum { LZMA_IS_MATCH = 0 };
 #define LZMA_IS_REP (LZMA_IS_MATCH + (LZMA_NUM_STATES << LZMA_NUM_POS_BITS_MAX))
 #define LZMA_IS_REP_G0 (LZMA_IS_REP + LZMA_NUM_STATES)
 #define LZMA_IS_REP_G1 (LZMA_IS_REP_G0 + LZMA_NUM_STATES)

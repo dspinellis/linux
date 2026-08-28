@@ -11,22 +11,26 @@
 
 #include <linux/input/mt.h>
 
-#define ALPS_PROTO_V1		0x100
-#define ALPS_PROTO_V2		0x200
-#define ALPS_PROTO_V3		0x300
-#define ALPS_PROTO_V3_RUSHMORE	0x310
-#define ALPS_PROTO_V4		0x400
-#define ALPS_PROTO_V5		0x500
-#define ALPS_PROTO_V6		0x600
-#define ALPS_PROTO_V7		0x700	/* t3btl t4s */
-#define ALPS_PROTO_V8		0x800	/* SS4btl SS4s */
-#define ALPS_PROTO_V9		0x900	/* ss3btl */
+enum {
+	ALPS_PROTO_V1 = 0x100,
+	ALPS_PROTO_V2 = 0x200,
+	ALPS_PROTO_V3 = 0x300,
+	ALPS_PROTO_V3_RUSHMORE = 0x310,
+	ALPS_PROTO_V4 = 0x400,
+	ALPS_PROTO_V5 = 0x500,
+	ALPS_PROTO_V6 = 0x600,
+	ALPS_PROTO_V7 = 0x700, /* t3btl t4s */
+	ALPS_PROTO_V8 = 0x800, /* SS4btl SS4s */
+	ALPS_PROTO_V9 = 0x900, /* ss3btl */
+};
 
-#define MAX_TOUCHES	4
+enum { MAX_TOUCHES = 4 };
 
-#define DOLPHIN_COUNT_PER_ELECTRODE	64
-#define DOLPHIN_PROFILE_XOFFSET		8	/* x-electrode offset */
-#define DOLPHIN_PROFILE_YOFFSET		1	/* y-electrode offset */
+enum {
+	DOLPHIN_COUNT_PER_ELECTRODE = 64,
+	DOLPHIN_PROFILE_XOFFSET = 8, /* x-electrode offset */
+	DOLPHIN_PROFILE_YOFFSET = 1, /* y-electrode offset */
+};
 
 /*
  * enum SS4_PACKET_ID - defines the packet type for V8
@@ -45,17 +49,21 @@ enum SS4_PACKET_ID {
 	SS4_PACKET_ID_STICK,
 };
 
-#define SS4_COUNT_PER_ELECTRODE		256
-#define SS4_NUMSENSOR_XOFFSET		7
-#define SS4_NUMSENSOR_YOFFSET		7
-#define SS4_MIN_PITCH_MM		50
+enum {
+	SS4_COUNT_PER_ELECTRODE = 256,
+	SS4_NUMSENSOR_XOFFSET = 7,
+	SS4_NUMSENSOR_YOFFSET = 7,
+	SS4_MIN_PITCH_MM = 50,
+};
 
-#define SS4_MASK_NORMAL_BUTTONS		0x07
+enum { SS4_MASK_NORMAL_BUTTONS = 0x07 };
 
-#define SS4PLUS_COUNT_PER_ELECTRODE	128
-#define SS4PLUS_NUMSENSOR_XOFFSET	16
-#define SS4PLUS_NUMSENSOR_YOFFSET	5
-#define SS4PLUS_MIN_PITCH_MM		37
+enum {
+	SS4PLUS_COUNT_PER_ELECTRODE = 128,
+	SS4PLUS_NUMSENSOR_XOFFSET = 16,
+	SS4PLUS_NUMSENSOR_YOFFSET = 5,
+	SS4PLUS_MIN_PITCH_MM = 37,
+};
 
 #define IS_SS4PLUS_DEV(_b)	(((_b[0]) == 0x73) &&	\
 				 ((_b[1]) == 0x03) &&	\
@@ -138,12 +146,14 @@ enum SS4_PACKET_ID {
 #define SS4_TS_Z_V2(_b)		(s8)(_b[4] & 0x7F)
 
 
-#define SS4_MFPACKET_NO_AX		8160	/* X-Coordinate value */
-#define SS4_MFPACKET_NO_AY		4080	/* Y-Coordinate value */
-#define SS4_MFPACKET_NO_AX_BL		8176	/* Buttonless X-Coord value */
-#define SS4_MFPACKET_NO_AY_BL		4088	/* Buttonless Y-Coord value */
-#define SS4_PLUS_MFPACKET_NO_AX		4080	/* SS4 PLUS, X */
-#define SS4_PLUS_MFPACKET_NO_AX_BL	4088	/* Buttonless SS4 PLUS, X */
+enum {
+	SS4_MFPACKET_NO_AX = 8160, /* X-Coordinate value */
+	SS4_MFPACKET_NO_AY = 4080, /* Y-Coordinate value */
+	SS4_MFPACKET_NO_AX_BL = 8176, /* Buttonless X-Coord value */
+	SS4_MFPACKET_NO_AY_BL = 4088, /* Buttonless Y-Coord value */
+	SS4_PLUS_MFPACKET_NO_AX = 4080, /* SS4 PLUS, X */
+	SS4_PLUS_MFPACKET_NO_AX_BL = 4088, /* Buttonless SS4 PLUS, X */
+};
 
 /*
  * enum V7_PACKET_ID - defines the packet type for V7
@@ -321,7 +331,7 @@ struct alps_data {
 	struct timer_list timer;
 };
 
-#define ALPS_QUIRK_TRACKSTICK_BUTTONS	1 /* trakcstick buttons in trackstick packet */
+enum { ALPS_QUIRK_TRACKSTICK_BUTTONS = 1 }; /* trakcstick buttons in trackstick packet */
 
 int alps_detect(struct psmouse *psmouse, bool set_properties);
 int alps_init(struct psmouse *psmouse);

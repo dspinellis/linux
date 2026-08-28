@@ -31,7 +31,7 @@
 
 #include <linux/decompress/mm.h>
 
-#define GZIP_IOBUF_SIZE (16*1024)
+enum { GZIP_IOBUF_SIZE = (16*1024) };
 
 static long INIT nofill(void *buffer, unsigned long len)
 {

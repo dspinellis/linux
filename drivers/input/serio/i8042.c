@@ -163,9 +163,11 @@ struct i8042_port {
 	signed char mux;
 };
 
-#define I8042_KBD_PORT_NO	0
-#define I8042_AUX_PORT_NO	1
-#define I8042_MUX_PORT_NO	2
+enum {
+	I8042_KBD_PORT_NO = 0,
+	I8042_AUX_PORT_NO = 1,
+	I8042_MUX_PORT_NO = 2,
+};
 #define I8042_NUM_PORTS		(I8042_NUM_MUX_PORTS + 2)
 
 static struct i8042_port i8042_ports[I8042_NUM_PORTS];

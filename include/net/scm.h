@@ -15,7 +15,7 @@
 /* Well, we should have at least one descriptor open
  * to accept passed FDs 8)
  */
-#define SCM_MAX_FD	253
+enum { SCM_MAX_FD = 253 };
 
 struct scm_creds {
 	u32	pid;

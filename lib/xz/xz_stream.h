@@ -22,13 +22,13 @@
  * to understand the container format.
  */
 
-#define STREAM_HEADER_SIZE 12
+enum { STREAM_HEADER_SIZE = 12 };
 
 #define HEADER_MAGIC "\3757zXZ"
-#define HEADER_MAGIC_SIZE 6
+enum { HEADER_MAGIC_SIZE = 6 };
 
 #define FOOTER_MAGIC "YZ"
-#define FOOTER_MAGIC_SIZE 2
+enum { FOOTER_MAGIC_SIZE = 2 };
 
 /*
  * Variable-length integer can hold a 63-bit unsigned integer or a special
@@ -56,6 +56,6 @@ enum xz_check {
 };
 
 /* Maximum possible Check ID */
-#define XZ_CHECK_MAX 15
+enum { XZ_CHECK_MAX = 15 };
 
 #endif

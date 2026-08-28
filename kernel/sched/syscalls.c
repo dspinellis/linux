@@ -236,7 +236,7 @@ DEFINE_CLASS(find_get_task, struct task_struct *, if (_T) put_task_struct(_T),
  * sched_setparam() passes in -1 for its policy, to let the functions
  * it calls know not to change it.
  */
-#define SETPARAM_POLICY	-1
+enum { SETPARAM_POLICY = -1 };
 
 static void __setscheduler_params(struct task_struct *p,
 		const struct sched_attr *attr)

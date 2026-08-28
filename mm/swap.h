@@ -12,7 +12,7 @@ extern int page_cluster;
 #define SWAPFILE_CLUSTER	HPAGE_PMD_NR
 #define swap_entry_order(order)	(order)
 #else
-#define SWAPFILE_CLUSTER	256
+enum { SWAPFILE_CLUSTER = 256 };
 #define swap_entry_order(order)	0
 #endif
 

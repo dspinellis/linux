@@ -146,7 +146,7 @@ static bool bad_spectre_microcode(struct cpuinfo_x86 *c)
 	return false;
 }
 
-#define MSR_IA32_TME_ACTIVATE		0x982
+enum { MSR_IA32_TME_ACTIVATE = 0x982 };
 
 /* Helpers to access TME_ACTIVATE MSR */
 #define TME_ACTIVATE_LOCKED(x)		(x & 0x1)

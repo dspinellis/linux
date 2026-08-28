@@ -2,14 +2,16 @@
 #ifndef _LINUX_PIPE_FS_I_H
 #define _LINUX_PIPE_FS_I_H
 
-#define PIPE_DEF_BUFFERS	16
+enum { PIPE_DEF_BUFFERS = 16 };
 
-#define PIPE_BUF_FLAG_LRU	0x01	/* page is on the LRU */
-#define PIPE_BUF_FLAG_ATOMIC	0x02	/* was atomically mapped */
-#define PIPE_BUF_FLAG_GIFT	0x04	/* page is a gift */
-#define PIPE_BUF_FLAG_PACKET	0x08	/* read() as a packet */
-#define PIPE_BUF_FLAG_CAN_MERGE	0x10	/* can merge buffers */
-#define PIPE_BUF_FLAG_WHOLE	0x20	/* read() must return entire buffer or error */
+enum {
+	PIPE_BUF_FLAG_LRU = 0x01, /* page is on the LRU */
+	PIPE_BUF_FLAG_ATOMIC = 0x02, /* was atomically mapped */
+	PIPE_BUF_FLAG_GIFT = 0x04, /* page is a gift */
+	PIPE_BUF_FLAG_PACKET = 0x08, /* read() as a packet */
+	PIPE_BUF_FLAG_CAN_MERGE = 0x10, /* can merge buffers */
+	PIPE_BUF_FLAG_WHOLE = 0x20, /* read() must return entire buffer or error */
+};
 #ifdef CONFIG_WATCH_QUEUE
 #define PIPE_BUF_FLAG_LOSS	0x40	/* Message loss happened after this buffer */
 #endif

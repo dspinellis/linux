@@ -10,41 +10,45 @@
  * callers of sys_mount() only.  Filesystems should be using the SB_*
  * equivalent instead.
  */
-#define MS_RDONLY	 1	/* Mount read-only */
-#define MS_NOSUID	 2	/* Ignore suid and sgid bits */
-#define MS_NODEV	 4	/* Disallow access to device special files */
-#define MS_NOEXEC	 8	/* Disallow program execution */
-#define MS_SYNCHRONOUS	16	/* Writes are synced at once */
-#define MS_REMOUNT	32	/* Alter flags of a mounted FS */
-#define MS_MANDLOCK	64	/* Allow mandatory locks on an FS */
-#define MS_DIRSYNC	128	/* Directory modifications are synchronous */
-#define MS_NOSYMFOLLOW	256	/* Do not follow symlinks */
-#define MS_NOATIME	1024	/* Do not update access times. */
-#define MS_NODIRATIME	2048	/* Do not update directory access times */
-#define MS_BIND		4096
-#define MS_MOVE		8192
-#define MS_REC		16384
-#define MS_VERBOSE	32768	/* War is peace. Verbosity is silence.
+enum {
+	MS_RDONLY = 1, /* Mount read-only */
+	MS_NOSUID = 2, /* Ignore suid and sgid bits */
+	MS_NODEV = 4, /* Disallow access to device special files */
+	MS_NOEXEC = 8, /* Disallow program execution */
+	MS_SYNCHRONOUS = 16, /* Writes are synced at once */
+	MS_REMOUNT = 32, /* Alter flags of a mounted FS */
+	MS_MANDLOCK = 64, /* Allow mandatory locks on an FS */
+	MS_DIRSYNC = 128, /* Directory modifications are synchronous */
+	MS_NOSYMFOLLOW = 256, /* Do not follow symlinks */
+	MS_NOATIME = 1024, /* Do not update access times. */
+	MS_NODIRATIME = 2048, /* Do not update directory access times */
+	MS_BIND = 4096,
+	MS_MOVE = 8192,
+	MS_REC = 16384,
+	MS_VERBOSE = 32768, /* War is peace. Verbosity is silence.
 				   MS_VERBOSE is deprecated. */
-#define MS_SILENT	32768
-#define MS_POSIXACL	(1<<16)	/* VFS does not apply the umask */
-#define MS_UNBINDABLE	(1<<17)	/* change to unbindable */
-#define MS_PRIVATE	(1<<18)	/* change to private */
-#define MS_SLAVE	(1<<19)	/* change to slave */
-#define MS_SHARED	(1<<20)	/* change to shared */
-#define MS_RELATIME	(1<<21)	/* Update atime relative to mtime/ctime. */
-#define MS_KERNMOUNT	(1<<22) /* this is a kern_mount call */
-#define MS_I_VERSION	(1<<23) /* Update inode I_version field */
-#define MS_STRICTATIME	(1<<24) /* Always perform atime updates */
-#define MS_LAZYTIME	(1<<25) /* Update the on-disk [acm]times lazily */
+	MS_SILENT = 32768,
+	MS_POSIXACL = (1<<16), /* VFS does not apply the umask */
+	MS_UNBINDABLE = (1<<17), /* change to unbindable */
+	MS_PRIVATE = (1<<18), /* change to private */
+	MS_SLAVE = (1<<19), /* change to slave */
+	MS_SHARED = (1<<20), /* change to shared */
+	MS_RELATIME = (1<<21), /* Update atime relative to mtime/ctime. */
+	MS_KERNMOUNT = (1<<22), /* this is a kern_mount call */
+	MS_I_VERSION = (1<<23), /* Update inode I_version field */
+	MS_STRICTATIME = (1<<24), /* Always perform atime updates */
+	MS_LAZYTIME = (1<<25), /* Update the on-disk [acm]times lazily */
+};
 
 /* These sb flags are internal to the kernel */
-#define MS_SUBMOUNT     (1<<26)
-#define MS_NOREMOTELOCK	(1<<27)
-#define MS_NOSEC	(1<<28)
-#define MS_BORN		(1<<29)
-#define MS_ACTIVE	(1<<30)
-#define MS_NOUSER	(1<<31)
+enum {
+	MS_SUBMOUNT = (1<<26),
+	MS_NOREMOTELOCK = (1<<27),
+	MS_NOSEC = (1<<28),
+	MS_BORN = (1<<29),
+	MS_ACTIVE = (1<<30),
+	MS_NOUSER = (1<<31),
+};
 
 /*
  * Superblock flags that can be altered by MS_REMOUNT
@@ -61,35 +65,41 @@
 /*
  * open_tree() flags.
  */
-#define OPEN_TREE_CLONE		(1 << 0)	/* Clone the target tree and attach the clone */
-#define OPEN_TREE_NAMESPACE	(1 << 1)	/* Clone the target tree into a new mount namespace */
+enum {
+	OPEN_TREE_CLONE = (1 << 0), /* Clone the target tree and attach the clone */
+	OPEN_TREE_NAMESPACE = (1 << 1), /* Clone the target tree into a new mount namespace */
+};
 #define OPEN_TREE_CLOEXEC	O_CLOEXEC	/* Close the file on execve() */
 
 /*
  * move_mount() flags.
  */
-#define MOVE_MOUNT_F_SYMLINKS		0x00000001 /* Follow symlinks on from path */
-#define MOVE_MOUNT_F_AUTOMOUNTS		0x00000002 /* Follow automounts on from path */
-#define MOVE_MOUNT_F_EMPTY_PATH		0x00000004 /* Empty from path permitted */
-#define MOVE_MOUNT_T_SYMLINKS		0x00000010 /* Follow symlinks on to path */
-#define MOVE_MOUNT_T_AUTOMOUNTS		0x00000020 /* Follow automounts on to path */
-#define MOVE_MOUNT_T_EMPTY_PATH		0x00000040 /* Empty to path permitted */
-#define MOVE_MOUNT_SET_GROUP		0x00000100 /* Set sharing group instead */
-#define MOVE_MOUNT_BENEATH		0x00000200 /* Mount beneath top mount */
-#define MOVE_MOUNT__MASK		0x00000377
+enum {
+	MOVE_MOUNT_F_SYMLINKS = 0x00000001, /* Follow symlinks on from path */
+	MOVE_MOUNT_F_AUTOMOUNTS = 0x00000002, /* Follow automounts on from path */
+	MOVE_MOUNT_F_EMPTY_PATH = 0x00000004, /* Empty from path permitted */
+	MOVE_MOUNT_T_SYMLINKS = 0x00000010, /* Follow symlinks on to path */
+	MOVE_MOUNT_T_AUTOMOUNTS = 0x00000020, /* Follow automounts on to path */
+	MOVE_MOUNT_T_EMPTY_PATH = 0x00000040, /* Empty to path permitted */
+	MOVE_MOUNT_SET_GROUP = 0x00000100, /* Set sharing group instead */
+	MOVE_MOUNT_BENEATH = 0x00000200, /* Mount beneath top mount */
+	MOVE_MOUNT__MASK = 0x00000377,
+};
 
 /*
  * fsopen() flags.
  */
-#define FSOPEN_CLOEXEC		0x00000001
+enum { FSOPEN_CLOEXEC = 0x00000001 };
 
 /*
  * fspick() flags.
  */
-#define FSPICK_CLOEXEC		0x00000001
-#define FSPICK_SYMLINK_NOFOLLOW	0x00000002
-#define FSPICK_NO_AUTOMOUNT	0x00000004
-#define FSPICK_EMPTY_PATH	0x00000008
+enum {
+	FSPICK_CLOEXEC = 0x00000001,
+	FSPICK_SYMLINK_NOFOLLOW = 0x00000002,
+	FSPICK_NO_AUTOMOUNT = 0x00000004,
+	FSPICK_EMPTY_PATH = 0x00000008,
+};
 
 /*
  * The type of fsconfig() call made.
@@ -109,23 +119,27 @@ enum fsconfig_command {
 /*
  * fsmount() flags.
  */
-#define FSMOUNT_CLOEXEC		0x00000001
-#define FSMOUNT_NAMESPACE	0x00000002	/* Create the mount in a new mount namespace */
+enum {
+	FSMOUNT_CLOEXEC = 0x00000001,
+	FSMOUNT_NAMESPACE = 0x00000002, /* Create the mount in a new mount namespace */
+};
 
 /*
  * Mount attributes.
  */
-#define MOUNT_ATTR_RDONLY	0x00000001 /* Mount read-only */
-#define MOUNT_ATTR_NOSUID	0x00000002 /* Ignore suid and sgid bits */
-#define MOUNT_ATTR_NODEV	0x00000004 /* Disallow access to device special files */
-#define MOUNT_ATTR_NOEXEC	0x00000008 /* Disallow program execution */
-#define MOUNT_ATTR__ATIME	0x00000070 /* Setting on how atime should be updated */
-#define MOUNT_ATTR_RELATIME	0x00000000 /* - Update atime relative to mtime/ctime. */
-#define MOUNT_ATTR_NOATIME	0x00000010 /* - Do not update access times. */
-#define MOUNT_ATTR_STRICTATIME	0x00000020 /* - Always perform atime updates */
-#define MOUNT_ATTR_NODIRATIME	0x00000080 /* Do not update directory access times */
-#define MOUNT_ATTR_IDMAP	0x00100000 /* Idmap mount to @userns_fd in struct mount_attr. */
-#define MOUNT_ATTR_NOSYMFOLLOW	0x00200000 /* Do not follow symlinks */
+enum {
+	MOUNT_ATTR_RDONLY = 0x00000001, /* Mount read-only */
+	MOUNT_ATTR_NOSUID = 0x00000002, /* Ignore suid and sgid bits */
+	MOUNT_ATTR_NODEV = 0x00000004, /* Disallow access to device special files */
+	MOUNT_ATTR_NOEXEC = 0x00000008, /* Disallow program execution */
+	MOUNT_ATTR__ATIME = 0x00000070, /* Setting on how atime should be updated */
+	MOUNT_ATTR_RELATIME = 0x00000000, /* - Update atime relative to mtime/ctime. */
+	MOUNT_ATTR_NOATIME = 0x00000010, /* - Do not update access times. */
+	MOUNT_ATTR_STRICTATIME = 0x00000020, /* - Always perform atime updates */
+	MOUNT_ATTR_NODIRATIME = 0x00000080, /* Do not update directory access times */
+	MOUNT_ATTR_IDMAP = 0x00100000, /* Idmap mount to @userns_fd in struct mount_attr. */
+	MOUNT_ATTR_NOSYMFOLLOW = 0x00200000, /* Do not follow symlinks */
+};
 
 /*
  * mount_setattr()
@@ -138,7 +152,7 @@ struct mount_attr {
 };
 
 /* List of all mount_attr versions. */
-#define MOUNT_ATTR_SIZE_VER0	32 /* sizeof first published struct */
+enum { MOUNT_ATTR_SIZE_VER0 = 32 }; /* sizeof first published struct */
 
 
 /*
@@ -209,37 +223,41 @@ struct mnt_id_req {
 };
 
 /* List of all mnt_id_req versions. */
-#define MNT_ID_REQ_SIZE_VER0	24 /* sizeof first published struct */
-#define MNT_ID_REQ_SIZE_VER1	32 /* sizeof second published struct */
+enum {
+	MNT_ID_REQ_SIZE_VER0 = 24, /* sizeof first published struct */
+	MNT_ID_REQ_SIZE_VER1 = 32, /* sizeof second published struct */
+};
 
 /*
  * @mask bits for statmount(2)
  */
-#define STATMOUNT_SB_BASIC		0x00000001U     /* Want/got sb_... */
-#define STATMOUNT_MNT_BASIC		0x00000002U	/* Want/got mnt_... */
-#define STATMOUNT_PROPAGATE_FROM	0x00000004U	/* Want/got propagate_from */
-#define STATMOUNT_MNT_ROOT		0x00000008U	/* Want/got mnt_root  */
-#define STATMOUNT_MNT_POINT		0x00000010U	/* Want/got mnt_point */
-#define STATMOUNT_FS_TYPE		0x00000020U	/* Want/got fs_type */
-#define STATMOUNT_MNT_NS_ID		0x00000040U	/* Want/got mnt_ns_id */
-#define STATMOUNT_MNT_OPTS		0x00000080U	/* Want/got mnt_opts */
-#define STATMOUNT_FS_SUBTYPE		0x00000100U	/* Want/got fs_subtype */
-#define STATMOUNT_SB_SOURCE		0x00000200U	/* Want/got sb_source */
-#define STATMOUNT_OPT_ARRAY		0x00000400U	/* Want/got opt_... */
-#define STATMOUNT_OPT_SEC_ARRAY		0x00000800U	/* Want/got opt_sec... */
-#define STATMOUNT_SUPPORTED_MASK	0x00001000U	/* Want/got supported mask flags */
-#define STATMOUNT_MNT_UIDMAP		0x00002000U	/* Want/got uidmap... */
-#define STATMOUNT_MNT_GIDMAP		0x00004000U	/* Want/got gidmap... */
+enum {
+	STATMOUNT_SB_BASIC = 0x00000001U, /* Want/got sb_... */
+	STATMOUNT_MNT_BASIC = 0x00000002U, /* Want/got mnt_... */
+	STATMOUNT_PROPAGATE_FROM = 0x00000004U, /* Want/got propagate_from */
+	STATMOUNT_MNT_ROOT = 0x00000008U, /* Want/got mnt_root  */
+	STATMOUNT_MNT_POINT = 0x00000010U, /* Want/got mnt_point */
+	STATMOUNT_FS_TYPE = 0x00000020U, /* Want/got fs_type */
+	STATMOUNT_MNT_NS_ID = 0x00000040U, /* Want/got mnt_ns_id */
+	STATMOUNT_MNT_OPTS = 0x00000080U, /* Want/got mnt_opts */
+	STATMOUNT_FS_SUBTYPE = 0x00000100U, /* Want/got fs_subtype */
+	STATMOUNT_SB_SOURCE = 0x00000200U, /* Want/got sb_source */
+	STATMOUNT_OPT_ARRAY = 0x00000400U, /* Want/got opt_... */
+	STATMOUNT_OPT_SEC_ARRAY = 0x00000800U, /* Want/got opt_sec... */
+	STATMOUNT_SUPPORTED_MASK = 0x00001000U, /* Want/got supported mask flags */
+	STATMOUNT_MNT_UIDMAP = 0x00002000U, /* Want/got uidmap... */
+	STATMOUNT_MNT_GIDMAP = 0x00004000U, /* Want/got gidmap... */
+};
 
 /*
  * Special @mnt_id values that can be passed to listmount
  */
 #define LSMT_ROOT		0xffffffffffffffff	/* root mount */
-#define LISTMOUNT_REVERSE	(1 << 0) /* List later mounts first */
+enum { LISTMOUNT_REVERSE = (1 << 0) }; /* List later mounts first */
 
 /*
  * @flag bits for statmount(2)
  */
-#define STATMOUNT_BY_FD		0x00000001U	/* want mountinfo for given fd */
+enum { STATMOUNT_BY_FD = 0x00000001U }; /* want mountinfo for given fd */
 
 #endif /* _UAPI_LINUX_MOUNT_H */

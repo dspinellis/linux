@@ -49,7 +49,7 @@ enum xdp_mem_type {
 };
 
 /* XDP flags for ndo_xdp_xmit */
-#define XDP_XMIT_FLUSH		(1U << 0)	/* doorbell signal consumer */
+enum { XDP_XMIT_FLUSH = (1U << 0) }; /* doorbell signal consumer */
 #define XDP_XMIT_FLAGS_MASK	XDP_XMIT_FLUSH
 
 struct xdp_mem_info {
@@ -316,7 +316,7 @@ xdp_frame_get_skb_flags(const struct xdp_frame *frame)
 	return frame->flags;
 }
 
-#define XDP_BULK_QUEUE_SIZE	16
+enum { XDP_BULK_QUEUE_SIZE = 16 };
 struct xdp_frame_bulk {
 	int count;
 	netmem_ref q[XDP_BULK_QUEUE_SIZE];

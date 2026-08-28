@@ -5,7 +5,7 @@
 #include <uapi/linux/netfilter.h>
 
 /* in/out/forward only */
-#define NF_ARP_NUMHOOKS 3
+enum { NF_ARP_NUMHOOKS = 3 };
 
 #define NF_MAX_HOOKS	NF_INET_NUMHOOKS
 

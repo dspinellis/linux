@@ -99,7 +99,7 @@ MEM_STATIC unsigned MEM_64bits(void)
 }
 
 #if defined(__LITTLE_ENDIAN)
-#define MEM_LITTLE_ENDIAN 1
+enum { MEM_LITTLE_ENDIAN = 1 };
 #else
 #define MEM_LITTLE_ENDIAN 0
 #endif

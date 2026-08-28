@@ -820,7 +820,7 @@ struct sched_state {
 };
 
 /* Total max is X86_PMC_IDX_MAX, but we are O(n!) limited */
-#define	SCHED_STATES_MAX	2
+enum { SCHED_STATES_MAX = 2 };
 
 struct perf_sched {
 	int			max_weight;

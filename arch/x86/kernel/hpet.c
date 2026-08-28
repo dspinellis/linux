@@ -44,7 +44,7 @@ struct hpet_base {
 
 #define HPET_MASK			CLOCKSOURCE_MASK(32)
 
-#define HPET_MIN_CYCLES			128
+enum { HPET_MIN_CYCLES = 128 };
 #define HPET_MIN_PROG_DELTA		(HPET_MIN_CYCLES + (HPET_MIN_CYCLES >> 1))
 
 /*

@@ -472,7 +472,7 @@ struct power_supply_maintenance_charge_table {
 	int charge_safety_timer_minutes;
 };
 
-#define POWER_SUPPLY_OCV_TEMP_MAX 20
+enum { POWER_SUPPLY_OCV_TEMP_MAX = 20 };
 
 /**
  * struct power_supply_battery_info - information about batteries

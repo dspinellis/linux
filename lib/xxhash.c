@@ -53,7 +53,7 @@
 #define xxh_rotl64(x, r) ((x << r) | (x >> (64 - r)))
 
 #ifdef __LITTLE_ENDIAN
-# define XXH_CPU_LITTLE_ENDIAN 1
+enum { XXH_CPU_LITTLE_ENDIAN = 1 };
 #else
 # define XXH_CPU_LITTLE_ENDIAN 0
 #endif

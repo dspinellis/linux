@@ -11,10 +11,12 @@
 #include <linux/spinlock.h>
 #include <linux/types.h>
 
-#define PC_CONF_INDEX		0x22
-#define PC_CONF_DATA		0x23
+enum {
+	PC_CONF_INDEX = 0x22,
+	PC_CONF_DATA = 0x23,
+};
 
-#define PC_CONF_MPS_IMCR	0x70
+enum { PC_CONF_MPS_IMCR = 0x70 };
 
 extern raw_spinlock_t pc_conf_lock;
 

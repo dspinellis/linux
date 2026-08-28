@@ -11,7 +11,7 @@
 
 enum { MAX_NESTED_LINKS = 8 };
 
-#define MAXSYMLINKS 40
+enum { MAXSYMLINKS = 40 };
 
 /*
  * Type of the last component on LOOKUP_PARENT

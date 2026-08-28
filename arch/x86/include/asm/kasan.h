@@ -4,7 +4,7 @@
 
 #include <linux/const.h>
 #define KASAN_SHADOW_OFFSET _AC(CONFIG_KASAN_SHADOW_OFFSET, UL)
-#define KASAN_SHADOW_SCALE_SHIFT 3
+enum { KASAN_SHADOW_SCALE_SHIFT = 3 };
 
 /*
  * Compiler uses shadow offset assuming that addresses start

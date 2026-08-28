@@ -65,6 +65,28 @@ struct qdisc_skb_head {
 	__u32		qlen;
 	spinlock_t	lock;
 };
+enum {
+	TCQ_F_BUILTIN = 1,
+	TCQ_F_INGRESS = 2,
+	TCQ_F_CAN_BYPASS = 4,
+	TCQ_F_MQROOT = 8,
+	TCQ_F_ONETXQUEUE = 0x10, /* dequeue_skb() can assume all skbs are for
+				      * q->dev_queue : It can test
+				      * netif_xmit_frozen_or_stopped() before
+				      * dequeueing next packet.
+				      * Its true for MQ/MQPRIO slaves, or non
+				      * multiqueue device.
+				      */
+	TCQ_F_WARN_NONWC = (1 << 16),
+	TCQ_F_CPUSTATS = 0x20, /* run using percpu statistics */
+	TCQ_F_NOPARENT = 0x40, /* root of its hierarchy :
+				      * qdisc_tree_decrease_qlen() should stop.
+				      */
+	TCQ_F_INVISIBLE = 0x80, /* invisible by default in dump */
+	TCQ_F_NOLOCK = 0x100, /* qdisc does not require locking */
+	TCQ_F_OFFLOADED = 0x200, /* qdisc is offloaded to HW */
+	TCQ_F_DEQUEUE_DROPS = 0x400, /* ->dequeue() can drop packets in q->to_free */
+};
 
 struct Qdisc {
 	int 			(*enqueue)(struct sk_buff *skb,
@@ -72,26 +94,6 @@ struct Qdisc {
 					   struct sk_buff **to_free);
 	struct sk_buff *	(*dequeue)(struct Qdisc *sch);
 	unsigned int		flags;
-#define TCQ_F_BUILTIN		1
-#define TCQ_F_INGRESS		2
-#define TCQ_F_CAN_BYPASS	4
-#define TCQ_F_MQROOT		8
-#define TCQ_F_ONETXQUEUE	0x10 /* dequeue_skb() can assume all skbs are for
-				      * q->dev_queue : It can test
-				      * netif_xmit_frozen_or_stopped() before
-				      * dequeueing next packet.
-				      * Its true for MQ/MQPRIO slaves, or non
-				      * multiqueue device.
-				      */
-#define TCQ_F_WARN_NONWC	(1 << 16)
-#define TCQ_F_CPUSTATS		0x20 /* run using percpu statistics */
-#define TCQ_F_NOPARENT		0x40 /* root of its hierarchy :
-				      * qdisc_tree_decrease_qlen() should stop.
-				      */
-#define TCQ_F_INVISIBLE		0x80 /* invisible by default in dump */
-#define TCQ_F_NOLOCK		0x100 /* qdisc does not require locking */
-#define TCQ_F_OFFLOADED		0x200 /* qdisc is offloaded to HW */
-#define TCQ_F_DEQUEUE_DROPS	0x400 /* ->dequeue() can drop packets in q->to_free */
 
 	u32			limit;
 	const struct Qdisc_ops	*ops;
@@ -450,12 +452,12 @@ struct tcf_proto {
 	struct rcu_head		rcu;
 	struct hlist_node	destroy_ht_node;
 };
+enum { QDISC_CB_PRIV_LEN = 20 };
 
 struct qdisc_skb_cb {
 	unsigned int		pkt_len;
 	u16			pkt_segs;
 	u16			tc_classid;
-#define QDISC_CB_PRIV_LEN 20
 	unsigned char		data[QDISC_CB_PRIV_LEN];
 
 	u16			slave_dev_queue_mapping;

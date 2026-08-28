@@ -51,7 +51,7 @@ extern u32 base_rev;
 
 struct cpio_data find_microcode_in_initrd(const char *path);
 
-#define MAX_UCODE_COUNT 128
+enum { MAX_UCODE_COUNT = 128 };
 
 #define QCHAR(a, b, c, d) ((a) + ((b) << 8) + ((c) << 16) + ((d) << 24))
 #define CPUID_INTEL1 QCHAR('G', 'e', 'n', 'u')

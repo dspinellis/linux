@@ -38,8 +38,10 @@ struct of_imap_item {
 /*
  * Workarounds only applied to 32bit powermac machines
  */
-#define OF_IMAP_OLDWORLD_MAC	0x00000001
-#define OF_IMAP_NO_PHANDLE	0x00000002
+enum {
+	OF_IMAP_OLDWORLD_MAC = 0x00000001,
+	OF_IMAP_NO_PHANDLE = 0x00000002,
+};
 
 #if defined(CONFIG_PPC32) && defined(CONFIG_PPC_PMAC)
 extern unsigned int of_irq_workarounds;
@@ -47,7 +49,7 @@ extern struct device_node *of_irq_dflt_pic;
 int of_irq_parse_oldworld(const struct device_node *device, int index,
 			  struct of_phandle_args *out_irq);
 #else /* CONFIG_PPC32 && CONFIG_PPC_PMAC */
-#define of_irq_workarounds (0)
+enum { of_irq_workarounds = (0) };
 #define of_irq_dflt_pic (NULL)
 static inline int of_irq_parse_oldworld(const struct device_node *device, int index,
 				      struct of_phandle_args *out_irq)

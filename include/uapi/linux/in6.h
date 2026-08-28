@@ -80,20 +80,26 @@ struct in6_flowlabel_req {
 	/* Options in format of IPV6_PKTOPTIONS */
 };
 
-#define IPV6_FL_A_GET	0
-#define IPV6_FL_A_PUT	1
-#define IPV6_FL_A_RENEW	2
+enum {
+	IPV6_FL_A_GET = 0,
+	IPV6_FL_A_PUT = 1,
+	IPV6_FL_A_RENEW = 2,
+};
 
-#define IPV6_FL_F_CREATE	1
-#define IPV6_FL_F_EXCL		2
-#define IPV6_FL_F_REFLECT	4
-#define IPV6_FL_F_REMOTE	8
+enum {
+	IPV6_FL_F_CREATE = 1,
+	IPV6_FL_F_EXCL = 2,
+	IPV6_FL_F_REFLECT = 4,
+	IPV6_FL_F_REMOTE = 8,
+};
 
-#define IPV6_FL_S_NONE		0
-#define IPV6_FL_S_EXCL		1
-#define IPV6_FL_S_PROCESS	2
-#define IPV6_FL_S_USER		3
-#define IPV6_FL_S_ANY		255
+enum {
+	IPV6_FL_S_NONE = 0,
+	IPV6_FL_S_EXCL = 1,
+	IPV6_FL_S_PROCESS = 2,
+	IPV6_FL_S_USER = 3,
+	IPV6_FL_S_ANY = 255,
+};
 
 
 /*
@@ -108,20 +114,22 @@ struct in6_flowlabel_req {
 #define IPV6_FLOWINFO_PRIORITY		0x0ff00000
 
 /* These definitions are obsolete */
-#define IPV6_PRIORITY_UNCHARACTERIZED	0x0000
-#define IPV6_PRIORITY_FILLER		0x0100
-#define IPV6_PRIORITY_UNATTENDED	0x0200
-#define IPV6_PRIORITY_RESERVED1		0x0300
-#define IPV6_PRIORITY_BULK		0x0400
-#define IPV6_PRIORITY_RESERVED2		0x0500
-#define IPV6_PRIORITY_INTERACTIVE	0x0600
-#define IPV6_PRIORITY_CONTROL		0x0700
-#define IPV6_PRIORITY_8			0x0800
-#define IPV6_PRIORITY_9			0x0900
-#define IPV6_PRIORITY_10		0x0a00
-#define IPV6_PRIORITY_11		0x0b00
-#define IPV6_PRIORITY_12		0x0c00
-#define IPV6_PRIORITY_13		0x0d00
+enum {
+	IPV6_PRIORITY_UNCHARACTERIZED = 0x0000,
+	IPV6_PRIORITY_FILLER = 0x0100,
+	IPV6_PRIORITY_UNATTENDED = 0x0200,
+	IPV6_PRIORITY_RESERVED1 = 0x0300,
+	IPV6_PRIORITY_BULK = 0x0400,
+	IPV6_PRIORITY_RESERVED2 = 0x0500,
+	IPV6_PRIORITY_INTERACTIVE = 0x0600,
+	IPV6_PRIORITY_CONTROL = 0x0700,
+	IPV6_PRIORITY_8 = 0x0800,
+	IPV6_PRIORITY_9 = 0x0900,
+	IPV6_PRIORITY_10 = 0x0a00,
+	IPV6_PRIORITY_11 = 0x0b00,
+	IPV6_PRIORITY_12 = 0x0c00,
+	IPV6_PRIORITY_13 = 0x0d00,
+};
 #define IPV6_PRIORITY_14		0x0e00
 #define IPV6_PRIORITY_15		0x0f00
 
@@ -129,81 +137,99 @@ struct in6_flowlabel_req {
  *	IPV6 extension headers
  */
 #if __UAPI_DEF_IPPROTO_V6
-#define IPPROTO_HOPOPTS		0	/* IPv6 hop-by-hop options	*/
-#define IPPROTO_ROUTING		43	/* IPv6 routing header		*/
-#define IPPROTO_FRAGMENT	44	/* IPv6 fragmentation header	*/
-#define IPPROTO_ICMPV6		58	/* ICMPv6			*/
-#define IPPROTO_NONE		59	/* IPv6 no next header		*/
-#define IPPROTO_DSTOPTS		60	/* IPv6 destination options	*/
-#define IPPROTO_MH		135	/* IPv6 mobility header		*/
+enum {
+	IPPROTO_HOPOPTS = 0, /* IPv6 hop-by-hop options	*/
+	IPPROTO_ROUTING = 43, /* IPv6 routing header		*/
+	IPPROTO_FRAGMENT = 44, /* IPv6 fragmentation header	*/
+	IPPROTO_ICMPV6 = 58, /* ICMPv6			*/
+	IPPROTO_NONE = 59, /* IPv6 no next header		*/
+	IPPROTO_DSTOPTS = 60, /* IPv6 destination options	*/
+	IPPROTO_MH = 135, /* IPv6 mobility header		*/
+};
 #endif /* __UAPI_DEF_IPPROTO_V6 */
 
 /*
  *	IPv6 TLV options.
  */
-#define IPV6_TLV_PAD1		0
-#define IPV6_TLV_PADN		1
-#define IPV6_TLV_ROUTERALERT	5
-#define IPV6_TLV_CALIPSO	7	/* RFC 5570 */
-#define IPV6_TLV_IOAM		49	/* RFC 9486 */
-#define IPV6_TLV_JUMBO		194
-#define IPV6_TLV_HAO		201	/* home address option */
+enum {
+	IPV6_TLV_PAD1 = 0,
+	IPV6_TLV_PADN = 1,
+	IPV6_TLV_ROUTERALERT = 5,
+	IPV6_TLV_CALIPSO = 7, /* RFC 5570 */
+	IPV6_TLV_IOAM = 49, /* RFC 9486 */
+	IPV6_TLV_JUMBO = 194,
+	IPV6_TLV_HAO = 201, /* home address option */
+};
 
 /*
  *	IPV6 socket options
  */
-#define IPV6_ADDRFORM		1
-#define IPV6_2292PKTINFO	2
-#define IPV6_2292HOPOPTS	3
-#define IPV6_2292DSTOPTS	4
-#define IPV6_2292RTHDR		5
-#define IPV6_2292PKTOPTIONS	6
-#define IPV6_CHECKSUM		7
-#define IPV6_2292HOPLIMIT	8
-#define IPV6_NEXTHOP		9
-#define IPV6_AUTHHDR		10	/* obsolete */
-#define IPV6_FLOWINFO		11
+enum {
+	IPV6_ADDRFORM = 1,
+	IPV6_2292PKTINFO = 2,
+	IPV6_2292HOPOPTS = 3,
+	IPV6_2292DSTOPTS = 4,
+	IPV6_2292RTHDR = 5,
+	IPV6_2292PKTOPTIONS = 6,
+	IPV6_CHECKSUM = 7,
+	IPV6_2292HOPLIMIT = 8,
+	IPV6_NEXTHOP = 9,
+	IPV6_AUTHHDR = 10, /* obsolete */
+	IPV6_FLOWINFO = 11,
+};
 
-#define IPV6_UNICAST_HOPS	16
-#define IPV6_MULTICAST_IF	17
-#define IPV6_MULTICAST_HOPS	18
-#define IPV6_MULTICAST_LOOP	19
+enum {
+	IPV6_UNICAST_HOPS = 16,
+	IPV6_MULTICAST_IF = 17,
+	IPV6_MULTICAST_HOPS = 18,
+	IPV6_MULTICAST_LOOP = 19,
+};
 #if __UAPI_DEF_IPV6_OPTIONS
-#define IPV6_ADD_MEMBERSHIP	20
-#define IPV6_DROP_MEMBERSHIP	21
+enum {
+	IPV6_ADD_MEMBERSHIP = 20,
+	IPV6_DROP_MEMBERSHIP = 21,
+};
 #endif
-#define IPV6_ROUTER_ALERT	22
-#define IPV6_MTU_DISCOVER	23
-#define IPV6_MTU		24
-#define IPV6_RECVERR		25
-#define IPV6_V6ONLY		26
-#define IPV6_JOIN_ANYCAST	27
-#define IPV6_LEAVE_ANYCAST	28
-#define IPV6_MULTICAST_ALL	29
-#define IPV6_ROUTER_ALERT_ISOLATE	30
-#define IPV6_RECVERR_RFC4884	31
+enum {
+	IPV6_ROUTER_ALERT = 22,
+	IPV6_MTU_DISCOVER = 23,
+	IPV6_MTU = 24,
+	IPV6_RECVERR = 25,
+	IPV6_V6ONLY = 26,
+	IPV6_JOIN_ANYCAST = 27,
+	IPV6_LEAVE_ANYCAST = 28,
+	IPV6_MULTICAST_ALL = 29,
+	IPV6_ROUTER_ALERT_ISOLATE = 30,
+	IPV6_RECVERR_RFC4884 = 31,
+};
 
 /* IPV6_MTU_DISCOVER values */
-#define IPV6_PMTUDISC_DONT		0
-#define IPV6_PMTUDISC_WANT		1
-#define IPV6_PMTUDISC_DO		2
-#define IPV6_PMTUDISC_PROBE		3
+enum {
+	IPV6_PMTUDISC_DONT = 0,
+	IPV6_PMTUDISC_WANT = 1,
+	IPV6_PMTUDISC_DO = 2,
+	IPV6_PMTUDISC_PROBE = 3,
+};
 /* same as IPV6_PMTUDISC_PROBE, provided for symetry with IPv4
  * also see comments on IP_PMTUDISC_INTERFACE
  */
-#define IPV6_PMTUDISC_INTERFACE		4
+enum { IPV6_PMTUDISC_INTERFACE = 4 };
 /* weaker version of IPV6_PMTUDISC_INTERFACE, which allows packets to
  * get fragmented if they exceed the interface mtu
  */
-#define IPV6_PMTUDISC_OMIT		5
+enum { IPV6_PMTUDISC_OMIT = 5 };
 
 /* Flowlabel */
-#define IPV6_FLOWLABEL_MGR	32
-#define IPV6_FLOWINFO_SEND	33
+enum {
+	IPV6_FLOWLABEL_MGR = 32,
+	IPV6_FLOWINFO_SEND = 33,
+};
 
-#define IPV6_IPSEC_POLICY	34
-#define IPV6_XFRM_POLICY	35
-#define IPV6_HDRINCL		36
+enum {
+	IPV6_IPSEC_POLICY = 34,
+	IPV6_XFRM_POLICY = 35,
+	IPV6_HDRINCL = 36,
+};
 
 /*
  * Multicast:
@@ -224,20 +250,22 @@ struct in6_flowlabel_req {
  * Note: IPV6_RECVRTHDRDSTOPTS does not exist. see net/ipv6/datagram.c.
  */
 
-#define IPV6_RECVPKTINFO	49
-#define IPV6_PKTINFO		50
-#define IPV6_RECVHOPLIMIT	51
-#define IPV6_HOPLIMIT		52
-#define IPV6_RECVHOPOPTS	53
-#define IPV6_HOPOPTS		54
-#define IPV6_RTHDRDSTOPTS	55
-#define IPV6_RECVRTHDR		56
-#define IPV6_RTHDR		57
-#define IPV6_RECVDSTOPTS	58
-#define IPV6_DSTOPTS		59
-#define IPV6_RECVPATHMTU	60
-#define IPV6_PATHMTU		61
-#define IPV6_DONTFRAG		62
+enum {
+	IPV6_RECVPKTINFO = 49,
+	IPV6_PKTINFO = 50,
+	IPV6_RECVHOPLIMIT = 51,
+	IPV6_HOPLIMIT = 52,
+	IPV6_RECVHOPOPTS = 53,
+	IPV6_HOPOPTS = 54,
+	IPV6_RTHDRDSTOPTS = 55,
+	IPV6_RECVRTHDR = 56,
+	IPV6_RTHDR = 57,
+	IPV6_RECVDSTOPTS = 58,
+	IPV6_DSTOPTS = 59,
+	IPV6_RECVPATHMTU = 60,
+	IPV6_PATHMTU = 61,
+	IPV6_DONTFRAG = 62,
+};
 #if 0	/* not yet */
 #define IPV6_USE_MIN_MTU	63
 #endif
@@ -255,8 +283,10 @@ struct in6_flowlabel_req {
 /*
  * Advanced API (RFC3542) (2)
  */
-#define IPV6_RECVTCLASS		66
-#define IPV6_TCLASS		67
+enum {
+	IPV6_RECVTCLASS = 66,
+	IPV6_TCLASS = 67,
+};
 
 /*
  * Netfilter (2)
@@ -269,27 +299,31 @@ struct in6_flowlabel_req {
  * IP6T_SO_ORIGINAL_DST		80
  */
 
-#define IPV6_AUTOFLOWLABEL	70
+enum { IPV6_AUTOFLOWLABEL = 70 };
 /* RFC5014: Source address selection */
-#define IPV6_ADDR_PREFERENCES	72
+enum { IPV6_ADDR_PREFERENCES = 72 };
 
-#define IPV6_PREFER_SRC_TMP		0x0001
-#define IPV6_PREFER_SRC_PUBLIC		0x0002
-#define IPV6_PREFER_SRC_PUBTMP_DEFAULT	0x0100
-#define IPV6_PREFER_SRC_COA		0x0004
-#define IPV6_PREFER_SRC_HOME		0x0400
-#define IPV6_PREFER_SRC_CGA		0x0008
-#define IPV6_PREFER_SRC_NONCGA		0x0800
+enum {
+	IPV6_PREFER_SRC_TMP = 0x0001,
+	IPV6_PREFER_SRC_PUBLIC = 0x0002,
+	IPV6_PREFER_SRC_PUBTMP_DEFAULT = 0x0100,
+	IPV6_PREFER_SRC_COA = 0x0004,
+	IPV6_PREFER_SRC_HOME = 0x0400,
+	IPV6_PREFER_SRC_CGA = 0x0008,
+	IPV6_PREFER_SRC_NONCGA = 0x0800,
+};
 
 /* RFC5082: Generalized Ttl Security Mechanism */
-#define IPV6_MINHOPCOUNT		73
+enum { IPV6_MINHOPCOUNT = 73 };
 
-#define IPV6_ORIGDSTADDR        74
+enum { IPV6_ORIGDSTADDR = 74 };
 #define IPV6_RECVORIGDSTADDR    IPV6_ORIGDSTADDR
-#define IPV6_TRANSPARENT        75
-#define IPV6_UNICAST_IF         76
-#define IPV6_RECVFRAGSIZE	77
-#define IPV6_FREEBIND		78
+enum {
+	IPV6_TRANSPARENT = 75,
+	IPV6_UNICAST_IF = 76,
+	IPV6_RECVFRAGSIZE = 77,
+	IPV6_FREEBIND = 78,
+};
 
 /*
  * Multicast Routing:

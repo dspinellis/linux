@@ -81,8 +81,10 @@ struct rtc_timer {
 };
 
 /* flags */
-#define RTC_DEV_BUSY 0
-#define RTC_NO_CDEV  1
+enum {
+	RTC_DEV_BUSY = 0,
+	RTC_NO_CDEV = 1,
+};
 
 struct rtc_device {
 	struct device dev;
@@ -168,15 +170,15 @@ struct rtc_device {
 #define rtc_unlock(d) mutex_unlock(&d->ops_lock)
 
 /* useful timestamps */
-#define RTC_TIMESTAMP_BEGIN_0000	-62167219200ULL /* 0000-01-01 00:00:00 */
-#define RTC_TIMESTAMP_BEGIN_1900	-2208988800LL /* 1900-01-01 00:00:00 */
-#define RTC_TIMESTAMP_EPOCH_GPS		315964800LL /* 1980-01-06 00:00:00 */
-#define RTC_TIMESTAMP_BEGIN_2000	946684800LL /* 2000-01-01 00:00:00 */
-#define RTC_TIMESTAMP_END_2063		2966371199LL /* 2063-12-31 23:59:59 */
-#define RTC_TIMESTAMP_END_2079		3471292799LL /* 2079-12-31 23:59:59 */
-#define RTC_TIMESTAMP_END_2099		4102444799LL /* 2099-12-31 23:59:59 */
-#define RTC_TIMESTAMP_END_2199		7258118399LL /* 2199-12-31 23:59:59 */
-#define RTC_TIMESTAMP_END_9999		253402300799LL /* 9999-12-31 23:59:59 */
+static const unsigned long long RTC_TIMESTAMP_BEGIN_0000 __maybe_unused = -62167219200ULL; /* 0000-01-01 00:00:00 */
+static const long long RTC_TIMESTAMP_BEGIN_1900 __maybe_unused = -2208988800LL; /* 1900-01-01 00:00:00 */
+static const long long RTC_TIMESTAMP_EPOCH_GPS __maybe_unused = 315964800LL; /* 1980-01-06 00:00:00 */
+static const long long RTC_TIMESTAMP_BEGIN_2000 __maybe_unused = 946684800LL; /* 2000-01-01 00:00:00 */
+static const long long RTC_TIMESTAMP_END_2063 __maybe_unused = 2966371199LL; /* 2063-12-31 23:59:59 */
+static const long long RTC_TIMESTAMP_END_2079 __maybe_unused = 3471292799LL; /* 2079-12-31 23:59:59 */
+static const long long RTC_TIMESTAMP_END_2099 __maybe_unused = 4102444799LL; /* 2099-12-31 23:59:59 */
+static const long long RTC_TIMESTAMP_END_2199 __maybe_unused = 7258118399LL; /* 2199-12-31 23:59:59 */
+static const long long RTC_TIMESTAMP_END_9999 __maybe_unused = 253402300799LL; /* 9999-12-31 23:59:59 */
 
 extern struct rtc_device *devm_rtc_device_register(struct device *dev,
 					const char *name,

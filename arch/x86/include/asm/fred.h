@@ -28,7 +28,7 @@
  * Used for the return address for call emulation during code patching,
  * and measured in 64-byte cache lines.
  */
-#define FRED_CONFIG_REDZONE_AMOUNT	1
+enum { FRED_CONFIG_REDZONE_AMOUNT = 1 };
 #define FRED_CONFIG_REDZONE		(_AT(unsigned long, FRED_CONFIG_REDZONE_AMOUNT) << 6)
 #define FRED_CONFIG_INT_STKLVL(l)	(_AT(unsigned long, l) << 9)
 #define FRED_CONFIG_ENTRYPOINT(p)	_AT(unsigned long, (p))

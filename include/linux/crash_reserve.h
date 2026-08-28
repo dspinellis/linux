@@ -19,8 +19,8 @@ extern struct range crashk_cma_ranges[];
 #define CRASHKERNEL_CMA_RANGES_MAX 4
 extern int crashk_cma_cnt;
 #else
-#define crashk_cma_cnt 0
-#define CRASHKERNEL_CMA_RANGES_MAX 0
+enum { crashk_cma_cnt = 0 };
+enum { CRASHKERNEL_CMA_RANGES_MAX = 0 };
 #endif
 
 

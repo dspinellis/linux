@@ -40,9 +40,11 @@
 #include <trace/events/error_report.h>
 #include <asm/sections.h>
 
-#define PANIC_TIMER_STEP 100
-#define PANIC_BLINK_SPD 18
-#define PANIC_MSG_BUFSZ 1024
+enum {
+	PANIC_TIMER_STEP = 100,
+	PANIC_BLINK_SPD = 18,
+	PANIC_MSG_BUFSZ = 1024,
+};
 
 #ifdef CONFIG_SMP
 /*
@@ -51,7 +53,7 @@
  */
 static unsigned int __read_mostly sysctl_oops_all_cpu_backtrace;
 #else
-#define sysctl_oops_all_cpu_backtrace 0
+enum { sysctl_oops_all_cpu_backtrace = 0 };
 #endif /* CONFIG_SMP */
 
 int panic_on_oops = IS_ENABLED(CONFIG_PANIC_ON_OOPS);
@@ -863,7 +865,7 @@ static void print_tainted_seq(struct seq_buf *s, bool verbose)
  *
  * The verbose taint string currently requires up to 327 characters.
  */
-#define INIT_TAINT_BUF_MAX 350
+enum { INIT_TAINT_BUF_MAX = 350 };
 
 static char init_taint_buf[INIT_TAINT_BUF_MAX] __initdata;
 static char *taint_buf __refdata = init_taint_buf;

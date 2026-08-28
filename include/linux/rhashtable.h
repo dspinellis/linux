@@ -60,7 +60,7 @@ struct rhash_lock_head {};
  * lower value as you'd need the chain length to vastly exceed 16 to have
  * any real effect on the system.
  */
-#define RHT_ELASTICITY	16u
+enum { RHT_ELASTICITY = 16u };
 
 /**
  * struct bucket_table - Table of hash buckets

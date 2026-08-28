@@ -56,7 +56,7 @@ struct hid_bpf_ctx {
  * Below is HID internal
  */
 
-#define HID_BPF_MAX_PROGS_PER_DEV 64
+enum { HID_BPF_MAX_PROGS_PER_DEV = 64 };
 #define HID_BPF_FLAG_MASK (((HID_BPF_FLAG_MAX - 1) << 1) - 1)
 
 

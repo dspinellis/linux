@@ -37,17 +37,17 @@ struct kunit;
 struct string_stream;
 
 /* Maximum size of parameter description string. */
-#define KUNIT_PARAM_DESC_SIZE 128
+enum { KUNIT_PARAM_DESC_SIZE = 128 };
 
 /* Maximum size of a status comment. */
-#define KUNIT_STATUS_COMMENT_SIZE 256
+enum { KUNIT_STATUS_COMMENT_SIZE = 256 };
 
 /*
  * TAP specifies subtest stream indentation of 4 spaces, 8 spaces for a
  * sub-subtest.  See the "Subtests" section in
  * https://node-tap.org/tap-protocol/
  */
-#define KUNIT_INDENT_LEN		4
+enum { KUNIT_INDENT_LEN = 4 };
 #define KUNIT_SUBTEST_INDENT		"    "
 #define KUNIT_SUBSUBTEST_INDENT		"        "
 

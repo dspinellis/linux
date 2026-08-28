@@ -53,7 +53,7 @@
 #ifdef CONFIG_KVM_MAX_NR_VCPUS
 #define KVM_MAX_VCPUS CONFIG_KVM_MAX_NR_VCPUS
 #else
-#define KVM_MAX_VCPUS 1024
+enum { KVM_MAX_VCPUS = 1024 };
 #endif
 
 /*
@@ -65,13 +65,13 @@
  * Core ID, and less than one extra bit for the Package (Die) ID,
  * so ratio of 4 should be enough.
  */
-#define KVM_VCPU_ID_RATIO 4
+enum { KVM_VCPU_ID_RATIO = 4 };
 #define KVM_MAX_VCPU_IDS (KVM_MAX_VCPUS * KVM_VCPU_ID_RATIO)
 
 /* memory slots that are not exposed to userspace */
 #define KVM_INTERNAL_MEM_SLOTS 3
 
-#define KVM_HALT_POLL_NS_DEFAULT 200000
+enum { KVM_HALT_POLL_NS_DEFAULT = 200000 };
 
 #define KVM_IRQCHIP_NUM_PINS  KVM_IOAPIC_NUM_PINS
 
@@ -161,16 +161,18 @@
 #define KVM_HPAGE_MASK(x)	(~(KVM_HPAGE_SIZE(x) - 1))
 #define KVM_PAGES_PER_HPAGE(x)	(KVM_HPAGE_SIZE(x) / PAGE_SIZE)
 
-#define KVM_MEMSLOT_PAGES_TO_MMU_PAGES_RATIO 50
-#define KVM_MIN_ALLOC_MMU_PAGES 64UL
-#define KVM_MMU_HASH_SHIFT 12
+enum { KVM_MEMSLOT_PAGES_TO_MMU_PAGES_RATIO = 50 };
+static const unsigned long KVM_MIN_ALLOC_MMU_PAGES __maybe_unused = 64UL;
+enum { KVM_MMU_HASH_SHIFT = 12 };
 #define KVM_NUM_MMU_PAGES (1 << KVM_MMU_HASH_SHIFT)
-#define KVM_MIN_FREE_MMU_PAGES 5
-#define KVM_REFILL_PAGES 25
-#define KVM_MAX_CPUID_ENTRIES 256
-#define KVM_NR_VAR_MTRR 8
+enum {
+	KVM_MIN_FREE_MMU_PAGES = 5,
+	KVM_REFILL_PAGES = 25,
+	KVM_MAX_CPUID_ENTRIES = 256,
+	KVM_NR_VAR_MTRR = 8,
+};
 
-#define ASYNC_PF_PER_VCPU 64
+enum { ASYNC_PF_PER_VCPU = 64 };
 
 enum kvm_reg {
 	VCPU_REGS_RAX = __VCPU_REGS_RAX,
@@ -237,13 +239,15 @@ union kvm_smram;
 enum x86_intercept;
 enum x86_intercept_stage;
 
-#define KVM_NR_DB_REGS	4
+enum { KVM_NR_DB_REGS = 4 };
 
-#define DR6_BUS_LOCK   (1 << 11)
-#define DR6_BD		(1 << 13)
-#define DR6_BS		(1 << 14)
-#define DR6_BT		(1 << 15)
-#define DR6_RTM		(1 << 16)
+enum {
+	DR6_BUS_LOCK = (1 << 11),
+	DR6_BD = (1 << 13),
+	DR6_BS = (1 << 14),
+	DR6_BT = (1 << 15),
+	DR6_RTM = (1 << 16),
+};
 /*
  * DR6_ACTIVE_LOW combines fixed-1 and active-low bits.
  * We can regard all the bits in DR6_FIXED_1 as active_low bits;
@@ -257,8 +261,10 @@ enum x86_intercept_stage;
 #define DR6_FIXED_1	(DR6_ACTIVE_LOW & ~DR6_VOLATILE)
 
 #define DR7_BP_EN_MASK	0x000000ff
-#define DR7_GE		(1 << 9)
-#define DR7_GD		(1 << 13)
+enum {
+	DR7_GE = (1 << 9),
+	DR7_GD = (1 << 13),
+};
 #define DR7_VOLATILE	0xffff2bff
 
 #define KVM_GUESTDBG_VALID_MASK \
@@ -298,14 +304,14 @@ enum x86_intercept_stage;
 #define PFERR_SYNTHETIC_MASK   (PFERR_IMPLICIT_ACCESS | PFERR_PRIVATE_ACCESS)
 
 /* apic attention bits */
-#define KVM_APIC_CHECK_VAPIC	0
+enum { KVM_APIC_CHECK_VAPIC = 0 };
 /*
  * The following bit is set with PV-EOI, unset on EOI.
  * We detect PV-EOI changes by guest by comparing
  * this bit with PV-EOI in guest memory.
  * See the implementation in apic_update_pv_eoi.
  */
-#define KVM_APIC_PV_EOI_PENDING	1
+enum { KVM_APIC_PV_EOI_PENDING = 1 };
 
 struct kvm_kernel_irqfd;
 struct kvm_kernel_irq_routing_entry;
@@ -430,7 +436,7 @@ struct kvm_pio_request {
 	int size;
 };
 
-#define PT64_ROOT_MAX_LEVEL 5
+enum { PT64_ROOT_MAX_LEVEL = 5 };
 
 struct rsvd_bits_validate {
 	u64 rsvd_bits_mask[2][PT64_ROOT_MAX_LEVEL];
@@ -445,7 +451,7 @@ struct kvm_mmu_root_info {
 #define KVM_MMU_ROOT_INFO_INVALID \
 	((struct kvm_mmu_root_info) { .pgd = INVALID_PAGE, .hpa = INVALID_PAGE })
 
-#define KVM_MMU_NUM_PREV_ROOTS 3
+enum { KVM_MMU_NUM_PREV_ROOTS = 3 };
 
 #define KVM_MMU_ROOT_CURRENT		BIT(0)
 #define KVM_MMU_ROOT_PREVIOUS(i)	BIT(1+i)
@@ -551,13 +557,17 @@ struct kvm_pmc {
 
 /* More counters may conflict with other existing Architectural MSRs */
 #define KVM_MAX(a, b)	((a) >= (b) ? (a) : (b))
-#define KVM_MAX_NR_INTEL_GP_COUNTERS	8
-#define KVM_MAX_NR_AMD_GP_COUNTERS	6
+enum {
+	KVM_MAX_NR_INTEL_GP_COUNTERS = 8,
+	KVM_MAX_NR_AMD_GP_COUNTERS = 6,
+};
 #define KVM_MAX_NR_GP_COUNTERS		KVM_MAX(KVM_MAX_NR_INTEL_GP_COUNTERS, \
 						KVM_MAX_NR_AMD_GP_COUNTERS)
 
-#define KVM_MAX_NR_INTEL_FIXED_COUNTERS	3
-#define KVM_MAX_NR_AMD_FIXED_COUNTERS	0
+enum {
+	KVM_MAX_NR_INTEL_FIXED_COUNTERS = 3,
+	KVM_MAX_NR_AMD_FIXED_COUNTERS = 0,
+};
 #define KVM_MAX_NR_FIXED_COUNTERS	KVM_MAX(KVM_MAX_NR_INTEL_FIXED_COUNTERS, \
 						KVM_MAX_NR_AMD_FIXED_COUNTERS)
 
@@ -670,7 +680,7 @@ struct kvm_vcpu_hv_synic {
 };
 
 /* The maximum number of entries on the TLB flush fifo. */
-#define KVM_HV_TLB_FLUSH_FIFO_SIZE (16)
+enum { KVM_HV_TLB_FLUSH_FIFO_SIZE = (16) };
 /*
  * Note: the following 'magic' entry is made up by KVM to avoid putting
  * anything besides GVA on the TLB flush fifo. It is theoretically possible
@@ -792,6 +802,10 @@ enum kvm_only_cpuid_leafs {
 	NR_KVM_CPU_CAPS,
 
 	NKVMCAPINTS = NR_KVM_CPU_CAPS - NCAPINTS,
+};
+enum {
+	KVM_NESTED_RUN_PENDING = 1,
+	KVM_NESTED_RUN_PENDING_UNTRUSTED = 2,
 };
 
 struct kvm_vcpu_arch {
@@ -1110,8 +1124,6 @@ struct kvm_vcpu_arch {
 	 * a u8 so that KVM can detect when userspace may have stuffed vCPU
 	 * state and generated an architecturally-impossible VM-Exit.
 	 */
-#define KVM_NESTED_RUN_PENDING			1
-#define KVM_NESTED_RUN_PENDING_UNTRUSTED	2
 	u8 nested_run_pending;
 
 #if IS_ENABLED(CONFIG_HYPERV)
@@ -2196,16 +2208,18 @@ u64 vcpu_tsc_khz(struct kvm_vcpu *vcpu);
  *                          interrupt, which must be encoded via
  *                          EMULTYPE_SET_SOFT_INT_VECTOR().
  */
-#define EMULTYPE_NO_DECODE	    (1 << 0)
-#define EMULTYPE_TRAP_UD	    (1 << 1)
-#define EMULTYPE_SKIP		    (1 << 2)
-#define EMULTYPE_ALLOW_RETRY_PF	    (1 << 3)
-#define EMULTYPE_TRAP_UD_FORCED	    (1 << 4)
-#define EMULTYPE_VMWARE_GP	    (1 << 5)
-#define EMULTYPE_PF		    (1 << 6)
-#define EMULTYPE_COMPLETE_USER_EXIT (1 << 7)
-#define EMULTYPE_WRITE_PF_TO_SP	    (1 << 8)
-#define EMULTYPE_SKIP_SOFT_INT	    (1 << 9)
+enum {
+	EMULTYPE_NO_DECODE = (1 << 0),
+	EMULTYPE_TRAP_UD = (1 << 1),
+	EMULTYPE_SKIP = (1 << 2),
+	EMULTYPE_ALLOW_RETRY_PF = (1 << 3),
+	EMULTYPE_TRAP_UD_FORCED = (1 << 4),
+	EMULTYPE_VMWARE_GP = (1 << 5),
+	EMULTYPE_PF = (1 << 6),
+	EMULTYPE_COMPLETE_USER_EXIT = (1 << 7),
+	EMULTYPE_WRITE_PF_TO_SP = (1 << 8),
+	EMULTYPE_SKIP_SOFT_INT = (1 << 9),
+};
 
 #define EMULTYPE_SET_SOFT_INT_VECTOR(v)	((u32)((v) & 0xff) << 16)
 #define EMULTYPE_GET_SOFT_INT_VECTOR(e)	(((e) >> 16) & 0xff)
@@ -2403,10 +2417,12 @@ static inline void kvm_inject_gp(struct kvm_vcpu *vcpu, u32 error_code)
 	kvm_queue_exception_e(vcpu, GP_VECTOR, error_code);
 }
 
-#define TSS_IOPB_BASE_OFFSET 0x66
-#define TSS_BASE_SIZE 0x68
-#define TSS_IOPB_SIZE (65536 / 8)
-#define TSS_REDIRECTION_SIZE (256 / 8)
+enum {
+	TSS_IOPB_BASE_OFFSET = 0x66,
+	TSS_BASE_SIZE = 0x68,
+	TSS_IOPB_SIZE = (65536 / 8),
+	TSS_REDIRECTION_SIZE = (256 / 8),
+};
 #define RMODE_TSS_SIZE							\
 	(TSS_BASE_SIZE + TSS_REDIRECTION_SIZE + TSS_IOPB_SIZE + 1)
 
@@ -2417,7 +2433,7 @@ enum {
 	TASK_SWITCH_GATE = 3,
 };
 
-#define HF_GUEST_MASK		(1 << 0) /* VCPU is in guest-mode */
+enum { HF_GUEST_MASK = (1 << 0) }; /* VCPU is in guest-mode */
 
 #ifdef CONFIG_KVM_SMM
 #define HF_SMM_MASK		(1 << 1)

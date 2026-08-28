@@ -19,7 +19,7 @@
 
 struct uni_pagedict;
 
-#define NPAR 16
+enum { NPAR = 16 };
 #define VC_TABSTOPS_COUNT	256U
 
 enum vc_intensity {
@@ -207,18 +207,20 @@ extern void vc_SAK(struct work_struct *work);
 #define CUR_MAKE(size, change, set)	((size) | ((change) << 8) |	\
 		((set) << 16))
 #define CUR_SIZE(c)		 ((c) & 0x00000f)
-# define CUR_DEF			       0
-# define CUR_NONE			       1
-# define CUR_UNDERLINE			       2
-# define CUR_LOWER_THIRD		       3
-# define CUR_LOWER_HALF			       4
-# define CUR_TWO_THIRDS			       5
-# define CUR_BLOCK			       6
-#define CUR_SW				0x000010
-#define CUR_ALWAYS_BG			0x000020
-#define CUR_INVERT_FG_BG		0x000040
-#define CUR_FG				0x000700
-#define CUR_BG				0x007000
+enum {
+	CUR_DEF = 0,
+	CUR_NONE = 1,
+	CUR_UNDERLINE = 2,
+	CUR_LOWER_THIRD = 3,
+	CUR_LOWER_HALF = 4,
+	CUR_TWO_THIRDS = 5,
+	CUR_BLOCK = 6,
+	CUR_SW = 0x000010,
+	CUR_ALWAYS_BG = 0x000020,
+	CUR_INVERT_FG_BG = 0x000040,
+	CUR_FG = 0x000700,
+	CUR_BG = 0x007000,
+};
 #define CUR_CHANGE(c)		 ((c) & 0x00ff00)
 #define CUR_SET(c)		(((c) & 0xff0000) >> 8)
 

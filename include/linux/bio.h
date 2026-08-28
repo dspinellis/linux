@@ -668,7 +668,7 @@ static inline void bio_inc_remaining(struct bio *bio)
  * These memory pools in turn all allocate from the bio_slab
  * and the bvec_slabs[].
  */
-#define BIO_POOL_SIZE 2
+enum { BIO_POOL_SIZE = 2 };
 
 struct bio_set {
 	struct kmem_cache *bio_slab;

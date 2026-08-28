@@ -407,8 +407,10 @@ struct uart_ops {
 };
 
 #define NO_POLL_CHAR		0x00ff0000
-#define UART_CONFIG_TYPE	(1 << 0)
-#define UART_CONFIG_IRQ		(1 << 1)
+enum {
+	UART_CONFIG_TYPE = (1 << 0),
+	UART_CONFIG_IRQ = (1 << 1),
+};
 
 struct uart_icount {
 	__u32	cts;
@@ -840,7 +842,7 @@ struct uart_state {
 
 
 /* number of characters left in xmit buffer before we ask for more */
-#define WAKEUP_CHARS		256
+enum { WAKEUP_CHARS = 256 };
 
 /**
  * uart_xmit_advance - Advance xmit buffer and account Tx'ed chars

@@ -14,11 +14,13 @@
 
 typedef u8 uprobe_opcode_t;
 
-#define MAX_UINSN_BYTES			  16
-#define UPROBE_XOL_SLOT_BYTES		 128	/* to keep it cache aligned */
+enum { MAX_UINSN_BYTES = 16 };
+enum { UPROBE_XOL_SLOT_BYTES = 128 }; /* to keep it cache aligned */
 
-#define UPROBE_SWBP_INSN		0xcc
-#define UPROBE_SWBP_INSN_SIZE		   1
+enum {
+	UPROBE_SWBP_INSN = 0xcc,
+	UPROBE_SWBP_INSN_SIZE = 1,
+};
 
 enum {
 	ARCH_UPROBE_FLAG_CAN_OPTIMIZE   = 0,

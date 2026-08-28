@@ -34,14 +34,16 @@ struct netlink_skb_parms {
 
 #define NETLINK_CB(skb)		(*(struct netlink_skb_parms*)&((skb)->cb))
 #define NETLINK_CREDS(skb)	(&NETLINK_CB((skb)).creds)
-#define NETLINK_CTX_SIZE	48
+enum { NETLINK_CTX_SIZE = 48 };
 
 
 void netlink_table_grab(void);
 void netlink_table_ungrab(void);
 
-#define NL_CFG_F_NONROOT_RECV	(1 << 0)
-#define NL_CFG_F_NONROOT_SEND	(1 << 1)
+enum {
+	NL_CFG_F_NONROOT_RECV = (1 << 0),
+	NL_CFG_F_NONROOT_SEND = (1 << 1),
+};
 
 /* optional Netlink kernel configuration parameters */
 struct netlink_kernel_cfg {
@@ -63,8 +65,10 @@ netlink_kernel_create(struct net *net, int unit, struct netlink_kernel_cfg *cfg)
 }
 
 /* this can be increased when necessary - don't expose to userland */
-#define NETLINK_MAX_COOKIE_LEN	8
-#define NETLINK_MAX_FMTMSG_LEN	80
+enum {
+	NETLINK_MAX_COOKIE_LEN = 8,
+	NETLINK_MAX_FMTMSG_LEN = 80,
+};
 
 /**
  * struct netlink_ext_ack - netlink extended ACK report struct

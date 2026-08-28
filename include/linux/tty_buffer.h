@@ -49,10 +49,12 @@ struct tty_bufhead {
  * When a break, frame error, or parity error happens, these codes are
  * stuffed into the flags buffer.
  */
-#define TTY_NORMAL	0
-#define TTY_BREAK	1
-#define TTY_FRAME	2
-#define TTY_PARITY	3
-#define TTY_OVERRUN	4
+enum {
+	TTY_NORMAL = 0,
+	TTY_BREAK = 1,
+	TTY_FRAME = 2,
+	TTY_PARITY = 3,
+	TTY_OVERRUN = 4,
+};
 
 #endif

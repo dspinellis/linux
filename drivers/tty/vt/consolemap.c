@@ -184,13 +184,15 @@ static unsigned short translations[][E_TABSZ] = {
 /* The standard kernel character-to-font mappings are not invertible
    -- this is just a best effort. */
 
-#define MAX_GLYPH 512		/* Max possible glyph value */
+enum { MAX_GLYPH = 512 }; /* Max possible glyph value */
 
 static enum translation_map inv_translate[MAX_NR_CONSOLES];
 
-#define UNI_DIRS	32U
-#define UNI_DIR_ROWS	32U
-#define UNI_ROW_GLYPHS	64U
+enum {
+	UNI_DIRS = 32U,
+	UNI_DIR_ROWS = 32U,
+	UNI_ROW_GLYPHS = 64U,
+};
 
 #define UNI_DIR_BITS		GENMASK(15, 11)
 #define UNI_ROW_BITS		GENMASK(10,  6)

@@ -33,10 +33,12 @@
 static const unsigned char lzop_magic[] = {
 	0x89, 0x4c, 0x5a, 0x4f, 0x00, 0x0d, 0x0a, 0x1a, 0x0a };
 
-#define LZO_BLOCK_SIZE        (256*1024l)
-#define HEADER_HAS_FILTER      0x00000800L
-#define HEADER_SIZE_MIN       (9 + 7     + 4 + 8     + 1       + 4)
-#define HEADER_SIZE_MAX       (9 + 7 + 1 + 8 + 8 + 4 + 1 + 255 + 4)
+static const long LZO_BLOCK_SIZE __maybe_unused = (256*1024l);
+static const long HEADER_HAS_FILTER __maybe_unused = 0x00000800L;
+enum {
+	HEADER_SIZE_MIN = (9 + 7     + 4 + 8     + 1       + 4),
+	HEADER_SIZE_MAX = (9 + 7 + 1 + 8 + 8 + 4 + 1 + 255 + 4),
+};
 
 STATIC inline long INIT parse_header(u8 *input, long *skip, long in_len)
 {

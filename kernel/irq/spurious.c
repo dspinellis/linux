@@ -217,7 +217,7 @@ static inline bool try_misrouted_irq(unsigned int irq, struct irq_desc *desc,
 	return action && (action->flags & IRQF_IRQPOLL);
 }
 
-#define SPURIOUS_DEFERRED	0x80000000
+enum { SPURIOUS_DEFERRED = 0x80000000 };
 
 void note_interrupt(struct irq_desc *desc, irqreturn_t action_ret)
 {

@@ -674,7 +674,7 @@ static int  __init get_MP_intsrc_index(struct mpc_intsrc *m)
 	return -1;
 }
 
-#define SPARE_SLOT_NUM 20
+enum { SPARE_SLOT_NUM = 20 };
 
 static struct mpc_intsrc __initdata *m_spare[SPARE_SLOT_NUM];
 

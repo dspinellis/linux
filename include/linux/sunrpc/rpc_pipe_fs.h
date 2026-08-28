@@ -39,6 +39,7 @@ struct rpc_pipe_ops {
 	int (*open_pipe)(struct inode *);
 	void (*destroy_msg)(struct rpc_pipe_msg *);
 };
+enum { RPC_PIPE_WAIT_FOR_OPEN = 1 };
 
 struct rpc_pipe {
 	struct list_head pipe;
@@ -47,7 +48,6 @@ struct rpc_pipe {
 	int pipelen;
 	int nreaders;
 	int nwriters;
-#define RPC_PIPE_WAIT_FOR_OPEN	1
 	int flags;
 	struct delayed_work queue_timeout;
 	const struct rpc_pipe_ops *ops;

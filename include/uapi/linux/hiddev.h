@@ -57,7 +57,7 @@ struct hiddev_collection_info {
 	__u32 level;
 };
 
-#define HID_STRING_SIZE 256
+enum { HID_STRING_SIZE = 256 };
 struct hiddev_string_descriptor {
 	__s32 index;
 	char value[HID_STRING_SIZE];
@@ -77,16 +77,20 @@ struct hiddev_report_info {
  * GREPORT isn't necessary for a GUSAGE to return valid data.
  */
 #define HID_REPORT_ID_UNKNOWN 0xffffffff
-#define HID_REPORT_ID_FIRST   0x00000100
-#define HID_REPORT_ID_NEXT    0x00000200
+enum {
+	HID_REPORT_ID_FIRST = 0x00000100,
+	HID_REPORT_ID_NEXT = 0x00000200,
+};
 #define HID_REPORT_ID_MASK    0x000000ff
 #define HID_REPORT_ID_MAX     0x000000ff
 
-#define HID_REPORT_TYPE_INPUT	1
-#define HID_REPORT_TYPE_OUTPUT	2
-#define HID_REPORT_TYPE_FEATURE	3
-#define HID_REPORT_TYPE_MIN     1
-#define HID_REPORT_TYPE_MAX     3
+enum {
+	HID_REPORT_TYPE_INPUT = 1,
+	HID_REPORT_TYPE_OUTPUT = 2,
+	HID_REPORT_TYPE_FEATURE = 3,
+	HID_REPORT_TYPE_MIN = 1,
+	HID_REPORT_TYPE_MAX = 3,
+};
 
 struct hiddev_field_info {
 	__u32 report_type;
@@ -108,15 +112,17 @@ struct hiddev_field_info {
 /* Fill in report_type, report_id and field_index to get the information on a
  * field.
  */
-#define HID_FIELD_CONSTANT		0x001
-#define HID_FIELD_VARIABLE		0x002
-#define HID_FIELD_RELATIVE		0x004
-#define HID_FIELD_WRAP			0x008	
-#define HID_FIELD_NONLINEAR		0x010
-#define HID_FIELD_NO_PREFERRED		0x020
-#define HID_FIELD_NULL_STATE		0x040
-#define HID_FIELD_VOLATILE		0x080
-#define HID_FIELD_BUFFERED_BYTE		0x100
+enum {
+	HID_FIELD_CONSTANT = 0x001,
+	HID_FIELD_VARIABLE = 0x002,
+	HID_FIELD_RELATIVE = 0x004,
+	HID_FIELD_WRAP = 0x008,
+	HID_FIELD_NONLINEAR = 0x010,
+	HID_FIELD_NO_PREFERRED = 0x020,
+	HID_FIELD_NULL_STATE = 0x040,
+	HID_FIELD_VOLATILE = 0x080,
+	HID_FIELD_BUFFERED_BYTE = 0x100,
+};
 
 struct hiddev_usage_ref {
 	__u32 report_type;
@@ -129,7 +135,7 @@ struct hiddev_usage_ref {
 
 /* hiddev_usage_ref_multi is used for sending multiple bytes to a control.
  * It really manifests itself as setting the value of consecutive usages */
-#define HID_MAX_MULTI_USAGES 1024
+enum { HID_MAX_MULTI_USAGES = 1024 };
 struct hiddev_usage_ref_multi {
 	struct hiddev_usage_ref uref;
 	__u32 num_values;
@@ -146,7 +152,7 @@ struct hiddev_usage_ref_multi {
  * Protocol version.
  */
 
-#define HID_VERSION		0x010004
+enum { HID_VERSION = 0x010004 };
 
 /*
  * IOCTLs (0x00 - 0x7f)
@@ -178,9 +184,11 @@ struct hiddev_usage_ref_multi {
 /* 
  * Flags to be used in HIDIOCSFLAG
  */
-#define HIDDEV_FLAG_UREF	0x1
-#define HIDDEV_FLAG_REPORT	0x2
-#define HIDDEV_FLAGS		0x3
+enum {
+	HIDDEV_FLAG_UREF = 0x1,
+	HIDDEV_FLAG_REPORT = 0x2,
+	HIDDEV_FLAGS = 0x3,
+};
 
 /* To traverse the input report descriptor info for a HID device, perform the 
  * following:

@@ -174,7 +174,7 @@ __ref void *alloc_low_pages(unsigned int num)
  * randomization is enabled.
  */
 
-#define INIT_PGD_PAGE_TABLES    4
+enum { INIT_PGD_PAGE_TABLES = 4 };
 
 #ifndef CONFIG_RANDOMIZE_MEMORY
 #define INIT_PGD_PAGE_COUNT      (2 * INIT_PGD_PAGE_TABLES)
@@ -320,7 +320,7 @@ static void setup_pcid(void)
 #ifdef CONFIG_X86_32
 #define NR_RANGE_MR 3
 #else /* CONFIG_X86_64 */
-#define NR_RANGE_MR 5
+enum { NR_RANGE_MR = 5 };
 #endif
 
 static int __meminit save_mr(struct map_range *mr, int nr_range,

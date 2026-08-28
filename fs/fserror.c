@@ -8,7 +8,7 @@
 #include <linux/mempool.h>
 #include <linux/fserror.h>
 
-#define FSERROR_DEFAULT_EVENT_POOL_SIZE		(32)
+enum { FSERROR_DEFAULT_EVENT_POOL_SIZE = (32) };
 
 static struct mempool fserror_events_pool;
 

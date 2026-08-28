@@ -28,8 +28,10 @@
 #define PS2_CMD_SETREP		0x10f3 /* Set repeat rate/set report rate */
 #define PS2_CMD_RESET_BAT	0x02ff
 
-#define PS2_RET_BAT		0xaa
-#define PS2_RET_ID		0x00
+enum {
+	PS2_RET_BAT = 0xaa,
+	PS2_RET_ID = 0x00,
+};
 #define PS2_RET_ACK		0xfa
 #define PS2_RET_NAK		0xfe
 #define PS2_RET_ERR		0xfc

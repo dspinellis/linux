@@ -16,7 +16,7 @@
 #include <asm/param.h>
 #include <asm/tsc.h>
 
-#define MAX_NUM_FREQS	16 /* 4 bits to select the frequency */
+enum { MAX_NUM_FREQS = 16 }; /* 4 bits to select the frequency */
 
 /*
  * The frequency numbers in the SDM are e.g. 83.3 MHz, which does not contain a
@@ -33,7 +33,7 @@
  * For the 83.3 MHz example from above this would give us 100 MHz * 5 / 6 =
  * 83 and 1/3 MHz, which matches exactly what has been measured on actual hw.
  */
-#define TSC_REFERENCE_KHZ 100000
+enum { TSC_REFERENCE_KHZ = 100000 };
 
 struct muldiv {
 	u32 multiplier;

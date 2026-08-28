@@ -55,7 +55,7 @@
  */
 
 /* Low-order bit definition for polled grace-period APIs. */
-#define RCU_GET_STATE_COMPLETED	0x1
+enum { RCU_GET_STATE_COMPLETED = 0x1 };
 
 /* A complete grace period count */
 #define RCU_SEQ_GP (RCU_SEQ_STATE_MASK + 1)
@@ -559,9 +559,11 @@ void tasks_cblist_init_generic(void);
 static inline void tasks_cblist_init_generic(void) { }
 #endif /* #else #ifdef CONFIG_TASKS_RCU_GENERIC */
 
-#define RCU_SCHEDULER_INACTIVE	0
-#define RCU_SCHEDULER_INIT	1
-#define RCU_SCHEDULER_RUNNING	2
+enum {
+	RCU_SCHEDULER_INACTIVE = 0,
+	RCU_SCHEDULER_INIT = 1,
+	RCU_SCHEDULER_RUNNING = 2,
+};
 
 enum rcutorture_type {
 	RCU_FLAVOR,

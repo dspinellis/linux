@@ -101,7 +101,7 @@ enum
 	__ICMP_MIB_MAX
 };
 
-#define __ICMPMSG_MIB_MAX 512	/* Out+In for all 8-bit ICMP types */
+enum { __ICMPMSG_MIB_MAX = 512 }; /* Out+In for all 8-bit ICMP types */
 
 /* icmp6 mib definitions */
 /*
@@ -119,7 +119,7 @@ enum
 	__ICMP6_MIB_MAX
 };
 
-#define __ICMP6MSG_MIB_MAX 512 /* Out+In for all 8-bit ICMPv6 types */
+enum { __ICMP6MSG_MIB_MAX = 512 }; /* Out+In for all 8-bit ICMPv6 types */
 
 /* tcp mib definitions */
 /*

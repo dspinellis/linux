@@ -599,7 +599,7 @@ out_unlock:
 	return ret;
 }
 
-#define MAX_OOM_REAP_RETRIES 10
+enum { MAX_OOM_REAP_RETRIES = 10 };
 static void oom_reap_task(struct task_struct *tsk)
 {
 	int attempts = 0;

@@ -20,18 +20,22 @@
 #include <linux/types.h>
 
 /* 32-bit stream position, then 96-bit nonce (RFC7539 convention) */
-#define CHACHA_IV_SIZE		16
+enum { CHACHA_IV_SIZE = 16 };
 
-#define CHACHA_KEY_SIZE		32
-#define CHACHA_BLOCK_SIZE	64
-#define CHACHAPOLY_IV_SIZE	12
+enum {
+	CHACHA_KEY_SIZE = 32,
+	CHACHA_BLOCK_SIZE = 64,
+	CHACHAPOLY_IV_SIZE = 12,
+};
 
-#define CHACHA_KEY_WORDS	8
-#define CHACHA_STATE_WORDS	16
-#define HCHACHA_OUT_WORDS	8
+enum {
+	CHACHA_KEY_WORDS = 8,
+	CHACHA_STATE_WORDS = 16,
+};
+enum { HCHACHA_OUT_WORDS = 8 };
 
 /* 192-bit nonce, then 64-bit stream position */
-#define XCHACHA_IV_SIZE		32
+enum { XCHACHA_IV_SIZE = 32 };
 
 struct chacha_state {
 	u32 x[CHACHA_STATE_WORDS];

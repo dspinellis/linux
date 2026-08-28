@@ -47,12 +47,12 @@
 /*
  * These are the default for number of transports to different server IPs
  */
-#define NFS_MAX_TRANSPORTS 16
+enum { NFS_MAX_TRANSPORTS = 16 };
 
 /*
  * Size of the NFS directory verifier
  */
-#define NFS_DIR_VERIFIER_SIZE		2
+enum { NFS_DIR_VERIFIER_SIZE = 2 };
 
 /*
  * NFSv3/v4 Access mode cache entry
@@ -93,6 +93,12 @@ static inline void nfs_localio_file_init(struct nfs_file_localio *nfl)
 	nfl->nfs_uuid = NULL;
 #endif
 }
+enum {
+	NFS_CONTEXT_BAD = (2),
+	NFS_CONTEXT_UNLOCK = (3),
+	NFS_CONTEXT_FILE_OPEN = (4),
+	NFS_CONTEXT_WRITE_SYNC = (5),
+};
 
 struct nfs4_state;
 struct nfs_open_context {
@@ -106,10 +112,6 @@ struct nfs_open_context {
 
 	int error;
 	unsigned long flags;
-#define NFS_CONTEXT_BAD			(2)
-#define NFS_CONTEXT_UNLOCK	(3)
-#define NFS_CONTEXT_FILE_OPEN		(4)
-#define NFS_CONTEXT_WRITE_SYNC		(5)
 
 	struct nfs4_threshold	*mdsthreshold;
 	struct list_head list;
@@ -293,15 +295,17 @@ struct nfs4_copy_state {
 /*
  * Access bit flags
  */
-#define NFS_ACCESS_READ        0x0001
-#define NFS_ACCESS_LOOKUP      0x0002
-#define NFS_ACCESS_MODIFY      0x0004
-#define NFS_ACCESS_EXTEND      0x0008
-#define NFS_ACCESS_DELETE      0x0010
-#define NFS_ACCESS_EXECUTE     0x0020
-#define NFS_ACCESS_XAREAD      0x0040
-#define NFS_ACCESS_XAWRITE     0x0080
-#define NFS_ACCESS_XALIST      0x0100
+enum {
+	NFS_ACCESS_READ = 0x0001,
+	NFS_ACCESS_LOOKUP = 0x0002,
+	NFS_ACCESS_MODIFY = 0x0004,
+	NFS_ACCESS_EXTEND = 0x0008,
+	NFS_ACCESS_DELETE = 0x0010,
+	NFS_ACCESS_EXECUTE = 0x0020,
+	NFS_ACCESS_XAREAD = 0x0040,
+	NFS_ACCESS_XAWRITE = 0x0080,
+	NFS_ACCESS_XALIST = 0x0100,
+};
 
 /*
  * Cache validity bit flags
@@ -337,15 +341,17 @@ struct nfs4_copy_state {
 /*
  * Bit offsets in flags field
  */
-#define NFS_INO_STALE		(1)		/* possible stale inode */
-#define NFS_INO_ACL_LRU_SET	(2)		/* Inode is on the LRU list */
-#define NFS_INO_INVALIDATING	(3)		/* inode is being invalidated */
-#define NFS_INO_PRESERVE_UNLINKED (4)		/* preserve file if removed while open */
-#define NFS_INO_LAYOUTCOMMIT	(9)		/* layoutcommit required */
-#define NFS_INO_LAYOUTCOMMITTING (10)		/* layoutcommit inflight */
-#define NFS_INO_LAYOUTSTATS	(11)		/* layoutstats inflight */
-#define NFS_INO_ODIRECT		(12)		/* I/O setting is O_DIRECT */
-#define NFS_INO_REQ_DIR_DELEG	(13)		/* Request a directory delegation */
+enum {
+	NFS_INO_STALE = (1), /* possible stale inode */
+	NFS_INO_ACL_LRU_SET = (2), /* Inode is on the LRU list */
+	NFS_INO_INVALIDATING = (3), /* inode is being invalidated */
+	NFS_INO_PRESERVE_UNLINKED = (4), /* preserve file if removed while open */
+	NFS_INO_LAYOUTCOMMIT = (9), /* layoutcommit required */
+	NFS_INO_LAYOUTCOMMITTING = (10), /* layoutcommit inflight */
+	NFS_INO_LAYOUTSTATS = (11), /* layoutstats inflight */
+	NFS_INO_ODIRECT = (12), /* I/O setting is O_DIRECT */
+	NFS_INO_REQ_DIR_DELEG = (13), /* Request a directory delegation */
+};
 
 static inline struct nfs_inode *NFS_I(const struct inode *inode)
 {

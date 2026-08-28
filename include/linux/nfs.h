@@ -18,14 +18,16 @@
 /* The LOCALIO program is entirely private to Linux and is
  * NOT part of the uapi.
  */
-#define NFS_LOCALIO_PROGRAM		400122
-#define LOCALIOPROC_NULL		0
-#define LOCALIOPROC_UUID_IS_LOCAL	1
+enum { NFS_LOCALIO_PROGRAM = 400122 };
+enum {
+	LOCALIOPROC_NULL = 0,
+	LOCALIOPROC_UUID_IS_LOCAL = 1,
+};
 
 /*
  * This is the kernel NFS client file handle representation
  */
-#define NFS_MAXFHSIZE		128
+enum { NFS_MAXFHSIZE = 128 };
 struct nfs_fh {
 	unsigned short		size;
 	unsigned char		data[NFS_MAXFHSIZE];

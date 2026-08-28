@@ -10,7 +10,7 @@
 #define MAX_CMA_AREAS	CONFIG_CMA_AREAS
 #endif
 
-#define CMA_MAX_NAME 64
+enum { CMA_MAX_NAME = 64 };
 
 /*
  *  the buddy -- especially pageblock merging and alloc_contig_range()

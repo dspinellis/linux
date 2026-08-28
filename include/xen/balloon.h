@@ -5,7 +5,7 @@
 #ifndef _XEN_BALLOON_H
 #define _XEN_BALLOON_H
 
-#define RETRY_UNLIMITED	0
+enum { RETRY_UNLIMITED = 0 };
 
 struct balloon_stats {
 	/* We aim for 'current allocation' == 'target allocation'. */

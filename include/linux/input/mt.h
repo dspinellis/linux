@@ -12,12 +12,14 @@
 
 #define TRKID_MAX	0xffff
 
-#define INPUT_MT_POINTER	0x0001	/* pointer device, e.g. trackpad */
-#define INPUT_MT_DIRECT		0x0002	/* direct device, e.g. touchscreen */
-#define INPUT_MT_DROP_UNUSED	0x0004	/* drop contacts not seen in frame */
-#define INPUT_MT_TRACK		0x0008	/* use in-kernel tracking */
-#define INPUT_MT_SEMI_MT	0x0010	/* semi-mt device, finger count handled manually */
-#define INPUT_MT_TOTAL_FORCE	0x0020	/* calculate total force from slots pressure */
+enum {
+	INPUT_MT_POINTER = 0x0001, /* pointer device, e.g. trackpad */
+	INPUT_MT_DIRECT = 0x0002, /* direct device, e.g. touchscreen */
+	INPUT_MT_DROP_UNUSED = 0x0004, /* drop contacts not seen in frame */
+	INPUT_MT_TRACK = 0x0008, /* use in-kernel tracking */
+	INPUT_MT_SEMI_MT = 0x0010, /* semi-mt device, finger count handled manually */
+	INPUT_MT_TOTAL_FORCE = 0x0020, /* calculate total force from slots pressure */
+};
 
 /**
  * struct input_mt_slot - represents the state of an input MT slot

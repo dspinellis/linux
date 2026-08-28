@@ -20,7 +20,7 @@ struct bio;
 struct cgroup_subsys_state;
 struct gendisk;
 
-#define FC_APPID_LEN              129
+enum { FC_APPID_LEN = 129 };
 
 #ifdef CONFIG_BLK_CGROUP
 extern struct cgroup_subsys_state * const blkcg_root_css;

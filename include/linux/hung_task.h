@@ -30,12 +30,12 @@
  * 10 - Blocked on rw-semaphore as READER	(BLOCKER_TYPE_RWSEM_READER)
  * 11 - Blocked on rw-semaphore as WRITER	(BLOCKER_TYPE_RWSEM_WRITER)
  */
-#define BLOCKER_TYPE_MUTEX		0x00UL
-#define BLOCKER_TYPE_SEM		0x01UL
-#define BLOCKER_TYPE_RWSEM_READER	0x02UL
-#define BLOCKER_TYPE_RWSEM_WRITER	0x03UL
+static const unsigned long BLOCKER_TYPE_MUTEX __maybe_unused = 0x00UL;
+static const unsigned long BLOCKER_TYPE_SEM __maybe_unused = 0x01UL;
+static const unsigned long BLOCKER_TYPE_RWSEM_READER __maybe_unused = 0x02UL;
+static const unsigned long BLOCKER_TYPE_RWSEM_WRITER __maybe_unused = 0x03UL;
 
-#define BLOCKER_TYPE_MASK		0x03UL
+static const unsigned long BLOCKER_TYPE_MASK __maybe_unused = 0x03UL;
 
 #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER
 static inline void hung_task_set_blocker(void *lock, unsigned long type)

@@ -12,15 +12,17 @@
  * LBR Branch Select filter bits which when set, ensures that the
  * corresponding type of branches are not recorded
  */
-#define LBR_SELECT_KERNEL		0	/* Branches ending in CPL = 0 */
-#define LBR_SELECT_USER			1	/* Branches ending in CPL > 0 */
-#define LBR_SELECT_JCC			2	/* Conditional branches */
-#define LBR_SELECT_CALL_NEAR_REL	3	/* Near relative calls */
-#define LBR_SELECT_CALL_NEAR_IND	4	/* Indirect relative calls */
-#define LBR_SELECT_RET_NEAR		5	/* Near returns */
-#define LBR_SELECT_JMP_NEAR_IND		6	/* Near indirect jumps (excl. calls and returns) */
-#define LBR_SELECT_JMP_NEAR_REL		7	/* Near relative jumps (excl. calls) */
-#define LBR_SELECT_FAR_BRANCH		8	/* Far branches */
+enum {
+	LBR_SELECT_KERNEL = 0, /* Branches ending in CPL = 0 */
+	LBR_SELECT_USER = 1, /* Branches ending in CPL > 0 */
+	LBR_SELECT_JCC = 2, /* Conditional branches */
+	LBR_SELECT_CALL_NEAR_REL = 3, /* Near relative calls */
+	LBR_SELECT_CALL_NEAR_IND = 4, /* Indirect relative calls */
+	LBR_SELECT_RET_NEAR = 5, /* Near returns */
+	LBR_SELECT_JMP_NEAR_IND = 6, /* Near indirect jumps (excl. calls and returns) */
+	LBR_SELECT_JMP_NEAR_REL = 7, /* Near relative jumps (excl. calls) */
+	LBR_SELECT_FAR_BRANCH = 8, /* Far branches */
+};
 
 #define LBR_KERNEL	BIT(LBR_SELECT_KERNEL)
 #define LBR_USER	BIT(LBR_SELECT_USER)
@@ -31,8 +33,10 @@
 #define LBR_REL_JMP	BIT(LBR_SELECT_JMP_NEAR_REL)
 #define LBR_IND_JMP	BIT(LBR_SELECT_JMP_NEAR_IND)
 #define LBR_FAR		BIT(LBR_SELECT_FAR_BRANCH)
-#define LBR_NOT_SUPP	-1	/* unsupported filter */
-#define LBR_IGNORE	0
+enum {
+	LBR_NOT_SUPP = -1, /* unsupported filter */
+	LBR_IGNORE = 0,
+};
 
 #define LBR_ANY		\
 	(LBR_JCC | LBR_REL_CALL | LBR_IND_CALL | LBR_RETURN |	\

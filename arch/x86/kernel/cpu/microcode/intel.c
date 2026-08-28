@@ -37,13 +37,15 @@ static const char ucode_path[] = "kernel/x86/microcode/GenuineIntel.bin";
 #define UCODE_BSP_LOADED	((struct microcode_intel *)0x1UL)
 
 /* Defines for the microcode staging mailbox interface */
-#define MBOX_REG_NUM		4
+enum { MBOX_REG_NUM = 4 };
 #define MBOX_REG_SIZE		sizeof(u32)
 
-#define MBOX_CONTROL_OFFSET	0x0
-#define MBOX_STATUS_OFFSET	0x4
-#define MBOX_WRDATA_OFFSET	0x8
-#define MBOX_RDDATA_OFFSET	0xc
+enum {
+	MBOX_CONTROL_OFFSET = 0x0,
+	MBOX_STATUS_OFFSET = 0x4,
+	MBOX_WRDATA_OFFSET = 0x8,
+	MBOX_RDDATA_OFFSET = 0xc,
+};
 
 #define MASK_MBOX_CTRL_ABORT	BIT(0)
 #define MASK_MBOX_CTRL_GO	BIT(31)
@@ -55,8 +57,10 @@ static const char ucode_path[] = "kernel/x86/microcode/GenuineIntel.bin";
 #define MASK_MBOX_RESP_PROGRESS	BIT(1)
 #define MASK_MBOX_RESP_ERROR	BIT(2)
 
-#define MBOX_CMD_LOAD		0x3
-#define MBOX_OBJ_STAGING	0xb
+enum {
+	MBOX_CMD_LOAD = 0x3,
+	MBOX_OBJ_STAGING = 0xb,
+};
 #define MBOX_HEADER(size)	((PCI_VENDOR_ID_INTEL)    | \
 				 (MBOX_OBJ_STAGING << 16) | \
 				 ((u64)((size) / sizeof(u32)) << 32))

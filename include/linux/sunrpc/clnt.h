@@ -101,7 +101,7 @@ struct rpc_clnt {
 /*
  * General RPC program info
  */
-#define RPC_MAXVERSION		4
+enum { RPC_MAXVERSION = 4 };
 struct rpc_program {
 	const char *		name;		/* protocol name */
 	u32			number;		/* program number */
@@ -165,19 +165,19 @@ struct rpc_add_xprt_test {
 };
 
 /* Values for "flags" field */
-#define RPC_CLNT_CREATE_HARDRTRY	(1UL << 0)
-#define RPC_CLNT_CREATE_AUTOBIND	(1UL << 2)
-#define RPC_CLNT_CREATE_NONPRIVPORT	(1UL << 3)
-#define RPC_CLNT_CREATE_NOPING		(1UL << 4)
-#define RPC_CLNT_CREATE_DISCRTRY	(1UL << 5)
-#define RPC_CLNT_CREATE_QUIET		(1UL << 6)
-#define RPC_CLNT_CREATE_INFINITE_SLOTS	(1UL << 7)
-#define RPC_CLNT_CREATE_NO_IDLE_TIMEOUT	(1UL << 8)
-#define RPC_CLNT_CREATE_NO_RETRANS_TIMEOUT	(1UL << 9)
-#define RPC_CLNT_CREATE_SOFTERR		(1UL << 10)
-#define RPC_CLNT_CREATE_REUSEPORT	(1UL << 11)
-#define RPC_CLNT_CREATE_CONNECTED	(1UL << 12)
-#define RPC_CLNT_CREATE_NETUNREACH_FATAL	(1UL << 13)
+static const unsigned long RPC_CLNT_CREATE_HARDRTRY __maybe_unused = (1UL << 0);
+static const unsigned long RPC_CLNT_CREATE_AUTOBIND __maybe_unused = (1UL << 2);
+static const unsigned long RPC_CLNT_CREATE_NONPRIVPORT __maybe_unused = (1UL << 3);
+static const unsigned long RPC_CLNT_CREATE_NOPING __maybe_unused = (1UL << 4);
+static const unsigned long RPC_CLNT_CREATE_DISCRTRY __maybe_unused = (1UL << 5);
+static const unsigned long RPC_CLNT_CREATE_QUIET __maybe_unused = (1UL << 6);
+static const unsigned long RPC_CLNT_CREATE_INFINITE_SLOTS __maybe_unused = (1UL << 7);
+static const unsigned long RPC_CLNT_CREATE_NO_IDLE_TIMEOUT __maybe_unused = (1UL << 8);
+static const unsigned long RPC_CLNT_CREATE_NO_RETRANS_TIMEOUT __maybe_unused = (1UL << 9);
+static const unsigned long RPC_CLNT_CREATE_SOFTERR __maybe_unused = (1UL << 10);
+static const unsigned long RPC_CLNT_CREATE_REUSEPORT __maybe_unused = (1UL << 11);
+static const unsigned long RPC_CLNT_CREATE_CONNECTED __maybe_unused = (1UL << 12);
+static const unsigned long RPC_CLNT_CREATE_NETUNREACH_FATAL __maybe_unused = (1UL << 13);
 
 struct rpc_clnt *rpc_create(struct rpc_create_args *args);
 struct rpc_clnt	*rpc_bind_new_program(struct rpc_clnt *,

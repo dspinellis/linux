@@ -163,8 +163,10 @@ enum nvdimm_security_bits {
 	NVDIMM_SECURITY_OVERWRITE,
 };
 
-#define NVDIMM_PASSPHRASE_LEN		32
-#define NVDIMM_KEY_DESC_LEN		22
+enum {
+	NVDIMM_PASSPHRASE_LEN = 32,
+	NVDIMM_KEY_DESC_LEN = 22,
+};
 
 struct nvdimm_key_data {
 	u8 data[NVDIMM_PASSPHRASE_LEN];

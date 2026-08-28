@@ -29,7 +29,7 @@
  *
  * It will be the max for all platforms (for now)
  */
-#define NMI_MAX_COUNTER_BITS 66
+enum { NMI_MAX_COUNTER_BITS = 66 };
 
 /*
  * perfctr_nmi_owner tracks the ownership of the perfctr registers:

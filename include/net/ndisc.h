@@ -6,20 +6,24 @@
  *	ICMP codes for neighbour discovery messages
  */
 
-#define NDISC_ROUTER_SOLICITATION	133
-#define NDISC_ROUTER_ADVERTISEMENT	134
-#define NDISC_NEIGHBOUR_SOLICITATION	135
-#define NDISC_NEIGHBOUR_ADVERTISEMENT	136
-#define NDISC_REDIRECT			137
+enum {
+	NDISC_ROUTER_SOLICITATION = 133,
+	NDISC_ROUTER_ADVERTISEMENT = 134,
+	NDISC_NEIGHBOUR_SOLICITATION = 135,
+	NDISC_NEIGHBOUR_ADVERTISEMENT = 136,
+	NDISC_REDIRECT = 137,
+};
 
 /*
  * Router type: cross-layer information from link-layer to
  * IPv6 layer reported by certain link types (e.g., RFC4214).
  */
-#define NDISC_NODETYPE_UNSPEC		0	/* unspecified (default) */
-#define NDISC_NODETYPE_HOST		1	/* host or unauthorized router */
-#define NDISC_NODETYPE_NODEFAULT	2	/* non-default router */
-#define NDISC_NODETYPE_DEFAULT		3	/* default router */
+enum {
+	NDISC_NODETYPE_UNSPEC = 0, /* unspecified (default) */
+	NDISC_NODETYPE_HOST = 1, /* host or unauthorized router */
+	NDISC_NODETYPE_NODEFAULT = 2, /* non-default router */
+	NDISC_NODETYPE_DEFAULT = 3, /* default router */
+};
 
 /*
  *	ndisc options
@@ -129,7 +133,7 @@ struct ndisc_options *ndisc_parse_options(const struct net_device *dev,
 void __ndisc_fill_addr_option(struct sk_buff *skb, int type, const void *data,
 			      int data_len, int pad);
 
-#define NDISC_OPS_REDIRECT_DATA_SPACE	2
+enum { NDISC_OPS_REDIRECT_DATA_SPACE = 2 };
 
 /*
  * This structure defines the hooks for IPv6 neighbour discovery.

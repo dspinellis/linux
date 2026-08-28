@@ -95,7 +95,7 @@ static const enum cache_type cache_type_map[] = {
  */
 
 #define AMD_CPUID4_FULLY_ASSOCIATIVE	0xffff
-#define AMD_L2_L3_INVALID_ASSOC		0x9
+enum { AMD_L2_L3_INVALID_ASSOC = 0x9 };
 
 union l1_cache {
 	struct {

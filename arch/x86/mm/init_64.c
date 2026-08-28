@@ -1443,7 +1443,7 @@ void mark_rodata_ro(void)
 #define MAX_BLOCK_SIZE (2UL << 30)
 
 /* Amount of ram needed to start using large blocks */
-#define MEM_SIZE_FOR_LARGE_BLOCK (64UL << 30)
+static const unsigned long MEM_SIZE_FOR_LARGE_BLOCK __maybe_unused = (64UL << 30);
 
 /* Adjustable memory block size */
 static unsigned long set_memory_block_size;

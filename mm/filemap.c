@@ -1064,7 +1064,7 @@ EXPORT_SYMBOL(filemap_invalidate_unlock_two);
  * at a cost of "thundering herd" phenomena during rare hash
  * collisions.
  */
-#define PAGE_WAIT_TABLE_BITS 8
+enum { PAGE_WAIT_TABLE_BITS = 8 };
 #define PAGE_WAIT_TABLE_SIZE (1 << PAGE_WAIT_TABLE_BITS)
 static wait_queue_head_t folio_wait_table[PAGE_WAIT_TABLE_SIZE] __cacheline_aligned;
 
@@ -3249,7 +3249,7 @@ unlock:
 }
 
 #ifdef CONFIG_MMU
-#define MMAP_LOTSAMISS  (100)
+enum { MMAP_LOTSAMISS = (100) };
 /*
  * lock_folio_maybe_drop_mmap - lock the page, possibly dropping the mmap_lock
  * @vmf - the vm_fault for this fault.

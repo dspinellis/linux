@@ -17,7 +17,7 @@ struct gen_cookie {
 	atomic64_t reverse_last;
 };
 
-#define COOKIE_LOCAL_BATCH	4096
+enum { COOKIE_LOCAL_BATCH = 4096 };
 
 #define DEFINE_COOKIE(name)						\
 	static DEFINE_PER_CPU(struct pcpu_gen_cookie, __##name);	\

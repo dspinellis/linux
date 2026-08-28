@@ -82,9 +82,11 @@ static inline unsigned int tcp_optlen(const struct sk_buff *skb)
 }
 
 /* TCP Fast Open */
-#define TCP_FASTOPEN_COOKIE_MIN	4	/* Min Fast Open Cookie size in bytes */
-#define TCP_FASTOPEN_COOKIE_MAX	16	/* Max Fast Open Cookie size in bytes */
-#define TCP_FASTOPEN_COOKIE_SIZE 8	/* the size employed by this impl. */
+enum {
+	TCP_FASTOPEN_COOKIE_MIN = 4, /* Min Fast Open Cookie size in bytes */
+	TCP_FASTOPEN_COOKIE_MAX = 16, /* Max Fast Open Cookie size in bytes */
+	TCP_FASTOPEN_COOKIE_SIZE = 8, /* the size employed by this impl. */
+};
 
 /* TCP Fast Open Cookie as stored in memory */
 struct tcp_fastopen_cookie {
@@ -105,8 +107,10 @@ struct tcp_sack_block {
 };
 
 /*These are used to set the sack_ok field in struct tcp_options_received */
-#define TCP_SACK_SEEN     (1 << 0)   /*1 = peer is SACK capable, */
-#define TCP_DSACK_SEEN    (1 << 2)   /*1 = DSACK was received from peer*/
+enum {
+	TCP_SACK_SEEN = (1 << 0), /*1 = peer is SACK capable, */
+	TCP_DSACK_SEEN = (1 << 2), /*1 = DSACK was received from peer*/
+};
 
 struct tcp_options_received {
 /*	PAWS/RTTM data	*/
@@ -143,7 +147,7 @@ static inline void tcp_clear_options(struct tcp_options_received *rx_opt)
  * to increase this, although since:
  *   size = TCPOLEN_SACK_BASE_ALIGNED (4) + n * TCPOLEN_SACK_PERBLOCK (8)
  * only four options will fit in a standard TCP header */
-#define TCP_NUM_SACKS 4
+enum { TCP_NUM_SACKS = 4 };
 
 struct tcp_request_sock_ops;
 
@@ -192,7 +196,10 @@ static inline bool tcp_rsk_used_ao(const struct request_sock *req)
 #endif
 }
 
-#define TCP_RMEM_TO_WIN_SCALE 8
+enum {
+	TCP_RMEM_TO_WIN_SCALE = 8,
+	TCP_RACK_RECOVERY_THRESH = 16,
+};
 
 struct tcp_sock {
 	/* Cacheline organization can be found documented in
@@ -385,7 +392,6 @@ struct tcp_sock {
 		u32 end_seq; /* Ending TCP sequence of the skb */
 		u32 last_delivered; /* tp->delivered at last reo_wnd adj */
 		u8 reo_wnd_steps;   /* Allowed reordering window */
-#define TCP_RACK_RECOVERY_THRESH 16
 		u8 reo_wnd_persist:5, /* No. of recovery since last adj */
 		   dsack_seen:1, /* Whether DSACK seen after last adj */
 		   advanced:1;	 /* mstamp advanced since last lost marking */

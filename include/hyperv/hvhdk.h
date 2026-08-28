@@ -18,15 +18,17 @@ struct hv_stats_page {
 } __packed;
 
 /* Bits for dirty mask of hv_vp_register_page */
-#define HV_X64_REGISTER_CLASS_GENERAL	0
-#define HV_X64_REGISTER_CLASS_IP	1
-#define HV_X64_REGISTER_CLASS_XMM	2
-#define HV_X64_REGISTER_CLASS_SEGMENT	3
-#define HV_X64_REGISTER_CLASS_FLAGS	4
+enum {
+	HV_X64_REGISTER_CLASS_GENERAL = 0,
+	HV_X64_REGISTER_CLASS_IP = 1,
+	HV_X64_REGISTER_CLASS_XMM = 2,
+	HV_X64_REGISTER_CLASS_SEGMENT = 3,
+	HV_X64_REGISTER_CLASS_FLAGS = 4,
+};
 
-#define HV_VP_REGISTER_PAGE_VERSION_1	1u
+enum { HV_VP_REGISTER_PAGE_VERSION_1 = 1u };
 
-#define HV_VP_REGISTER_PAGE_MAX_VECTOR_COUNT		7
+enum { HV_VP_REGISTER_PAGE_MAX_VECTOR_COUNT = 7 };
 
 union hv_vp_register_page_interrupt_vectors {
 	u64 as_uint64;
@@ -134,7 +136,7 @@ struct hv_vp_register_page {
 #endif
 } __packed;
 
-#define HV_PARTITION_PROCESSOR_FEATURES_BANKS 2
+enum { HV_PARTITION_PROCESSOR_FEATURES_BANKS = 2 };
 
 union hv_partition_processor_features {
 	u64 as_uint64[HV_PARTITION_PROCESSOR_FEATURES_BANKS];
@@ -251,7 +253,7 @@ struct hv_partition_creation_properties {
 		disabled_processor_xsave_features;
 } __packed;
 
-#define HV_PARTITION_SYNTHETIC_PROCESSOR_FEATURES_BANKS 1
+enum { HV_PARTITION_SYNTHETIC_PROCESSOR_FEATURES_BANKS = 1 };
 
 union hv_partition_synthetic_processor_features {
 	u64 as_uint64[HV_PARTITION_SYNTHETIC_PROCESSOR_FEATURES_BANKS];
@@ -324,16 +326,20 @@ union hv_partition_isolation_properties {
 /*
  * Various isolation types supported by MSHV.
  */
-#define HV_PARTITION_ISOLATION_TYPE_NONE            0
-#define HV_PARTITION_ISOLATION_TYPE_SNP             2
-#define HV_PARTITION_ISOLATION_TYPE_TDX             3
+enum {
+	HV_PARTITION_ISOLATION_TYPE_NONE = 0,
+	HV_PARTITION_ISOLATION_TYPE_SNP = 2,
+	HV_PARTITION_ISOLATION_TYPE_TDX = 3,
+};
 
 /*
  * Various host isolation types supported by MSHV.
  */
-#define HV_PARTITION_ISOLATION_HOST_TYPE_NONE       0x0
-#define HV_PARTITION_ISOLATION_HOST_TYPE_HARDWARE   0x1
-#define HV_PARTITION_ISOLATION_HOST_TYPE_RESERVED   0x2
+enum {
+	HV_PARTITION_ISOLATION_HOST_TYPE_NONE = 0x0,
+	HV_PARTITION_ISOLATION_HOST_TYPE_HARDWARE = 0x1,
+	HV_PARTITION_ISOLATION_HOST_TYPE_RESERVED = 0x2,
+};
 
 /* Note: Exo partition is enabled by default */
 #define HV_PARTITION_CREATION_FLAG_SMT_ENABLED_GUEST			BIT(0)
@@ -526,8 +532,10 @@ struct hv_connection_info {
 } __packed;
 
 /* Define synthetic interrupt controller flag constants. */
-#define HV_EVENT_FLAGS_COUNT		(256 * 8)
-#define HV_EVENT_FLAGS_BYTE_COUNT	(256)
+enum {
+	HV_EVENT_FLAGS_COUNT = (256 * 8),
+	HV_EVENT_FLAGS_BYTE_COUNT = (256),
+};
 #define HV_EVENT_FLAGS32_COUNT		(256 / sizeof(u32))
 
 /* linux side we create long version of flags to use long bit ops on flags */
@@ -544,7 +552,7 @@ struct hv_synic_event_flags_page {
 	volatile union hv_synic_event_flags event_flags[HV_SYNIC_SINT_COUNT];
 };
 
-#define HV_SYNIC_EVENT_RING_MESSAGE_COUNT 63
+enum { HV_SYNIC_EVENT_RING_MESSAGE_COUNT = 63 };
 
 struct hv_synic_event_ring {
 	u8  signal_masked;
@@ -877,7 +885,7 @@ enum hv_vp_dispatch_event {
 	HV_VP_DISPATCH_EVENT_INTERCEPT	= 0x00000002,
 };
 
-#define HV_ROOT_SCHEDULER_MAX_VPS_PER_CHILD_PARTITION   1024
+enum { HV_ROOT_SCHEDULER_MAX_VPS_PER_CHILD_PARTITION = 1024 };
 /* The maximum array size of HV_GENERIC_SET (vp_set) buffer */
 #define HV_GENERIC_SET_QWORD_COUNT(max) (((((max) - 1) >> 6) + 1) + 2)
 
@@ -918,13 +926,15 @@ static_assert(sizeof(struct hv_vp_signal_pair_scheduler_message) ==
 	(sizeof(struct hv_message) - sizeof(struct hv_message_header)));
 
 /* Input and output structures for HVCALL_DISPATCH_VP */
-#define HV_DISPATCH_VP_FLAG_CLEAR_INTERCEPT_SUSPEND	0x1
-#define HV_DISPATCH_VP_FLAG_ENABLE_CALLER_INTERRUPTS	0x2
-#define HV_DISPATCH_VP_FLAG_SET_CALLER_SPEC_CTRL	0x4
-#define HV_DISPATCH_VP_FLAG_SKIP_VP_SPEC_FLUSH		0x8
-#define HV_DISPATCH_VP_FLAG_SKIP_CALLER_SPEC_FLUSH	0x10
-#define HV_DISPATCH_VP_FLAG_SKIP_CALLER_USER_SPEC_FLUSH	0x20
-#define HV_DISPATCH_VP_FLAG_SCAN_INTERRUPT_INJECTION	0x40
+enum {
+	HV_DISPATCH_VP_FLAG_CLEAR_INTERCEPT_SUSPEND = 0x1,
+	HV_DISPATCH_VP_FLAG_ENABLE_CALLER_INTERRUPTS = 0x2,
+	HV_DISPATCH_VP_FLAG_SET_CALLER_SPEC_CTRL = 0x4,
+	HV_DISPATCH_VP_FLAG_SKIP_VP_SPEC_FLUSH = 0x8,
+	HV_DISPATCH_VP_FLAG_SKIP_CALLER_SPEC_FLUSH = 0x10,
+	HV_DISPATCH_VP_FLAG_SKIP_CALLER_USER_SPEC_FLUSH = 0x20,
+	HV_DISPATCH_VP_FLAG_SCAN_INTERRUPT_INJECTION = 0x40,
+};
 
 struct hv_input_dispatch_vp {
 	u64 partition_id;
@@ -948,9 +958,11 @@ struct hv_input_modify_sparse_spa_page_host_access {
 } __packed;
 
 /* hv_input_modify_sparse_spa_page_host_access flags */
-#define HV_MODIFY_SPA_PAGE_HOST_ACCESS_MAKE_EXCLUSIVE  0x1
-#define HV_MODIFY_SPA_PAGE_HOST_ACCESS_MAKE_SHARED     0x2
-#define HV_MODIFY_SPA_PAGE_HOST_ACCESS_LARGE_PAGE      0x4
-#define HV_MODIFY_SPA_PAGE_HOST_ACCESS_HUGE_PAGE       0x8
+enum {
+	HV_MODIFY_SPA_PAGE_HOST_ACCESS_MAKE_EXCLUSIVE = 0x1,
+	HV_MODIFY_SPA_PAGE_HOST_ACCESS_MAKE_SHARED = 0x2,
+	HV_MODIFY_SPA_PAGE_HOST_ACCESS_LARGE_PAGE = 0x4,
+	HV_MODIFY_SPA_PAGE_HOST_ACCESS_HUGE_PAGE = 0x8,
+};
 
 #endif /* _HV_HVHDK_H */

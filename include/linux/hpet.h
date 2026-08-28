@@ -36,28 +36,32 @@ struct hpet {
 #define	hpet_mc		_u0._hpet_mc
 #define	hpet_compare	_u1._hpet_compare
 
-#define	HPET_MAX_TIMERS	(32)
-#define	HPET_MAX_IRQ	(32)
+enum {
+	HPET_MAX_TIMERS = (32),
+	HPET_MAX_IRQ = (32),
+};
 
 /*
  * HPET general capabilities register
  */
 
 #define	HPET_COUNTER_CLK_PERIOD_MASK	(0xffffffff00000000ULL)
-#define	HPET_COUNTER_CLK_PERIOD_SHIFT	(32UL)
+static const unsigned long HPET_COUNTER_CLK_PERIOD_SHIFT __maybe_unused = (32UL);
 #define	HPET_VENDOR_ID_MASK		(0x00000000ffff0000ULL)
-#define	HPET_VENDOR_ID_SHIFT		(16ULL)
-#define	HPET_LEG_RT_CAP_MASK		(0x8000)
-#define	HPET_COUNTER_SIZE_MASK		(0x2000)
+static const unsigned long long HPET_VENDOR_ID_SHIFT __maybe_unused = (16ULL);
+enum {
+	HPET_LEG_RT_CAP_MASK = (0x8000),
+	HPET_COUNTER_SIZE_MASK = (0x2000),
+};
 #define	HPET_NUM_TIM_CAP_MASK		(0x1f00)
-#define	HPET_NUM_TIM_CAP_SHIFT		(8ULL)
+static const unsigned long long HPET_NUM_TIM_CAP_SHIFT __maybe_unused = (8ULL);
 
 /*
  * HPET general configuration register
  */
 
-#define	HPET_LEG_RT_CNF_MASK		(2UL)
-#define	HPET_ENABLE_CNF_MASK		(1UL)
+static const unsigned long HPET_LEG_RT_CNF_MASK __maybe_unused = (2UL);
+static const unsigned long HPET_ENABLE_CNF_MASK __maybe_unused = (1UL);
 
 
 /*
@@ -65,27 +69,27 @@ struct hpet {
  */
 
 #define	Tn_INT_ROUTE_CAP_MASK		(0xffffffff00000000ULL)
-#define	Tn_INT_ROUTE_CAP_SHIFT		(32UL)
-#define	Tn_FSB_INT_DELCAP_MASK		(0x8000UL)
-#define	Tn_FSB_INT_DELCAP_SHIFT		(15)
-#define	Tn_FSB_EN_CNF_MASK		(0x4000UL)
-#define	Tn_FSB_EN_CNF_SHIFT		(14)
+static const unsigned long Tn_INT_ROUTE_CAP_SHIFT __maybe_unused = (32UL);
+static const unsigned long Tn_FSB_INT_DELCAP_MASK __maybe_unused = (0x8000UL);
+enum { Tn_FSB_INT_DELCAP_SHIFT = (15) };
+static const unsigned long Tn_FSB_EN_CNF_MASK __maybe_unused = (0x4000UL);
+enum { Tn_FSB_EN_CNF_SHIFT = (14) };
 #define	Tn_INT_ROUTE_CNF_MASK		(0x3e00UL)
-#define	Tn_INT_ROUTE_CNF_SHIFT		(9)
-#define	Tn_32MODE_CNF_MASK		(0x0100UL)
-#define	Tn_VAL_SET_CNF_MASK		(0x0040UL)
-#define	Tn_SIZE_CAP_MASK		(0x0020UL)
-#define	Tn_PER_INT_CAP_MASK		(0x0010UL)
-#define	Tn_TYPE_CNF_MASK		(0x0008UL)
-#define	Tn_INT_ENB_CNF_MASK		(0x0004UL)
-#define	Tn_INT_TYPE_CNF_MASK		(0x0002UL)
+enum { Tn_INT_ROUTE_CNF_SHIFT = (9) };
+static const unsigned long Tn_32MODE_CNF_MASK __maybe_unused = (0x0100UL);
+static const unsigned long Tn_VAL_SET_CNF_MASK __maybe_unused = (0x0040UL);
+static const unsigned long Tn_SIZE_CAP_MASK __maybe_unused = (0x0020UL);
+static const unsigned long Tn_PER_INT_CAP_MASK __maybe_unused = (0x0010UL);
+static const unsigned long Tn_TYPE_CNF_MASK __maybe_unused = (0x0008UL);
+static const unsigned long Tn_INT_ENB_CNF_MASK __maybe_unused = (0x0004UL);
+static const unsigned long Tn_INT_TYPE_CNF_MASK __maybe_unused = (0x0002UL);
 
 /*
  * Timer FSB Interrupt Route Register
  */
 
 #define	Tn_FSB_INT_ADDR_MASK		(0xffffffff00000000ULL)
-#define	Tn_FSB_INT_ADDR_SHIFT		(32UL)
+static const unsigned long Tn_FSB_INT_ADDR_SHIFT __maybe_unused = (32UL);
 #define	Tn_FSB_INT_VAL_MASK		(0x00000000ffffffffULL)
 
 /*

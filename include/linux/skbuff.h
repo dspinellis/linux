@@ -245,13 +245,15 @@
  */
 
 /* Don't change this without changing skb_csum_unnecessary! */
-#define CHECKSUM_NONE		0
-#define CHECKSUM_UNNECESSARY	1
-#define CHECKSUM_COMPLETE	2
-#define CHECKSUM_PARTIAL	3
+enum {
+	CHECKSUM_NONE = 0,
+	CHECKSUM_UNNECESSARY = 1,
+	CHECKSUM_COMPLETE = 2,
+	CHECKSUM_PARTIAL = 3,
+};
 
 /* Maximum value in skb->csum_level */
-#define SKB_MAX_CSUM_LEVEL	3
+enum { SKB_MAX_CSUM_LEVEL = 3 };
 
 #define SKB_DATA_ALIGN(X)	ALIGN(X, SMP_CACHE_BYTES)
 #define SKB_WITH_OVERHEAD(X)	\
@@ -655,7 +657,7 @@ struct skb_shared_info {
  * Having multiple payload-only skbs with different lengths of hdr_len is not
  * possible. The payload-only skbs should never leave their owner.
  */
-#define SKB_DATAREF_SHIFT 16
+enum { SKB_DATAREF_SHIFT = 16 };
 #define SKB_DATAREF_MASK ((1 << SKB_DATAREF_SHIFT) - 1)
 
 
@@ -882,6 +884,7 @@ enum skb_tstamp_type {
  *	@users: User count - see {datagram,tcp}.c
  *	@extensions: allocated extensions, valid if active_extensions is nonzero
  */
+enum { CLONED_MASK = 1 };
 
 struct sk_buff {
 	union {
@@ -946,7 +949,6 @@ struct sk_buff {
 #ifdef __BIG_ENDIAN_BITFIELD
 #define CLONED_MASK	(1 << 7)
 #else
-#define CLONED_MASK	1
 #endif
 #define CLONED_OFFSET		offsetof(struct sk_buff, __cloned_offset)
 
@@ -1108,7 +1110,7 @@ struct sk_buff {
 #ifdef __BIG_ENDIAN_BITFIELD
 #define PKT_TYPE_MAX	(7 << 5)
 #else
-#define PKT_TYPE_MAX	7
+enum { PKT_TYPE_MAX = 7 };
 #endif
 #define PKT_TYPE_OFFSET		offsetof(struct sk_buff, __pkt_type_offset)
 
@@ -1120,8 +1122,8 @@ struct sk_buff {
 #define SKB_TSTAMP_TYPE_RSHIFT		(6)
 #define TC_AT_INGRESS_MASK		(1 << 5)
 #else
-#define SKB_TSTAMP_TYPE_MASK		(3)
-#define TC_AT_INGRESS_MASK		(1 << 2)
+enum { SKB_TSTAMP_TYPE_MASK = (3) };
+enum { TC_AT_INGRESS_MASK = (1 << 2) };
 #endif
 #define SKB_BF_MONO_TC_OFFSET		offsetof(struct sk_buff, __mono_tc_offset)
 
@@ -1130,9 +1132,11 @@ struct sk_buff {
  *	Handling routines are only of interest to the kernel
  */
 
-#define SKB_ALLOC_FCLONE	0x01
-#define SKB_ALLOC_RX		0x02
-#define SKB_ALLOC_NAPI		0x04
+enum {
+	SKB_ALLOC_FCLONE = 0x01,
+	SKB_ALLOC_RX = 0x02,
+	SKB_ALLOC_NAPI = 0x04,
+};
 
 /**
  * skb_pfmemalloc - Test if the skb was allocated from PFMEMALLOC reserves
@@ -1147,7 +1151,7 @@ static inline bool skb_pfmemalloc(const struct sk_buff *skb)
  * skb might have a dst pointer attached, refcounted or not.
  * _skb_refdst low order bit is set if refcount was _not_ taken
  */
-#define SKB_DST_NOREF	1UL
+static const unsigned long SKB_DST_NOREF __maybe_unused = 1UL;
 #define SKB_DST_PTRMASK	~(SKB_DST_NOREF)
 
 /**
@@ -2969,8 +2973,10 @@ static inline void skb_tailroom_reserve(struct sk_buff *skb, unsigned int mtu,
 		skb->reserved_tailroom = needed_tailroom;
 }
 
-#define ENCAP_TYPE_ETHER	0
-#define ENCAP_TYPE_IPPROTO	1
+enum {
+	ENCAP_TYPE_ETHER = 0,
+	ENCAP_TYPE_IPPROTO = 1,
+};
 
 static inline void skb_set_inner_protocol(struct sk_buff *skb,
 					  __be16 protocol)
@@ -4844,7 +4850,7 @@ static inline bool __skb_checksum_validate_needed(struct sk_buff *skb,
 /* For small packets <= CHECKSUM_BREAK perform checksum complete directly
  * in checksum_init.
  */
-#define CHECKSUM_BREAK 76
+enum { CHECKSUM_BREAK = 76 };
 
 /* Unset checksum-complete
  *

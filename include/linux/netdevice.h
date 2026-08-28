@@ -93,10 +93,12 @@ void netdev_set_default_ethtool_ops(struct net_device *dev,
 void netdev_sw_irq_coalesce_default_on(struct net_device *dev);
 
 /* Backlog congestion levels */
-#define NET_RX_SUCCESS		0	/* keep 'em coming, baby */
-#define NET_RX_DROP		1	/* packet dropped */
+enum {
+	NET_RX_SUCCESS = 0, /* keep 'em coming, baby */
+	NET_RX_DROP = 1, /* packet dropped */
+};
 
-#define MAX_NEST_DEV 8
+enum { MAX_NEST_DEV = 8 };
 
 /*
  * Transmit return codes: transmit return codes originate from three different
@@ -116,9 +118,11 @@ void netdev_sw_irq_coalesce_default_on(struct net_device *dev);
  */
 
 /* qdisc ->enqueue() return codes. */
-#define NET_XMIT_SUCCESS	0x00
-#define NET_XMIT_DROP		0x01	/* skb dropped			*/
-#define NET_XMIT_CN		0x02	/* congestion notification	*/
+enum {
+	NET_XMIT_SUCCESS = 0x00,
+	NET_XMIT_DROP = 0x01, /* skb dropped			*/
+	NET_XMIT_CN = 0x02, /* congestion notification	*/
+};
 #define NET_XMIT_MASK		0x0f	/* qdisc flags in net/sch_generic.h */
 
 /* NET_XMIT_CN is special. It does not guarantee that this packet is lost. It
@@ -169,7 +173,7 @@ static inline bool dev_xmit_complete(int rc)
 #  define LL_MAX_HEADER 96
 # endif
 #else
-# define LL_MAX_HEADER 32
+enum { LL_MAX_HEADER = 32 };
 #endif
 
 #if !IS_ENABLED(CONFIG_NET_IPIP) && !IS_ENABLED(CONFIG_NET_IPGRE) && \
@@ -233,16 +237,18 @@ struct net_device_core_stats {
 struct neighbour;
 struct neigh_parms;
 struct sk_buff;
+enum {
+	NETDEV_HW_ADDR_T_LAN = 1,
+	NETDEV_HW_ADDR_T_SAN = 2,
+	NETDEV_HW_ADDR_T_UNICAST = 3,
+	NETDEV_HW_ADDR_T_MULTICAST = 4,
+};
 
 struct netdev_hw_addr {
 	struct list_head	list;
 	struct rb_node		node;
 	unsigned char		addr[MAX_ADDR_LEN];
 	unsigned char		type;
-#define NETDEV_HW_ADDR_T_LAN		1
-#define NETDEV_HW_ADDR_T_SAN		2
-#define NETDEV_HW_ADDR_T_UNICAST	3
-#define NETDEV_HW_ADDR_T_MULTICAST	4
 	bool			global_use;
 	int			sync_cnt;
 	int			refcount;
@@ -278,13 +284,13 @@ struct netdev_hw_addr_list {
 #define netdev_for_each_synced_mc_addr(_ha, _dev) \
 	netdev_for_each_mc_addr((_ha), (_dev)) \
 		if ((_ha)->sync_cnt)
+enum { HH_DATA_MOD = 16 };
 
 struct hh_cache {
 	unsigned int	hh_len;
 	seqlock_t	hh_lock;
 
 	/* cached hardware header; allow for machine alignment needs.        */
-#define HH_DATA_MOD	16
 #define HH_DATA_OFF(__len) \
 	(HH_DATA_MOD - (((__len - 1) & (HH_DATA_MOD - 1)) + 1))
 #define HH_DATA_ALIGN(__len) \
@@ -345,7 +351,7 @@ struct gro_list {
  * size of gro hash buckets, must be <= the number of bits in
  * gro_node::bitmask
  */
-#define GRO_HASH_BUCKETS	8
+enum { GRO_HASH_BUCKETS = 8 };
 
 /**
  * struct gro_node - structure to support Generic Receive Offload
@@ -826,8 +832,10 @@ struct xps_dev_maps {
 
 #endif /* CONFIG_XPS */
 
-#define TC_MAX_QUEUE	16
-#define TC_BITMASK	15
+enum {
+	TC_MAX_QUEUE = 16,
+	TC_BITMASK = 15,
+};
 /* HW offloaded queuing disciplines txq count and offset maps */
 struct netdev_tc_txq {
 	u16 count;
@@ -851,7 +859,7 @@ struct netdev_fcoe_hbainfo {
 };
 #endif
 
-#define MAX_PHYS_ITEM_ID_LEN 32
+enum { MAX_PHYS_ITEM_ID_LEN = 32 };
 
 /* This structure holds a unique identifier to identify some
  * physical item (port for example) used by a netdevice.
@@ -927,8 +935,10 @@ struct net_device_path {
 	};
 };
 
-#define NET_DEVICE_PATH_STACK_MAX	5
-#define NET_DEVICE_PATH_VLAN_MAX	2
+enum {
+	NET_DEVICE_PATH_STACK_MAX = 5,
+	NET_DEVICE_PATH_VLAN_MAX = 2,
+};
 
 struct net_device_path_stack {
 	int			num_paths;
@@ -1029,8 +1039,10 @@ struct netdev_bpf {
 };
 
 /* Flags for ndo_xsk_wakeup. */
-#define XDP_WAKEUP_RX (1 << 0)
-#define XDP_WAKEUP_TX (1 << 1)
+enum {
+	XDP_WAKEUP_RX = (1 << 0),
+	XDP_WAKEUP_TX = (1 << 1),
+};
 
 #ifdef CONFIG_XFRM_OFFLOAD
 struct xfrmdev_ops {
@@ -2120,6 +2132,15 @@ enum netdev_reg_state {
  *	FIXME: cleanup struct net_device such that network protocol info
  *	moves out.
  */
+enum {
+	GRO_LEGACY_MAX_SIZE = 65536u,
+	GRO_MAX_SIZE = (8 * 65535u),
+};
+enum {
+	GSO_MAX_SEGS = 65535u,
+	GSO_LEGACY_MAX_SIZE = 65536u,
+};
+enum { TSO_LEGACY_MAX_SIZE = 65536 };
 
 struct net_device {
 	/* Cacheline organization can be found documented in
@@ -2359,11 +2380,9 @@ struct net_device {
 	const unsigned char	*dev_addr;
 
 	unsigned int		num_rx_queues;
-#define GRO_LEGACY_MAX_SIZE	65536u
 /* TCP minimal MSS is 8 (TCP_MIN_GSO_SIZE),
  * and shinfo->gso_segs is a 16bit field.
  */
-#define GRO_MAX_SIZE		(8 * 65535u)
 	unsigned int		xdp_zc_max_segs;
 	struct netdev_queue __rcu *ingress_queue;
 #ifdef CONFIG_NETFILTER_INGRESS
@@ -2442,14 +2461,11 @@ struct net_device {
 	const struct netdev_queue_mgmt_ops *queue_mgmt_ops;
 
 	/* for setting kernel sock attribute on TCP connection setup */
-#define GSO_MAX_SEGS		65535u
-#define GSO_LEGACY_MAX_SIZE	65536u
 /* TCP minimal MSS is 8 (TCP_MIN_GSO_SIZE),
  * and shinfo->gso_segs is a 16bit field.
  */
 #define GSO_MAX_SIZE		(8 * GSO_MAX_SEGS)
 
-#define TSO_LEGACY_MAX_SIZE	65536
 #define TSO_MAX_SIZE		UINT_MAX
 	unsigned int		tso_max_size;
 #define TSO_MAX_SEGS		U16_MAX
@@ -2624,7 +2640,7 @@ static inline bool netif_elide_gro(const struct net_device *dev)
 	return false;
 }
 
-#define	NETDEV_ALIGN		32
+enum { NETDEV_ALIGN = 32 };
 
 static inline
 int netdev_get_prio_tc_map(const struct net_device *dev, u32 prio)
@@ -2836,7 +2852,7 @@ static inline void netif_napi_set_irq(struct napi_struct *napi, int irq)
 /* Default NAPI poll() weight
  * Device drivers are strongly advised to not use bigger value
  */
-#define NAPI_POLL_WEIGHT 64
+enum { NAPI_POLL_WEIGHT = 64 };
 
 void netif_napi_add_weight_locked(struct net_device *dev,
 				  struct napi_struct *napi,
@@ -3612,7 +3628,7 @@ struct page_pool_bh {
 };
 DECLARE_PER_CPU(struct page_pool_bh, system_page_pool);
 
-#define XMIT_RECURSION_LIMIT	8
+enum { XMIT_RECURSION_LIMIT = 8 };
 
 #ifndef CONFIG_PREEMPT_RT
 static inline int dev_recursion_level(void)
@@ -5259,7 +5275,7 @@ void *netdev_lower_dev_get_private(struct net_device *dev,
 void netdev_lower_state_changed(struct net_device *lower_dev,
 				void *lower_state_info);
 
-#define NETDEV_RSS_KEY_LEN 256
+enum { NETDEV_RSS_KEY_LEN = 256 };
 extern u8 netdev_rss_key[NETDEV_RSS_KEY_LEN] __read_mostly;
 void netdev_rss_key_fill(void *buffer, size_t len);
 
@@ -5702,7 +5718,7 @@ static inline const char *netdev_reg_state(const struct net_device *dev)
  *		0009	Localtalk
  *		86DD	IPv6
  */
-#define PTYPE_HASH_SIZE	(16)
+enum { PTYPE_HASH_SIZE = (16) };
 #define PTYPE_HASH_MASK	(PTYPE_HASH_SIZE - 1)
 
 extern struct list_head ptype_base[PTYPE_HASH_SIZE] __read_mostly;

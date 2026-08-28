@@ -15,7 +15,7 @@
 #include <linux/module.h>
 #include <linux/types.h>
 
-#define NAME_BUFFER_SIZE 256
+enum { NAME_BUFFER_SIZE = 256 };
 
 /**
  * struct rmi_2d_axis_alignment - target axis alignment

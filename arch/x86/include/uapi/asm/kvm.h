@@ -13,33 +13,35 @@
 #include <linux/ioctl.h>
 #include <linux/stddef.h>
 
-#define KVM_PIO_PAGE_OFFSET 1
-#define KVM_COALESCED_MMIO_PAGE_OFFSET 2
+enum {
+	KVM_PIO_PAGE_OFFSET = 1,
+	KVM_COALESCED_MMIO_PAGE_OFFSET = 2,
+};
 #define KVM_DIRTY_LOG_PAGE_OFFSET 64
 
-#define DE_VECTOR 0
-#define DB_VECTOR 1
-#define BP_VECTOR 3
-#define OF_VECTOR 4
-#define BR_VECTOR 5
-#define UD_VECTOR 6
-#define NM_VECTOR 7
-#define DF_VECTOR 8
-#define TS_VECTOR 10
-#define NP_VECTOR 11
-#define SS_VECTOR 12
-#define GP_VECTOR 13
-#define PF_VECTOR 14
-#define MF_VECTOR 16
-#define AC_VECTOR 17
-#define MC_VECTOR 18
-#define XM_VECTOR 19
-#define VE_VECTOR 20
-#define CP_VECTOR 21
+enum { DE_VECTOR = 0 };
+enum { DB_VECTOR = 1 };
+enum { BP_VECTOR = 3 };
+enum { OF_VECTOR = 4 };
+enum { BR_VECTOR = 5 };
+enum { UD_VECTOR = 6 };
+enum { NM_VECTOR = 7 };
+enum { DF_VECTOR = 8 };
+enum { TS_VECTOR = 10 };
+enum { NP_VECTOR = 11 };
+enum { SS_VECTOR = 12 };
+enum { GP_VECTOR = 13 };
+enum { PF_VECTOR = 14 };
+enum { MF_VECTOR = 16 };
+enum { AC_VECTOR = 17 };
+enum { MC_VECTOR = 18 };
+enum { XM_VECTOR = 19 };
+enum { VE_VECTOR = 20 };
+enum { CP_VECTOR = 21 };
 
-#define HV_VECTOR 28
-#define VC_VECTOR 29
-#define SX_VECTOR 30
+enum { HV_VECTOR = 28 };
+enum { VC_VECTOR = 29 };
+enum { SX_VECTOR = 30 };
 
 /* Select x86 specific features in <linux/kvm.h> */
 #define __KVM_HAVE_PIT
@@ -57,7 +59,7 @@
 #define __KVM_HAVE_XCRS
 
 /* Architectural interrupt line count. */
-#define KVM_NR_INTERRUPTS 256
+enum { KVM_NR_INTERRUPTS = 256 };
 
 /* for KVM_GET_IRQCHIP and KVM_SET_IRQCHIP */
 struct kvm_pic_state {
@@ -79,7 +81,7 @@ struct kvm_pic_state {
 	__u8 elcr_mask;
 };
 
-#define KVM_IOAPIC_NUM_PINS  24
+enum { KVM_IOAPIC_NUM_PINS = 24 };
 struct kvm_ioapic_state {
 	__u64 base_address;
 	__u32 ioregsel;
@@ -104,14 +106,18 @@ struct kvm_ioapic_state {
 	} redirtbl[KVM_IOAPIC_NUM_PINS];
 };
 
-#define KVM_IRQCHIP_PIC_MASTER   0
-#define KVM_IRQCHIP_PIC_SLAVE    1
-#define KVM_IRQCHIP_IOAPIC       2
-#define KVM_NR_IRQCHIPS          3
+enum {
+	KVM_IRQCHIP_PIC_MASTER = 0,
+	KVM_IRQCHIP_PIC_SLAVE = 1,
+	KVM_IRQCHIP_IOAPIC = 2,
+	KVM_NR_IRQCHIPS = 3,
+};
 
-#define KVM_RUN_X86_SMM		 (1 << 0)
-#define KVM_RUN_X86_BUS_LOCK     (1 << 1)
-#define KVM_RUN_X86_GUEST_MODE   (1 << 2)
+enum {
+	KVM_RUN_X86_SMM = (1 << 0),
+	KVM_RUN_X86_BUS_LOCK = (1 << 1),
+	KVM_RUN_X86_GUEST_MODE = (1 << 2),
+};
 
 /* for KVM_GET_REGS and KVM_SET_REGS */
 struct kvm_regs {
@@ -124,7 +130,7 @@ struct kvm_regs {
 };
 
 /* for KVM_GET_LAPIC and KVM_SET_LAPIC */
-#define KVM_APIC_REG_SIZE 0x400
+enum { KVM_APIC_REG_SIZE = 0x400 };
 struct kvm_lapic_state {
 	char regs[KVM_APIC_REG_SIZE];
 };
@@ -169,7 +175,7 @@ struct kvm_sregs2 {
 	__u64 flags;
 	__u64 pdptrs[4];
 };
-#define KVM_SREGS2_FLAGS_PDPTRS_VALID 1
+enum { KVM_SREGS2_FLAGS_PDPTRS_VALID = 1 };
 
 /* for KVM_GET_FPU and KVM_SET_FPU */
 struct kvm_fpu {
@@ -207,12 +213,14 @@ struct kvm_msr_list {
 };
 
 /* Maximum size of any access bitmap in bytes */
-#define KVM_MSR_FILTER_MAX_BITMAP_SIZE 0x600
+enum {
+	KVM_MSR_FILTER_MAX_BITMAP_SIZE = 0x600,
+	KVM_MSR_FILTER_READ = (1 << 0),
+	KVM_MSR_FILTER_WRITE = (1 << 1),
+};
 
 /* for KVM_X86_SET_MSR_FILTER */
 struct kvm_msr_filter_range {
-#define KVM_MSR_FILTER_READ  (1 << 0)
-#define KVM_MSR_FILTER_WRITE (1 << 1)
 #define KVM_MSR_FILTER_RANGE_VALID_MASK (KVM_MSR_FILTER_READ | \
 					 KVM_MSR_FILTER_WRITE)
 	__u32 flags;
@@ -220,13 +228,13 @@ struct kvm_msr_filter_range {
 	__u32 base;  /* MSR index the bitmap starts at */
 	__u8 *bitmap; /* a 1 bit allows the operations in flags, 0 denies */
 };
+enum { KVM_MSR_FILTER_DEFAULT_DENY = (1 << 0) };
 
-#define KVM_MSR_FILTER_MAX_RANGES 16
+enum { KVM_MSR_FILTER_MAX_RANGES = 16 };
 struct kvm_msr_filter {
 #ifndef __KERNEL__
 #define KVM_MSR_FILTER_DEFAULT_ALLOW (0 << 0)
 #endif
-#define KVM_MSR_FILTER_DEFAULT_DENY  (1 << 0)
 #define KVM_MSR_FILTER_VALID_MASK (KVM_MSR_FILTER_DEFAULT_DENY)
 	__u32 flags;
 	struct kvm_msr_filter_range ranges[KVM_MSR_FILTER_MAX_RANGES];
@@ -259,9 +267,11 @@ struct kvm_cpuid_entry2 {
 	__u32 padding[3];
 };
 
-#define KVM_CPUID_FLAG_SIGNIFCANT_INDEX		(1 << 0)
-#define KVM_CPUID_FLAG_STATEFUL_FUNC		(1 << 1)
-#define KVM_CPUID_FLAG_STATE_READ_NEXT		(1 << 2)
+enum {
+	KVM_CPUID_FLAG_SIGNIFCANT_INDEX = (1 << 0),
+	KVM_CPUID_FLAG_STATEFUL_FUNC = (1 << 1),
+	KVM_CPUID_FLAG_STATE_READ_NEXT = (1 << 2),
+};
 
 /* for KVM_SET_CPUID2 */
 struct kvm_cpuid2 {
@@ -295,11 +305,13 @@ struct kvm_debug_exit_arch {
 	__u64 dr7;
 };
 
-#define KVM_GUESTDBG_USE_SW_BP		0x00010000
-#define KVM_GUESTDBG_USE_HW_BP		0x00020000
-#define KVM_GUESTDBG_INJECT_DB		0x00040000
-#define KVM_GUESTDBG_INJECT_BP		0x00080000
-#define KVM_GUESTDBG_BLOCKIRQ		0x00100000
+enum {
+	KVM_GUESTDBG_USE_SW_BP = 0x00010000,
+	KVM_GUESTDBG_USE_HW_BP = 0x00020000,
+	KVM_GUESTDBG_INJECT_DB = 0x00040000,
+	KVM_GUESTDBG_INJECT_BP = 0x00080000,
+	KVM_GUESTDBG_BLOCKIRQ = 0x00100000,
+};
 
 /* for KVM_SET_GUEST_DEBUG */
 struct kvm_guest_debug_arch {
@@ -310,8 +322,10 @@ struct kvm_pit_state {
 	struct kvm_pit_channel_state channels[3];
 };
 
-#define KVM_PIT_FLAGS_HPET_LEGACY     0x00000001
-#define KVM_PIT_FLAGS_SPEAKER_DATA_ON 0x00000002
+enum {
+	KVM_PIT_FLAGS_HPET_LEGACY = 0x00000001,
+	KVM_PIT_FLAGS_SPEAKER_DATA_ON = 0x00000002,
+};
 
 struct kvm_pit_state2 {
 	struct kvm_pit_channel_state channels[3];
@@ -325,16 +339,20 @@ struct kvm_reinject_control {
 };
 
 /* When set in flags, include corresponding fields on KVM_SET_VCPU_EVENTS */
-#define KVM_VCPUEVENT_VALID_NMI_PENDING	0x00000001
-#define KVM_VCPUEVENT_VALID_SIPI_VECTOR	0x00000002
-#define KVM_VCPUEVENT_VALID_SHADOW	0x00000004
-#define KVM_VCPUEVENT_VALID_SMM		0x00000008
-#define KVM_VCPUEVENT_VALID_PAYLOAD	0x00000010
-#define KVM_VCPUEVENT_VALID_TRIPLE_FAULT	0x00000020
+enum {
+	KVM_VCPUEVENT_VALID_NMI_PENDING = 0x00000001,
+	KVM_VCPUEVENT_VALID_SIPI_VECTOR = 0x00000002,
+	KVM_VCPUEVENT_VALID_SHADOW = 0x00000004,
+	KVM_VCPUEVENT_VALID_SMM = 0x00000008,
+	KVM_VCPUEVENT_VALID_PAYLOAD = 0x00000010,
+	KVM_VCPUEVENT_VALID_TRIPLE_FAULT = 0x00000020,
+};
 
 /* Interrupt shadow states */
-#define KVM_X86_SHADOW_INT_MOV_SS	0x01
-#define KVM_X86_SHADOW_INT_STI		0x02
+enum {
+	KVM_X86_SHADOW_INT_MOV_SS = 0x01,
+	KVM_X86_SHADOW_INT_STI = 0x02,
+};
 
 /* for KVM_GET/SET_VCPU_EVENTS */
 struct kvm_vcpu_events {
@@ -401,7 +419,7 @@ struct kvm_xsave {
 	__DECLARE_FLEX_ARRAY(__u32, extra);
 };
 
-#define KVM_MAX_XCRS	16
+enum { KVM_MAX_XCRS = 16 };
 
 struct kvm_xcr {
 	__u32 xcr;
@@ -416,8 +434,10 @@ struct kvm_xcrs {
 	__u64 padding[16];
 };
 
-#define KVM_X86_REG_TYPE_MSR		2
-#define KVM_X86_REG_TYPE_KVM		3
+enum {
+	KVM_X86_REG_TYPE_MSR = 2,
+	KVM_X86_REG_TYPE_KVM = 3,
+};
 
 #define KVM_X86_KVM_REG_SIZE(reg)						\
 ({										\
@@ -443,11 +463,11 @@ struct kvm_xcrs {
 	KVM_X86_REG_ID(KVM_X86_REG_TYPE_KVM, index)
 
 /* KVM-defined registers starting from 0 */
-#define KVM_REG_GUEST_SSP	0
+enum { KVM_REG_GUEST_SSP = 0 };
 
-#define KVM_SYNC_X86_REGS      (1UL << 0)
-#define KVM_SYNC_X86_SREGS     (1UL << 1)
-#define KVM_SYNC_X86_EVENTS    (1UL << 2)
+static const unsigned long KVM_SYNC_X86_REGS __maybe_unused = (1UL << 0);
+static const unsigned long KVM_SYNC_X86_SREGS __maybe_unused = (1UL << 1);
+static const unsigned long KVM_SYNC_X86_EVENTS __maybe_unused = (1UL << 2);
 
 #define KVM_SYNC_X86_VALID_FIELDS \
 	(KVM_SYNC_X86_REGS| \
@@ -466,45 +486,57 @@ struct kvm_sync_regs {
 	struct kvm_vcpu_events events;
 };
 
-#define KVM_X86_QUIRK_LINT0_REENABLED		(1 << 0)
-#define KVM_X86_QUIRK_CD_NW_CLEARED		(1 << 1)
-#define KVM_X86_QUIRK_LAPIC_MMIO_HOLE		(1 << 2)
-#define KVM_X86_QUIRK_OUT_7E_INC_RIP		(1 << 3)
-#define KVM_X86_QUIRK_MISC_ENABLE_NO_MWAIT	(1 << 4)
-#define KVM_X86_QUIRK_FIX_HYPERCALL_INSN	(1 << 5)
-#define KVM_X86_QUIRK_MWAIT_NEVER_UD_FAULTS	(1 << 6)
-#define KVM_X86_QUIRK_SLOT_ZAP_ALL		(1 << 7)
-#define KVM_X86_QUIRK_STUFF_FEATURE_MSRS	(1 << 8)
-#define KVM_X86_QUIRK_IGNORE_GUEST_PAT		(1 << 9)
-#define KVM_X86_QUIRK_VMCS12_ALLOW_FREEZE_IN_SMM (1 << 10)
+enum {
+	KVM_X86_QUIRK_LINT0_REENABLED = (1 << 0),
+	KVM_X86_QUIRK_CD_NW_CLEARED = (1 << 1),
+	KVM_X86_QUIRK_LAPIC_MMIO_HOLE = (1 << 2),
+	KVM_X86_QUIRK_OUT_7E_INC_RIP = (1 << 3),
+	KVM_X86_QUIRK_MISC_ENABLE_NO_MWAIT = (1 << 4),
+	KVM_X86_QUIRK_FIX_HYPERCALL_INSN = (1 << 5),
+	KVM_X86_QUIRK_MWAIT_NEVER_UD_FAULTS = (1 << 6),
+	KVM_X86_QUIRK_SLOT_ZAP_ALL = (1 << 7),
+	KVM_X86_QUIRK_STUFF_FEATURE_MSRS = (1 << 8),
+	KVM_X86_QUIRK_IGNORE_GUEST_PAT = (1 << 9),
+	KVM_X86_QUIRK_VMCS12_ALLOW_FREEZE_IN_SMM = (1 << 10),
+};
 
-#define KVM_STATE_NESTED_FORMAT_VMX	0
-#define KVM_STATE_NESTED_FORMAT_SVM	1
+enum {
+	KVM_STATE_NESTED_FORMAT_VMX = 0,
+	KVM_STATE_NESTED_FORMAT_SVM = 1,
+};
 
-#define KVM_STATE_NESTED_GUEST_MODE	0x00000001
-#define KVM_STATE_NESTED_RUN_PENDING	0x00000002
-#define KVM_STATE_NESTED_EVMCS		0x00000004
-#define KVM_STATE_NESTED_MTF_PENDING	0x00000008
-#define KVM_STATE_NESTED_GIF_SET	0x00000100
+enum {
+	KVM_STATE_NESTED_GUEST_MODE = 0x00000001,
+	KVM_STATE_NESTED_RUN_PENDING = 0x00000002,
+	KVM_STATE_NESTED_EVMCS = 0x00000004,
+	KVM_STATE_NESTED_MTF_PENDING = 0x00000008,
+	KVM_STATE_NESTED_GIF_SET = 0x00000100,
+};
 
-#define KVM_STATE_NESTED_SMM_GUEST_MODE	0x00000001
-#define KVM_STATE_NESTED_SMM_VMXON	0x00000002
+enum {
+	KVM_STATE_NESTED_SMM_GUEST_MODE = 0x00000001,
+	KVM_STATE_NESTED_SMM_VMXON = 0x00000002,
+};
 
-#define KVM_STATE_NESTED_VMX_VMCS_SIZE	0x1000
+enum { KVM_STATE_NESTED_VMX_VMCS_SIZE = 0x1000 };
 
-#define KVM_STATE_NESTED_SVM_VMCB_SIZE	0x1000
+enum { KVM_STATE_NESTED_SVM_VMCB_SIZE = 0x1000 };
 
-#define KVM_STATE_VMX_PREEMPTION_TIMER_DEADLINE	0x00000001
+enum { KVM_STATE_VMX_PREEMPTION_TIMER_DEADLINE = 0x00000001 };
 
 /* vendor-independent attributes for system fd (group 0) */
-#define KVM_X86_GRP_SYSTEM		0
-#  define KVM_X86_XCOMP_GUEST_SUPP	0
+enum {
+	KVM_X86_GRP_SYSTEM = 0,
+	KVM_X86_XCOMP_GUEST_SUPP = 0,
+};
 
 /* vendor-specific groups and attributes for system fd */
-#define KVM_X86_GRP_SEV			1
-#  define KVM_X86_SEV_VMSA_FEATURES	0
-#  define KVM_X86_SNP_POLICY_BITS	1
-#  define KVM_X86_SEV_SNP_REQ_CERTS	2
+enum {
+	KVM_X86_GRP_SEV = 1,
+	KVM_X86_SEV_VMSA_FEATURES = 0,
+	KVM_X86_SNP_POLICY_BITS = 1,
+	KVM_X86_SEV_SNP_REQ_CERTS = 2,
+};
 
 struct kvm_vmx_nested_state_data {
 	__u8 vmcs12[KVM_STATE_NESTED_VMX_VMCS_SIZE];
@@ -569,8 +601,10 @@ struct kvm_pmu_event_filter {
 	__DECLARE_FLEX_ARRAY(__u64, events);
 };
 
-#define KVM_PMU_EVENT_ALLOW 0
-#define KVM_PMU_EVENT_DENY 1
+enum {
+	KVM_PMU_EVENT_ALLOW = 0,
+	KVM_PMU_EVENT_DENY = 1,
+};
 
 #define KVM_PMU_EVENT_FLAG_MASKED_EVENTS _BITUL(0)
 #define KVM_PMU_EVENT_FLAGS_VALID_MASK (KVM_PMU_EVENT_FLAG_MASKED_EVENTS)
@@ -587,17 +621,19 @@ struct kvm_x86_mce {
 };
 
 /* for KVM_CAP_XEN_HVM */
-#define KVM_XEN_HVM_CONFIG_HYPERCALL_MSR	(1 << 0)
-#define KVM_XEN_HVM_CONFIG_INTERCEPT_HCALL	(1 << 1)
-#define KVM_XEN_HVM_CONFIG_SHARED_INFO		(1 << 2)
-#define KVM_XEN_HVM_CONFIG_RUNSTATE		(1 << 3)
-#define KVM_XEN_HVM_CONFIG_EVTCHN_2LEVEL	(1 << 4)
-#define KVM_XEN_HVM_CONFIG_EVTCHN_SEND		(1 << 5)
-#define KVM_XEN_HVM_CONFIG_RUNSTATE_UPDATE_FLAG	(1 << 6)
-#define KVM_XEN_HVM_CONFIG_PVCLOCK_TSC_UNSTABLE	(1 << 7)
-#define KVM_XEN_HVM_CONFIG_SHARED_INFO_HVA	(1 << 8)
+enum {
+	KVM_XEN_HVM_CONFIG_HYPERCALL_MSR = (1 << 0),
+	KVM_XEN_HVM_CONFIG_INTERCEPT_HCALL = (1 << 1),
+	KVM_XEN_HVM_CONFIG_SHARED_INFO = (1 << 2),
+	KVM_XEN_HVM_CONFIG_RUNSTATE = (1 << 3),
+	KVM_XEN_HVM_CONFIG_EVTCHN_2LEVEL = (1 << 4),
+	KVM_XEN_HVM_CONFIG_EVTCHN_SEND = (1 << 5),
+	KVM_XEN_HVM_CONFIG_RUNSTATE_UPDATE_FLAG = (1 << 6),
+	KVM_XEN_HVM_CONFIG_PVCLOCK_TSC_UNSTABLE = (1 << 7),
+	KVM_XEN_HVM_CONFIG_SHARED_INFO_HVA = (1 << 8),
+};
 
-#define KVM_XEN_MSR_MIN_INDEX			0x40000000u
+enum { KVM_XEN_MSR_MIN_INDEX = 0x40000000u };
 #define KVM_XEN_MSR_MAX_INDEX			0x4fffffffu
 
 struct kvm_xen_hvm_config {
@@ -608,6 +644,11 @@ struct kvm_xen_hvm_config {
 	__u8 blob_size_32;
 	__u8 blob_size_64;
 	__u8 pad2[30];
+};
+enum {
+	KVM_XEN_EVTCHN_DEASSIGN = (1 << 0),
+	KVM_XEN_EVTCHN_UPDATE = (1 << 1),
+	KVM_XEN_EVTCHN_RESET = (1 << 2),
 };
 
 struct kvm_xen_hvm_attr {
@@ -626,9 +667,6 @@ struct kvm_xen_hvm_attr {
 			__u32 send_port;
 			__u32 type; /* EVTCHNSTAT_ipi / EVTCHNSTAT_interdomain */
 			__u32 flags;
-#define KVM_XEN_EVTCHN_DEASSIGN		(1 << 0)
-#define KVM_XEN_EVTCHN_UPDATE		(1 << 1)
-#define KVM_XEN_EVTCHN_RESET		(1 << 2)
 			/*
 			 * Events sent by the guest are either looped back to
 			 * the guest itself (potentially on a different port#)
@@ -654,16 +692,20 @@ struct kvm_xen_hvm_attr {
 
 
 /* Available with KVM_CAP_XEN_HVM / KVM_XEN_HVM_CONFIG_SHARED_INFO */
-#define KVM_XEN_ATTR_TYPE_LONG_MODE		0x0
-#define KVM_XEN_ATTR_TYPE_SHARED_INFO		0x1
-#define KVM_XEN_ATTR_TYPE_UPCALL_VECTOR		0x2
+enum {
+	KVM_XEN_ATTR_TYPE_LONG_MODE = 0x0,
+	KVM_XEN_ATTR_TYPE_SHARED_INFO = 0x1,
+	KVM_XEN_ATTR_TYPE_UPCALL_VECTOR = 0x2,
+};
 /* Available with KVM_CAP_XEN_HVM / KVM_XEN_HVM_CONFIG_EVTCHN_SEND */
-#define KVM_XEN_ATTR_TYPE_EVTCHN		0x3
-#define KVM_XEN_ATTR_TYPE_XEN_VERSION		0x4
+enum {
+	KVM_XEN_ATTR_TYPE_EVTCHN = 0x3,
+	KVM_XEN_ATTR_TYPE_XEN_VERSION = 0x4,
+};
 /* Available with KVM_CAP_XEN_HVM / KVM_XEN_HVM_CONFIG_RUNSTATE_UPDATE_FLAG */
-#define KVM_XEN_ATTR_TYPE_RUNSTATE_UPDATE_FLAG	0x5
+enum { KVM_XEN_ATTR_TYPE_RUNSTATE_UPDATE_FLAG = 0x5 };
 /* Available with KVM_CAP_XEN_HVM / KVM_XEN_HVM_CONFIG_SHARED_INFO_HVA */
-#define KVM_XEN_ATTR_TYPE_SHARED_INFO_HVA	0x6
+enum { KVM_XEN_ATTR_TYPE_SHARED_INFO_HVA = 0x6 };
 
 struct kvm_xen_vcpu_attr {
 	__u16 type;
@@ -692,18 +734,22 @@ struct kvm_xen_vcpu_attr {
 };
 
 /* Available with KVM_CAP_XEN_HVM / KVM_XEN_HVM_CONFIG_SHARED_INFO */
-#define KVM_XEN_VCPU_ATTR_TYPE_VCPU_INFO	0x0
-#define KVM_XEN_VCPU_ATTR_TYPE_VCPU_TIME_INFO	0x1
-#define KVM_XEN_VCPU_ATTR_TYPE_RUNSTATE_ADDR	0x2
-#define KVM_XEN_VCPU_ATTR_TYPE_RUNSTATE_CURRENT	0x3
-#define KVM_XEN_VCPU_ATTR_TYPE_RUNSTATE_DATA	0x4
-#define KVM_XEN_VCPU_ATTR_TYPE_RUNSTATE_ADJUST	0x5
+enum {
+	KVM_XEN_VCPU_ATTR_TYPE_VCPU_INFO = 0x0,
+	KVM_XEN_VCPU_ATTR_TYPE_VCPU_TIME_INFO = 0x1,
+	KVM_XEN_VCPU_ATTR_TYPE_RUNSTATE_ADDR = 0x2,
+	KVM_XEN_VCPU_ATTR_TYPE_RUNSTATE_CURRENT = 0x3,
+	KVM_XEN_VCPU_ATTR_TYPE_RUNSTATE_DATA = 0x4,
+	KVM_XEN_VCPU_ATTR_TYPE_RUNSTATE_ADJUST = 0x5,
+};
 /* Available with KVM_CAP_XEN_HVM / KVM_XEN_HVM_CONFIG_EVTCHN_SEND */
-#define KVM_XEN_VCPU_ATTR_TYPE_VCPU_ID		0x6
-#define KVM_XEN_VCPU_ATTR_TYPE_TIMER		0x7
-#define KVM_XEN_VCPU_ATTR_TYPE_UPCALL_VECTOR	0x8
+enum {
+	KVM_XEN_VCPU_ATTR_TYPE_VCPU_ID = 0x6,
+	KVM_XEN_VCPU_ATTR_TYPE_TIMER = 0x7,
+	KVM_XEN_VCPU_ATTR_TYPE_UPCALL_VECTOR = 0x8,
+};
 /* Available with KVM_CAP_XEN_HVM / KVM_XEN_HVM_CONFIG_SHARED_INFO_HVA */
-#define KVM_XEN_VCPU_ATTR_TYPE_VCPU_INFO_HVA	0x9
+enum { KVM_XEN_VCPU_ATTR_TYPE_VCPU_INFO_HVA = 0x9 };
 
 /* Secure Encrypted Virtualization command */
 enum sev_cmd_id {
@@ -883,12 +929,14 @@ struct kvm_sev_snp_launch_start {
 };
 
 /* Kept in sync with firmware values for simplicity. */
-#define KVM_SEV_PAGE_TYPE_INVALID		0x0
-#define KVM_SEV_SNP_PAGE_TYPE_NORMAL		0x1
-#define KVM_SEV_SNP_PAGE_TYPE_ZERO		0x3
-#define KVM_SEV_SNP_PAGE_TYPE_UNMEASURED	0x4
-#define KVM_SEV_SNP_PAGE_TYPE_SECRETS		0x5
-#define KVM_SEV_SNP_PAGE_TYPE_CPUID		0x6
+enum {
+	KVM_SEV_PAGE_TYPE_INVALID = 0x0,
+	KVM_SEV_SNP_PAGE_TYPE_NORMAL = 0x1,
+	KVM_SEV_SNP_PAGE_TYPE_ZERO = 0x3,
+	KVM_SEV_SNP_PAGE_TYPE_UNMEASURED = 0x4,
+	KVM_SEV_SNP_PAGE_TYPE_SECRETS = 0x5,
+	KVM_SEV_SNP_PAGE_TYPE_CPUID = 0x6,
+};
 
 struct kvm_sev_snp_launch_update {
 	__u64 gfn_start;
@@ -901,9 +949,11 @@ struct kvm_sev_snp_launch_update {
 	__u64 pad2[4];
 };
 
-#define KVM_SEV_SNP_ID_BLOCK_SIZE	96
-#define KVM_SEV_SNP_ID_AUTH_SIZE	4096
-#define KVM_SEV_SNP_FINISH_DATA_SIZE	32
+enum {
+	KVM_SEV_SNP_ID_BLOCK_SIZE = 96,
+	KVM_SEV_SNP_ID_AUTH_SIZE = 4096,
+	KVM_SEV_SNP_FINISH_DATA_SIZE = 32,
+};
 
 struct kvm_sev_snp_launch_finish {
 	__u64 id_block_uaddr;
@@ -930,7 +980,7 @@ struct kvm_hyperv_eventfd {
 };
 
 #define KVM_HYPERV_CONN_ID_MASK		0x00ffffff
-#define KVM_HYPERV_EVENTFD_DEASSIGN	(1 << 0)
+enum { KVM_HYPERV_EVENTFD_DEASSIGN = (1 << 0) };
 
 /*
  * Masked event layout.
@@ -956,21 +1006,25 @@ struct kvm_hyperv_eventfd {
 #define KVM_PMU_MASKED_ENTRY_UMASK_MASK		(__GENMASK_ULL(63, 56))
 #define KVM_PMU_MASKED_ENTRY_UMASK_MATCH	(__GENMASK_ULL(15, 8))
 #define KVM_PMU_MASKED_ENTRY_EXCLUDE		(_BITULL(55))
-#define KVM_PMU_MASKED_ENTRY_UMASK_MASK_SHIFT	(56)
+enum { KVM_PMU_MASKED_ENTRY_UMASK_MASK_SHIFT = (56) };
 
 /* for KVM_{GET,SET,HAS}_DEVICE_ATTR */
-#define KVM_VCPU_TSC_CTRL 0 /* control group for the timestamp counter (TSC) */
-#define   KVM_VCPU_TSC_OFFSET 0 /* attribute for the TSC offset */
+enum {
+	KVM_VCPU_TSC_CTRL = 0, /* control group for the timestamp counter (TSC) */
+	KVM_VCPU_TSC_OFFSET = 0, /* attribute for the TSC offset */
+};
 
 /* x86-specific KVM_EXIT_HYPERCALL flags. */
 #define KVM_EXIT_HYPERCALL_LONG_MODE	_BITULL(0)
 
-#define KVM_X86_DEFAULT_VM	0
-#define KVM_X86_SW_PROTECTED_VM	1
-#define KVM_X86_SEV_VM		2
-#define KVM_X86_SEV_ES_VM	3
-#define KVM_X86_SNP_VM		4
-#define KVM_X86_TDX_VM		5
+enum {
+	KVM_X86_DEFAULT_VM = 0,
+	KVM_X86_SW_PROTECTED_VM = 1,
+	KVM_X86_SEV_VM = 2,
+	KVM_X86_SEV_ES_VM = 3,
+	KVM_X86_SNP_VM = 4,
+	KVM_X86_TDX_VM = 5,
+};
 
 /* Trust Domain eXtension sub-ioctl() commands. */
 enum kvm_tdx_cmd_id {

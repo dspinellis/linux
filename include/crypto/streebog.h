@@ -14,9 +14,11 @@
 
 #include <linux/types.h>
 
-#define STREEBOG256_DIGEST_SIZE	32
-#define STREEBOG512_DIGEST_SIZE	64
-#define STREEBOG_BLOCK_SIZE	64
+enum {
+	STREEBOG256_DIGEST_SIZE = 32,
+	STREEBOG512_DIGEST_SIZE = 64,
+	STREEBOG_BLOCK_SIZE = 64,
+};
 
 struct streebog_uint512 {
 	__le64 qword[8];

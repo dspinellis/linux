@@ -63,7 +63,7 @@ DECLARE_STATIC_KEY_FALSE(page_pool_mem_providers);
 /*  We overload the LSB of the struct page pointer to indicate whether it's
  *  a page or net_iov.
  */
-#define NET_IOV 0x01UL
+static const unsigned long NET_IOV __maybe_unused = 0x01UL;
 
 enum net_iov_type {
 	NET_IOV_DMABUF,

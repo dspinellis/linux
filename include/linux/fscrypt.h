@@ -28,7 +28,7 @@
  * filesystem can generate arbitrarily byte-aligned block lengths (e.g., via
  * compression), then it will need to pad to this alignment before encryption.
  */
-#define FSCRYPT_CONTENTS_ALIGNMENT 16
+enum { FSCRYPT_CONTENTS_ALIGNMENT = 16 };
 
 union fscrypt_policy;
 struct fscrypt_inode_info;
@@ -55,7 +55,7 @@ struct fscrypt_name {
 #define fname_len(p)		((p)->disk_name.len)
 
 /* Maximum value for the third parameter of fscrypt_operations.set_context(). */
-#define FSCRYPT_SET_CONTEXT_MAX_SIZE	40
+enum { FSCRYPT_SET_CONTEXT_MAX_SIZE = 40 };
 
 #ifdef CONFIG_FS_ENCRYPTION
 

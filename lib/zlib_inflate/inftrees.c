@@ -6,7 +6,7 @@
 #include <linux/zutil.h>
 #include "inftrees.h"
 
-#define MAXBITS 15
+enum { MAXBITS = 15 };
 
 /*
    Build a set of tables to decode the provided canonical Huffman code.

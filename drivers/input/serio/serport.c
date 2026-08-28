@@ -24,9 +24,11 @@ MODULE_DESCRIPTION("Input device TTY line discipline");
 MODULE_LICENSE("GPL");
 MODULE_ALIAS_LDISC(N_MOUSE);
 
-#define SERPORT_BUSY	1
-#define SERPORT_ACTIVE	2
-#define SERPORT_DEAD	3
+enum {
+	SERPORT_BUSY = 1,
+	SERPORT_ACTIVE = 2,
+	SERPORT_DEAD = 3,
+};
 
 struct serport {
 	struct tty_struct *tty;

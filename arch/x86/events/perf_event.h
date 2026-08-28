@@ -156,7 +156,7 @@ struct amd_nb {
 
 #define PEBS_COUNTER_MASK	((1ULL << MAX_PEBS_EVENTS) - 1)
 #define PEBS_PMI_AFTER_EACH_RECORD BIT_ULL(60)
-#define PEBS_OUTPUT_OFFSET	61
+enum { PEBS_OUTPUT_OFFSET = 61 };
 #define PEBS_OUTPUT_MASK	(3ull << PEBS_OUTPUT_OFFSET)
 #define PEBS_OUTPUT_PT		(1ull << PEBS_OUTPUT_OFFSET)
 #define PEBS_VIA_PT_MASK	(PEBS_OUTPUT_PT | PEBS_PMI_AFTER_EACH_RECORD)
@@ -252,7 +252,7 @@ struct intel_excl_cntrs {
 };
 
 struct x86_perf_task_context;
-#define MAX_LBR_ENTRIES		32
+enum { MAX_LBR_ENTRIES = 32 };
 
 enum {
 	LBR_FORMAT_32		= 0x00,
@@ -711,14 +711,16 @@ enum {
 	x86_lbr_exclusive_max,
 };
 
-#define PERF_PEBS_DATA_SOURCE_MAX	0x100
+enum { PERF_PEBS_DATA_SOURCE_MAX = 0x100 };
 #define PERF_PEBS_DATA_SOURCE_MASK	(PERF_PEBS_DATA_SOURCE_MAX - 1)
-#define PERF_PEBS_DATA_SOURCE_GRT_MAX	0x10
+enum { PERF_PEBS_DATA_SOURCE_GRT_MAX = 0x10 };
 #define PERF_PEBS_DATA_SOURCE_GRT_MASK	(PERF_PEBS_DATA_SOURCE_GRT_MAX - 1)
 
-#define X86_HYBRID_PMU_ATOM_IDX		0
-#define X86_HYBRID_PMU_CORE_IDX		1
-#define X86_HYBRID_PMU_TINY_IDX		2
+enum {
+	X86_HYBRID_PMU_ATOM_IDX = 0,
+	X86_HYBRID_PMU_CORE_IDX = 1,
+	X86_HYBRID_PMU_TINY_IDX = 2,
+};
 
 enum hybrid_pmu_type {
 	not_hybrid,
@@ -1108,19 +1110,21 @@ do {									\
 /*
  * x86_pmu flags
  */
-#define PMU_FL_NO_HT_SHARING	0x1 /* no hyper-threading resource sharing */
-#define PMU_FL_HAS_RSP_1	0x2 /* has 2 equivalent offcore_rsp regs   */
-#define PMU_FL_EXCL_CNTRS	0x4 /* has exclusive counter requirements  */
-#define PMU_FL_EXCL_ENABLED	0x8 /* exclusive counter active */
-#define PMU_FL_PEBS_ALL		0x10 /* all events are valid PEBS events */
-#define PMU_FL_TFA		0x20 /* deal with TSX force abort */
-#define PMU_FL_PAIR		0x40 /* merge counters for large incr. events */
-#define PMU_FL_INSTR_LATENCY	0x80 /* Support Instruction Latency in PEBS Memory Info Record */
-#define PMU_FL_MEM_LOADS_AUX	0x100 /* Require an auxiliary event for the complete memory info */
-#define PMU_FL_RETIRE_LATENCY	0x200 /* Support Retire Latency in PEBS */
-#define PMU_FL_BR_CNTR		0x400 /* Support branch counter logging */
-#define PMU_FL_DYN_CONSTRAINT	0x800 /* Needs dynamic constraint */
-#define PMU_FL_HAS_OMR		0x1000 /* has 4 equivalent OMR regs */
+enum {
+	PMU_FL_NO_HT_SHARING = 0x1, /* no hyper-threading resource sharing */
+	PMU_FL_HAS_RSP_1 = 0x2, /* has 2 equivalent offcore_rsp regs   */
+	PMU_FL_EXCL_CNTRS = 0x4, /* has exclusive counter requirements  */
+	PMU_FL_EXCL_ENABLED = 0x8, /* exclusive counter active */
+	PMU_FL_PEBS_ALL = 0x10, /* all events are valid PEBS events */
+	PMU_FL_TFA = 0x20, /* deal with TSX force abort */
+	PMU_FL_PAIR = 0x40, /* merge counters for large incr. events */
+	PMU_FL_INSTR_LATENCY = 0x80, /* Support Instruction Latency in PEBS Memory Info Record */
+	PMU_FL_MEM_LOADS_AUX = 0x100, /* Require an auxiliary event for the complete memory info */
+	PMU_FL_RETIRE_LATENCY = 0x200, /* Support Retire Latency in PEBS */
+	PMU_FL_BR_CNTR = 0x400, /* Support branch counter logging */
+	PMU_FL_DYN_CONSTRAINT = 0x800, /* Needs dynamic constraint */
+	PMU_FL_HAS_OMR = 0x1000, /* has 4 equivalent OMR regs */
+};
 
 #define EVENT_VAR(_id)  event_attr_##_id
 #define EVENT_PTR(_id) &event_attr_##_id.attr.attr

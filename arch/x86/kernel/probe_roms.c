@@ -177,7 +177,7 @@ size_t pci_biosrom_size(struct pci_dev *pdev)
 }
 EXPORT_SYMBOL(pci_biosrom_size);
 
-#define ROMSIGNATURE 0xaa55
+enum { ROMSIGNATURE = 0xaa55 };
 
 static int __init romsignature(const unsigned char *rom)
 {

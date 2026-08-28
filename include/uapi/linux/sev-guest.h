@@ -14,7 +14,7 @@
 
 #include <linux/types.h>
 
-#define SNP_REPORT_USER_DATA_SIZE 64
+enum { SNP_REPORT_USER_DATA_SIZE = 64 };
 
 struct snp_report_req {
 	/* user data that should be included in the report */
@@ -74,7 +74,7 @@ struct snp_ext_report_req {
 	__u32 certs_len;
 };
 
-#define SNP_GUEST_REQ_IOC_TYPE	'S'
+enum { SNP_GUEST_REQ_IOC_TYPE = 'S' };
 
 /* Get SNP attestation report */
 #define SNP_GET_REPORT _IOWR(SNP_GUEST_REQ_IOC_TYPE, 0x0, struct snp_guest_request_ioctl)
@@ -87,13 +87,15 @@ struct snp_ext_report_req {
 
 /* Guest message request EXIT_INFO_2 constants */
 #define SNP_GUEST_FW_ERR_MASK		GENMASK_ULL(31, 0)
-#define SNP_GUEST_VMM_ERR_SHIFT		32
+enum { SNP_GUEST_VMM_ERR_SHIFT = 32 };
 #define SNP_GUEST_VMM_ERR(x)		(((u64)x) << SNP_GUEST_VMM_ERR_SHIFT)
 #define SNP_GUEST_FW_ERR(x)		((x) & SNP_GUEST_FW_ERR_MASK)
 #define SNP_GUEST_ERR(vmm_err, fw_err)	(SNP_GUEST_VMM_ERR(vmm_err) | \
 					 SNP_GUEST_FW_ERR(fw_err))
 
-#define SNP_GUEST_VMM_ERR_INVALID_LEN	1
-#define SNP_GUEST_VMM_ERR_BUSY		2
+enum {
+	SNP_GUEST_VMM_ERR_INVALID_LEN = 1,
+	SNP_GUEST_VMM_ERR_BUSY = 2,
+};
 
 #endif /* __UAPI_LINUX_SEV_GUEST_H_ */

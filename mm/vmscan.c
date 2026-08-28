@@ -70,6 +70,10 @@
 
 #define CREATE_TRACE_POINTS
 #include <trace/events/vmscan.h>
+enum {
+	DEACTIVATE_ANON = 1,
+	DEACTIVATE_FILE = 2,
+};
 
 struct scan_control {
 	/* How many pages shrink_list() should reclaim */
@@ -97,8 +101,6 @@ struct scan_control {
 	int *proactive_swappiness;
 
 	/* Can active folios be deactivated as part of reclaim? */
-#define DEACTIVATE_ANON 1
-#define DEACTIVATE_FILE 2
 	unsigned int may_deactivate:2;
 	unsigned int force_deactivate:1;
 	unsigned int skipped_deactivate:1;

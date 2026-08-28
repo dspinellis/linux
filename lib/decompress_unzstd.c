@@ -85,7 +85,7 @@
  * since that is single pass, and we have to allocate a large buffer for
  * zstd's window anyway. The larger size speeds up initramfs decompression.
  */
-#define ZSTD_IOBUF_SIZE		(1 << 17)
+enum { ZSTD_IOBUF_SIZE = (1 << 17) };
 
 static int INIT handle_zstd_error(size_t ret, void (*error)(char *x))
 {

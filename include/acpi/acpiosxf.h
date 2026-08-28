@@ -28,12 +28,14 @@ typedef enum {
 } acpi_execute_type;
 
 #define ACPI_NO_UNIT_LIMIT          ((u32) -1)
-#define ACPI_MUTEX_SEM              1
+enum { ACPI_MUTEX_SEM = 1 };
 
 /* Functions for acpi_os_signal */
 
-#define ACPI_SIGNAL_FATAL           0
-#define ACPI_SIGNAL_BREAKPOINT      1
+enum {
+	ACPI_SIGNAL_FATAL = 0,
+	ACPI_SIGNAL_BREAKPOINT = 1,
+};
 
 struct acpi_signal_fatal_info {
 	u32 type;
@@ -405,8 +407,10 @@ void *acpi_os_open_directory(char *pathname,
 
 /* requeste_file_type values */
 
-#define REQUEST_FILE_ONLY                   0
-#define REQUEST_DIR_ONLY                    1
+enum {
+	REQUEST_FILE_ONLY = 0,
+	REQUEST_DIR_ONLY = 1,
+};
 
 #ifndef ACPI_USE_ALTERNATE_PROTOTYPE_acpi_os_get_next_filename
 char *acpi_os_get_next_filename(void *dir_handle);

@@ -29,9 +29,11 @@
  */
 #define ALPS_CMD_NIBBLE_10	0x01f2
 
-#define ALPS_REG_BASE_RUSHMORE	0xc2c0
-#define ALPS_REG_BASE_V7	0xc2c0
-#define ALPS_REG_BASE_PINNACLE	0x0000
+enum {
+	ALPS_REG_BASE_RUSHMORE = 0xc2c0,
+	ALPS_REG_BASE_V7 = 0xc2c0,
+	ALPS_REG_BASE_PINNACLE = 0x0000,
+};
 
 static const struct alps_nibble_commands alps_v3_nibble_commands[] = {
 	{ PSMOUSE_CMD_SETPOLL,		0x00 }, /* 0 */
@@ -91,18 +93,22 @@ static const struct alps_nibble_commands alps_v6_nibble_commands[] = {
 };
 
 
-#define ALPS_DUALPOINT		0x02	/* touchpad has trackstick */
-#define ALPS_PASS		0x04	/* device has a pass-through port */
+enum {
+	ALPS_DUALPOINT = 0x02, /* touchpad has trackstick */
+	ALPS_PASS = 0x04, /* device has a pass-through port */
+};
 
-#define ALPS_WHEEL		0x08	/* hardware wheel present */
-#define ALPS_FW_BK_1		0x10	/* front & back buttons present */
-#define ALPS_FW_BK_2		0x20	/* front & back buttons present */
-#define ALPS_FOUR_BUTTONS	0x40	/* 4 direction button present */
-#define ALPS_PS2_INTERLEAVED	0x80	/* 3-byte PS/2 packet interleaved with
+enum {
+	ALPS_WHEEL = 0x08, /* hardware wheel present */
+	ALPS_FW_BK_1 = 0x10, /* front & back buttons present */
+	ALPS_FW_BK_2 = 0x20, /* front & back buttons present */
+	ALPS_FOUR_BUTTONS = 0x40, /* 4 direction button present */
+	ALPS_PS2_INTERLEAVED = 0x80, /* 3-byte PS/2 packet interleaved with
 					   6-byte ALPS packet */
-#define ALPS_STICK_BITS		0x100	/* separate stick button bits */
-#define ALPS_BUTTONPAD		0x200	/* device is a clickpad */
-#define ALPS_DUALPOINT_WITH_PRESSURE	0x400	/* device can report trackpoint pressure */
+	ALPS_STICK_BITS = 0x100, /* separate stick button bits */
+	ALPS_BUTTONPAD = 0x200, /* device is a clickpad */
+	ALPS_DUALPOINT_WITH_PRESSURE = 0x400, /* device can report trackpoint pressure */
+};
 
 static const struct alps_model_info alps_model_data[] = {
 	/*

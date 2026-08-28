@@ -92,7 +92,7 @@
  * increment it on the next change. After that, we can clear the flag and
  * avoid incrementing it again until it has again been queried.
  */
-#define I_VERSION_QUERIED_SHIFT	(1)
+enum { I_VERSION_QUERIED_SHIFT = (1) };
 #define I_VERSION_QUERIED	(1ULL << (I_VERSION_QUERIED_SHIFT - 1))
 #define I_VERSION_INCREMENT	(1ULL << I_VERSION_QUERIED_SHIFT)
 

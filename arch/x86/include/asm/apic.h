@@ -16,19 +16,23 @@
 #include <asm/io.h>
 #include <asm/posted_intr.h>
 
-#define ARCH_APICTIMER_STOPS_ON_C3	1
+enum { ARCH_APICTIMER_STOPS_ON_C3 = 1 };
 
 /* Macros for apic_extnmi which controls external NMI masking */
-#define APIC_EXTNMI_BSP		0 /* Default */
-#define APIC_EXTNMI_ALL		1
-#define APIC_EXTNMI_NONE	2
+enum {
+	APIC_EXTNMI_BSP = 0, /* Default */
+	APIC_EXTNMI_ALL = 1,
+	APIC_EXTNMI_NONE = 2,
+};
 
 /*
  * Debugging macros
  */
-#define APIC_QUIET   0
-#define APIC_VERBOSE 1
-#define APIC_DEBUG   2
+enum {
+	APIC_QUIET = 0,
+	APIC_VERBOSE = 1,
+	APIC_DEBUG = 2,
+};
 
 /*
  * Define the default level of output to be very little This can be turned
@@ -251,7 +255,7 @@ static inline int x2apic_enabled(void)
 static inline void x2apic_setup(void) { }
 static inline int x2apic_enabled(void) { return 0; }
 static inline u32 native_apic_msr_read(u32 reg) { BUG(); }
-#define x2apic_mode		(0)
+enum { x2apic_mode = (0) };
 #define	x2apic_supported()	(0)
 #endif /* !CONFIG_X86_X2APIC */
 extern void __init check_x2apic(void);
@@ -510,8 +514,8 @@ static inline bool is_vector_pending(unsigned int vector)
 	return lapic_vector_set_in_irr(vector) || pi_pending_this_cpu(vector);
 }
 
-#define MAX_APIC_VECTOR			256
-#define APIC_VECTORS_PER_REG		32
+enum { MAX_APIC_VECTOR = 256 };
+enum { APIC_VECTORS_PER_REG = 32 };
 
 /*
  * Vector states are maintained by APIC in 32-bit registers that are
@@ -572,8 +576,10 @@ static inline int apic_test_vector(int vec, void *bitmap)
 /*
  * Warm reset vector position:
  */
-#define TRAMPOLINE_PHYS_LOW		0x467
-#define TRAMPOLINE_PHYS_HIGH		0x469
+enum {
+	TRAMPOLINE_PHYS_LOW = 0x467,
+	TRAMPOLINE_PHYS_HIGH = 0x469,
+};
 
 #ifdef CONFIG_X86_LOCAL_APIC
 

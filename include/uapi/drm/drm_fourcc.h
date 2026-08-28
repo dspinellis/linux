@@ -25,6 +25,30 @@
 #define DRM_FOURCC_H
 
 #include "drm.h"
+enum {
+	DRM_FORMAT_BIG_ENDIAN = (1U<<31), /* format is big endian instead of little endian */
+	DRM_FORMAT_INVALID = 0,
+	DRM_FORMAT_MOD_VENDOR_NONE = 0,
+	DRM_FORMAT_MOD_VENDOR_INTEL = 0x01,
+	DRM_FORMAT_MOD_VENDOR_AMD = 0x02,
+	DRM_FORMAT_MOD_VENDOR_NVIDIA = 0x03,
+	DRM_FORMAT_MOD_VENDOR_SAMSUNG = 0x04,
+	DRM_FORMAT_MOD_VENDOR_QCOM = 0x05,
+	DRM_FORMAT_MOD_VENDOR_VIVANTE = 0x06,
+	DRM_FORMAT_MOD_VENDOR_BROADCOM = 0x07,
+	DRM_FORMAT_MOD_VENDOR_ARM = 0x08,
+	DRM_FORMAT_MOD_VENDOR_ALLWINNER = 0x09,
+	DRM_FORMAT_MOD_VENDOR_AMLOGIC = 0x0a,
+	DRM_FORMAT_MOD_VENDOR_MTK = 0x0b,
+	DRM_FORMAT_MOD_VENDOR_APPLE = 0x0c,
+};
+static const unsigned long long DRM_FORMAT_RESERVED __maybe_unused = ((1ULL << 56) - 1);
+enum { DRM_FORMAT_MOD_NONE = 0 };
+static const unsigned long long VIVANTE_MOD_TS_64_4 __maybe_unused = (1ULL << 48);
+static const unsigned long long VIVANTE_MOD_TS_64_2 __maybe_unused = (2ULL << 48);
+static const unsigned long long VIVANTE_MOD_TS_128_4 __maybe_unused = (3ULL << 48);
+static const unsigned long long VIVANTE_MOD_TS_256_4 __maybe_unused = (4ULL << 48);
+static const unsigned long long VIVANTE_MOD_COMP_DEC400 __maybe_unused = (1ULL << 52);
 
 #if defined(__cplusplus)
 extern "C" {
@@ -105,10 +129,8 @@ extern "C" {
 #define fourcc_code(a, b, c, d) ((__u32)(a) | ((__u32)(b) << 8) | \
 				 ((__u32)(c) << 16) | ((__u32)(d) << 24))
 
-#define DRM_FORMAT_BIG_ENDIAN (1U<<31) /* format is big endian instead of little endian */
 
 /* Reserve 0 for the invalid format specifier */
-#define DRM_FORMAT_INVALID	0
 
 /* color index */
 #define DRM_FORMAT_C1		fourcc_code('C', '1', ' ', ' ') /* [7:0] C0:C1:C2:C3:C4:C5:C6:C7 1:1:1:1:1:1:1:1 eight pixels/byte */
@@ -464,23 +486,9 @@ extern "C" {
  */
 
 /* Vendor Ids: */
-#define DRM_FORMAT_MOD_VENDOR_NONE    0
-#define DRM_FORMAT_MOD_VENDOR_INTEL   0x01
-#define DRM_FORMAT_MOD_VENDOR_AMD     0x02
-#define DRM_FORMAT_MOD_VENDOR_NVIDIA  0x03
-#define DRM_FORMAT_MOD_VENDOR_SAMSUNG 0x04
-#define DRM_FORMAT_MOD_VENDOR_QCOM    0x05
-#define DRM_FORMAT_MOD_VENDOR_VIVANTE 0x06
-#define DRM_FORMAT_MOD_VENDOR_BROADCOM 0x07
-#define DRM_FORMAT_MOD_VENDOR_ARM     0x08
-#define DRM_FORMAT_MOD_VENDOR_ALLWINNER 0x09
-#define DRM_FORMAT_MOD_VENDOR_AMLOGIC 0x0a
-#define DRM_FORMAT_MOD_VENDOR_MTK     0x0b
-#define DRM_FORMAT_MOD_VENDOR_APPLE   0x0c
 
 /* add more to the end as needed */
 
-#define DRM_FORMAT_RESERVED	      ((1ULL << 56) - 1)
 
 #define fourcc_mod_get_vendor(modifier) \
 	(((modifier) >> 56) & 0xff)
@@ -551,7 +559,6 @@ extern "C" {
  * used is out-of-band information carried in an API-specific way (e.g. in a
  * flag for drm_mode_fb_cmd2).
  */
-#define DRM_FORMAT_MOD_NONE	0
 
 /* Intel framebuffer modifiers */
 
@@ -893,10 +900,6 @@ extern "C" {
  * clear/compression modifiers, as future cores might add some more TS layout
  * variations.
  */
-#define VIVANTE_MOD_TS_64_4               (1ULL << 48)
-#define VIVANTE_MOD_TS_64_2               (2ULL << 48)
-#define VIVANTE_MOD_TS_128_4              (3ULL << 48)
-#define VIVANTE_MOD_TS_256_4              (4ULL << 48)
 #define VIVANTE_MOD_TS_MASK               (0xfULL << 48)
 
 /*
@@ -904,7 +907,6 @@ extern "C" {
  * as the TS bits get reinterpreted as compression tags instead of simple
  * clear markers when compression is enabled.
  */
-#define VIVANTE_MOD_COMP_DEC400           (1ULL << 52)
 #define VIVANTE_MOD_COMP_MASK             (0xfULL << 52)
 
 /* Masking out the extension bits will yield the base modifier. */
@@ -1076,8 +1078,10 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * type, and the next 24 bits for parameters. Top 8 bits are the
  * vendor code.
  */
-#define __fourcc_mod_broadcom_param_shift 8
-#define __fourcc_mod_broadcom_param_bits 48
+enum {
+	__fourcc_mod_broadcom_param_shift = 8,
+	__fourcc_mod_broadcom_param_bits = 48,
+};
 #define fourcc_mod_broadcom_code(val, params) \
 	fourcc_mod_code(BROADCOM, ((((__u64)params) << __fourcc_mod_broadcom_param_shift) | val))
 #define fourcc_mod_broadcom_param(m) \
@@ -1199,8 +1203,10 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
 #define DRM_FORMAT_MOD_ARM_CODE(__type, __val) \
 	fourcc_mod_code(ARM, ((__u64)(__type) << 52) | ((__val) & 0x000fffffffffffffULL))
 
-#define DRM_FORMAT_MOD_ARM_TYPE_AFBC 0x00
-#define DRM_FORMAT_MOD_ARM_TYPE_MISC 0x01
+enum {
+	DRM_FORMAT_MOD_ARM_TYPE_AFBC = 0x00,
+	DRM_FORMAT_MOD_ARM_TYPE_MISC = 0x01,
+};
 
 #define DRM_FORMAT_MOD_ARM_AFBC(__afbc_mode) \
 	DRM_FORMAT_MOD_ARM_CODE(DRM_FORMAT_MOD_ARM_TYPE_AFBC, __afbc_mode)
@@ -1219,10 +1225,10 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * Multiple superblock sizes are only valid for multi-plane YCbCr formats.
  */
 #define AFBC_FORMAT_MOD_BLOCK_SIZE_MASK      0xf
-#define AFBC_FORMAT_MOD_BLOCK_SIZE_16x16     (1ULL)
-#define AFBC_FORMAT_MOD_BLOCK_SIZE_32x8      (2ULL)
-#define AFBC_FORMAT_MOD_BLOCK_SIZE_64x4      (3ULL)
-#define AFBC_FORMAT_MOD_BLOCK_SIZE_32x8_64x4 (4ULL)
+static const unsigned long long AFBC_FORMAT_MOD_BLOCK_SIZE_16x16 __maybe_unused = (1ULL);
+static const unsigned long long AFBC_FORMAT_MOD_BLOCK_SIZE_32x8 __maybe_unused = (2ULL);
+static const unsigned long long AFBC_FORMAT_MOD_BLOCK_SIZE_64x4 __maybe_unused = (3ULL);
+static const unsigned long long AFBC_FORMAT_MOD_BLOCK_SIZE_32x8_64x4 __maybe_unused = (4ULL);
 
 /*
  * AFBC lossless colorspace transform
@@ -1230,7 +1236,7 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * Indicates that the buffer makes use of the AFBC lossless colorspace
  * transform.
  */
-#define AFBC_FORMAT_MOD_YTR     (1ULL <<  4)
+static const unsigned long long AFBC_FORMAT_MOD_YTR __maybe_unused = (1ULL <<  4);
 
 /*
  * AFBC block-split
@@ -1239,7 +1245,7 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * half of the payload is positioned at a predefined offset from the start
  * of the superblock payload.
  */
-#define AFBC_FORMAT_MOD_SPLIT   (1ULL <<  5)
+static const unsigned long long AFBC_FORMAT_MOD_SPLIT __maybe_unused = (1ULL <<  5);
 
 /*
  * AFBC sparse layout
@@ -1251,7 +1257,7 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * superblock of the particular format would require, rounding up to the next
  * multiple of 128 bytes in size.
  */
-#define AFBC_FORMAT_MOD_SPARSE  (1ULL <<  6)
+static const unsigned long long AFBC_FORMAT_MOD_SPARSE __maybe_unused = (1ULL <<  6);
 
 /*
  * AFBC copy-block restrict
@@ -1260,7 +1266,7 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * is such that there are no copy-blocks referring across the border of 8x8
  * blocks. For the subsampled data the 8x8 limitation is also subsampled.
  */
-#define AFBC_FORMAT_MOD_CBR     (1ULL <<  7)
+static const unsigned long long AFBC_FORMAT_MOD_CBR __maybe_unused = (1ULL <<  7);
 
 /*
  * AFBC tiled layout
@@ -1272,7 +1278,7 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * When the tiled layout is used, the buffer size (in pixels) must be aligned
  * to the tile size.
  */
-#define AFBC_FORMAT_MOD_TILED   (1ULL <<  8)
+static const unsigned long long AFBC_FORMAT_MOD_TILED __maybe_unused = (1ULL <<  8);
 
 /*
  * AFBC solid color blocks
@@ -1280,7 +1286,7 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * Indicates that the buffer makes use of solid-color blocks, whereby bandwidth
  * can be reduced if a whole superblock is a single color.
  */
-#define AFBC_FORMAT_MOD_SC      (1ULL <<  9)
+static const unsigned long long AFBC_FORMAT_MOD_SC __maybe_unused = (1ULL <<  9);
 
 /*
  * AFBC double-buffer
@@ -1288,14 +1294,14 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * Indicates that the buffer is allocated in a layout safe for front-buffer
  * rendering.
  */
-#define AFBC_FORMAT_MOD_DB      (1ULL << 10)
+static const unsigned long long AFBC_FORMAT_MOD_DB __maybe_unused = (1ULL << 10);
 
 /*
  * AFBC buffer content hints
  *
  * Indicates that the buffer includes per-superblock content hints.
  */
-#define AFBC_FORMAT_MOD_BCH     (1ULL << 11)
+static const unsigned long long AFBC_FORMAT_MOD_BCH __maybe_unused = (1ULL << 11);
 
 /* AFBC uncompressed storage mode
  *
@@ -1307,7 +1313,7 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * buffer without USM set may use uncompressed storage mode for some or all
  * superblocks, USM just guarantees it for all.
  */
-#define AFBC_FORMAT_MOD_USM	(1ULL << 12)
+static const unsigned long long AFBC_FORMAT_MOD_USM __maybe_unused = (1ULL << 12);
 
 /*
  * Arm Fixed-Rate Compression (AFRC) modifiers
@@ -1369,7 +1375,7 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * Example: 4x4 pixels in an RGB buffer with alpha
  */
 
-#define DRM_FORMAT_MOD_ARM_TYPE_AFRC 0x02
+enum { DRM_FORMAT_MOD_ARM_TYPE_AFRC = 0x02 };
 
 #define DRM_FORMAT_MOD_ARM_AFRC(__afrc_mode) \
 	DRM_FORMAT_MOD_ARM_CODE(DRM_FORMAT_MOD_ARM_TYPE_AFRC, __afrc_mode)
@@ -1396,9 +1402,9 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * AFRC_FORMAT_MOD_CU_SIZE_P12 must be specified.
  */
 #define AFRC_FORMAT_MOD_CU_SIZE_MASK 0xf
-#define AFRC_FORMAT_MOD_CU_SIZE_16 (1ULL)
-#define AFRC_FORMAT_MOD_CU_SIZE_24 (2ULL)
-#define AFRC_FORMAT_MOD_CU_SIZE_32 (3ULL)
+static const unsigned long long AFRC_FORMAT_MOD_CU_SIZE_16 __maybe_unused = (1ULL);
+static const unsigned long long AFRC_FORMAT_MOD_CU_SIZE_24 __maybe_unused = (2ULL);
+static const unsigned long long AFRC_FORMAT_MOD_CU_SIZE_32 __maybe_unused = (3ULL);
 
 #define AFRC_FORMAT_MOD_CU_SIZE_P0(__afrc_cu_size) (__afrc_cu_size)
 #define AFRC_FORMAT_MOD_CU_SIZE_P12(__afrc_cu_size) ((__afrc_cu_size) << 4)
@@ -1410,7 +1416,7 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * for an AFRC encoded buffer, otherwise, it uses the rotation-optimised layout.
  * The memory layout is the same for all planes.
  */
-#define AFRC_FORMAT_MOD_LAYOUT_SCAN (1ULL << 8)
+static const unsigned long long AFRC_FORMAT_MOD_LAYOUT_SCAN __maybe_unused = (1ULL << 8);
 
 /*
  * Arm 16x16 Block U-Interleaved modifier
@@ -1474,7 +1480,7 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * combinations of layout and options.
  */
 #define __fourcc_mod_amlogic_layout_mask 0xff
-#define __fourcc_mod_amlogic_options_shift 8
+enum { __fourcc_mod_amlogic_options_shift = 8 };
 #define __fourcc_mod_amlogic_options_mask 0xff
 
 #define DRM_FORMAT_MOD_AMLOGIC_FBC(__layout, __options) \
@@ -1495,7 +1501,7 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  *
  * This layout is transferrable between Amlogic SoCs supporting this modifier.
  */
-#define AMLOGIC_FBC_LAYOUT_BASIC		(1ULL)
+static const unsigned long long AMLOGIC_FBC_LAYOUT_BASIC __maybe_unused = (1ULL);
 
 /*
  * Amlogic FBC Scatter Memory layout
@@ -1515,7 +1521,7 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * The user-space clients should expect a failure while trying to mmap
  * the DMA-BUF handle returned by the producer.
  */
-#define AMLOGIC_FBC_LAYOUT_SCATTER		(2ULL)
+static const unsigned long long AMLOGIC_FBC_LAYOUT_SCATTER __maybe_unused = (2ULL);
 
 /* Amlogic FBC Layout Options Bit Mask */
 
@@ -1530,7 +1536,7 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * the basic layout and 3200 bytes per 64x32 superblock combined with
  * the scatter layout.
  */
-#define AMLOGIC_FBC_OPTION_MEM_SAVING		(1ULL << 0)
+static const unsigned long long AMLOGIC_FBC_OPTION_MEM_SAVING __maybe_unused = (1ULL << 0);
 
 /* MediaTek modifiers
  * Bits  Parameter                Notes
@@ -1550,24 +1556,30 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * "untiled" version and leave room for future expansion.
  */
 #define MTK_FMT_MOD_TILE_MASK     0xf
-#define MTK_FMT_MOD_TILE_NONE     0x0
-#define MTK_FMT_MOD_TILE_16L32S   0x1
+enum {
+	MTK_FMT_MOD_TILE_NONE = 0x0,
+	MTK_FMT_MOD_TILE_16L32S = 0x1,
+};
 
 /*
  * Bits 8-15 specify compression options
  */
 #define MTK_FMT_MOD_COMPRESS_MASK (0xf << 8)
-#define MTK_FMT_MOD_COMPRESS_NONE (0x0 << 8)
-#define MTK_FMT_MOD_COMPRESS_V1   (0x1 << 8)
+enum {
+	MTK_FMT_MOD_COMPRESS_NONE = (0x0 << 8),
+	MTK_FMT_MOD_COMPRESS_V1 = (0x1 << 8),
+};
 
 /*
  * Bits 16-23 specify how the bits of 10 bit formats are
  * stored out in memory
  */
 #define MTK_FMT_MOD_10BIT_LAYOUT_MASK      (0xf << 16)
-#define MTK_FMT_MOD_10BIT_LAYOUT_PACKED    (0x0 << 16)
-#define MTK_FMT_MOD_10BIT_LAYOUT_LSBTILED  (0x1 << 16)
-#define MTK_FMT_MOD_10BIT_LAYOUT_LSBRASTER (0x2 << 16)
+enum {
+	MTK_FMT_MOD_10BIT_LAYOUT_PACKED = (0x0 << 16),
+	MTK_FMT_MOD_10BIT_LAYOUT_LSBTILED = (0x1 << 16),
+	MTK_FMT_MOD_10BIT_LAYOUT_LSBRASTER = (0x2 << 16),
+};
 
 /* alias for the most common tiling format */
 #define DRM_FORMAT_MOD_MTK_16L_32S_TILE  DRM_FORMAT_MOD_MTK(MTK_FMT_MOD_TILE_16L32S)
@@ -1660,17 +1672,19 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
 #define IS_AMD_FMT_MOD(val) (((val) >> 56) == DRM_FORMAT_MOD_VENDOR_AMD)
 
 /* Reserve 0 for GFX8 and older */
-#define AMD_FMT_MOD_TILE_VER_GFX9 1
-#define AMD_FMT_MOD_TILE_VER_GFX10 2
-#define AMD_FMT_MOD_TILE_VER_GFX10_RBPLUS 3
-#define AMD_FMT_MOD_TILE_VER_GFX11 4
-#define AMD_FMT_MOD_TILE_VER_GFX12 5
+enum {
+	AMD_FMT_MOD_TILE_VER_GFX9 = 1,
+	AMD_FMT_MOD_TILE_VER_GFX10 = 2,
+	AMD_FMT_MOD_TILE_VER_GFX10_RBPLUS = 3,
+	AMD_FMT_MOD_TILE_VER_GFX11 = 4,
+	AMD_FMT_MOD_TILE_VER_GFX12 = 5,
+};
 
 /*
  * 64K_S is the same for GFX9/GFX10/GFX10_RBPLUS and hence has GFX9 as canonical
  * version.
  */
-#define AMD_FMT_MOD_TILE_GFX9_64K_S 9
+enum { AMD_FMT_MOD_TILE_GFX9_64K_S = 9 };
 
 /*
  * 64K_D for non-32 bpp is the same for GFX9/GFX10/GFX10_RBPLUS and hence has
@@ -1678,12 +1692,14 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  *
  * 64K_D_2D on GFX12 is identical to 64K_D on GFX11.
  */
-#define AMD_FMT_MOD_TILE_GFX9_64K_D 10
-#define AMD_FMT_MOD_TILE_GFX9_4K_D_X 22
-#define AMD_FMT_MOD_TILE_GFX9_64K_S_X 25
-#define AMD_FMT_MOD_TILE_GFX9_64K_D_X 26
-#define AMD_FMT_MOD_TILE_GFX9_64K_R_X 27
-#define AMD_FMT_MOD_TILE_GFX11_256K_R_X 31
+enum {
+	AMD_FMT_MOD_TILE_GFX9_64K_D = 10,
+	AMD_FMT_MOD_TILE_GFX9_4K_D_X = 22,
+	AMD_FMT_MOD_TILE_GFX9_64K_S_X = 25,
+	AMD_FMT_MOD_TILE_GFX9_64K_D_X = 26,
+	AMD_FMT_MOD_TILE_GFX9_64K_R_X = 27,
+	AMD_FMT_MOD_TILE_GFX11_256K_R_X = 31,
+};
 
 /* Gfx12 swizzle modes:
  *    0 - LINEAR
@@ -1695,41 +1711,53 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  *    6 - 64KB_3D
  *    7 - 256KB_3D
  */
-#define AMD_FMT_MOD_TILE_GFX12_256B_2D 1
-#define AMD_FMT_MOD_TILE_GFX12_4K_2D 2
-#define AMD_FMT_MOD_TILE_GFX12_64K_2D 3
-#define AMD_FMT_MOD_TILE_GFX12_256K_2D 4
+enum {
+	AMD_FMT_MOD_TILE_GFX12_256B_2D = 1,
+	AMD_FMT_MOD_TILE_GFX12_4K_2D = 2,
+	AMD_FMT_MOD_TILE_GFX12_64K_2D = 3,
+	AMD_FMT_MOD_TILE_GFX12_256K_2D = 4,
+};
 
-#define AMD_FMT_MOD_DCC_BLOCK_64B 0
-#define AMD_FMT_MOD_DCC_BLOCK_128B 1
-#define AMD_FMT_MOD_DCC_BLOCK_256B 2
+enum {
+	AMD_FMT_MOD_DCC_BLOCK_64B = 0,
+	AMD_FMT_MOD_DCC_BLOCK_128B = 1,
+	AMD_FMT_MOD_DCC_BLOCK_256B = 2,
+};
 
-#define AMD_FMT_MOD_TILE_VERSION_SHIFT 0
+enum { AMD_FMT_MOD_TILE_VERSION_SHIFT = 0 };
 #define AMD_FMT_MOD_TILE_VERSION_MASK 0xFF
-#define AMD_FMT_MOD_TILE_SHIFT 8
+enum { AMD_FMT_MOD_TILE_SHIFT = 8 };
 #define AMD_FMT_MOD_TILE_MASK 0x1F
 
 /* Whether DCC compression is enabled. */
-#define AMD_FMT_MOD_DCC_SHIFT 13
-#define AMD_FMT_MOD_DCC_MASK 0x1
+enum {
+	AMD_FMT_MOD_DCC_SHIFT = 13,
+	AMD_FMT_MOD_DCC_MASK = 0x1,
+};
 
 /*
  * Whether to include two DCC surfaces, one which is rb & pipe aligned, and
  * one which is not-aligned.
  */
-#define AMD_FMT_MOD_DCC_RETILE_SHIFT 14
-#define AMD_FMT_MOD_DCC_RETILE_MASK 0x1
+enum {
+	AMD_FMT_MOD_DCC_RETILE_SHIFT = 14,
+	AMD_FMT_MOD_DCC_RETILE_MASK = 0x1,
+};
 
 /* Only set if DCC_RETILE = false */
-#define AMD_FMT_MOD_DCC_PIPE_ALIGN_SHIFT 15
-#define AMD_FMT_MOD_DCC_PIPE_ALIGN_MASK 0x1
+enum {
+	AMD_FMT_MOD_DCC_PIPE_ALIGN_SHIFT = 15,
+	AMD_FMT_MOD_DCC_PIPE_ALIGN_MASK = 0x1,
+};
 
-#define AMD_FMT_MOD_DCC_INDEPENDENT_64B_SHIFT 16
-#define AMD_FMT_MOD_DCC_INDEPENDENT_64B_MASK 0x1
-#define AMD_FMT_MOD_DCC_INDEPENDENT_128B_SHIFT 17
-#define AMD_FMT_MOD_DCC_INDEPENDENT_128B_MASK 0x1
-#define AMD_FMT_MOD_DCC_MAX_COMPRESSED_BLOCK_SHIFT 18
-#define AMD_FMT_MOD_DCC_MAX_COMPRESSED_BLOCK_MASK 0x3
+enum {
+	AMD_FMT_MOD_DCC_INDEPENDENT_64B_SHIFT = 16,
+	AMD_FMT_MOD_DCC_INDEPENDENT_64B_MASK = 0x1,
+	AMD_FMT_MOD_DCC_INDEPENDENT_128B_SHIFT = 17,
+	AMD_FMT_MOD_DCC_INDEPENDENT_128B_MASK = 0x1,
+	AMD_FMT_MOD_DCC_MAX_COMPRESSED_BLOCK_SHIFT = 18,
+	AMD_FMT_MOD_DCC_MAX_COMPRESSED_BLOCK_MASK = 0x3,
+};
 
 /*
  * DCC supports embedding some clear colors directly in the DCC surface.
@@ -1740,8 +1768,10 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * If this bit is set that means the fastclear eliminate is not needed for these
  * embeddable colors.
  */
-#define AMD_FMT_MOD_DCC_CONSTANT_ENCODE_SHIFT 20
-#define AMD_FMT_MOD_DCC_CONSTANT_ENCODE_MASK 0x1
+enum {
+	AMD_FMT_MOD_DCC_CONSTANT_ENCODE_SHIFT = 20,
+	AMD_FMT_MOD_DCC_CONSTANT_ENCODE_MASK = 0x1,
+};
 
 /*
  * The below fields are for accounting for per GPU differences. These are only
@@ -1753,16 +1783,18 @@ drm_fourcc_canonicalize_nvidia_format_mod(__u64 modifier)
  * RB = only for TILE_VER_GFX9 & DCC
  * PIPE = only for TILE_VER_GFX9 & DCC & (DCC_RETILE | DCC_PIPE_ALIGN)
  */
-#define AMD_FMT_MOD_PIPE_XOR_BITS_SHIFT 21
-#define AMD_FMT_MOD_PIPE_XOR_BITS_MASK 0x7
-#define AMD_FMT_MOD_BANK_XOR_BITS_SHIFT 24
-#define AMD_FMT_MOD_BANK_XOR_BITS_MASK 0x7
-#define AMD_FMT_MOD_PACKERS_SHIFT 27
-#define AMD_FMT_MOD_PACKERS_MASK 0x7
-#define AMD_FMT_MOD_RB_SHIFT 30
-#define AMD_FMT_MOD_RB_MASK 0x7
-#define AMD_FMT_MOD_PIPE_SHIFT 33
-#define AMD_FMT_MOD_PIPE_MASK 0x7
+enum {
+	AMD_FMT_MOD_PIPE_XOR_BITS_SHIFT = 21,
+	AMD_FMT_MOD_PIPE_XOR_BITS_MASK = 0x7,
+	AMD_FMT_MOD_BANK_XOR_BITS_SHIFT = 24,
+	AMD_FMT_MOD_BANK_XOR_BITS_MASK = 0x7,
+	AMD_FMT_MOD_PACKERS_SHIFT = 27,
+	AMD_FMT_MOD_PACKERS_MASK = 0x7,
+	AMD_FMT_MOD_RB_SHIFT = 30,
+	AMD_FMT_MOD_RB_MASK = 0x7,
+	AMD_FMT_MOD_PIPE_SHIFT = 33,
+	AMD_FMT_MOD_PIPE_MASK = 0x7,
+};
 
 #define AMD_FMT_MOD_SET(field, value) \
 	((__u64)(value) << AMD_FMT_MOD_##field##_SHIFT)

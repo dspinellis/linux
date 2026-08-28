@@ -33,8 +33,10 @@ enum nvmem_type {
 	NVMEM_TYPE_FRAM,
 };
 
-#define NVMEM_DEVID_NONE	(-1)
-#define NVMEM_DEVID_AUTO	(-2)
+enum {
+	NVMEM_DEVID_NONE = (-1),
+	NVMEM_DEVID_AUTO = (-2),
+};
 
 /**
  * struct nvmem_keepout - NVMEM register keepout range.

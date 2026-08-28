@@ -10,7 +10,7 @@
 
 #ifndef RTC_PORT
 #define RTC_PORT(x)	(0x70 + (x))
-#define RTC_ALWAYS_BCD	1	/* RTC operates in binary mode */
+enum { RTC_ALWAYS_BCD = 1 }; /* RTC operates in binary mode */
 #endif
 
 #if defined(CONFIG_X86_32)
@@ -98,6 +98,6 @@ void rtc_cmos_write(unsigned char val, unsigned char addr);
 extern int mach_set_cmos_time(const struct timespec64 *now);
 extern void mach_get_cmos_time(struct timespec64 *now);
 
-#define RTC_IRQ 8
+enum { RTC_IRQ = 8 };
 
 #endif /* _ASM_X86_MC146818RTC_H */

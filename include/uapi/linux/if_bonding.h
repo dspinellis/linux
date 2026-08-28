@@ -49,7 +49,7 @@
 #include <linux/if_ether.h>
 
 /* userland - kernel ABI version (2003/05/08) */
-#define BOND_ABI_VERSION 2
+enum { BOND_ABI_VERSION = 2 };
 
 /*
  * We can remove these ioctl definitions in 2.5.  People should use the
@@ -64,47 +64,57 @@
 
 #define BOND_CHECK_MII_STATUS	(SIOCGMIIPHY)
 
-#define BOND_MODE_ROUNDROBIN	0
-#define BOND_MODE_ACTIVEBACKUP	1
-#define BOND_MODE_XOR		2
-#define BOND_MODE_BROADCAST	3
-#define BOND_MODE_8023AD        4
-#define BOND_MODE_TLB           5
-#define BOND_MODE_ALB		6 /* TLB + RLB (receive load balancing) */
+enum {
+	BOND_MODE_ROUNDROBIN = 0,
+	BOND_MODE_ACTIVEBACKUP = 1,
+	BOND_MODE_XOR = 2,
+	BOND_MODE_BROADCAST = 3,
+	BOND_MODE_8023AD = 4,
+	BOND_MODE_TLB = 5,
+	BOND_MODE_ALB = 6, /* TLB + RLB (receive load balancing) */
+};
 
 /* each slave's link has 4 states */
-#define BOND_LINK_UP    0           /* link is up and running */
-#define BOND_LINK_FAIL  1           /* link has just gone down */
-#define BOND_LINK_DOWN  2           /* link has been down for too long time */
-#define BOND_LINK_BACK  3           /* link is going back */
+enum {
+	BOND_LINK_UP = 0, /* link is up and running */
+	BOND_LINK_FAIL = 1, /* link has just gone down */
+	BOND_LINK_DOWN = 2, /* link has been down for too long time */
+	BOND_LINK_BACK = 3, /* link is going back */
+};
 
 /* each slave has several states */
-#define BOND_STATE_ACTIVE       0   /* link is active */
-#define BOND_STATE_BACKUP       1   /* link is backup */
+enum {
+	BOND_STATE_ACTIVE = 0, /* link is active */
+	BOND_STATE_BACKUP = 1, /* link is backup */
+};
 
-#define BOND_DEFAULT_MAX_BONDS  1   /* Default maximum number of devices to support */
+enum { BOND_DEFAULT_MAX_BONDS = 1 }; /* Default maximum number of devices to support */
 
-#define BOND_DEFAULT_TX_QUEUES 16   /* Default number of tx queues per device */
+enum { BOND_DEFAULT_TX_QUEUES = 16 }; /* Default number of tx queues per device */
 
-#define BOND_DEFAULT_RESEND_IGMP	1 /* Default number of IGMP membership reports */
+enum { BOND_DEFAULT_RESEND_IGMP = 1 }; /* Default number of IGMP membership reports */
 
 /* hashing types */
-#define BOND_XMIT_POLICY_LAYER2		0 /* layer 2 (MAC only), default */
-#define BOND_XMIT_POLICY_LAYER34	1 /* layer 3+4 (IP ^ (TCP || UDP)) */
-#define BOND_XMIT_POLICY_LAYER23	2 /* layer 2+3 (IP ^ MAC) */
-#define BOND_XMIT_POLICY_ENCAP23	3 /* encapsulated layer 2+3 */
-#define BOND_XMIT_POLICY_ENCAP34	4 /* encapsulated layer 3+4 */
-#define BOND_XMIT_POLICY_VLAN_SRCMAC	5 /* vlan + source MAC */
+enum {
+	BOND_XMIT_POLICY_LAYER2 = 0, /* layer 2 (MAC only), default */
+	BOND_XMIT_POLICY_LAYER34 = 1, /* layer 3+4 (IP ^ (TCP || UDP)) */
+	BOND_XMIT_POLICY_LAYER23 = 2, /* layer 2+3 (IP ^ MAC) */
+	BOND_XMIT_POLICY_ENCAP23 = 3, /* encapsulated layer 2+3 */
+	BOND_XMIT_POLICY_ENCAP34 = 4, /* encapsulated layer 3+4 */
+	BOND_XMIT_POLICY_VLAN_SRCMAC = 5, /* vlan + source MAC */
+};
 
 /* 802.3ad port state definitions (43.4.2.2 in the 802.3ad standard) */
-#define LACP_STATE_LACP_ACTIVITY   0x1
-#define LACP_STATE_LACP_TIMEOUT    0x2
-#define LACP_STATE_AGGREGATION     0x4
-#define LACP_STATE_SYNCHRONIZATION 0x8
-#define LACP_STATE_COLLECTING      0x10
-#define LACP_STATE_DISTRIBUTING    0x20
-#define LACP_STATE_DEFAULTED       0x40
-#define LACP_STATE_EXPIRED         0x80
+enum {
+	LACP_STATE_LACP_ACTIVITY = 0x1,
+	LACP_STATE_LACP_TIMEOUT = 0x2,
+	LACP_STATE_AGGREGATION = 0x4,
+	LACP_STATE_SYNCHRONIZATION = 0x8,
+	LACP_STATE_COLLECTING = 0x10,
+	LACP_STATE_DISTRIBUTING = 0x20,
+	LACP_STATE_DEFAULTED = 0x40,
+	LACP_STATE_EXPIRED = 0x80,
+};
 
 typedef struct ifbond {
 	__s32 bond_mode;

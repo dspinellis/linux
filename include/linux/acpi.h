@@ -812,7 +812,7 @@ extern bool cmos_rtc_platform_device_present;
 
 #else	/* !CONFIG_ACPI */
 
-#define acpi_disabled 1
+enum { acpi_disabled = 1 };
 
 #define ACPI_COMPANION(dev)		(NULL)
 #define ACPI_COMPANION_SET(dev, adev)	do { } while (0)

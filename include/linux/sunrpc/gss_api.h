@@ -26,10 +26,10 @@ struct gss_ctx {
 
 #define GSS_C_NO_BUFFER		((struct xdr_netobj) 0)
 #define GSS_C_NO_CONTEXT	((struct gss_ctx *) 0)
-#define GSS_C_QOP_DEFAULT	(0)
+enum { GSS_C_QOP_DEFAULT = (0) };
 
 /*XXX  arbitrary length - is this set somewhere? */
-#define GSS_OID_MAX_LEN 32
+enum { GSS_OID_MAX_LEN = 32 };
 struct rpcsec_gss_oid {
 	unsigned int	len;
 	u8		data[GSS_OID_MAX_LEN];

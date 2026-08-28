@@ -20,8 +20,10 @@
  * (Note: the *_driver.minor_start values 1, 64, 128, 192 are
  * hardcoded at present.)
  */
-#define NR_UNIX98_PTY_DEFAULT	4096      /* Default maximum for Unix98 ptys */
-#define NR_UNIX98_PTY_RESERVE	1024	  /* Default reserve for main devpts */
+enum {
+	NR_UNIX98_PTY_DEFAULT = 4096, /* Default maximum for Unix98 ptys */
+	NR_UNIX98_PTY_RESERVE = 1024, /* Default reserve for main devpts */
+};
 #define NR_UNIX98_PTY_MAX	(1 << MINORBITS) /* Absolute limit */
 
 /*
@@ -29,7 +31,7 @@
  * a c_cc[] character, but indicates that a particular special character
  * isn't in use (eg VINTR has no character etc)
  */
-#define __DISABLED_CHAR '\0'
+enum { __DISABLED_CHAR = '\0' };
 
 #define INTR_CHAR(tty) ((tty)->termios.c_cc[VINTR])
 #define QUIT_CHAR(tty) ((tty)->termios.c_cc[VQUIT])

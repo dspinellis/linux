@@ -43,8 +43,8 @@ typedef struct {
    and 592 for distances, the latter actually the result of an
    exhaustive search).  The true maximum is not known, but the value
    below is more than safe. */
-#define ENOUGH 2048
-#define MAXD 592
+enum { ENOUGH = 2048 };
+enum { MAXD = 592 };
 
 /* Type of code to build for inftable() */
 typedef enum {

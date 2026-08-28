@@ -5,14 +5,18 @@
 #include <linux/ipc.h>
 
 /* ipcs ctl commands */
-#define MSG_STAT 11
-#define MSG_INFO 12
-#define MSG_STAT_ANY 13
+enum {
+	MSG_STAT = 11,
+	MSG_INFO = 12,
+	MSG_STAT_ANY = 13,
+};
 
 /* msgrcv options */
-#define MSG_NOERROR     010000  /* no error if message is too big */
-#define MSG_EXCEPT      020000  /* recv any msg except of specified type.*/
-#define MSG_COPY        040000  /* copy (not remove) all queue messages */
+enum {
+	MSG_NOERROR = 010000, /* no error if message is too big */
+	MSG_EXCEPT = 020000, /* recv any msg except of specified type.*/
+	MSG_COPY = 040000, /* copy (not remove) all queue messages */
+};
 
 /* Obsolete, used only for backwards compatibility and libc5 compiles */
 struct msqid_ds {
@@ -73,16 +77,18 @@ struct msginfo {
  * It's set to 1/2 of MSGMNB, to ensure that at least two messages fit into
  * the queue. This is also an arbitrary choice (since 2.6.0).
  */
+enum {
+	MSGMAX = 8192   /* <= INT_MAX */, /* max size of message (bytes) */
+	MSGMNB = 16384   /* <= INT_MAX */, /* default max size of a message queue */
+	MSGSSZ = 16, /* message segment size */
+};
 
-#define MSGMNI 32000   /* <= IPCMNI */     /* max # of msg queue identifiers */
-#define MSGMAX  8192   /* <= INT_MAX */   /* max size of message (bytes) */
-#define MSGMNB 16384   /* <= INT_MAX */   /* default max size of a message queue */
+enum { MSGMNI = 32000   /* <= IPCMNI */ }; /* max # of msg queue identifiers */
 
 /* unused */
 #define MSGPOOL (MSGMNI * MSGMNB / 1024) /* size in kbytes of message pool */
 #define MSGTQL  MSGMNB            /* number of system message headers */
 #define MSGMAP  MSGMNB            /* number of entries in message map */
-#define MSGSSZ  16                /* message segment size */
 #define __MSGSEG ((MSGPOOL * 1024) / MSGSSZ) /* max no. of segments */
 #define MSGSEG (__MSGSEG <= 0xffff ? __MSGSEG : 0xffff)
 

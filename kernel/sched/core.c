@@ -6566,10 +6566,12 @@ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
  * The mode argument allows RT enabled kernels to differentiate a
  * preemption from blocking on an 'sleeping' spin/rwlock.
  */
-#define SM_IDLE			(-1)
-#define SM_NONE			0
-#define SM_PREEMPT		1
-#define SM_RTLOCK_WAIT		2
+enum {
+	SM_IDLE = (-1),
+	SM_NONE = 0,
+	SM_PREEMPT = 1,
+	SM_RTLOCK_WAIT = 2,
+};
 
 /*
  * Helper function for __schedule()
@@ -8020,7 +8022,7 @@ PREEMPT_MODEL_ACCESSOR(lazy);
 
 #else /* !CONFIG_PREEMPT_DYNAMIC: */
 
-#define preempt_dynamic_mode -1
+enum { preempt_dynamic_mode = -1 };
 
 static inline void preempt_dynamic_init(void) { }
 

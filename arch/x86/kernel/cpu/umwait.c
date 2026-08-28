@@ -6,7 +6,7 @@
 #include <asm/msr.h>
 #include <asm/mwait.h>
 
-#define UMWAIT_C02_ENABLE	0
+enum { UMWAIT_C02_ENABLE = 0 };
 
 #define UMWAIT_CTRL_VAL(max_time, c02_disable)				\
 	(((max_time) & MSR_IA32_UMWAIT_CONTROL_TIME_MASK) |		\

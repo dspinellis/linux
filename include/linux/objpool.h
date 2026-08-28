@@ -95,8 +95,8 @@ struct objpool_head {
 	void                   *context;
 };
 
-#define OBJPOOL_NR_OBJECT_MAX	(1UL << 24) /* maximum numbers of total objects */
-#define OBJPOOL_OBJECT_SIZE_MAX	(1UL << 16) /* maximum size of an object */
+static const unsigned long OBJPOOL_NR_OBJECT_MAX __maybe_unused = (1UL << 24); /* maximum numbers of total objects */
+static const unsigned long OBJPOOL_OBJECT_SIZE_MAX __maybe_unused = (1UL << 16); /* maximum size of an object */
 
 /**
  * objpool_init() - initialize objpool and pre-allocated objects

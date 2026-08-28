@@ -155,7 +155,7 @@ static inline unsigned add32_with_carry(unsigned a, unsigned b)
 	return a;
 }
 
-#define _HAVE_ARCH_IPV6_CSUM 1
+enum { _HAVE_ARCH_IPV6_CSUM = 1 };
 
 /**
  * csum_ipv6_magic - Compute checksum of an IPv6 pseudo header.

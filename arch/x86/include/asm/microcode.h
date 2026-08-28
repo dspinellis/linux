@@ -51,10 +51,12 @@ struct microcode_intel {
 	unsigned int			bits[];
 };
 
-#define DEFAULT_UCODE_DATASIZE		(2000)
+enum { DEFAULT_UCODE_DATASIZE = (2000) };
 #define MC_HEADER_SIZE			(sizeof(struct microcode_header_intel))
-#define MC_HEADER_TYPE_MICROCODE	1
-#define MC_HEADER_TYPE_IFS		2
+enum {
+	MC_HEADER_TYPE_MICROCODE = 1,
+	MC_HEADER_TYPE_IFS = 2,
+};
 
 static inline int intel_microcode_get_datasize(struct microcode_header_intel *hdr)
 {

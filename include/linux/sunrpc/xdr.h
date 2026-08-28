@@ -34,10 +34,15 @@ struct rpc_rqst;
 /*
  * Generic opaque `network object.'
  */
-#define XDR_MAX_NETOBJ		1024
+enum { XDR_MAX_NETOBJ = 1024 };
 struct xdr_netobj {
 	unsigned int		len;
 	u8 *			data;
+};
+enum {
+	XDRBUF_READ = 0x01, /* target of file read */
+	XDRBUF_WRITE = 0x02, /* source of file write */
+	XDRBUF_SPARSE_PAGES = 0x04, /* Page array is sparse */
 };
 
 /*
@@ -62,9 +67,6 @@ struct xdr_buf {
 	unsigned int	page_base,	/* Start of page data */
 			page_len,	/* Length of page data */
 			flags;		/* Flags for data disposition */
-#define XDRBUF_READ		0x01		/* target of file read */
-#define XDRBUF_WRITE		0x02		/* source of file write */
-#define XDRBUF_SPARSE_PAGES	0x04		/* Page array is sparse */
 
 	unsigned int	buflen,		/* Total length of storage buffer */
 			len;		/* Length of XDR encoded message */

@@ -28,7 +28,7 @@
 #include <linux/ioctl.h>
 #include <linux/errno.h>
 
-#define	MTRR_IOCTL_BASE	'M'
+enum { MTRR_IOCTL_BASE = 'M' };
 
 /* Warning: this structure has a different order from i386
    on x86-64. The 32bit emulation code takes care of that.
@@ -78,8 +78,10 @@ struct mtrr_var_range {
    an 8 bit field: */
 typedef __u8 mtrr_type;
 
-#define MTRR_NUM_FIXED_RANGES 88
-#define MTRR_MAX_VAR_RANGES 256
+enum {
+	MTRR_NUM_FIXED_RANGES = 88,
+	MTRR_MAX_VAR_RANGES = 256,
+};
 
 #define MTRRphysBase_MSR(reg) (0x200 + 2 * (reg))
 #define MTRRphysMask_MSR(reg) (0x200 + 2 * (reg) + 1)
@@ -97,14 +99,18 @@ typedef __u8 mtrr_type;
 #define MTRRIOC_KILL_PAGE_ENTRY  _IOW(MTRR_IOCTL_BASE,  9, struct mtrr_sentry)
 
 /* MTRR memory types, which are defined in SDM */
-#define MTRR_TYPE_UNCACHABLE 0
-#define MTRR_TYPE_WRCOMB     1
+enum {
+	MTRR_TYPE_UNCACHABLE = 0,
+	MTRR_TYPE_WRCOMB = 1,
+};
 /*#define MTRR_TYPE_         2*/
 /*#define MTRR_TYPE_         3*/
-#define MTRR_TYPE_WRTHROUGH  4
-#define MTRR_TYPE_WRPROT     5
-#define MTRR_TYPE_WRBACK     6
-#define MTRR_NUM_TYPES       7
+enum {
+	MTRR_TYPE_WRTHROUGH = 4,
+	MTRR_TYPE_WRPROT = 5,
+	MTRR_TYPE_WRBACK = 6,
+	MTRR_NUM_TYPES = 7,
+};
 
 /*
  * Invalid MTRR memory type.  No longer used outside of MTRR code.

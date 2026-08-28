@@ -13,7 +13,7 @@
 /*
  * Range decoder initialization eats the first five bytes of each LZMA chunk.
  */
-#define RC_INIT_BYTES 5
+enum { RC_INIT_BYTES = 5 };
 
 /*
  * Minimum number of usable input buffer to safely decode one LZMA symbol.
@@ -22,7 +22,7 @@
  * lzma_main() does an extra normalization before returning, thus we
  * need to put 21 here.
  */
-#define LZMA_IN_REQUIRED 21
+enum { LZMA_IN_REQUIRED = 21 };
 
 /*
  * Dictionary (history buffer)

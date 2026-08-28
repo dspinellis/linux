@@ -8,14 +8,16 @@
 
 #include <linux/types.h>
 
-#define SHA1_DIGEST_SIZE        20
-#define SHA1_BLOCK_SIZE         64
+enum {
+	SHA1_DIGEST_SIZE = 20,
+	SHA1_BLOCK_SIZE = 64,
+};
 #define SHA1_STATE_SIZE         offsetof(struct sha1_state, buffer)
 
-#define SHA1_H0		0x67452301UL
+static const unsigned long SHA1_H0 __maybe_unused = 0x67452301UL;
 #define SHA1_H1		0xefcdab89UL
 #define SHA1_H2		0x98badcfeUL
-#define SHA1_H3		0x10325476UL
+static const unsigned long SHA1_H3 __maybe_unused = 0x10325476UL;
 #define SHA1_H4		0xc3d2e1f0UL
 
 extern const u8 sha1_zero_message_hash[SHA1_DIGEST_SIZE];

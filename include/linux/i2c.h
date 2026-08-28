@@ -41,12 +41,14 @@ typedef int (*i2c_slave_cb_t)(struct i2c_client *client,
 			      enum i2c_slave_event event, u8 *val);
 
 /* I2C Frequency Modes */
-#define I2C_MAX_STANDARD_MODE_FREQ	100000
-#define I2C_MAX_FAST_MODE_FREQ		400000
-#define I2C_MAX_FAST_MODE_PLUS_FREQ	1000000
-#define I2C_MAX_TURBO_MODE_FREQ		1400000
-#define I2C_MAX_HIGH_SPEED_MODE_FREQ	3400000
-#define I2C_MAX_ULTRA_FAST_MODE_FREQ	5000000
+enum {
+	I2C_MAX_STANDARD_MODE_FREQ = 100000,
+	I2C_MAX_FAST_MODE_FREQ = 400000,
+	I2C_MAX_FAST_MODE_PLUS_FREQ = 1000000,
+	I2C_MAX_TURBO_MODE_FREQ = 1400000,
+	I2C_MAX_HIGH_SPEED_MODE_FREQ = 3400000,
+	I2C_MAX_ULTRA_FAST_MODE_FREQ = 5000000,
+};
 
 struct module;
 struct property_entry;
@@ -190,6 +192,22 @@ int i2c_get_device_id(const struct i2c_client *client,
 		      struct i2c_device_identity *id);
 const struct i2c_device_id *i2c_client_get_device_id(const struct i2c_client *client);
 #endif /* I2C */
+enum {
+	I2C_DEVICE_ID_NXP_SEMICONDUCTORS = 0,
+	I2C_DEVICE_ID_NXP_SEMICONDUCTORS_1 = 1,
+	I2C_DEVICE_ID_NXP_SEMICONDUCTORS_2 = 2,
+	I2C_DEVICE_ID_NXP_SEMICONDUCTORS_3 = 3,
+	I2C_DEVICE_ID_RAMTRON_INTERNATIONAL = 4,
+	I2C_DEVICE_ID_ANALOG_DEVICES = 5,
+	I2C_DEVICE_ID_STMICROELECTRONICS = 6,
+	I2C_DEVICE_ID_ON_SEMICONDUCTOR = 7,
+	I2C_DEVICE_ID_SPRINTEK_CORPORATION = 8,
+	I2C_DEVICE_ID_ESPROS_PHOTONICS_AG = 9,
+	I2C_DEVICE_ID_FUJITSU_SEMICONDUCTOR = 10,
+	I2C_DEVICE_ID_FLIR = 11,
+	I2C_DEVICE_ID_O2MICRO = 12,
+	I2C_DEVICE_ID_ATMEL = 13,
+};
 
 /**
  * struct i2c_device_identity - i2c client device identification
@@ -199,20 +217,6 @@ const struct i2c_device_id *i2c_client_get_device_id(const struct i2c_client *cl
  */
 struct i2c_device_identity {
 	u16 manufacturer_id;
-#define I2C_DEVICE_ID_NXP_SEMICONDUCTORS                0
-#define I2C_DEVICE_ID_NXP_SEMICONDUCTORS_1              1
-#define I2C_DEVICE_ID_NXP_SEMICONDUCTORS_2              2
-#define I2C_DEVICE_ID_NXP_SEMICONDUCTORS_3              3
-#define I2C_DEVICE_ID_RAMTRON_INTERNATIONAL             4
-#define I2C_DEVICE_ID_ANALOG_DEVICES                    5
-#define I2C_DEVICE_ID_STMICROELECTRONICS                6
-#define I2C_DEVICE_ID_ON_SEMICONDUCTOR                  7
-#define I2C_DEVICE_ID_SPRINTEK_CORPORATION              8
-#define I2C_DEVICE_ID_ESPROS_PHOTONICS_AG               9
-#define I2C_DEVICE_ID_FUJITSU_SEMICONDUCTOR            10
-#define I2C_DEVICE_ID_FLIR                             11
-#define I2C_DEVICE_ID_O2MICRO                          12
-#define I2C_DEVICE_ID_ATMEL                            13
 #define I2C_DEVICE_ID_NONE                         0xffff
 	u16 part_id;
 	u8 die_revision;
@@ -304,6 +308,14 @@ struct i2c_driver {
 	u32 flags;
 };
 #define to_i2c_driver(d) container_of_const(d, struct i2c_driver, driver)
+enum {
+	I2C_CLIENT_PEC = 0x04, /* Use Packet Error Checking */
+	I2C_CLIENT_TEN = 0x10, /* we have a ten bit chip address */
+	I2C_CLIENT_SLAVE = 0x20, /* we are the slave */
+	I2C_CLIENT_HOST_NOTIFY = 0x40, /* We want to use I2C host notify */
+	I2C_CLIENT_WAKE = 0x80, /* for board_info; true iff can wake */
+	I2C_CLIENT_SCCB = 0x9000, /* Use Omnivision SCCB protocol */
+};
 
 /**
  * struct i2c_client - represent an I2C slave device
@@ -330,13 +342,7 @@ struct i2c_driver {
  */
 struct i2c_client {
 	unsigned short flags;		/* div., see below		*/
-#define I2C_CLIENT_PEC		0x04	/* Use Packet Error Checking */
-#define I2C_CLIENT_TEN		0x10	/* we have a ten bit chip address */
 					/* Must equal I2C_M_TEN below */
-#define I2C_CLIENT_SLAVE	0x20	/* we are the slave */
-#define I2C_CLIENT_HOST_NOTIFY	0x40	/* We want to use I2C host notify */
-#define I2C_CLIENT_WAKE		0x80	/* for board_info; true iff can wake */
-#define I2C_CLIENT_SCCB		0x9000	/* Use Omnivision SCCB protocol */
 					/* Must match I2C_M_STOP|IGNORE_NAK */
 
 	unsigned short addr;		/* chip address - NOTE: 7bit	*/
@@ -725,6 +731,10 @@ struct i2c_adapter_quirks {
 #define I2C_AQ_NO_ZERO_LEN		(I2C_AQ_NO_ZERO_LEN_READ | I2C_AQ_NO_ZERO_LEN_WRITE)
 /* adapter cannot do repeated START */
 #define I2C_AQ_NO_REP_START		BIT(7)
+enum {
+	I2C_ALF_IS_SUSPENDED = 0,
+	I2C_ALF_SUSPEND_REPORTED = 1,
+};
 
 /*
  * i2c_adapter is the structure used to identify a physical i2c bus along
@@ -745,8 +755,6 @@ struct i2c_adapter {
 	int retries;
 	struct device dev;		/* the adapter device */
 	unsigned long locked_flags;	/* owned by the I2C core */
-#define I2C_ALF_IS_SUSPENDED		0
-#define I2C_ALF_SUSPEND_REPORTED	1
 
 	int nr;
 	char name[48];
@@ -868,9 +876,9 @@ static inline void i2c_mark_adapter_resumed(struct i2c_adapter *adap)
 }
 
 /* i2c adapter classes (bitmask) */
-#define I2C_CLASS_HWMON		(1<<0)	/* lm_sensors, ... */
+enum { I2C_CLASS_HWMON = (1<<0) }; /* lm_sensors, ... */
 /* Warn users that the adapter doesn't support classes anymore */
-#define I2C_CLASS_DEPRECATED	(1<<8)
+enum { I2C_CLASS_DEPRECATED = (1<<8) };
 
 /* Internal numbers to terminate lists */
 #define I2C_CLIENT_END		0xfffeU

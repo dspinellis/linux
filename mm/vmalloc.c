@@ -921,7 +921,7 @@ struct rb_list {
  * of linked between each other ready to go VAs of certain sizes.
  * An index in the pool-array corresponds to number of pages + 1.
  */
-#define MAX_VA_SIZE_PAGES 256
+enum { MAX_VA_SIZE_PAGES = 256 };
 
 struct vmap_pool {
 	struct list_head head;
@@ -2267,7 +2267,7 @@ decay_va_pool_node(struct vmap_node *vn, bool full_decay)
 	reclaim_list_global(&decay_list);
 }
 
-#define KASAN_RELEASE_BATCH_SIZE 32
+enum { KASAN_RELEASE_BATCH_SIZE = 32 };
 
 static void
 kasan_release_vmalloc_node(struct vmap_node *vn)
@@ -2563,7 +2563,7 @@ static struct vmap_area *find_unlink_vmap_area(unsigned long addr)
 
 #define VMALLOC_PAGES		(VMALLOC_SPACE / PAGE_SIZE)
 #define VMAP_MAX_ALLOC		BITS_PER_LONG	/* 256K with 4K pages */
-#define VMAP_BBMAP_BITS_MAX	1024	/* 4MB with 4K pages */
+enum { VMAP_BBMAP_BITS_MAX = 1024 }; /* 4MB with 4K pages */
 #define VMAP_BBMAP_BITS_MIN	(VMAP_MAX_ALLOC*2)
 #define VMAP_MIN(x, y)		((x) < (y) ? (x) : (y)) /* can't use min() */
 #define VMAP_MAX(x, y)		((x) > (y) ? (x) : (y)) /* can't use max() */
@@ -2580,9 +2580,11 @@ static struct vmap_area *find_unlink_vmap_area(unsigned long addr)
  */
 #define VMAP_PURGE_THRESHOLD	(VMAP_BBMAP_BITS / 4)
 
-#define VMAP_RAM		0x1 /* indicates vm_map_ram area*/
-#define VMAP_BLOCK		0x2 /* mark out the vmap_block sub-type*/
-#define VMAP_FLAGS_MASK		0x3
+enum {
+	VMAP_RAM = 0x1, /* indicates vm_map_ram area*/
+	VMAP_BLOCK = 0x2, /* mark out the vmap_block sub-type*/
+	VMAP_FLAGS_MASK = 0x3,
+};
 
 struct vmap_block_queue {
 	spinlock_t lock;

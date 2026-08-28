@@ -8,9 +8,9 @@
 #include <linux/fs.h>
 #include <linux/secretmem.h>
 
-#define BUILD_ID 3
+enum { BUILD_ID = 3 };
 
-#define MAX_PHDR_CNT 256
+enum { MAX_PHDR_CNT = 256 };
 
 void freader_init_from_file(struct freader *r, void *buf, u32 buf_sz,
 			    struct file *file, bool may_fault)
@@ -277,7 +277,7 @@ static int get_build_id_64(struct freader *r, unsigned char *build_id, __u32 *si
 }
 
 /* enough for Elf64_Ehdr, Elf64_Phdr, and all the smaller requests */
-#define MAX_FREADER_BUF_SZ 64
+enum { MAX_FREADER_BUF_SZ = 64 };
 
 static int __build_id_parse(struct file *file, unsigned char *build_id,
 			    __u32 *size, bool may_fault)

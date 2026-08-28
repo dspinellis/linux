@@ -15,7 +15,7 @@
 #define MCG_CMCI_P		BIT_ULL(10)  /* CMCI supported */
 #define MCG_SEAM_NR		BIT_ULL(12)  /* MCG_STATUS_SEAM_NR supported */
 #define MCG_EXT_CNT_MASK	0xff0000     /* Number of Extended registers */
-#define MCG_EXT_CNT_SHIFT	16
+enum { MCG_EXT_CNT_SHIFT = 16 };
 #define MCG_EXT_CNT(c)		(((c) & MCG_EXT_CNT_MASK) >> MCG_EXT_CNT_SHIFT)
 #define MCG_SER_P		BIT_ULL(24)  /* MCA recovery/new status bits */
 #define MCG_ELOG_P		BIT_ULL(26)  /* Extended error log supported */
@@ -41,7 +41,7 @@
 #define MCI_STATUS_PCC		BIT_ULL(57)  /* processor context corrupt */
 #define MCI_STATUS_S		BIT_ULL(56)  /* Signaled machine check */
 #define MCI_STATUS_AR		BIT_ULL(55)  /* Action required */
-#define MCI_STATUS_CEC_SHIFT	38           /* Corrected Error Count */
+enum { MCI_STATUS_CEC_SHIFT = 38 }; /* Corrected Error Count */
 #define MCI_STATUS_CEC_MASK	GENMASK_ULL(52,38)
 #define MCI_STATUS_CEC(c)	(((c) & MCI_STATUS_CEC_MASK) >> MCI_STATUS_CEC_SHIFT)
 #define MCI_STATUS_MSCOD(m)	(((m) >> 16) & 0xffff)
@@ -61,7 +61,7 @@
  *    But should not be used to determine MSR numbers.
  *  - TCC bit is present in MCx_STATUS.
  */
-#define MCI_CONFIG_MCAX		0x1
+enum { MCI_CONFIG_MCAX = 0x1 };
 #define MCI_CONFIG_FRUTEXT	BIT_ULL(9)
 #define MCI_CONFIG_PADDRV	BIT_ULL(11)
 #define MCI_IPID_MCATYPE	0xFFFF0000
@@ -78,20 +78,24 @@
 #define MCACOD		  0xefff     /* MCA Error Code */
 
 /* Architecturally defined codes from SDM Vol. 3B Chapter 15 */
-#define MCACOD_SCRUB	0x00C0	/* 0xC0-0xCF Memory Scrubbing */
+enum { MCACOD_SCRUB = 0x00C0 }; /* 0xC0-0xCF Memory Scrubbing */
 #define MCACOD_SCRUBMSK	0xeff0	/* Skip bit 12 ('F' bit) */
-#define MCACOD_L3WB	0x017A	/* L3 Explicit Writeback */
-#define MCACOD_DATA	0x0134	/* Data Load */
-#define MCACOD_INSTR	0x0150	/* Instruction Fetch */
+enum {
+	MCACOD_L3WB = 0x017A, /* L3 Explicit Writeback */
+	MCACOD_DATA = 0x0134, /* Data Load */
+	MCACOD_INSTR = 0x0150, /* Instruction Fetch */
+};
 
 /* MCi_MISC register defines */
 #define MCI_MISC_ADDR_LSB(m)	((m) & 0x3f)
 #define MCI_MISC_ADDR_MODE(m)	(((m) >> 6) & 7)
-#define  MCI_MISC_ADDR_SEGOFF	0	/* segment offset */
-#define  MCI_MISC_ADDR_LINEAR	1	/* linear address */
-#define  MCI_MISC_ADDR_PHYS	2	/* physical address */
-#define  MCI_MISC_ADDR_MEM	3	/* memory address */
-#define  MCI_MISC_ADDR_GENERIC	7	/* generic */
+enum {
+	MCI_MISC_ADDR_SEGOFF = 0, /* segment offset */
+	MCI_MISC_ADDR_LINEAR = 1, /* linear address */
+	MCI_MISC_ADDR_PHYS = 2, /* physical address */
+	MCI_MISC_ADDR_MEM = 3, /* memory address */
+	MCI_MISC_ADDR_GENERIC = 7, /* generic */
+};
 
 /* MCi_ADDR register defines */
 #define MCI_ADDR_PHYSADDR	GENMASK_ULL(boot_cpu_data.x86_phys_bits - 1, 0)
@@ -100,31 +104,35 @@
 #define MCI_CTL2_CMCI_EN		BIT_ULL(30)
 #define MCI_CTL2_CMCI_THRESHOLD_MASK	0x7fffULL
 
-#define MCJ_CTX_MASK		3
+enum { MCJ_CTX_MASK = 3 };
 #define MCJ_CTX(flags)		((flags) & MCJ_CTX_MASK)
-#define MCJ_CTX_RANDOM		0    /* inject context: random */
-#define MCJ_CTX_PROCESS		0x1  /* inject context: process */
-#define MCJ_CTX_IRQ		0x2  /* inject context: IRQ */
-#define MCJ_NMI_BROADCAST	0x4  /* do NMI broadcasting */
-#define MCJ_EXCEPTION		0x8  /* raise as exception */
-#define MCJ_IRQ_BROADCAST	0x10 /* do IRQ broadcasting */
+enum {
+	MCJ_CTX_RANDOM = 0, /* inject context: random */
+	MCJ_CTX_PROCESS = 0x1, /* inject context: process */
+	MCJ_CTX_IRQ = 0x2, /* inject context: IRQ */
+	MCJ_NMI_BROADCAST = 0x4, /* do NMI broadcasting */
+	MCJ_EXCEPTION = 0x8, /* raise as exception */
+	MCJ_IRQ_BROADCAST = 0x10, /* do IRQ broadcasting */
+};
 
-#define MCE_OVERFLOW 0		/* bit 0 in flags means overflow */
+enum { MCE_OVERFLOW = 0 }; /* bit 0 in flags means overflow */
 
-#define MCE_LOG_MIN_LEN 32U
+enum { MCE_LOG_MIN_LEN = 32U };
 #define MCE_LOG_SIGNATURE	"MACHINECHECK"
 
 /* AMD Scalable MCA */
-#define MSR_AMD64_SMCA_MC0_CTL		0xc0002000
-#define MSR_AMD64_SMCA_MC0_STATUS	0xc0002001
-#define MSR_AMD64_SMCA_MC0_ADDR		0xc0002002
-#define MSR_AMD64_SMCA_MC0_MISC0	0xc0002003
-#define MSR_AMD64_SMCA_MC0_CONFIG	0xc0002004
-#define MSR_AMD64_SMCA_MC0_IPID		0xc0002005
-#define MSR_AMD64_SMCA_MC0_SYND		0xc0002006
-#define MSR_AMD64_SMCA_MC0_DESTAT	0xc0002008
-#define MSR_AMD64_SMCA_MC0_DEADDR	0xc0002009
-#define MSR_AMD64_SMCA_MC0_MISC1	0xc000200a
+enum {
+	MSR_AMD64_SMCA_MC0_CTL = 0xc0002000,
+	MSR_AMD64_SMCA_MC0_STATUS = 0xc0002001,
+	MSR_AMD64_SMCA_MC0_ADDR = 0xc0002002,
+	MSR_AMD64_SMCA_MC0_MISC0 = 0xc0002003,
+	MSR_AMD64_SMCA_MC0_CONFIG = 0xc0002004,
+	MSR_AMD64_SMCA_MC0_IPID = 0xc0002005,
+	MSR_AMD64_SMCA_MC0_SYND = 0xc0002006,
+	MSR_AMD64_SMCA_MC0_DESTAT = 0xc0002008,
+	MSR_AMD64_SMCA_MC0_DEADDR = 0xc0002009,
+	MSR_AMD64_SMCA_MC0_MISC1 = 0xc000200a,
+};
 /* Registers MISC2 to MISC4 are at offsets B to D. */
 #define MSR_AMD64_SMCA_MC0_SYND1	0xc000200e
 #define MSR_AMD64_SMCA_MC0_SYND2	0xc000200f
@@ -268,7 +276,7 @@ void mce_log(struct mce_hw_err *err);
 DECLARE_PER_CPU(struct device *, mce_device);
 
 /* Maximum number of MCA banks per CPU. */
-#define MAX_NR_BANKS 64
+enum { MAX_NR_BANKS = 64 };
 
 #ifdef CONFIG_X86_MCE_INTEL
 void mce_intel_feature_init(struct cpuinfo_x86 *c);

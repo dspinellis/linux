@@ -4,8 +4,10 @@
 
 /* Kernel controls MTRR and/or PAT MSRs. */
 extern unsigned int memory_caching_control;
-#define CACHE_MTRR 0x01
-#define CACHE_PAT  0x02
+enum {
+	CACHE_MTRR = 0x01,
+	CACHE_PAT = 0x02,
+};
 
 void cache_disable(void);
 void cache_enable(void);

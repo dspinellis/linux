@@ -39,7 +39,7 @@
 
 #include "8250.h"
 
-#define PASS_LIMIT	512
+enum { PASS_LIMIT = 512 };
 
 struct irq_info {
 	struct			hlist_node node;
@@ -48,7 +48,7 @@ struct irq_info {
 	struct list_head	*head;
 };
 
-#define IRQ_HASH_BITS		5	/* Can be adjusted later */
+enum { IRQ_HASH_BITS = 5 }; /* Can be adjusted later */
 static DEFINE_HASHTABLE(irq_lists, IRQ_HASH_BITS);
 static DEFINE_MUTEX(hash_mutex);	/* Used to walk the hash */
 

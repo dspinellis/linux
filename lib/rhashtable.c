@@ -27,7 +27,7 @@
 #include <linux/export.h>
 
 #define HASH_DEFAULT_SIZE	64UL
-#define HASH_MIN_SIZE		4U
+enum { HASH_MIN_SIZE = 4U };
 
 union nested_table {
 	union nested_table __rcu *table;

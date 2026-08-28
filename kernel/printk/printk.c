@@ -137,7 +137,7 @@ enum devkmsg_log_masks {
 };
 
 /* Keep both the 'on' and 'off' bits clear, i.e. ratelimit by default: */
-#define DEVKMSG_LOG_MASK_DEFAULT	0
+enum { DEVKMSG_LOG_MASK_DEFAULT = 0 };
 
 static unsigned int __read_mostly devkmsg_log = DEVKMSG_LOG_MASK_DEFAULT;
 
@@ -362,7 +362,7 @@ static int console_locked;
  *	Array of consoles built from command line options (console=)
  */
 
-#define MAX_CMDLINECONSOLES 8
+enum { MAX_CMDLINECONSOLES = 8 };
 
 static struct console_cmdline console_cmdline[MAX_CMDLINECONSOLES];
 
@@ -578,7 +578,7 @@ u32 log_buf_len_get(void)
  * must be greater than two. Note that only half of the buffer is available
  * when the index points to the middle.
  */
-#define MAX_LOG_TAKE_PART 4
+enum { MAX_LOG_TAKE_PART = 4 };
 static const char trunc_msg[] = "<truncated>";
 
 static void truncate_msg(u16 *text_len, u16 *trunc_msg_len)
@@ -2065,7 +2065,7 @@ static u8 printk_count_nmi_early;
  * a WARN), but a higher value is used in case some printk-internal errors
  * exist, such as the ringbuffer validation checks failing.
  */
-#define PRINTK_MAX_RECURSION 3
+enum { PRINTK_MAX_RECURSION = 3 };
 
 /*
  * Return a pointer to the dedicated counter for the CPU+context of the
@@ -2133,7 +2133,7 @@ static inline void printk_delay(int level)
 	}
 }
 
-#define CALLER_ID_MASK 0x80000000
+enum { CALLER_ID_MASK = 0x80000000 };
 
 static inline u32 printk_caller_id(void)
 {
@@ -4589,8 +4589,10 @@ bool pr_flush(int timeout_ms, bool reset_on_progress)
 /*
  * Delayed printk version, for scheduler-internal messages:
  */
-#define PRINTK_PENDING_WAKEUP	0x01
-#define PRINTK_PENDING_OUTPUT	0x02
+enum {
+	PRINTK_PENDING_WAKEUP = 0x01,
+	PRINTK_PENDING_OUTPUT = 0x02,
+};
 
 static DEFINE_PER_CPU(int, printk_pending);
 

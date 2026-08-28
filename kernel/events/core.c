@@ -500,9 +500,9 @@ static int sysctl_perf_event_mlock __read_mostly = 512 + (PAGE_SIZE / 1024);
 /*
  * max perf event sample rate
  */
-#define DEFAULT_MAX_SAMPLE_RATE		100000
+enum { DEFAULT_MAX_SAMPLE_RATE = 100000 };
 #define DEFAULT_SAMPLE_PERIOD_NS	(NSEC_PER_SEC / DEFAULT_MAX_SAMPLE_RATE)
-#define DEFAULT_CPU_TIME_MAX_PERCENT	25
+enum { DEFAULT_CPU_TIME_MAX_PERCENT = 25 };
 
 int sysctl_perf_event_sample_rate __read_mostly	= DEFAULT_MAX_SAMPLE_RATE;
 static int sysctl_perf_cpu_time_max_percent __read_mostly = DEFAULT_CPU_TIME_MAX_PERCENT;
@@ -621,7 +621,7 @@ core_initcall(init_events_core_sysctls);
  * get any real work done.  This will drop the sample rate when
  * we detect that events are taking too long.
  */
-#define NR_ACCUMULATED_SAMPLES 128
+enum { NR_ACCUMULATED_SAMPLES = 128 };
 static DEFINE_PER_CPU(u64, running_sample_length);
 
 static u64 __report_avg;
@@ -868,8 +868,8 @@ static_assert(offsetof(struct perf_event_context, timeguest) -
 	      offsetof(struct perf_event_context, time) ==
 	      sizeof(struct perf_time_ctx));
 
-#define T_TOTAL		0
-#define T_GUEST		1
+enum { T_TOTAL = 0 };
+enum { T_GUEST = 1 };
 
 static inline u64 __perf_event_time_ctx(struct perf_event *event,
 					struct perf_time_ctx *times)
@@ -2556,11 +2556,11 @@ ctx_time_update_event(struct perf_event_context *ctx, struct perf_event *event)
 	}
 }
 
-#define DETACH_GROUP	0x01UL
-#define DETACH_CHILD	0x02UL
-#define DETACH_EXIT	0x04UL
-#define DETACH_REVOKE	0x08UL
-#define DETACH_DEAD	0x10UL
+static const unsigned long DETACH_GROUP __maybe_unused = 0x01UL;
+static const unsigned long DETACH_CHILD __maybe_unused = 0x02UL;
+static const unsigned long DETACH_EXIT __maybe_unused = 0x04UL;
+static const unsigned long DETACH_REVOKE __maybe_unused = 0x08UL;
+static const unsigned long DETACH_DEAD __maybe_unused = 0x10UL;
 
 /*
  * Cross CPU call to remove a performance event
@@ -2752,7 +2752,7 @@ void perf_event_disable_inatomic(struct perf_event *event)
 	irq_work_queue(&event->pending_disable_irq);
 }
 
-#define MAX_INTERRUPTS (~0ULL)
+static const unsigned long long MAX_INTERRUPTS __maybe_unused = (~0ULL);
 
 static void perf_log_throttle(struct perf_event *event, int enable);
 static void perf_log_itrace_start(struct perf_event *event);

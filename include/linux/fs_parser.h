@@ -30,6 +30,11 @@ fs_param_type fs_param_is_bool, fs_param_is_u32, fs_param_is_s32, fs_param_is_u6
 	fs_param_is_enum, fs_param_is_string, fs_param_is_blockdev,
 	fs_param_is_fd, fs_param_is_uid, fs_param_is_gid,
 	fs_param_is_file_or_string;
+enum {
+	fs_param_neg_with_no = 0x0002, /* "noxxx" is negative param */
+	fs_param_can_be_empty = 0x0004, /* "xxx=" is allowed */
+	fs_param_deprecated = 0x0008, /* The param is deprecated */
+};
 
 /*
  * Specification of the type of value a parameter wants.
@@ -42,9 +47,6 @@ struct fs_parameter_spec {
 	fs_param_type		*type;	/* The desired parameter type */
 	u8			opt;	/* Option number (returned by fs_parse()) */
 	unsigned short		flags;
-#define fs_param_neg_with_no	0x0002	/* "noxxx" is negative param */
-#define fs_param_can_be_empty	0x0004	/* "xxx=" is allowed */
-#define fs_param_deprecated	0x0008	/* The param is deprecated */
 	const void		*data;
 };
 

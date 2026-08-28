@@ -15,8 +15,10 @@ struct timer_events {
 
 #ifdef CONFIG_GENERIC_CLOCKEVENTS
 
-# define TICK_DO_TIMER_NONE	-1
-# define TICK_DO_TIMER_BOOT	-2
+enum {
+	TICK_DO_TIMER_NONE = -1,
+	TICK_DO_TIMER_BOOT = -2,
+};
 
 DECLARE_PER_CPU(struct tick_device, tick_cpu_device);
 extern ktime_t tick_next_period;
@@ -207,7 +209,7 @@ void hrtimers_resume_local(void);
 #elif HZ < 67
 #define JIFFIES_SHIFT	7
 #else
-#define JIFFIES_SHIFT	8
+enum { JIFFIES_SHIFT = 8 };
 #endif
 
 extern ssize_t sysfs_get_uname(const char *buf, char *dst, size_t cnt);

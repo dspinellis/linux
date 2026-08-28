@@ -109,7 +109,7 @@
 #  define PREFETCH_L2(ptr) do { (void)(ptr); } while (0)  /* disabled */
 #endif  /* NO_PREFETCH */
 
-#define CACHELINE_SIZE 64
+enum { CACHELINE_SIZE = 64 };
 
 #define PREFETCH_AREA(p, s)                              \
     do {                                                 \

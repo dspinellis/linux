@@ -50,7 +50,7 @@ struct input_event {
  * Protocol version.
  */
 
-#define EV_VERSION		0x010001
+enum { EV_VERSION = 0x010001 };
 
 /*
  * IOCTLs (0x00 - 0x7f)
@@ -98,6 +98,7 @@ struct input_absinfo {
 	__s32 flat;
 	__s32 resolution;
 };
+enum { INPUT_KEYMAP_BY_INDEX = (1 << 0) };
 
 /**
  * struct input_keymap_entry - used by EVIOCGKEYCODE/EVIOCSKEYCODE ioctls
@@ -115,7 +116,6 @@ struct input_absinfo {
  * (depending on which element was used to perform lookup).
  */
 struct input_keymap_entry {
-#define INPUT_KEYMAP_BY_INDEX	(1 << 0)
 	__u8  flags;
 	__u8  len;
 	__u16 index;
@@ -246,52 +246,64 @@ struct input_mask {
  * IDs.
  */
 
-#define ID_BUS			0
-#define ID_VENDOR		1
-#define ID_PRODUCT		2
-#define ID_VERSION		3
+enum {
+	ID_BUS = 0,
+	ID_VENDOR = 1,
+	ID_PRODUCT = 2,
+	ID_VERSION = 3,
+};
 
-#define BUS_PCI			0x01
-#define BUS_ISAPNP		0x02
-#define BUS_USB			0x03
-#define BUS_HIL			0x04
-#define BUS_BLUETOOTH		0x05
-#define BUS_VIRTUAL		0x06
+enum {
+	BUS_PCI = 0x01,
+	BUS_ISAPNP = 0x02,
+	BUS_USB = 0x03,
+	BUS_HIL = 0x04,
+	BUS_BLUETOOTH = 0x05,
+	BUS_VIRTUAL = 0x06,
+};
 
-#define BUS_ISA			0x10
-#define BUS_I8042		0x11
-#define BUS_XTKBD		0x12
-#define BUS_RS232		0x13
-#define BUS_GAMEPORT		0x14
-#define BUS_PARPORT		0x15
-#define BUS_AMIGA		0x16
-#define BUS_ADB			0x17
-#define BUS_I2C			0x18
-#define BUS_HOST		0x19
-#define BUS_GSC			0x1A
-#define BUS_ATARI		0x1B
-#define BUS_SPI			0x1C
-#define BUS_RMI			0x1D
+enum {
+	BUS_ISA = 0x10,
+	BUS_I8042 = 0x11,
+	BUS_XTKBD = 0x12,
+	BUS_RS232 = 0x13,
+	BUS_GAMEPORT = 0x14,
+	BUS_PARPORT = 0x15,
+	BUS_AMIGA = 0x16,
+	BUS_ADB = 0x17,
+	BUS_I2C = 0x18,
+	BUS_HOST = 0x19,
+	BUS_GSC = 0x1A,
+	BUS_ATARI = 0x1B,
+	BUS_SPI = 0x1C,
+	BUS_RMI = 0x1D,
+};
 #define BUS_CEC			0x1E
 #define BUS_INTEL_ISHTP		0x1F
-#define BUS_AMD_SFH		0x20
-#define BUS_SDW			0x21
+enum {
+	BUS_AMD_SFH = 0x20,
+	BUS_SDW = 0x21,
+};
 
 /*
  * MT_TOOL types
  */
-#define MT_TOOL_FINGER		0x00
-#define MT_TOOL_PEN		0x01
-#define MT_TOOL_PALM		0x02
-#define MT_TOOL_DIAL		0x0a
+enum {
+	MT_TOOL_FINGER = 0x00,
+	MT_TOOL_PEN = 0x01,
+	MT_TOOL_PALM = 0x02,
+	MT_TOOL_DIAL = 0x0a,
+};
 #define MT_TOOL_MAX		0x0f
 
 /*
  * Values describing the status of a force-feedback effect
  */
-#define FF_STATUS_STOPPED	0x00
-#define FF_STATUS_PLAYING	0x01
-#define FF_STATUS_MAX		0x01
+enum {
+	FF_STATUS_STOPPED = 0x00,
+	FF_STATUS_PLAYING = 0x01,
+	FF_STATUS_MAX = 0x01,
+};
 
 /*
  * Structures used in ioctls to upload effects to a device
@@ -492,14 +504,16 @@ struct ff_effect {
  */
 
 #define FF_HAPTIC		0x4f
-#define FF_RUMBLE	0x50
-#define FF_PERIODIC	0x51
-#define FF_CONSTANT	0x52
-#define FF_SPRING	0x53
-#define FF_FRICTION	0x54
-#define FF_DAMPER	0x55
-#define FF_INERTIA	0x56
-#define FF_RAMP		0x57
+enum {
+	FF_RUMBLE = 0x50,
+	FF_PERIODIC = 0x51,
+	FF_CONSTANT = 0x52,
+	FF_SPRING = 0x53,
+	FF_FRICTION = 0x54,
+	FF_DAMPER = 0x55,
+	FF_INERTIA = 0x56,
+	FF_RAMP = 0x57,
+};
 
 #define FF_EFFECT_MIN	FF_HAPTIC
 #define FF_EFFECT_MAX	FF_RAMP
@@ -508,12 +522,14 @@ struct ff_effect {
  * Force feedback periodic effect types
  */
 
-#define FF_SQUARE	0x58
-#define FF_TRIANGLE	0x59
-#define FF_SINE		0x5a
-#define FF_SAW_UP	0x5b
-#define FF_SAW_DOWN	0x5c
-#define FF_CUSTOM	0x5d
+enum {
+	FF_SQUARE = 0x58,
+	FF_TRIANGLE = 0x59,
+	FF_SINE = 0x5a,
+	FF_SAW_UP = 0x5b,
+	FF_SAW_DOWN = 0x5c,
+	FF_CUSTOM = 0x5d,
+};
 
 #define FF_WAVEFORM_MIN	FF_SQUARE
 #define FF_WAVEFORM_MAX	FF_CUSTOM
@@ -522,8 +538,10 @@ struct ff_effect {
  * Set ff device properties
  */
 
-#define FF_GAIN		0x60
-#define FF_AUTOCENTER	0x61
+enum {
+	FF_GAIN = 0x60,
+	FF_AUTOCENTER = 0x61,
+};
 
 /*
  * ff->playback(effect_id = FF_GAIN) is the first effect_id to

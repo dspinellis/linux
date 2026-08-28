@@ -8,7 +8,7 @@
 #define _UAPI_LINUX_NETDEV_H
 
 #define NETDEV_FAMILY_NAME	"netdev"
-#define NETDEV_FAMILY_VERSION	1
+enum { NETDEV_FAMILY_VERSION = 1 };
 
 /**
  * enum netdev_xdp_act

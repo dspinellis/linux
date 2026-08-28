@@ -29,7 +29,7 @@
 *  Constants
 ****************************************************************/
 
-#define HUF_DECODER_FAST_TABLELOG 11
+enum { HUF_DECODER_FAST_TABLELOG = 11 };
 
 /* **************************************************************
 *  Macros
@@ -38,7 +38,7 @@
 #ifdef HUF_DISABLE_FAST_DECODE
 # define HUF_ENABLE_FAST_DECODE 0
 #else
-# define HUF_ENABLE_FAST_DECODE 1
+enum { HUF_ENABLE_FAST_DECODE = 1 };
 #endif
 
 /* These two optional macros force the use one way or another of the two

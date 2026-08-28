@@ -30,7 +30,7 @@ static struct kobj_map *cdev_map __ro_after_init;
 
 static DEFINE_MUTEX(chrdevs_lock);
 
-#define CHRDEV_MAJOR_HASH_SIZE 255
+enum { CHRDEV_MAJOR_HASH_SIZE = 255 };
 
 static struct char_device_struct {
 	struct char_device_struct *next;

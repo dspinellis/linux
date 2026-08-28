@@ -29,7 +29,7 @@
 
 struct screen_info;
 
-#define EFI_SUCCESS		0
+enum { EFI_SUCCESS = 0 };
 #define EFI_LOAD_ERROR		( 1 | (1UL << (BITS_PER_LONG-1)))
 #define EFI_INVALID_PARAMETER	( 2 | (1UL << (BITS_PER_LONG-1)))
 #define EFI_UNSUPPORTED		( 3 | (1UL << (BITS_PER_LONG-1)))
@@ -95,23 +95,25 @@ typedef	struct {
  */
 
 /* Memory types: */
-#define EFI_RESERVED_TYPE		 0
-#define EFI_LOADER_CODE			 1
-#define EFI_LOADER_DATA			 2
-#define EFI_BOOT_SERVICES_CODE		 3
-#define EFI_BOOT_SERVICES_DATA		 4
-#define EFI_RUNTIME_SERVICES_CODE	 5
-#define EFI_RUNTIME_SERVICES_DATA	 6
-#define EFI_CONVENTIONAL_MEMORY		 7
-#define EFI_UNUSABLE_MEMORY		 8
-#define EFI_ACPI_RECLAIM_MEMORY		 9
-#define EFI_ACPI_MEMORY_NVS		10
-#define EFI_MEMORY_MAPPED_IO		11
-#define EFI_MEMORY_MAPPED_IO_PORT_SPACE	12
-#define EFI_PAL_CODE			13
-#define EFI_PERSISTENT_MEMORY		14
-#define EFI_UNACCEPTED_MEMORY		15
-#define EFI_MAX_MEMORY_TYPE		16
+enum {
+	EFI_RESERVED_TYPE = 0,
+	EFI_LOADER_CODE = 1,
+	EFI_LOADER_DATA = 2,
+	EFI_BOOT_SERVICES_CODE = 3,
+	EFI_BOOT_SERVICES_DATA = 4,
+	EFI_RUNTIME_SERVICES_CODE = 5,
+	EFI_RUNTIME_SERVICES_DATA = 6,
+	EFI_CONVENTIONAL_MEMORY = 7,
+	EFI_UNUSABLE_MEMORY = 8,
+	EFI_ACPI_RECLAIM_MEMORY = 9,
+	EFI_ACPI_MEMORY_NVS = 10,
+	EFI_MEMORY_MAPPED_IO = 11,
+	EFI_MEMORY_MAPPED_IO_PORT_SPACE = 12,
+	EFI_PAL_CODE = 13,
+	EFI_PERSISTENT_MEMORY = 14,
+	EFI_UNACCEPTED_MEMORY = 15,
+	EFI_MAX_MEMORY_TYPE = 16,
+};
 
 /* Attribute values: */
 #define EFI_MEMORY_UC			BIT_ULL(0)	/* uncached */
@@ -130,9 +132,9 @@ typedef	struct {
 #define EFI_MEMORY_HOT_PLUGGABLE	BIT_ULL(20)	/* supports unplugging at runtime */
 #define EFI_MEMORY_RUNTIME		BIT_ULL(63)	/* range requires runtime mapping */
 
-#define EFI_MEMORY_DESCRIPTOR_VERSION	1
+enum { EFI_MEMORY_DESCRIPTOR_VERSION = 1 };
 
-#define EFI_PAGE_SHIFT		12
+enum { EFI_PAGE_SHIFT = 12 };
 #define EFI_PAGE_SIZE		(1UL << EFI_PAGE_SHIFT)
 #define EFI_PAGES_MAX		(U64_MAX >> EFI_PAGE_SHIFT)
 
@@ -201,9 +203,11 @@ struct efi_image_auth {
 /*
  * EFI capsule flags
  */
-#define EFI_CAPSULE_PERSIST_ACROSS_RESET	0x00010000
-#define EFI_CAPSULE_POPULATE_SYSTEM_TABLE	0x00020000
-#define EFI_CAPSULE_INITIATE_RESET		0x00040000
+enum {
+	EFI_CAPSULE_PERSIST_ACROSS_RESET = 0x00010000,
+	EFI_CAPSULE_POPULATE_SYSTEM_TABLE = 0x00020000,
+	EFI_CAPSULE_INITIATE_RESET = 0x00040000,
+};
 
 struct capsule_info {
 	efi_capsule_header_t	header;
@@ -224,8 +228,10 @@ int __efi_capsule_setup_info(struct capsule_info *cap_info);
 /*
  * Types and defines for Time Services
  */
-#define EFI_TIME_ADJUST_DAYLIGHT 0x1
-#define EFI_TIME_IN_DAYLIGHT     0x2
+enum {
+	EFI_TIME_ADJUST_DAYLIGHT = 0x1,
+	EFI_TIME_IN_DAYLIGHT = 0x2,
+};
 #define EFI_UNSPECIFIED_TIMEZONE 0x07ff
 
 typedef struct {
@@ -253,15 +259,17 @@ typedef union efi_boot_services efi_boot_services_t;
 /*
  * Types and defines for EFI ResetSystem
  */
-#define EFI_RESET_COLD 0
-#define EFI_RESET_WARM 1
-#define EFI_RESET_SHUTDOWN 2
+enum {
+	EFI_RESET_COLD = 0,
+	EFI_RESET_WARM = 1,
+	EFI_RESET_SHUTDOWN = 2,
+};
 
 /*
  * EFI Runtime Services table
  */
 #define EFI_RUNTIME_SERVICES_SIGNATURE ((u64)0x5652453544e5552ULL)
-#define EFI_RUNTIME_SERVICES_REVISION  0x00010000
+enum { EFI_RUNTIME_SERVICES_REVISION = 0x00010000 };
 
 typedef struct {
 	efi_table_hdr_t hdr;
@@ -471,12 +479,14 @@ typedef struct {
 #define EFI_SYSTEM_TABLE_SIGNATURE ((u64)0x5453595320494249ULL)
 #define EFI_DXE_SERVICES_TABLE_SIGNATURE ((u64)0x565245535f455844ULL)
 
-#define EFI_2_30_SYSTEM_TABLE_REVISION  ((2 << 16) | (30))
-#define EFI_2_20_SYSTEM_TABLE_REVISION  ((2 << 16) | (20))
-#define EFI_2_10_SYSTEM_TABLE_REVISION  ((2 << 16) | (10))
-#define EFI_2_00_SYSTEM_TABLE_REVISION  ((2 << 16) | (00))
-#define EFI_1_10_SYSTEM_TABLE_REVISION  ((1 << 16) | (10))
-#define EFI_1_02_SYSTEM_TABLE_REVISION  ((1 << 16) | (02))
+enum {
+	EFI_2_30_SYSTEM_TABLE_REVISION = ((2 << 16) | (30)),
+	EFI_2_20_SYSTEM_TABLE_REVISION = ((2 << 16) | (20)),
+	EFI_2_10_SYSTEM_TABLE_REVISION = ((2 << 16) | (10)),
+	EFI_2_00_SYSTEM_TABLE_REVISION = ((2 << 16) | (00)),
+	EFI_1_10_SYSTEM_TABLE_REVISION = ((1 << 16) | (10)),
+	EFI_1_02_SYSTEM_TABLE_REVISION = ((1 << 16) | (02)),
+};
 
 typedef struct {
 	efi_table_hdr_t hdr;
@@ -563,6 +573,9 @@ struct efi_memory_map_data {
 	unsigned long desc_size;
 	unsigned long flags;
 };
+static const unsigned long EFI_MEMMAP_LATE __maybe_unused = (1UL << 0);
+static const unsigned long EFI_MEMMAP_MEMBLOCK __maybe_unused = (1UL << 1);
+static const unsigned long EFI_MEMMAP_SLAB __maybe_unused = (1UL << 2);
 
 struct efi_memory_map {
 	phys_addr_t phys_map;
@@ -571,9 +584,6 @@ struct efi_memory_map {
 	int nr_map;
 	unsigned long desc_version;
 	unsigned long desc_size;
-#define EFI_MEMMAP_LATE (1UL << 0)
-#define EFI_MEMMAP_MEMBLOCK (1UL << 1)
-#define EFI_MEMMAP_SLAB (1UL << 2)
 	unsigned long flags;
 };
 
@@ -588,13 +598,13 @@ typedef struct {
 	u32 runtime_services_supported;
 } efi_rt_properties_table_t;
 
-#define EFI_RT_PROPERTIES_TABLE_VERSION	0x1
+enum { EFI_RT_PROPERTIES_TABLE_VERSION = 0x1 };
 
-#define EFI_INVALID_TABLE_ADDR		(~0UL)
+static const unsigned long EFI_INVALID_TABLE_ADDR __maybe_unused = (~0UL);
 
 // BIT0 implies that Runtime code includes the forward control flow guard
 // instruction, such as X86 CET-IBT or ARM BTI.
-#define EFI_MEMORY_ATTRIBUTES_FLAGS_RT_FORWARD_CONTROL_FLOW_GUARD	0x1
+enum { EFI_MEMORY_ATTRIBUTES_FLAGS_RT_FORWARD_CONTROL_FLOW_GUARD = 0x1 };
 
 typedef struct {
 	u32 version;
@@ -670,26 +680,30 @@ extern struct efi {
 	unsigned long			flags;
 } efi;
 
-#define EFI_RT_SUPPORTED_GET_TIME				0x0001
-#define EFI_RT_SUPPORTED_SET_TIME				0x0002
-#define EFI_RT_SUPPORTED_GET_WAKEUP_TIME			0x0004
-#define EFI_RT_SUPPORTED_SET_WAKEUP_TIME			0x0008
-#define EFI_RT_SUPPORTED_GET_VARIABLE				0x0010
-#define EFI_RT_SUPPORTED_GET_NEXT_VARIABLE_NAME			0x0020
-#define EFI_RT_SUPPORTED_SET_VARIABLE				0x0040
-#define EFI_RT_SUPPORTED_SET_VIRTUAL_ADDRESS_MAP		0x0080
-#define EFI_RT_SUPPORTED_CONVERT_POINTER			0x0100
-#define EFI_RT_SUPPORTED_GET_NEXT_HIGH_MONOTONIC_COUNT		0x0200
-#define EFI_RT_SUPPORTED_RESET_SYSTEM				0x0400
-#define EFI_RT_SUPPORTED_UPDATE_CAPSULE				0x0800
-#define EFI_RT_SUPPORTED_QUERY_CAPSULE_CAPABILITIES		0x1000
-#define EFI_RT_SUPPORTED_QUERY_VARIABLE_INFO			0x2000
+enum {
+	EFI_RT_SUPPORTED_GET_TIME = 0x0001,
+	EFI_RT_SUPPORTED_SET_TIME = 0x0002,
+	EFI_RT_SUPPORTED_GET_WAKEUP_TIME = 0x0004,
+	EFI_RT_SUPPORTED_SET_WAKEUP_TIME = 0x0008,
+	EFI_RT_SUPPORTED_GET_VARIABLE = 0x0010,
+	EFI_RT_SUPPORTED_GET_NEXT_VARIABLE_NAME = 0x0020,
+	EFI_RT_SUPPORTED_SET_VARIABLE = 0x0040,
+	EFI_RT_SUPPORTED_SET_VIRTUAL_ADDRESS_MAP = 0x0080,
+	EFI_RT_SUPPORTED_CONVERT_POINTER = 0x0100,
+	EFI_RT_SUPPORTED_GET_NEXT_HIGH_MONOTONIC_COUNT = 0x0200,
+	EFI_RT_SUPPORTED_RESET_SYSTEM = 0x0400,
+	EFI_RT_SUPPORTED_UPDATE_CAPSULE = 0x0800,
+	EFI_RT_SUPPORTED_QUERY_CAPSULE_CAPABILITIES = 0x1000,
+	EFI_RT_SUPPORTED_QUERY_VARIABLE_INFO = 0x2000,
+};
 
 #define EFI_RT_SUPPORTED_ALL					0x3fff
 
-#define EFI_RT_SUPPORTED_TIME_SERVICES				0x0003
-#define EFI_RT_SUPPORTED_WAKEUP_SERVICES			0x000c
-#define EFI_RT_SUPPORTED_VARIABLE_SERVICES			0x0070
+enum {
+	EFI_RT_SUPPORTED_TIME_SERVICES = 0x0003,
+	EFI_RT_SUPPORTED_WAKEUP_SERVICES = 0x000c,
+	EFI_RT_SUPPORTED_VARIABLE_SERVICES = 0x0070,
+};
 
 extern struct mm_struct efi_mm;
 
@@ -836,17 +850,19 @@ extern int __init parse_efi_signature_list(
  * We play games with efi_enabled so that the compiler will, if
  * possible, remove EFI-related code altogether.
  */
-#define EFI_BOOT		0	/* Were we booted from EFI? */
-#define EFI_CONFIG_TABLES	2	/* Can we use EFI config tables? */
-#define EFI_RUNTIME_SERVICES	3	/* Can we use runtime services? */
-#define EFI_MEMMAP		4	/* Can we use EFI memory map? */
-#define EFI_64BIT		5	/* Is the firmware 64-bit? */
-#define EFI_PARAVIRT		6	/* Access is via a paravirt interface */
-#define EFI_ARCH_1		7	/* First arch-specific bit */
-#define EFI_DBG			8	/* Print additional debug info at runtime */
-#define EFI_MEM_ATTR		9	/* Did firmware publish an EFI_MEMORY_ATTRIBUTES table? */
-#define EFI_MEM_NO_SOFT_RESERVE	10	/* Is the kernel configured to ignore soft reservations? */
-#define EFI_PRESERVE_BS_REGIONS	11	/* Are EFI boot-services memory segments available? */
+enum {
+	EFI_BOOT = 0, /* Were we booted from EFI? */
+	EFI_CONFIG_TABLES = 2, /* Can we use EFI config tables? */
+	EFI_RUNTIME_SERVICES = 3, /* Can we use runtime services? */
+	EFI_MEMMAP = 4, /* Can we use EFI memory map? */
+	EFI_64BIT = 5, /* Is the firmware 64-bit? */
+	EFI_PARAVIRT = 6, /* Access is via a paravirt interface */
+	EFI_ARCH_1 = 7, /* First arch-specific bit */
+	EFI_DBG = 8, /* Print additional debug info at runtime */
+	EFI_MEM_ATTR = 9, /* Did firmware publish an EFI_MEMORY_ATTRIBUTES table? */
+	EFI_MEM_NO_SOFT_RESERVE = 10, /* Is the kernel configured to ignore soft reservations? */
+	EFI_PRESERVE_BS_REGIONS = 11, /* Are EFI boot-services memory segments available? */
+};
 
 #ifdef CONFIG_EFI
 /*
@@ -897,13 +913,15 @@ extern int efi_status_to_err(efi_status_t status);
 /*
  * Variable Attributes
  */
-#define EFI_VARIABLE_NON_VOLATILE       0x0000000000000001
-#define EFI_VARIABLE_BOOTSERVICE_ACCESS 0x0000000000000002
-#define EFI_VARIABLE_RUNTIME_ACCESS     0x0000000000000004
-#define EFI_VARIABLE_HARDWARE_ERROR_RECORD 0x0000000000000008
-#define EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS 0x0000000000000010
-#define EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS 0x0000000000000020
-#define EFI_VARIABLE_APPEND_WRITE	0x0000000000000040
+enum {
+	EFI_VARIABLE_NON_VOLATILE = 0x0000000000000001,
+	EFI_VARIABLE_BOOTSERVICE_ACCESS = 0x0000000000000002,
+	EFI_VARIABLE_RUNTIME_ACCESS = 0x0000000000000004,
+	EFI_VARIABLE_HARDWARE_ERROR_RECORD = 0x0000000000000008,
+	EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS = 0x0000000000000010,
+	EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS = 0x0000000000000020,
+	EFI_VARIABLE_APPEND_WRITE = 0x0000000000000040,
+};
 
 #define EFI_VARIABLE_MASK	(EFI_VARIABLE_NON_VOLATILE | \
 				EFI_VARIABLE_BOOTSERVICE_ACCESS | \
@@ -921,40 +939,42 @@ extern int efi_status_to_err(efi_status_t status);
 /*
  * EFI Device Path information
  */
-#define EFI_DEV_HW			0x01
-#define  EFI_DEV_PCI				 1
-#define  EFI_DEV_PCCARD				 2
-#define  EFI_DEV_MEM_MAPPED			 3
-#define  EFI_DEV_VENDOR				 4
-#define  EFI_DEV_CONTROLLER			 5
-#define EFI_DEV_ACPI			0x02
-#define   EFI_DEV_BASIC_ACPI			 1
-#define   EFI_DEV_EXPANDED_ACPI			 2
-#define EFI_DEV_MSG			0x03
-#define   EFI_DEV_MSG_ATAPI			 1
-#define   EFI_DEV_MSG_SCSI			 2
-#define   EFI_DEV_MSG_FC			 3
-#define   EFI_DEV_MSG_1394			 4
-#define   EFI_DEV_MSG_USB			 5
-#define   EFI_DEV_MSG_USB_CLASS			15
-#define   EFI_DEV_MSG_I20			 6
-#define   EFI_DEV_MSG_MAC			11
-#define   EFI_DEV_MSG_IPV4			12
-#define   EFI_DEV_MSG_IPV6			13
-#define   EFI_DEV_MSG_INFINIBAND		 9
-#define   EFI_DEV_MSG_UART			14
-#define   EFI_DEV_MSG_VENDOR			10
-#define EFI_DEV_MEDIA			0x04
-#define   EFI_DEV_MEDIA_HARD_DRIVE		 1
-#define   EFI_DEV_MEDIA_CDROM			 2
-#define   EFI_DEV_MEDIA_VENDOR			 3
-#define   EFI_DEV_MEDIA_FILE			 4
-#define   EFI_DEV_MEDIA_PROTOCOL		 5
-#define   EFI_DEV_MEDIA_REL_OFFSET		 8
-#define EFI_DEV_BIOS_BOOT		0x05
+enum {
+	EFI_DEV_HW = 0x01,
+	EFI_DEV_PCI = 1,
+	EFI_DEV_PCCARD = 2,
+	EFI_DEV_MEM_MAPPED = 3,
+	EFI_DEV_VENDOR = 4,
+	EFI_DEV_CONTROLLER = 5,
+	EFI_DEV_ACPI = 0x02,
+	EFI_DEV_BASIC_ACPI = 1,
+	EFI_DEV_EXPANDED_ACPI = 2,
+	EFI_DEV_MSG = 0x03,
+	EFI_DEV_MSG_ATAPI = 1,
+	EFI_DEV_MSG_SCSI = 2,
+	EFI_DEV_MSG_FC = 3,
+	EFI_DEV_MSG_1394 = 4,
+	EFI_DEV_MSG_USB = 5,
+	EFI_DEV_MSG_USB_CLASS = 15,
+	EFI_DEV_MSG_I20 = 6,
+	EFI_DEV_MSG_MAC = 11,
+	EFI_DEV_MSG_IPV4 = 12,
+	EFI_DEV_MSG_IPV6 = 13,
+	EFI_DEV_MSG_INFINIBAND = 9,
+	EFI_DEV_MSG_UART = 14,
+	EFI_DEV_MSG_VENDOR = 10,
+	EFI_DEV_MEDIA = 0x04,
+	EFI_DEV_MEDIA_HARD_DRIVE = 1,
+	EFI_DEV_MEDIA_CDROM = 2,
+	EFI_DEV_MEDIA_VENDOR = 3,
+	EFI_DEV_MEDIA_FILE = 4,
+	EFI_DEV_MEDIA_PROTOCOL = 5,
+	EFI_DEV_MEDIA_REL_OFFSET = 8,
+	EFI_DEV_BIOS_BOOT = 0x05,
+};
 #define EFI_DEV_END_PATH		0x7F
 #define EFI_DEV_END_PATH2		0xFF
-#define   EFI_DEV_END_INSTANCE			0x01
+enum { EFI_DEV_END_INSTANCE = 0x01 };
 #define   EFI_DEV_END_ENTIRE			0xFF
 
 struct efi_generic_dev_path {
@@ -1052,7 +1072,7 @@ static inline u64 efivar_reserved_space(void) { return 0; }
  * This limit exists only for practical purposes, since name conversions
  * are bounds-checked and name data is occasionally stored in-line.
  */
-#define EFI_VAR_NAME_LEN	1024
+enum { EFI_VAR_NAME_LEN = 1024 };
 
 int efivars_register(struct efivars *efivars,
 		     const struct efivar_operations *ops);
@@ -1181,7 +1201,7 @@ static inline void efi_check_for_embedded_firmwares(void) { }
 	__s;								\
 })
 
-#define EFI_RANDOM_SEED_SIZE		32U // BLAKE2S_HASH_SIZE
+enum { EFI_RANDOM_SEED_SIZE = 32U }; // BLAKE2S_HASH_SIZE
 
 struct linux_efi_random_seed {
 	u32	size;
@@ -1335,8 +1355,10 @@ int ovmf_log_probe(unsigned long ovmf_debug_log_table);
 /*
  * efivar ops event type
  */
-#define EFIVAR_OPS_RDONLY 0
-#define EFIVAR_OPS_RDWR 1
+enum {
+	EFIVAR_OPS_RDONLY = 0,
+	EFIVAR_OPS_RDWR = 1,
+};
 
 extern struct blocking_notifier_head efivar_ops_nh;
 

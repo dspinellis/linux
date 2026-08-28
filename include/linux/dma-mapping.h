@@ -18,46 +18,46 @@
  * DMA_ATTR_WEAK_ORDERING: Specifies that reads and writes to the mapping
  * may be weakly ordered, that is that reads and writes may pass each other.
  */
-#define DMA_ATTR_WEAK_ORDERING		(1UL << 1)
+static const unsigned long DMA_ATTR_WEAK_ORDERING __maybe_unused = (1UL << 1);
 /*
  * DMA_ATTR_WRITE_COMBINE: Specifies that writes to the mapping may be
  * buffered to improve performance.
  */
-#define DMA_ATTR_WRITE_COMBINE		(1UL << 2)
+static const unsigned long DMA_ATTR_WRITE_COMBINE __maybe_unused = (1UL << 2);
 /*
  * DMA_ATTR_NO_KERNEL_MAPPING: Lets the platform to avoid creating a kernel
  * virtual mapping for the allocated buffer.
  */
-#define DMA_ATTR_NO_KERNEL_MAPPING	(1UL << 4)
+static const unsigned long DMA_ATTR_NO_KERNEL_MAPPING __maybe_unused = (1UL << 4);
 /*
  * DMA_ATTR_SKIP_CPU_SYNC: Allows platform code to skip synchronization of
  * the CPU cache for the given buffer assuming that it has been already
  * transferred to 'device' domain.
  */
-#define DMA_ATTR_SKIP_CPU_SYNC		(1UL << 5)
+static const unsigned long DMA_ATTR_SKIP_CPU_SYNC __maybe_unused = (1UL << 5);
 /*
  * DMA_ATTR_FORCE_CONTIGUOUS: Forces contiguous allocation of the buffer
  * in physical memory.
  */
-#define DMA_ATTR_FORCE_CONTIGUOUS	(1UL << 6)
+static const unsigned long DMA_ATTR_FORCE_CONTIGUOUS __maybe_unused = (1UL << 6);
 /*
  * DMA_ATTR_ALLOC_SINGLE_PAGES: This is a hint to the DMA-mapping subsystem
  * that it's probably not worth the time to try to allocate memory to in a way
  * that gives better TLB efficiency.
  */
-#define DMA_ATTR_ALLOC_SINGLE_PAGES	(1UL << 7)
+static const unsigned long DMA_ATTR_ALLOC_SINGLE_PAGES __maybe_unused = (1UL << 7);
 /*
  * DMA_ATTR_NO_WARN: This tells the DMA-mapping subsystem to suppress
  * allocation failure reports (similarly to __GFP_NOWARN).
  */
-#define DMA_ATTR_NO_WARN	(1UL << 8)
+static const unsigned long DMA_ATTR_NO_WARN __maybe_unused = (1UL << 8);
 
 /*
  * DMA_ATTR_PRIVILEGED: used to indicate that the buffer is fully
  * accessible at an elevated privilege level (and ideally inaccessible or
  * at least read-only at lesser-privileged levels).
  */
-#define DMA_ATTR_PRIVILEGED		(1UL << 9)
+static const unsigned long DMA_ATTR_PRIVILEGED __maybe_unused = (1UL << 9);
 
 /*
  * DMA_ATTR_MMIO - Indicates memory-mapped I/O (MMIO) region for DMA mapping
@@ -77,21 +77,21 @@
  * DMA_ATTR_MMIO will not perform any cache flushing. The address
  * provided must never be mapped cacheable into the CPU.
  */
-#define DMA_ATTR_MMIO		(1UL << 10)
+static const unsigned long DMA_ATTR_MMIO __maybe_unused = (1UL << 10);
 
 /*
  * DMA_ATTR_DEBUGGING_IGNORE_CACHELINES: Indicates the CPU cache line can be
  * overlapped. All mappings sharing a cacheline must have this attribute for
  * this to be considered safe.
  */
-#define DMA_ATTR_DEBUGGING_IGNORE_CACHELINES	(1UL << 11)
+static const unsigned long DMA_ATTR_DEBUGGING_IGNORE_CACHELINES __maybe_unused = (1UL << 11);
 
 /*
  * DMA_ATTR_REQUIRE_COHERENT: Indicates that DMA coherency is required.
  * All mappings that carry this attribute can't work with SWIOTLB and cache
  * flushing.
  */
-#define DMA_ATTR_REQUIRE_COHERENT	(1UL << 12)
+static const unsigned long DMA_ATTR_REQUIRE_COHERENT __maybe_unused = (1UL << 12);
 /*
  * DMA_ATTR_CC_SHARED: Indicates the DMA mapping is shared (decrypted) for
  * confidential computing guests. For normal system memory the caller must have
@@ -101,7 +101,7 @@
  * DMA_ATTR_MMIO to indicate shared MMIO. Unless DMA_ATTR_MMIO is provided
  * a struct page is required.
  */
-#define DMA_ATTR_CC_SHARED	(1UL << 13)
+static const unsigned long DMA_ATTR_CC_SHARED __maybe_unused = (1UL << 13);
 
 /*
  * A dma_addr_t can hold any valid DMA or bus address for the platform.  It can
@@ -125,7 +125,7 @@ struct dma_iova_state {
 /*
  * Use the high bit to mark if we used swiotlb for one or more ranges.
  */
-#define DMA_IOVA_USE_SWIOTLB		(1ULL << 63)
+static const unsigned long long DMA_IOVA_USE_SWIOTLB __maybe_unused = (1ULL << 63);
 
 static inline size_t dma_iova_size(struct dma_iova_state *state)
 {

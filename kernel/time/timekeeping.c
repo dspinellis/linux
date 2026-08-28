@@ -28,8 +28,10 @@
 #include "timekeeping_internal.h"
 #include "ntp_internal.h"
 
-#define TK_CLEAR_NTP		(1 << 0)
-#define TK_CLOCK_WAS_SET	(1 << 1)
+enum {
+	TK_CLEAR_NTP = (1 << 0),
+	TK_CLOCK_WAS_SET = (1 << 1),
+};
 
 #define TK_UPDATE_ALL		(TK_CLEAR_NTP | TK_CLOCK_WAS_SET)
 

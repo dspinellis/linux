@@ -8,7 +8,7 @@
 #define _UAPI_LINUX_MPTCP_PM_H
 
 #define MPTCP_PM_NAME	"mptcp_pm"
-#define MPTCP_PM_VER	1
+enum { MPTCP_PM_VER = 1 };
 
 /**
  * enum mptcp_event_type - Netlink MPTCP event types

@@ -51,11 +51,13 @@ int focaltech_detect(struct psmouse *psmouse, bool set_properties)
  * Packet types - the numbers are not consecutive, so we might be missing
  * something here.
  */
-#define FOC_TOUCH 0x3 /* bitmap of active fingers */
-#define FOC_ABS 0x6 /* absolute position of one finger */
-#define FOC_REL 0x9 /* relative position of 1-2 fingers */
+enum {
+	FOC_TOUCH = 0x3, /* bitmap of active fingers */
+	FOC_ABS = 0x6, /* absolute position of one finger */
+	FOC_REL = 0x9, /* relative position of 1-2 fingers */
+};
 
-#define FOC_MAX_FINGERS 5
+enum { FOC_MAX_FINGERS = 5 };
 
 /*
  * Current state of a single finger on the touchpad.

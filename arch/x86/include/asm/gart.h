@@ -11,24 +11,30 @@ extern int fallback_aper_force;
 extern int fix_aperture;
 
 /* PTE bits. */
-#define GPTE_VALID	1
-#define GPTE_COHERENT	2
+enum {
+	GPTE_VALID = 1,
+	GPTE_COHERENT = 2,
+};
 
 /* Aperture control register bits. */
-#define GARTEN		(1<<0)
-#define DISGARTCPU	(1<<4)
-#define DISGARTIO	(1<<5)
-#define DISTLBWALKPRB	(1<<6)
+enum { GARTEN = (1<<0) };
+enum {
+	DISGARTCPU = (1<<4),
+	DISGARTIO = (1<<5),
+	DISTLBWALKPRB = (1<<6),
+};
 
 /* GART cache control register bits. */
-#define INVGART		(1<<0)
-#define GARTPTEERR	(1<<1)
+enum { INVGART = (1<<0) };
+enum { GARTPTEERR = (1<<1) };
 
 /* K8 On-cpu GART registers */
-#define AMD64_GARTAPERTURECTL	0x90
-#define AMD64_GARTAPERTUREBASE	0x94
-#define AMD64_GARTTABLEBASE	0x98
-#define AMD64_GARTCACHECTL	0x9c
+enum {
+	AMD64_GARTAPERTURECTL = 0x90,
+	AMD64_GARTAPERTUREBASE = 0x94,
+	AMD64_GARTTABLEBASE = 0x98,
+	AMD64_GARTCACHECTL = 0x9c,
+};
 
 #ifdef CONFIG_GART_IOMMU
 extern int gart_iommu_aperture;
@@ -41,9 +47,11 @@ extern void __init gart_parse_options(char *);
 void gart_iommu_hole_init(void);
 
 #else
-#define gart_iommu_aperture            0
-#define gart_iommu_aperture_allowed    0
-#define gart_iommu_aperture_disabled   1
+enum {
+	gart_iommu_aperture = 0,
+	gart_iommu_aperture_allowed = 0,
+	gart_iommu_aperture_disabled = 1,
+};
 
 static inline void early_gart_iommu_check(void)
 {

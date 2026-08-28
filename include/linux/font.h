@@ -139,7 +139,7 @@ extern const struct font_desc *get_default_font(int xres, int yres,
 						unsigned long *font_h);
 
 /* Max. length for the name of a predefined font */
-#define MAX_FONT_NAME	32
+enum { MAX_FONT_NAME = 32 };
 
 /*
  * Built-in fonts

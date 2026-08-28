@@ -7,7 +7,7 @@
 #include <linux/ioctl.h>
 #include <linux/types.h>
 
-#define IOMMUFD_TYPE (';')
+enum { IOMMUFD_TYPE = (';') };
 
 /**
  * DOC: General ioctl format

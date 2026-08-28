@@ -16,11 +16,13 @@
 
 /* inet6_dev.if_flags */
 
-#define IF_RA_OTHERCONF	0x80
-#define IF_RA_MANAGED	0x40
-#define IF_RA_RCVD	0x20
-#define IF_RS_SENT	0x10
-#define IF_READY	0x80000000
+enum {
+	IF_RA_OTHERCONF = 0x80,
+	IF_RA_MANAGED = 0x40,
+	IF_RA_RCVD = 0x20,
+	IF_RS_SENT = 0x10,
+	IF_READY = 0x80000000,
+};
 
 enum {
 	INET6_IFADDR_STATE_PREDAD,
@@ -88,7 +90,7 @@ struct ip6_sf_socklist {
 	struct in6_addr		sl_addr[] __counted_by(sl_max);
 };
 
-#define IP6_SFBLOCK	10	/* allocate this many at once */
+enum { IP6_SFBLOCK = 10 }; /* allocate this many at once */
 
 struct ipv6_mc_socklist {
 	struct in6_addr		addr;
@@ -109,11 +111,13 @@ struct ip6_sf_list {
 	struct rcu_head		rcu;
 };
 
-#define MAF_TIMER_RUNNING	0x01
-#define MAF_LAST_REPORTER	0x02
-#define MAF_LOADED		0x04
-#define MAF_NOREPORT		0x08
-#define MAF_GSQUERY		0x10
+enum {
+	MAF_TIMER_RUNNING = 0x01,
+	MAF_LAST_REPORTER = 0x02,
+	MAF_LOADED = 0x04,
+	MAF_NOREPORT = 0x08,
+	MAF_GSQUERY = 0x10,
+};
 
 struct ifmcaddr6 {
 	struct in6_addr		mca_addr;

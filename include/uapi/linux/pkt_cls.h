@@ -5,7 +5,7 @@
 #include <linux/types.h>
 #include <linux/pkt_sched.h>
 
-#define TC_COOKIE_MAX_SIZE 16
+enum { TC_COOKIE_MAX_SIZE = 16 };
 
 /* Action attributes */
 enum {
@@ -24,11 +24,13 @@ enum {
 };
 
 /* See other TCA_ACT_FLAGS_ * flags in include/net/act_api.h. */
-#define TCA_ACT_FLAGS_NO_PERCPU_STATS (1 << 0) /* Don't use percpu allocator for
+enum {
+	TCA_ACT_FLAGS_NO_PERCPU_STATS = (1 << 0), /* Don't use percpu allocator for
 						* actions stats.
 						*/
-#define TCA_ACT_FLAGS_SKIP_HW	(1 << 1) /* don't offload action to HW */
-#define TCA_ACT_FLAGS_SKIP_SW	(1 << 2) /* don't use action in SW */
+	TCA_ACT_FLAGS_SKIP_HW = (1 << 1), /* don't offload action to HW */
+	TCA_ACT_FLAGS_SKIP_SW = (1 << 2), /* don't use action in SW */
+};
 
 /* tca HW stats type
  * When user does not pass the attribute, he does not care.
@@ -36,12 +38,13 @@ enum {
  * all supported bits set.
  * In case no bits are set, user is not interested in getting any HW statistics.
  */
-#define TCA_ACT_HW_STATS_IMMEDIATE (1 << 0) /* Means that in dump, user
+enum {
+	TCA_ACT_HW_STATS_IMMEDIATE = (1 << 0), /* Means that in dump, user
 					     * gets the current HW stats
 					     * state from the device
 					     * queried at the dump time.
 					     */
-#define TCA_ACT_HW_STATS_DELAYED (1 << 1) /* Means that in dump, user gets
+	TCA_ACT_HW_STATS_DELAYED = (1 << 1), /* Means that in dump, user gets
 					   * HW stats that might be out of date
 					   * for some time, maybe couple of
 					   * seconds. This is the case when
@@ -49,33 +52,38 @@ enum {
 					   * periodically or when it gets async
 					   * stats update from the device.
 					   */
+};
 
 #define TCA_ACT_MAX __TCA_ACT_MAX
 #define TCA_OLD_COMPAT (TCA_ACT_MAX+1)
-#define TCA_ACT_MAX_PRIO 32
-#define TCA_ACT_BIND	1
-#define TCA_ACT_NOBIND	0
-#define TCA_ACT_UNBIND	1
-#define TCA_ACT_NOUNBIND	0
-#define TCA_ACT_REPLACE		1
-#define TCA_ACT_NOREPLACE	0
+enum {
+	TCA_ACT_MAX_PRIO = 32,
+	TCA_ACT_BIND = 1,
+	TCA_ACT_NOBIND = 0,
+	TCA_ACT_UNBIND = 1,
+	TCA_ACT_NOUNBIND = 0,
+	TCA_ACT_REPLACE = 1,
+	TCA_ACT_NOREPLACE = 0,
+};
 
-#define TC_ACT_UNSPEC	(-1)
-#define TC_ACT_OK		0
-#define TC_ACT_RECLASSIFY	1
-#define TC_ACT_SHOT		2
-#define TC_ACT_PIPE		3
-#define TC_ACT_STOLEN		4
-#define TC_ACT_QUEUED		5
-#define TC_ACT_REPEAT		6
-#define TC_ACT_REDIRECT		7
-#define TC_ACT_TRAP		8 /* For hw path, this means "trap to cpu"
+enum {
+	TC_ACT_UNSPEC = (-1),
+	TC_ACT_OK = 0,
+	TC_ACT_RECLASSIFY = 1,
+	TC_ACT_SHOT = 2,
+	TC_ACT_PIPE = 3,
+	TC_ACT_STOLEN = 4,
+	TC_ACT_QUEUED = 5,
+	TC_ACT_REPEAT = 6,
+	TC_ACT_REDIRECT = 7,
+	TC_ACT_TRAP = 8, /* For hw path, this means "trap to cpu"
 				   * and don't further process the frame
 				   * in hardware. For sw path, this is
 				   * equivalent of TC_ACT_STOLEN - drop
 				   * the skb and act like everything
 				   * is alright.
 				   */
+};
 #define TC_ACT_VALUE_MAX	TC_ACT_TRAP
 
 /* There is a special kind of actions called "extended actions",
@@ -84,7 +92,7 @@ enum {
  * are used to carry the value. These two parts together make
  * a combined opcode.
  */
-#define __TC_ACT_EXT_SHIFT 28
+enum { __TC_ACT_EXT_SHIFT = 28 };
 #define __TC_ACT_EXT(local) ((local) << __TC_ACT_EXT_SHIFT)
 #define TC_ACT_EXT_VAL_MASK ((1 << __TC_ACT_EXT_SHIFT) - 1)
 #define TC_ACT_EXT_OPCODE(combined) ((combined) & (~TC_ACT_EXT_VAL_MASK))
@@ -98,22 +106,24 @@ enum {
  * make use of them. For kernel code and new userspace apps, use the TCA_ID_*
  * versions.
  */
-#define TCA_ACT_GACT 5
-#define TCA_ACT_IPT 6 /* obsoleted, can be reused */
-#define TCA_ACT_PEDIT 7
-#define TCA_ACT_MIRRED 8
-#define TCA_ACT_NAT 9
-#define TCA_ACT_XT 10
-#define TCA_ACT_SKBEDIT 11
-#define TCA_ACT_VLAN 12
-#define TCA_ACT_BPF 13
-#define TCA_ACT_CONNMARK 14
-#define TCA_ACT_SKBMOD 15
-#define TCA_ACT_CSUM 16
-#define TCA_ACT_TUNNEL_KEY 17
-#define TCA_ACT_SIMP 22
-#define TCA_ACT_IFE 25
-#define TCA_ACT_SAMPLE 26
+enum {
+	TCA_ACT_GACT = 5,
+	TCA_ACT_IPT = 6, /* obsoleted, can be reused */
+	TCA_ACT_PEDIT = 7,
+	TCA_ACT_MIRRED = 8,
+	TCA_ACT_NAT = 9,
+	TCA_ACT_XT = 10,
+	TCA_ACT_SKBEDIT = 11,
+	TCA_ACT_VLAN = 12,
+	TCA_ACT_BPF = 13,
+	TCA_ACT_CONNMARK = 14,
+	TCA_ACT_SKBMOD = 15,
+	TCA_ACT_CSUM = 16,
+	TCA_ACT_TUNNEL_KEY = 17,
+	TCA_ACT_SIMP = 22,
+	TCA_ACT_IFE = 25,
+	TCA_ACT_SAMPLE = 26,
+};
 
 /* Action type identifiers*/
 enum tca_id {
@@ -203,11 +213,13 @@ enum {
 #define TCA_POLICE_MAX (__TCA_POLICE_MAX - 1)
 
 /* tca flags definitions */
-#define TCA_CLS_FLAGS_SKIP_HW	(1 << 0) /* don't offload filter to HW */
-#define TCA_CLS_FLAGS_SKIP_SW	(1 << 1) /* don't use filter in SW */
-#define TCA_CLS_FLAGS_IN_HW	(1 << 2) /* filter is offloaded to HW */
-#define TCA_CLS_FLAGS_NOT_IN_HW (1 << 3) /* filter isn't offloaded to HW */
-#define TCA_CLS_FLAGS_VERBOSE	(1 << 4) /* verbose logging */
+enum {
+	TCA_CLS_FLAGS_SKIP_HW = (1 << 0), /* don't offload filter to HW */
+	TCA_CLS_FLAGS_SKIP_SW = (1 << 1), /* don't use filter in SW */
+	TCA_CLS_FLAGS_IN_HW = (1 << 2), /* filter is offloaded to HW */
+	TCA_CLS_FLAGS_NOT_IN_HW = (1 << 3), /* filter isn't offloaded to HW */
+	TCA_CLS_FLAGS_VERBOSE = (1 << 4), /* verbose logging */
+};
 
 /* U32 filters */
 
@@ -216,7 +228,7 @@ enum {
 #define TC_U32_HASH(h) (((h)>>12)&0xFF)
 #define TC_U32_NODE(h) ((h)&0xFFF)
 #define TC_U32_KEY(h) ((h)&0xFFFFF)
-#define TC_U32_UNSPEC	0
+enum { TC_U32_UNSPEC = 0 };
 #define TC_U32_ROOT	(0xFFF00000)
 
 enum {
@@ -276,12 +288,14 @@ struct tc_u32_pcnt {
 
 /* Flags */
 
-#define TC_U32_TERMINAL		1
-#define TC_U32_OFFSET		2
-#define TC_U32_VAROFFSET	4
-#define TC_U32_EAT		8
+enum {
+	TC_U32_TERMINAL = 1,
+	TC_U32_OFFSET = 2,
+	TC_U32_VAROFFSET = 4,
+	TC_U32_EAT = 8,
+};
 
-#define TC_U32_MAXDEPTH 8
+enum { TC_U32_MAXDEPTH = 8 };
 
 /* ROUTE filter */
 
@@ -398,7 +412,7 @@ enum {
 
 /* BPF classifier */
 
-#define TCA_BPF_FLAG_ACT_DIRECT		(1 << 0)
+enum { TCA_BPF_FLAG_ACT_DIRECT = (1 << 0) };
 
 enum {
 	TCA_BPF_UNSPEC,
@@ -699,7 +713,7 @@ enum {
 #define TCA_FLOWER_KEY_CFM_OPT_MAX (__TCA_FLOWER_KEY_CFM_OPT_MAX - 1)
 #define TCA_FLOWER_KEY_CFM_MAX	   (__TCA_FLOWER_KEY_CFM_OPT_MAX - 1)
 
-#define TCA_FLOWER_MASK_FLAGS_RANGE	(1 << 0) /* Range-based match */
+enum { TCA_FLOWER_MASK_FLAGS_RANGE = (1 << 0) }; /* Range-based match */
 
 /* Match-all classifier */
 
@@ -755,13 +769,15 @@ struct tcf_ematch_hdr {
  * I(1) ::= invert result
  * S(1) ::= simple payload
  */
-#define TCF_EM_REL_END	0
-#define TCF_EM_REL_AND	(1<<0)
-#define TCF_EM_REL_OR	(1<<1)
-#define TCF_EM_INVERT	(1<<2)
-#define TCF_EM_SIMPLE	(1<<3)
+enum {
+	TCF_EM_REL_END = 0,
+	TCF_EM_REL_AND = (1<<0),
+	TCF_EM_REL_OR = (1<<1),
+	TCF_EM_INVERT = (1<<2),
+	TCF_EM_SIMPLE = (1<<3),
+};
 
-#define TCF_EM_REL_MASK	3
+enum { TCF_EM_REL_MASK = 3 };
 #define TCF_EM_REL_VALID(v) (((v) & TCF_EM_REL_MASK) != TCF_EM_REL_MASK)
 
 enum {
@@ -776,17 +792,19 @@ enum {
  *   1..32767		Reserved for ematches inside kernel tree
  *   32768..65535	Free to use, not reliable
  */
-#define	TCF_EM_CONTAINER	0
-#define	TCF_EM_CMP		1
-#define	TCF_EM_NBYTE		2
-#define	TCF_EM_U32		3
-#define	TCF_EM_META		4
-#define	TCF_EM_TEXT		5
-#define	TCF_EM_VLAN		6
-#define	TCF_EM_CANID		7
-#define	TCF_EM_IPSET		8
-#define	TCF_EM_IPT		9
-#define	TCF_EM_MAX		9
+enum {
+	TCF_EM_CONTAINER = 0,
+	TCF_EM_CMP = 1,
+	TCF_EM_NBYTE = 2,
+	TCF_EM_U32 = 3,
+	TCF_EM_META = 4,
+	TCF_EM_TEXT = 5,
+	TCF_EM_VLAN = 6,
+	TCF_EM_CANID = 7,
+	TCF_EM_IPSET = 8,
+	TCF_EM_IPT = 9,
+	TCF_EM_MAX = 9,
+};
 
 enum {
 	TCF_EM_PROG_TC

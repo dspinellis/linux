@@ -191,12 +191,14 @@ struct acpi_resource_fixed_dma {
 
 /* Values for Width field above */
 
-#define ACPI_DMA_WIDTH8                         0
-#define ACPI_DMA_WIDTH16                        1
-#define ACPI_DMA_WIDTH32                        2
-#define ACPI_DMA_WIDTH64                        3
-#define ACPI_DMA_WIDTH128                       4
-#define ACPI_DMA_WIDTH256                       5
+enum {
+	ACPI_DMA_WIDTH8 = 0,
+	ACPI_DMA_WIDTH16 = 1,
+	ACPI_DMA_WIDTH32 = 2,
+	ACPI_DMA_WIDTH64 = 3,
+	ACPI_DMA_WIDTH128 = 4,
+	ACPI_DMA_WIDTH256 = 5,
+};
 
 struct acpi_resource_vendor {
 	u16 byte_length;
@@ -373,22 +375,28 @@ struct acpi_resource_gpio {
 
 /* Values for GPIO connection_type field above */
 
-#define ACPI_RESOURCE_GPIO_TYPE_INT             0
-#define ACPI_RESOURCE_GPIO_TYPE_IO              1
+enum {
+	ACPI_RESOURCE_GPIO_TYPE_INT = 0,
+	ACPI_RESOURCE_GPIO_TYPE_IO = 1,
+};
 
 /* Values for pin_config field above */
 
 #define ACPI_PIN_CONFIG_DEFAULT                 0
-#define ACPI_PIN_CONFIG_PULLUP                  1
-#define ACPI_PIN_CONFIG_PULLDOWN                2
-#define ACPI_PIN_CONFIG_NOPULL                  3
+enum {
+	ACPI_PIN_CONFIG_PULLUP = 1,
+	ACPI_PIN_CONFIG_PULLDOWN = 2,
+	ACPI_PIN_CONFIG_NOPULL = 3,
+};
 
 /* Values for io_restriction field above */
 
-#define ACPI_IO_RESTRICT_NONE                   0
-#define ACPI_IO_RESTRICT_INPUT                  1
-#define ACPI_IO_RESTRICT_OUTPUT                 2
-#define ACPI_IO_RESTRICT_NONE_PRESERVE          3
+enum {
+	ACPI_IO_RESTRICT_NONE = 0,
+	ACPI_IO_RESTRICT_INPUT = 1,
+	ACPI_IO_RESTRICT_OUTPUT = 2,
+	ACPI_IO_RESTRICT_NONE_PRESERVE = 3,
+};
 
 /* Common structure for I2C, SPI, UART, CSI2 serial descriptors */
 
@@ -409,15 +417,19 @@ ACPI_RESOURCE_SERIAL_COMMON};
 
 /* Values for the Type field above */
 
-#define ACPI_RESOURCE_SERIAL_TYPE_I2C           1
-#define ACPI_RESOURCE_SERIAL_TYPE_SPI           2
-#define ACPI_RESOURCE_SERIAL_TYPE_UART          3
-#define ACPI_RESOURCE_SERIAL_TYPE_CSI2          4
+enum {
+	ACPI_RESOURCE_SERIAL_TYPE_I2C = 1,
+	ACPI_RESOURCE_SERIAL_TYPE_SPI = 2,
+	ACPI_RESOURCE_SERIAL_TYPE_UART = 3,
+	ACPI_RESOURCE_SERIAL_TYPE_CSI2 = 4,
+};
 
 /* Values for slave_mode field above */
 
-#define ACPI_CONTROLLER_INITIATED               0
-#define ACPI_DEVICE_INITIATED                   1
+enum {
+	ACPI_CONTROLLER_INITIATED = 0,
+	ACPI_DEVICE_INITIATED = 1,
+};
 
 struct acpi_resource_i2c_serialbus {
 	ACPI_RESOURCE_SERIAL_COMMON u8 access_mode;
@@ -427,8 +439,10 @@ struct acpi_resource_i2c_serialbus {
 
 /* Values for access_mode field above */
 
-#define ACPI_I2C_7BIT_MODE                      0
-#define ACPI_I2C_10BIT_MODE                     1
+enum {
+	ACPI_I2C_7BIT_MODE = 0,
+	ACPI_I2C_10BIT_MODE = 1,
+};
 
 struct acpi_resource_spi_serialbus {
 	ACPI_RESOURCE_SERIAL_COMMON u8 wire_mode;
@@ -442,23 +456,31 @@ struct acpi_resource_spi_serialbus {
 
 /* Values for wire_mode field above */
 
-#define ACPI_SPI_4WIRE_MODE                     0
-#define ACPI_SPI_3WIRE_MODE                     1
+enum {
+	ACPI_SPI_4WIRE_MODE = 0,
+	ACPI_SPI_3WIRE_MODE = 1,
+};
 
 /* Values for device_polarity field above */
 
-#define ACPI_SPI_ACTIVE_LOW                     0
-#define ACPI_SPI_ACTIVE_HIGH                    1
+enum {
+	ACPI_SPI_ACTIVE_LOW = 0,
+	ACPI_SPI_ACTIVE_HIGH = 1,
+};
 
 /* Values for clock_phase field above */
 
-#define ACPI_SPI_FIRST_PHASE                    0
-#define ACPI_SPI_SECOND_PHASE                   1
+enum {
+	ACPI_SPI_FIRST_PHASE = 0,
+	ACPI_SPI_SECOND_PHASE = 1,
+};
 
 /* Values for clock_polarity field above */
 
-#define ACPI_SPI_START_LOW                      0
-#define ACPI_SPI_START_HIGH                     1
+enum {
+	ACPI_SPI_START_LOW = 0,
+	ACPI_SPI_START_HIGH = 1,
+};
 
 struct acpi_resource_uart_serialbus {
 	ACPI_RESOURCE_SERIAL_COMMON u8 endian;
@@ -474,46 +496,58 @@ struct acpi_resource_uart_serialbus {
 
 /* Values for Endian field above */
 
-#define ACPI_UART_LITTLE_ENDIAN                 0
-#define ACPI_UART_BIG_ENDIAN                    1
+enum {
+	ACPI_UART_LITTLE_ENDIAN = 0,
+	ACPI_UART_BIG_ENDIAN = 1,
+};
 
 /* Values for data_bits field above */
 
-#define ACPI_UART_5_DATA_BITS                   0
-#define ACPI_UART_6_DATA_BITS                   1
-#define ACPI_UART_7_DATA_BITS                   2
-#define ACPI_UART_8_DATA_BITS                   3
-#define ACPI_UART_9_DATA_BITS                   4
+enum {
+	ACPI_UART_5_DATA_BITS = 0,
+	ACPI_UART_6_DATA_BITS = 1,
+	ACPI_UART_7_DATA_BITS = 2,
+	ACPI_UART_8_DATA_BITS = 3,
+	ACPI_UART_9_DATA_BITS = 4,
+};
 
 /* Values for stop_bits field above */
 
-#define ACPI_UART_NO_STOP_BITS                  0
-#define ACPI_UART_1_STOP_BIT                    1
-#define ACPI_UART_1P5_STOP_BITS                 2
-#define ACPI_UART_2_STOP_BITS                   3
+enum {
+	ACPI_UART_NO_STOP_BITS = 0,
+	ACPI_UART_1_STOP_BIT = 1,
+	ACPI_UART_1P5_STOP_BITS = 2,
+	ACPI_UART_2_STOP_BITS = 3,
+};
 
 /* Values for flow_control field above */
 
-#define ACPI_UART_FLOW_CONTROL_NONE             0
-#define ACPI_UART_FLOW_CONTROL_HW               1
-#define ACPI_UART_FLOW_CONTROL_XON_XOFF         2
+enum {
+	ACPI_UART_FLOW_CONTROL_NONE = 0,
+	ACPI_UART_FLOW_CONTROL_HW = 1,
+	ACPI_UART_FLOW_CONTROL_XON_XOFF = 2,
+};
 
 /* Values for Parity field above */
 
-#define ACPI_UART_PARITY_NONE                   0
-#define ACPI_UART_PARITY_EVEN                   1
-#define ACPI_UART_PARITY_ODD                    2
-#define ACPI_UART_PARITY_MARK                   3
-#define ACPI_UART_PARITY_SPACE                  4
+enum {
+	ACPI_UART_PARITY_NONE = 0,
+	ACPI_UART_PARITY_EVEN = 1,
+	ACPI_UART_PARITY_ODD = 2,
+	ACPI_UART_PARITY_MARK = 3,
+	ACPI_UART_PARITY_SPACE = 4,
+};
 
 /* Values for lines_enabled bitfield above */
 
-#define ACPI_UART_CARRIER_DETECT                (1<<2)
-#define ACPI_UART_RING_INDICATOR                (1<<3)
-#define ACPI_UART_DATA_SET_READY                (1<<4)
-#define ACPI_UART_DATA_TERMINAL_READY           (1<<5)
-#define ACPI_UART_CLEAR_TO_SEND                 (1<<6)
-#define ACPI_UART_REQUEST_TO_SEND               (1<<7)
+enum {
+	ACPI_UART_CARRIER_DETECT = (1<<2),
+	ACPI_UART_RING_INDICATOR = (1<<3),
+	ACPI_UART_DATA_SET_READY = (1<<4),
+	ACPI_UART_DATA_TERMINAL_READY = (1<<5),
+	ACPI_UART_CLEAR_TO_SEND = (1<<6),
+	ACPI_UART_REQUEST_TO_SEND = (1<<7),
+};
 
 struct acpi_resource_csi2_serialbus {
 	ACPI_RESOURCE_SERIAL_COMMON u8 local_port_instance;
@@ -557,19 +591,21 @@ struct acpi_resource_clock_input {
 /* Values for pin_config_type field above */
 
 #define ACPI_PIN_CONFIG_DEFAULT                 0
-#define ACPI_PIN_CONFIG_BIAS_PULL_UP            1
-#define ACPI_PIN_CONFIG_BIAS_PULL_DOWN          2
-#define ACPI_PIN_CONFIG_BIAS_DEFAULT            3
-#define ACPI_PIN_CONFIG_BIAS_DISABLE            4
-#define ACPI_PIN_CONFIG_BIAS_HIGH_IMPEDANCE     5
-#define ACPI_PIN_CONFIG_BIAS_BUS_HOLD           6
-#define ACPI_PIN_CONFIG_DRIVE_OPEN_DRAIN        7
-#define ACPI_PIN_CONFIG_DRIVE_OPEN_SOURCE       8
-#define ACPI_PIN_CONFIG_DRIVE_PUSH_PULL         9
-#define ACPI_PIN_CONFIG_DRIVE_STRENGTH          10
-#define ACPI_PIN_CONFIG_SLEW_RATE               11
-#define ACPI_PIN_CONFIG_INPUT_DEBOUNCE          12
-#define ACPI_PIN_CONFIG_INPUT_SCHMITT_TRIGGER   13
+enum {
+	ACPI_PIN_CONFIG_BIAS_PULL_UP = 1,
+	ACPI_PIN_CONFIG_BIAS_PULL_DOWN = 2,
+	ACPI_PIN_CONFIG_BIAS_DEFAULT = 3,
+	ACPI_PIN_CONFIG_BIAS_DISABLE = 4,
+	ACPI_PIN_CONFIG_BIAS_HIGH_IMPEDANCE = 5,
+	ACPI_PIN_CONFIG_BIAS_BUS_HOLD = 6,
+	ACPI_PIN_CONFIG_DRIVE_OPEN_DRAIN = 7,
+	ACPI_PIN_CONFIG_DRIVE_OPEN_SOURCE = 8,
+	ACPI_PIN_CONFIG_DRIVE_PUSH_PULL = 9,
+	ACPI_PIN_CONFIG_DRIVE_STRENGTH = 10,
+	ACPI_PIN_CONFIG_SLEW_RATE = 11,
+	ACPI_PIN_CONFIG_INPUT_DEBOUNCE = 12,
+	ACPI_PIN_CONFIG_INPUT_SCHMITT_TRIGGER = 13,
+};
 
 struct acpi_resource_pin_group {
 	u8 revision_id;
@@ -606,33 +642,35 @@ struct acpi_resource_pin_group_config {
 
 /* ACPI_RESOURCE_TYPEs */
 
-#define ACPI_RESOURCE_TYPE_IRQ                  0
-#define ACPI_RESOURCE_TYPE_DMA                  1
-#define ACPI_RESOURCE_TYPE_START_DEPENDENT      2
-#define ACPI_RESOURCE_TYPE_END_DEPENDENT        3
-#define ACPI_RESOURCE_TYPE_IO                   4
-#define ACPI_RESOURCE_TYPE_FIXED_IO             5
-#define ACPI_RESOURCE_TYPE_VENDOR               6
-#define ACPI_RESOURCE_TYPE_END_TAG              7
-#define ACPI_RESOURCE_TYPE_MEMORY24             8
-#define ACPI_RESOURCE_TYPE_MEMORY32             9
-#define ACPI_RESOURCE_TYPE_FIXED_MEMORY32       10
-#define ACPI_RESOURCE_TYPE_ADDRESS16            11
-#define ACPI_RESOURCE_TYPE_ADDRESS32            12
-#define ACPI_RESOURCE_TYPE_ADDRESS64            13
-#define ACPI_RESOURCE_TYPE_EXTENDED_ADDRESS64   14	/* ACPI 3.0 */
-#define ACPI_RESOURCE_TYPE_EXTENDED_IRQ         15
-#define ACPI_RESOURCE_TYPE_GENERIC_REGISTER     16
-#define ACPI_RESOURCE_TYPE_GPIO                 17	/* ACPI 5.0 */
-#define ACPI_RESOURCE_TYPE_FIXED_DMA            18	/* ACPI 5.0 */
-#define ACPI_RESOURCE_TYPE_SERIAL_BUS           19	/* ACPI 5.0 */
-#define ACPI_RESOURCE_TYPE_PIN_FUNCTION         20	/* ACPI 6.2 */
-#define ACPI_RESOURCE_TYPE_PIN_CONFIG           21	/* ACPI 6.2 */
-#define ACPI_RESOURCE_TYPE_PIN_GROUP            22	/* ACPI 6.2 */
-#define ACPI_RESOURCE_TYPE_PIN_GROUP_FUNCTION   23	/* ACPI 6.2 */
-#define ACPI_RESOURCE_TYPE_PIN_GROUP_CONFIG     24	/* ACPI 6.2 */
-#define ACPI_RESOURCE_TYPE_CLOCK_INPUT          25	/* ACPI 6.5 */
-#define ACPI_RESOURCE_TYPE_MAX                  25
+enum {
+	ACPI_RESOURCE_TYPE_IRQ = 0,
+	ACPI_RESOURCE_TYPE_DMA = 1,
+	ACPI_RESOURCE_TYPE_START_DEPENDENT = 2,
+	ACPI_RESOURCE_TYPE_END_DEPENDENT = 3,
+	ACPI_RESOURCE_TYPE_IO = 4,
+	ACPI_RESOURCE_TYPE_FIXED_IO = 5,
+	ACPI_RESOURCE_TYPE_VENDOR = 6,
+	ACPI_RESOURCE_TYPE_END_TAG = 7,
+	ACPI_RESOURCE_TYPE_MEMORY24 = 8,
+	ACPI_RESOURCE_TYPE_MEMORY32 = 9,
+	ACPI_RESOURCE_TYPE_FIXED_MEMORY32 = 10,
+	ACPI_RESOURCE_TYPE_ADDRESS16 = 11,
+	ACPI_RESOURCE_TYPE_ADDRESS32 = 12,
+	ACPI_RESOURCE_TYPE_ADDRESS64 = 13,
+	ACPI_RESOURCE_TYPE_EXTENDED_ADDRESS64 = 14, /* ACPI 3.0 */
+	ACPI_RESOURCE_TYPE_EXTENDED_IRQ = 15,
+	ACPI_RESOURCE_TYPE_GENERIC_REGISTER = 16,
+	ACPI_RESOURCE_TYPE_GPIO = 17, /* ACPI 5.0 */
+	ACPI_RESOURCE_TYPE_FIXED_DMA = 18, /* ACPI 5.0 */
+	ACPI_RESOURCE_TYPE_SERIAL_BUS = 19, /* ACPI 5.0 */
+	ACPI_RESOURCE_TYPE_PIN_FUNCTION = 20, /* ACPI 6.2 */
+	ACPI_RESOURCE_TYPE_PIN_CONFIG = 21, /* ACPI 6.2 */
+	ACPI_RESOURCE_TYPE_PIN_GROUP = 22, /* ACPI 6.2 */
+	ACPI_RESOURCE_TYPE_PIN_GROUP_FUNCTION = 23, /* ACPI 6.2 */
+	ACPI_RESOURCE_TYPE_PIN_GROUP_CONFIG = 24, /* ACPI 6.2 */
+	ACPI_RESOURCE_TYPE_CLOCK_INPUT = 25, /* ACPI 6.5 */
+	ACPI_RESOURCE_TYPE_MAX = 25,
+};
 
 /* Master union for resource descriptors */
 
@@ -685,7 +723,7 @@ struct acpi_resource {
 
 #pragma pack()
 
-#define ACPI_RS_SIZE_NO_DATA                8	/* Id + Length fields */
+enum { ACPI_RS_SIZE_NO_DATA = 8 }; /* Id + Length fields */
 #define ACPI_RS_SIZE_MIN                    (u32) ACPI_ROUND_UP_TO_NATIVE_WORD (12)
 #define ACPI_RS_SIZE(type)                  (u32) (ACPI_RS_SIZE_NO_DATA + sizeof (type))
 

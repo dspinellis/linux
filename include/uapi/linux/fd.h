@@ -7,6 +7,14 @@
 
 /* New file layout: Now the ioctl definitions immediately follow the
  * definitions of the structures that they use */
+enum {
+	FD_STRETCH = 1,
+	FD_SWAPSIDES = 2,
+	FD_ZEROBASED = 4,
+	FD_2M = 0x4,
+	FD_SIZECODEMASK = 0x38,
+	FD_PERP = 0x40,
+};
 
 /*
  * Geometry
@@ -20,9 +28,6 @@ struct floppy_struct {
 					/* bit 1 != 0 means swap sides */
 					/* bits 2..9 give the first sector */
 					/*  number (the LSB is flipped) */
-#define FD_STRETCH 1
-#define FD_SWAPSIDES 2
-#define FD_ZEROBASED 4
 #define FD_SECTBASEMASK 0x3FC
 #define FD_MKSECTBASE(s) (((s) ^ 1) << 2)
 #define FD_SECTBASE(floppy) ((((floppy)->stretch & FD_SECTBASEMASK) >> 2) ^ 1)
@@ -30,12 +35,9 @@ struct floppy_struct {
 	unsigned char	gap,		/* gap1 size */
 
 			rate,		/* data rate. |= 0x40 for perpendicular */
-#define FD_2M 0x4
-#define FD_SIZECODEMASK 0x38
 #define FD_SIZECODE(floppy) (((((floppy)->rate&FD_SIZECODEMASK)>> 3)+ 2) %8)
 #define FD_SECTSIZE(floppy) ( (floppy)->rate & FD_2M ? \
 			     512 : 128 << FD_SIZECODE(floppy) )
-#define FD_PERP 0x40
 
 			spec1,		/* stepping rate, head unload time */
 			fmt_gap;	/* gap2 size */
@@ -120,6 +122,15 @@ typedef char floppy_drive_name[16];
 #define FDGETDRVTYP _IOR(2, 0x0f, floppy_drive_name)
 /* get drive type: 5 1/4 or 3 1/2 */
 
+enum { FTD_MSG = 0x10 };
+enum {
+	FD_BROKEN_DCL = 0x20,
+	FD_DEBUG = 0x02,
+	FD_SILENT_DCL_CLEAR = 0x4,
+	FD_INVERTED_DCL = 0x80, /* must be 0x80, because of hardware
+				considerations */
+	FD_AUTODETECT_SIZE = 8,
+};
 
 /*
  * Drive parameters (user modifiable)
@@ -158,12 +169,6 @@ struct floppy_drive_params {
  * Also used to enable/disable printing of overrun warnings.
  */
 
-#define FTD_MSG 0x10
-#define FD_BROKEN_DCL 0x20
-#define FD_DEBUG 0x02
-#define FD_SILENT_DCL_CLEAR 0x4
-#define FD_INVERTED_DCL 0x80 /* must be 0x80, because of hardware
-				considerations */
 
 	char read_track;		/* use readtrack during probing? */
 
@@ -173,7 +178,6 @@ struct floppy_drive_params {
  * the disk, the next format is tried. This uses the variable 'probing'.
  */
 
-#define FD_AUTODETECT_SIZE 8
 
 	short autodetect[FD_AUTODETECT_SIZE]; /* autodetected formats */
 
@@ -251,6 +255,7 @@ enum reset_mode {
 };
 #define FDRESET _IO(2, 0x54)
 
+enum { FD_DRIVER_VERSION = 0x100 };
 
 /*
  * FDC state
@@ -268,7 +273,6 @@ struct floppy_fdc_state {
 	unsigned int perp_mode:2;
 	unsigned int has_fifo:1;
 	unsigned int driver_version;	/* version code for floppy driver */
-#define FD_DRIVER_VERSION 0x100
 /* user programs using the floppy API should use floppy_fdc_state to
  * get the version number of the floppy driver that they are running
  * on. If this version number is bigger than the one compiled into the
@@ -326,30 +330,34 @@ struct floppy_write_errors {
  */
 /* new interface flag: now we can do them in batches */
 #define FDHAVEBATCHEDRAWCMD
+enum {
+	FD_RAW_READ = 1,
+	FD_RAW_WRITE = 2,
+	FD_RAW_NO_MOTOR = 4,
+	FD_RAW_DISK_CHANGE = 4, /* out: disk change flag was set */
+	FD_RAW_INTR = 8, /* wait for an interrupt */
+	FD_RAW_SPIN = 0x10, /* spin up the disk for this command */
+	FD_RAW_NO_MOTOR_AFTER = 0x20, /* switch the motor off after command
+				    * completion */
+	FD_RAW_NEED_DISK = 0x40, /* this command needs a disk to be present */
+	FD_RAW_NEED_SEEK = 0x80, /* this command uses an implied seek (soft) */
+	FD_RAW_MORE = 0x100, /* more records follow */
+	FD_RAW_STOP_IF_FAILURE = 0x200, /* stop if we encounter a failure */
+	FD_RAW_STOP_IF_SUCCESS = 0x400, /* stop if command successful */
+	FD_RAW_SOFTFAILURE = 0x800, /* consider the return value for failure
+				  * detection too */
+	FD_RAW_FAILURE = 0x10000, /* command sent to fdc, fdc returned error */
+	FD_RAW_HARDFAILURE = 0x20000, /* fdc had to be reset, or timed out */
+	FD_RAW_CMD_SIZE = 16,
+	FD_RAW_REPLY_SIZE = 16,
+};
 
 struct floppy_raw_cmd {
 	unsigned int flags;
-#define FD_RAW_READ 1
-#define FD_RAW_WRITE 2
-#define FD_RAW_NO_MOTOR 4
-#define FD_RAW_DISK_CHANGE 4 /* out: disk change flag was set */
-#define FD_RAW_INTR 8    /* wait for an interrupt */
-#define FD_RAW_SPIN 0x10 /* spin up the disk for this command */
-#define FD_RAW_NO_MOTOR_AFTER 0x20 /* switch the motor off after command
-				    * completion */
-#define FD_RAW_NEED_DISK 0x40  /* this command needs a disk to be present */
-#define FD_RAW_NEED_SEEK 0x80  /* this command uses an implied seek (soft) */
 
 /* more "in" flags */
-#define FD_RAW_MORE 0x100  /* more records follow */
-#define FD_RAW_STOP_IF_FAILURE 0x200 /* stop if we encounter a failure */
-#define FD_RAW_STOP_IF_SUCCESS 0x400 /* stop if command successful */
-#define FD_RAW_SOFTFAILURE 0x800 /* consider the return value for failure
-				  * detection too */
 
 /* more "out" flags */
-#define FD_RAW_FAILURE 0x10000 /* command sent to fdc, fdc returned error */
-#define FD_RAW_HARDFAILURE 0x20000 /* fdc had to be reset, or timed out */
 
 	void __user *data;
 	char *kernel_data; /* location of data buffer in the kernel */
@@ -361,8 +369,6 @@ struct floppy_raw_cmd {
 
 	unsigned char rate;
 
-#define FD_RAW_CMD_SIZE 16
-#define FD_RAW_REPLY_SIZE 16
 #define FD_RAW_CMD_FULLSIZE (FD_RAW_CMD_SIZE + 1 + FD_RAW_REPLY_SIZE)
 
 	/* The command may take up the space initially intended for the reply

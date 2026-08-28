@@ -109,14 +109,14 @@ void page_writeback_init(void);
  * above that range, instead of 2*(PMD_SIZE/PAGE_SIZE).  Hugetlb currently
  * leaves nr_pages_mapped at 0, but avoid surprise if it participates later.
  */
-#define ENTIRELY_MAPPED		0x800000
+enum { ENTIRELY_MAPPED = 0x800000 };
 #define FOLIO_PAGES_MAPPED	(ENTIRELY_MAPPED - 1)
 
 /*
  * Flags passed to __show_mem() and show_free_areas() to suppress output in
  * various contexts.
  */
-#define SHOW_MEM_FILTER_NODES		(0x0001u)	/* disallowed nodes */
+enum { SHOW_MEM_FILTER_NODES = (0x0001u) }; /* disallowed nodes */
 
 /*
  * How many individual pages have an elevated _mapcount.  Excludes
@@ -623,7 +623,7 @@ extern unsigned long highest_memmap_pfn;
  * Maximum number of reclaim retries without progress before the OOM
  * killer is consider the only way forward.
  */
-#define MAX_RECLAIM_RETRIES 16
+enum { MAX_RECLAIM_RETRIES = 16 };
 
 /*
  * in mm/vmscan.c:
@@ -1374,10 +1374,12 @@ static inline void mminit_verify_zonelist(void)
 }
 #endif /* CONFIG_DEBUG_MEMORY_INIT */
 
-#define NODE_RECLAIM_NOSCAN	-2
-#define NODE_RECLAIM_FULL	-1
-#define NODE_RECLAIM_SOME	0
-#define NODE_RECLAIM_SUCCESS	1
+enum {
+	NODE_RECLAIM_NOSCAN = -2,
+	NODE_RECLAIM_FULL = -1,
+	NODE_RECLAIM_SOME = 0,
+	NODE_RECLAIM_SUCCESS = 1,
+};
 
 #ifdef CONFIG_NUMA
 extern int node_reclaim_mode;
@@ -1385,7 +1387,7 @@ extern int node_reclaim_mode;
 extern int node_reclaim(struct pglist_data *, gfp_t, unsigned int);
 extern int find_next_best_node(int node, nodemask_t *used_node_mask);
 #else
-#define node_reclaim_mode 0
+enum { node_reclaim_mode = 0 };
 
 static inline int node_reclaim(struct pglist_data *pgdat, gfp_t mask,
 				unsigned int order)
@@ -1456,28 +1458,32 @@ unsigned int reclaim_clean_pages_from_list(struct zone *zone,
  * !MMU
  */
 #ifdef CONFIG_MMU
-#define ALLOC_OOM		0x08
+enum { ALLOC_OOM = 0x08 };
 #else
 #define ALLOC_OOM		ALLOC_NO_WATERMARKS
 #endif
 
-#define ALLOC_NON_BLOCK		 0x10 /* Caller cannot block. Allow access
+enum {
+	ALLOC_NON_BLOCK = 0x10, /* Caller cannot block. Allow access
 				       * to 25% of the min watermark or
 				       * 62.5% if __GFP_HIGH is set.
 				       */
-#define ALLOC_MIN_RESERVE	 0x20 /* __GFP_HIGH set. Allow access to 50%
+	ALLOC_MIN_RESERVE = 0x20, /* __GFP_HIGH set. Allow access to 50%
 				       * of the min watermark.
 				       */
-#define ALLOC_CPUSET		 0x40 /* check for correct cpuset */
-#define ALLOC_CMA		 0x80 /* allow allocations from CMA areas */
+	ALLOC_CPUSET = 0x40, /* check for correct cpuset */
+	ALLOC_CMA = 0x80, /* allow allocations from CMA areas */
+};
 #ifdef CONFIG_ZONE_DMA32
-#define ALLOC_NOFRAGMENT	0x100 /* avoid mixing pageblock types */
+enum { ALLOC_NOFRAGMENT = 0x100 }; /* avoid mixing pageblock types */
 #else
 #define ALLOC_NOFRAGMENT	  0x0
 #endif
-#define ALLOC_HIGHATOMIC	0x200 /* Allows access to MIGRATE_HIGHATOMIC */
-#define ALLOC_TRYLOCK		0x400 /* Only use spin_trylock in allocation path */
-#define ALLOC_KSWAPD		0x800 /* allow waking of kswapd, __GFP_KSWAPD_RECLAIM set */
+enum {
+	ALLOC_HIGHATOMIC = 0x200, /* Allows access to MIGRATE_HIGHATOMIC */
+	ALLOC_TRYLOCK = 0x400, /* Only use spin_trylock in allocation path */
+	ALLOC_KSWAPD = 0x800, /* allow waking of kswapd, __GFP_KSWAPD_RECLAIM set */
+};
 
 /* Flags that allow allocations below the min watermark. */
 #define ALLOC_RESERVES (ALLOC_NON_BLOCK|ALLOC_MIN_RESERVE|ALLOC_HIGHATOMIC|ALLOC_OOM)

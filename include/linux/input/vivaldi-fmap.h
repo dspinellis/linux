@@ -4,7 +4,7 @@
 
 #include <linux/types.h>
 
-#define VIVALDI_MAX_FUNCTION_ROW_KEYS	24
+enum { VIVALDI_MAX_FUNCTION_ROW_KEYS = 24 };
 
 /**
  * struct vivaldi_data - Function row map data for ChromeOS Vivaldi keyboards

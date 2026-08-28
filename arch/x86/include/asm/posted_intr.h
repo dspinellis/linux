@@ -8,12 +8,14 @@
 
 #include <linux/bitmap.h>
 
-#define POSTED_INTR_ON  0
-#define POSTED_INTR_SN  1
+enum {
+	POSTED_INTR_ON = 0,
+	POSTED_INTR_SN = 1,
+};
 
-#define PID_TABLE_ENTRY_VALID 1
+enum { PID_TABLE_ENTRY_VALID = 1 };
 
-#define NR_PIR_VECTORS	256
+enum { NR_PIR_VECTORS = 256 };
 #define NR_PIR_WORDS	(NR_PIR_VECTORS / BITS_PER_LONG)
 
 /* Posted-Interrupt Descriptor */

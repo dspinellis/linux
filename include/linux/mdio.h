@@ -51,7 +51,7 @@ struct mdio_driver_common {
 	struct device_driver driver;
 	int flags;
 };
-#define MDIO_DEVICE_FLAG_PHY		1
+enum { MDIO_DEVICE_FLAG_PHY = 1 };
 
 #define to_mdio_common_driver(__drv_c)	container_of_const(__drv_c, struct mdio_driver_common,	\
 							   driver)
@@ -146,11 +146,13 @@ struct mdio_if_info {
 			  u16 addr, u16 val);
 };
 
-#define MDIO_PRTAD_NONE			(-1)
-#define MDIO_DEVAD_NONE			(-1)
-#define MDIO_SUPPORTS_C22		1
-#define MDIO_SUPPORTS_C45		2
-#define MDIO_EMULATE_C22		4
+enum {
+	MDIO_PRTAD_NONE = (-1),
+	MDIO_DEVAD_NONE = (-1),
+	MDIO_SUPPORTS_C22 = 1,
+	MDIO_SUPPORTS_C45 = 2,
+	MDIO_EMULATE_C22 = 4,
+};
 
 struct ethtool_cmd;
 struct ethtool_pauseparam;

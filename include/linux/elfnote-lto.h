@@ -3,7 +3,7 @@
 
 #include <linux/elfnote.h>
 
-#define LINUX_ELFNOTE_LTO_INFO	0x101
+enum { LINUX_ELFNOTE_LTO_INFO = 0x101 };
 
 #ifdef CONFIG_LTO
 #define BUILD_LTO_INFO	ELFNOTE32("Linux", LINUX_ELFNOTE_LTO_INFO, 1)

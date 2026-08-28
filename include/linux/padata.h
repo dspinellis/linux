@@ -19,8 +19,10 @@
 #include <linux/list.h>
 #include <linux/kobject.h>
 
-#define PADATA_CPU_SERIAL   0x01
-#define PADATA_CPU_PARALLEL 0x02
+enum {
+	PADATA_CPU_SERIAL = 0x01,
+	PADATA_CPU_PARALLEL = 0x02,
+};
 
 /**
  * struct padata_priv - Represents one job
@@ -145,6 +147,11 @@ struct padata_mt_job {
 	int			max_threads;
 	bool			numa_aware;
 };
+enum {
+	PADATA_INIT = 1,
+	PADATA_RESET = 2,
+	PADATA_INVALID = 4,
+};
 
 /**
  * struct padata_instance - The overall control structure.
@@ -169,9 +176,6 @@ struct padata_instance {
 	struct kobject                   kobj;
 	struct mutex			 lock;
 	u8				 flags;
-#define	PADATA_INIT	1
-#define	PADATA_RESET	2
-#define	PADATA_INVALID	4
 };
 
 #ifdef CONFIG_PADATA

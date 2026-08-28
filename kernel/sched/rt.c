@@ -1741,7 +1741,7 @@ static void put_prev_task_rt(struct rq *rq, struct task_struct *p, struct task_s
 }
 
 /* Only try algorithms three times */
-#define RT_MAX_TRIES 3
+enum { RT_MAX_TRIES = 3 };
 
 /*
  * Return the highest pushable rq's task, which is suitable to be executed

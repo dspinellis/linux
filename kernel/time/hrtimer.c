@@ -77,7 +77,7 @@
  * idea of the (in)accuracy of timers. Timer values are rounded up to
  * this resolution values.
  */
-#define HIGH_RES_NSEC		1
+enum { HIGH_RES_NSEC = 1 };
 
 /*
  * Masks for selecting the soft and hard context timers from

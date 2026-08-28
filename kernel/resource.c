@@ -1789,7 +1789,7 @@ EXPORT_SYMBOL(__devm_release_region);
 /*
  * Reserve I/O ports or memory based on "reserve=" kernel parameter.
  */
-#define MAXRESERVE 4
+enum { MAXRESERVE = 4 };
 static int __init reserve_setup(char *str)
 {
 	static int reserved;

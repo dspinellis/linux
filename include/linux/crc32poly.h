@@ -6,7 +6,7 @@
 #define CRC32_POLY_LE 0xedb88320
 
 /* The polynomial used by crc32_be(), in integer form.  See crc32_be(). */
-#define CRC32_POLY_BE 0x04c11db7
+enum { CRC32_POLY_BE = 0x04c11db7 };
 
 /* The polynomial used by crc32c(), in integer form.  See crc32c(). */
 #define CRC32C_POLY_LE 0x82f63b78

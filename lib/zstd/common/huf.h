@@ -23,21 +23,24 @@
 #include "fse.h"
 
 /* ***   Tool functions *** */
-#define HUF_BLOCKSIZE_MAX (128 * 1024)   /*< maximum input size for a single block compressed with HUF_compress */
+enum { HUF_BLOCKSIZE_MAX = (128 * 1024) }; /*< maximum input size for a single block compressed with HUF_compress */
 size_t HUF_compressBound(size_t size);   /*< maximum compressed size (worst case) */
 
 /* Error Management */
 unsigned    HUF_isError(size_t code);       /*< tells if a return value is an error code */
 const char* HUF_getErrorName(size_t code);  /*< provides error code string (useful for debugging) */
 
+enum {
+	HUF_TABLELOG_DEFAULT = 11, /* default tableLog value when none specified */
+	HUF_SYMBOLVALUE_MAX = 255,
+	HUF_CTABLEBOUND = 129,
+};
 
-#define HUF_WORKSPACE_SIZE ((8 << 10) + 512 /* sorting scratch space */)
+enum { HUF_WORKSPACE_SIZE = ((8 << 10) + 512 /* sorting scratch space */) };
 #define HUF_WORKSPACE_SIZE_U64 (HUF_WORKSPACE_SIZE / sizeof(U64))
 
 /* *** Constants *** */
 #define HUF_TABLELOG_MAX      12      /* max runtime value of tableLog (due to static allocation); can be modified up to HUF_TABLELOG_ABSOLUTEMAX */
-#define HUF_TABLELOG_DEFAULT  11      /* default tableLog value when none specified */
-#define HUF_SYMBOLVALUE_MAX  255
 
 #define HUF_TABLELOG_ABSOLUTEMAX  12  /* absolute limit of HUF_MAX_TABLELOG. Beyond that value, code does not work */
 #if (HUF_TABLELOG_MAX > HUF_TABLELOG_ABSOLUTEMAX)
@@ -49,7 +52,6 @@ const char* HUF_getErrorName(size_t code);  /*< provides error code string (usef
 *  Static allocation
 ******************************************/
 /* HUF buffer bounds */
-#define HUF_CTABLEBOUND 129
 #define HUF_BLOCKBOUND(size) (size + (size>>8) + 8)   /* only true when incompressible is pre-filtered with fast heuristic */
 #define HUF_COMPRESSBOUND(size) (HUF_CTABLEBOUND + HUF_BLOCKBOUND(size))   /* Macro version, useful for static allocation */
 
@@ -233,7 +235,7 @@ U32 HUF_selectDecoder (size_t dstSize, size_t cSrcSize);
  *  a required workspace size greater than that specified in the following
  *  macro.
  */
-#define HUF_DECOMPRESS_WORKSPACE_SIZE ((2 << 10) + (1 << 9))
+enum { HUF_DECOMPRESS_WORKSPACE_SIZE = ((2 << 10) + (1 << 9)) };
 #define HUF_DECOMPRESS_WORKSPACE_SIZE_U32 (HUF_DECOMPRESS_WORKSPACE_SIZE / sizeof(U32))
 
 

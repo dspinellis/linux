@@ -52,7 +52,7 @@ typedef struct acct_v3 acct_t;
 #ifdef CONFIG_M68K
 #define ACCT_VERSION	1
 #else
-#define ACCT_VERSION	2
+enum { ACCT_VERSION = 2 };
 #endif
 #define AHZ		(USER_HZ)
 typedef struct acct acct_t;

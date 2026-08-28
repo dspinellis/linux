@@ -25,7 +25,7 @@ enum rtnl_kinds {
 	RTNL_KIND_GET,
 	RTNL_KIND_SET
 };
-#define RTNL_KIND_MASK 0x3
+enum { RTNL_KIND_MASK = 0x3 };
 
 static inline enum rtnl_kinds rtnl_msgtype_kind(int msgtype)
 {

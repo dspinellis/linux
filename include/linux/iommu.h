@@ -16,11 +16,13 @@
 #include <linux/iova_bitmap.h>
 #include <uapi/linux/iommufd.h>
 
-#define IOMMU_READ	(1 << 0)
-#define IOMMU_WRITE	(1 << 1)
-#define IOMMU_CACHE	(1 << 2) /* DMA cache coherency */
-#define IOMMU_NOEXEC	(1 << 3)
-#define IOMMU_MMIO	(1 << 4) /* e.g. things like MSI doorbells */
+enum {
+	IOMMU_READ = (1 << 0),
+	IOMMU_WRITE = (1 << 1),
+	IOMMU_CACHE = (1 << 2), /* DMA cache coherency */
+	IOMMU_NOEXEC = (1 << 3),
+	IOMMU_MMIO = (1 << 4), /* e.g. things like MSI doorbells */
+};
 /*
  * Where the bus hardware includes a privilege level as part of its access type
  * markings, and certain devices are capable of issuing transactions marked as
@@ -30,7 +32,7 @@
  * This would usually imply the same permissions as kernel mappings on the CPU,
  * if the IOMMU page table format is equivalent.
  */
-#define IOMMU_PRIV	(1 << 5)
+enum { IOMMU_PRIV = (1 << 5) };
 
 struct iommu_ops;
 struct iommu_group;
@@ -49,14 +51,21 @@ struct iommufd_viommu;
 struct msi_desc;
 struct msi_msg;
 
-#define IOMMU_FAULT_PERM_READ	(1 << 0) /* read */
-#define IOMMU_FAULT_PERM_WRITE	(1 << 1) /* write */
-#define IOMMU_FAULT_PERM_EXEC	(1 << 2) /* exec */
-#define IOMMU_FAULT_PERM_PRIV	(1 << 3) /* privileged */
+enum {
+	IOMMU_FAULT_PERM_READ = (1 << 0), /* read */
+	IOMMU_FAULT_PERM_WRITE = (1 << 1), /* write */
+	IOMMU_FAULT_PERM_EXEC = (1 << 2), /* exec */
+	IOMMU_FAULT_PERM_PRIV = (1 << 3), /* privileged */
+};
 
 /* Generic fault types, can be expanded IRQ remapping fault */
 enum iommu_fault_type {
 	IOMMU_FAULT_PAGE_REQ = 1,	/* page request fault */
+};
+enum {
+	IOMMU_FAULT_PAGE_REQUEST_PASID_VALID = (1 << 0),
+	IOMMU_FAULT_PAGE_REQUEST_LAST_PAGE = (1 << 1),
+	IOMMU_FAULT_PAGE_RESPONSE_NEEDS_PASID = (1 << 2),
 };
 
 /**
@@ -73,9 +82,6 @@ enum iommu_fault_type {
  * @private_data: device-specific private information
  */
 struct iommu_fault_page_request {
-#define IOMMU_FAULT_PAGE_REQUEST_PASID_VALID	(1 << 0)
-#define IOMMU_FAULT_PAGE_REQUEST_LAST_PAGE	(1 << 1)
-#define IOMMU_FAULT_PAGE_RESPONSE_NEEDS_PASID	(1 << 2)
 	u32	flags;
 	u32	pasid;
 	u32	grpid;
@@ -155,8 +161,10 @@ struct iopf_queue {
 };
 
 /* iommu fault flags */
-#define IOMMU_FAULT_READ	0x0
-#define IOMMU_FAULT_WRITE	0x1
+enum {
+	IOMMU_FAULT_READ = 0x0,
+	IOMMU_FAULT_WRITE = 0x1,
+};
 
 typedef int (*iommu_fault_handler_t)(struct iommu_domain *,
 			struct device *, unsigned long, int, void *);
@@ -177,16 +185,20 @@ enum iommu_domain_cookie_type {
 };
 
 /* Domain feature flags */
-#define __IOMMU_DOMAIN_PAGING	(1U << 0)  /* Support for iommu_map/unmap */
-#define __IOMMU_DOMAIN_DMA_API	(1U << 1)  /* Domain for use in DMA-API
+enum {
+	__IOMMU_DOMAIN_PAGING = (1U << 0), /* Support for iommu_map/unmap */
+	__IOMMU_DOMAIN_DMA_API = (1U << 1), /* Domain for use in DMA-API
 					      implementation              */
-#define __IOMMU_DOMAIN_PT	(1U << 2)  /* Domain is identity mapped   */
-#define __IOMMU_DOMAIN_DMA_FQ	(1U << 3)  /* DMA-API uses flush queue    */
+	__IOMMU_DOMAIN_PT = (1U << 2), /* Domain is identity mapped   */
+	__IOMMU_DOMAIN_DMA_FQ = (1U << 3), /* DMA-API uses flush queue    */
+};
 
-#define __IOMMU_DOMAIN_SVA	(1U << 4)  /* Shared process address space */
-#define __IOMMU_DOMAIN_PLATFORM	(1U << 5)
+enum {
+	__IOMMU_DOMAIN_SVA = (1U << 4), /* Shared process address space */
+	__IOMMU_DOMAIN_PLATFORM = (1U << 5),
+};
 
-#define __IOMMU_DOMAIN_NESTED	(1U << 6)  /* User-managed address space nested
+enum { __IOMMU_DOMAIN_NESTED = (1U << 6) }; /* User-managed address space nested
 					      on a stage-2 translation        */
 
 #define IOMMU_DOMAIN_ALLOC_FLAGS ~__IOMMU_DOMAIN_DMA_FQ
@@ -208,7 +220,7 @@ enum iommu_domain_cookie_type {
  *	IOMMU_DOMAIN_PLATFORM	- Legacy domain for drivers that do their own
  *				  dma_api stuff. Do not use in new drivers.
  */
-#define IOMMU_DOMAIN_BLOCKED	(0U)
+enum { IOMMU_DOMAIN_BLOCKED = (0U) };
 #define IOMMU_DOMAIN_IDENTITY	(__IOMMU_DOMAIN_PT)
 #define IOMMU_DOMAIN_UNMANAGED	(__IOMMU_DOMAIN_PAGING)
 #define IOMMU_DOMAIN_DMA	(__IOMMU_DOMAIN_PAGING |	\
@@ -320,13 +332,15 @@ struct iommu_iort_rmr_data {
 	u32 num_sids;
 };
 
-#define IOMMU_NO_PASID	(0U) /* Reserved for DMA w/o PASID */
-#define IOMMU_FIRST_GLOBAL_PASID	(1U) /*starting range for allocation */
-#define IOMMU_PASID_INVALID	(-1U)
+enum {
+	IOMMU_NO_PASID = (0U), /* Reserved for DMA w/o PASID */
+	IOMMU_FIRST_GLOBAL_PASID = (1U), /*starting range for allocation */
+	IOMMU_PASID_INVALID = (-1U),
+};
 typedef unsigned int ioasid_t;
 
 /* Read but do not clear any dirty bits */
-#define IOMMU_DIRTY_NO_CLEAR (1 << 0)
+enum { IOMMU_DIRTY_NO_CLEAR = (1 << 0) };
 
 /*
  * Pages allocated through iommu_alloc_pages_node_sz() can be placed on this

@@ -64,8 +64,8 @@ struct sg_append_table {
  *
  */
 
-#define SG_CHAIN	0x01UL
-#define SG_END		0x02UL
+static const unsigned long SG_CHAIN __maybe_unused = 0x01UL;
+static const unsigned long SG_END __maybe_unused = 0x02UL;
 
 /*
  * We overload the LSB of the page pointer to indicate whether it's
@@ -541,7 +541,7 @@ size_t sg_zero_buffer(struct scatterlist *sgl, unsigned int nents,
  * to SG_MAX_SINGLE_ALLOC to pack correctly at the highest order.  The
  * minimum value is 32
  */
-#define SG_CHUNK_SIZE	128
+enum { SG_CHUNK_SIZE = 128 };
 
 /*
  * Like SG_CHUNK_SIZE, but for archs that have sg chaining. This limit
@@ -550,7 +550,7 @@ size_t sg_zero_buffer(struct scatterlist *sgl, unsigned int nents,
 #ifdef CONFIG_ARCH_NO_SG_CHAIN
 #define SG_MAX_SEGMENTS	SG_CHUNK_SIZE
 #else
-#define SG_MAX_SEGMENTS	2048
+enum { SG_MAX_SEGMENTS = 2048 };
 #endif
 
 #ifdef CONFIG_SG_POOL
@@ -692,10 +692,12 @@ sg_page_iter_dma_address(struct sg_dma_page_iter *dma_iter)
  * continue later (e.g. at the next interrupt).
  */
 
-#define SG_MITER_ATOMIC		(1 << 0)	 /* use kmap_atomic */
-#define SG_MITER_TO_SG		(1 << 1)	/* flush back to phys on unmap */
-#define SG_MITER_FROM_SG	(1 << 2)	/* nop */
-#define SG_MITER_LOCAL		(1 << 3)	 /* use kmap_local */
+enum {
+	SG_MITER_ATOMIC = (1 << 0), /* use kmap_atomic */
+	SG_MITER_TO_SG = (1 << 1), /* flush back to phys on unmap */
+	SG_MITER_FROM_SG = (1 << 2), /* nop */
+	SG_MITER_LOCAL = (1 << 3), /* use kmap_local */
+};
 
 struct sg_mapping_iter {
 	/* the following three fields can be accessed directly */

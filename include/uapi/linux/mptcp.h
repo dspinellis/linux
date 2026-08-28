@@ -79,13 +79,15 @@ struct mptcp_info {
 };
 
 /* MPTCP Reset reason codes, rfc8684 */
-#define MPTCP_RST_EUNSPEC	0
-#define MPTCP_RST_EMPTCP	1
-#define MPTCP_RST_ERESOURCE	2
-#define MPTCP_RST_EPROHIBIT	3
-#define MPTCP_RST_EWQ2BIG	4
-#define MPTCP_RST_EBADPERF	5
-#define MPTCP_RST_EMIDDLEBOX	6
+enum {
+	MPTCP_RST_EUNSPEC = 0,
+	MPTCP_RST_EMPTCP = 1,
+	MPTCP_RST_ERESOURCE = 2,
+	MPTCP_RST_EPROHIBIT = 3,
+	MPTCP_RST_EWQ2BIG = 4,
+	MPTCP_RST_EBADPERF = 5,
+	MPTCP_RST_EMIDDLEBOX = 6,
+};
 
 struct mptcp_subflow_data {
 	__u32		size_subflow_data;		/* size of this structure in userspace */
@@ -134,9 +136,11 @@ struct mptcp_full_info {
 };
 
 /* MPTCP socket options */
-#define MPTCP_INFO		1
-#define MPTCP_TCPINFO		2
-#define MPTCP_SUBFLOW_ADDRS	3
-#define MPTCP_FULL_INFO		4
+enum {
+	MPTCP_INFO = 1,
+	MPTCP_TCPINFO = 2,
+	MPTCP_SUBFLOW_ADDRS = 3,
+	MPTCP_FULL_INFO = 4,
+};
 
 #endif /* _UAPI_MPTCP_H */

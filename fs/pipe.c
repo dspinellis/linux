@@ -46,7 +46,7 @@
  * own risk, namely: pipe writes to non-full pipes may block until the pipe is
  * emptied.
  */
-#define PIPE_MIN_DEF_BUFFERS 2
+enum { PIPE_MIN_DEF_BUFFERS = 2 };
 
 /*
  * The max size that a non-root user is allowed to grow the pipe. Can

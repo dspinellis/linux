@@ -8,15 +8,19 @@
 
 #include "cpu.h"
 
-#define MSR_ZHAOXIN_FCR57 0x00001257
+enum { MSR_ZHAOXIN_FCR57 = 0x00001257 };
 
-#define ACE_PRESENT	(1 << 6)
-#define ACE_ENABLED	(1 << 7)
-#define ACE_FCR		(1 << 7)	/* MSR_ZHAOXIN_FCR */
+enum {
+	ACE_PRESENT = (1 << 6),
+	ACE_ENABLED = (1 << 7),
+	ACE_FCR = (1 << 7), /* MSR_ZHAOXIN_FCR */
+};
 
-#define RNG_PRESENT	(1 << 2)
-#define RNG_ENABLED	(1 << 3)
-#define RNG_ENABLE	(1 << 8)	/* MSR_ZHAOXIN_RNG */
+enum {
+	RNG_PRESENT = (1 << 2),
+	RNG_ENABLED = (1 << 3),
+	RNG_ENABLE = (1 << 8), /* MSR_ZHAOXIN_RNG */
+};
 
 static void init_zhaoxin_cap(struct cpuinfo_x86 *c)
 {

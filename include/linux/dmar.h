@@ -18,12 +18,14 @@
 
 struct acpi_dmar_header;
 
-#define DMAR_UNITS_SUPPORTED	1024
+enum { DMAR_UNITS_SUPPORTED = 1024 };
 
 /* DMAR Flags */
-#define DMAR_INTR_REMAP		0x1
-#define DMAR_X2APIC_OPT_OUT	0x2
-#define DMAR_PLATFORM_OPT_IN	0x4
+enum {
+	DMAR_INTR_REMAP = 0x1,
+	DMAR_X2APIC_OPT_OUT = 0x2,
+	DMAR_PLATFORM_OPT_IN = 0x4,
+};
 
 struct intel_iommu;
 
@@ -283,8 +285,10 @@ static inline void dmar_copy_shared_irte(struct irte *dst, struct irte *src)
 	dst->svt	= src->svt;
 }
 
-#define PDA_LOW_BIT    26
-#define PDA_HIGH_BIT   32
+enum {
+	PDA_LOW_BIT = 26,
+	PDA_HIGH_BIT = 32,
+};
 
 /* Can't use the common MSI interrupt functions
  * since DMAR is not a pci device

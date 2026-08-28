@@ -13,7 +13,7 @@ struct super_block;
 struct vfsmount;
 
 /* limit the handle size to NFSv4 handle size now */
-#define MAX_HANDLE_SZ 128
+enum { MAX_HANDLE_SZ = 128 };
 
 /*
  * The fileid_type identifies how the file within the filesystem is encoded.
@@ -174,9 +174,11 @@ struct handle_to_path_ctx {
 	unsigned int fh_flags;
 };
 
-#define EXPORT_FH_CONNECTABLE	0x1 /* Encode file handle with parent */
-#define EXPORT_FH_FID		0x2 /* File handle may be non-decodeable */
-#define EXPORT_FH_DIR_ONLY	0x4 /* Only decode file handle for a directory */
+enum {
+	EXPORT_FH_CONNECTABLE = 0x1, /* Encode file handle with parent */
+	EXPORT_FH_FID = 0x2, /* File handle may be non-decodeable */
+	EXPORT_FH_DIR_ONLY = 0x4, /* Only decode file handle for a directory */
+};
 
 /*
  * Filesystems use only lower 8 bits of file_handle type for fid_type.
@@ -187,8 +189,10 @@ struct handle_to_path_ctx {
 #define FILEID_USER_FLAGS(type) ((type) & FILEID_USER_FLAGS_MASK)
 
 /* Flags supported in encoded handle_type that is exported to user */
-#define FILEID_IS_CONNECTABLE	0x10000
-#define FILEID_IS_DIR		0x20000
+enum {
+	FILEID_IS_CONNECTABLE = 0x10000,
+	FILEID_IS_DIR = 0x20000,
+};
 #define FILEID_VALID_USER_FLAGS	(FILEID_IS_CONNECTABLE | FILEID_IS_DIR)
 
 /**
@@ -277,6 +281,17 @@ struct handle_to_path_ctx {
  *    get_parent is called with child->d_inode->i_rwsem down
  *    get_name is not (which is possibly inconsistent)
  */
+enum {
+	EXPORT_OP_NOWCC = (0x1), /* don't collect v3 wcc data */
+	EXPORT_OP_NOSUBTREECHK = (0x2), /* no subtree checking */
+	EXPORT_OP_CLOSE_BEFORE_UNLINK = (0x4), /* close files before unlink */
+	EXPORT_OP_REMOTE_FS = (0x8), /* Filesystem is remote */
+	EXPORT_OP_NOATOMIC_ATTR = (0x10), /* Filesystem cannot supply
+						  atomic attribute updates
+						*/
+	EXPORT_OP_FLUSH_ON_CLOSE = (0x20), /* fs flushes file data on close */
+	EXPORT_OP_NOLOCKS = (0x40), /* no file locking support */
+};
 
 struct export_operations {
 	int (*encode_fh)(struct inode *inode, __u32 *fh, int *max_len,
@@ -298,15 +313,6 @@ struct export_operations {
 			     int nr_iomaps, struct iattr *iattr);
 	int (*permission)(struct handle_to_path_ctx *ctx, unsigned int oflags);
 	struct file * (*open)(const struct path *path, unsigned int oflags);
-#define	EXPORT_OP_NOWCC			(0x1) /* don't collect v3 wcc data */
-#define	EXPORT_OP_NOSUBTREECHK		(0x2) /* no subtree checking */
-#define	EXPORT_OP_CLOSE_BEFORE_UNLINK	(0x4) /* close files before unlink */
-#define EXPORT_OP_REMOTE_FS		(0x8) /* Filesystem is remote */
-#define EXPORT_OP_NOATOMIC_ATTR		(0x10) /* Filesystem cannot supply
-						  atomic attribute updates
-						*/
-#define EXPORT_OP_FLUSH_ON_CLOSE	(0x20) /* fs flushes file data on close */
-#define EXPORT_OP_NOLOCKS		(0x40) /* no file locking support */
 	unsigned long	flags;
 };
 

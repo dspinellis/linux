@@ -19,12 +19,14 @@
 /* Types for ACPI_MUTEX_TYPE */
 
 #define ACPI_BINARY_SEMAPHORE       0
-#define ACPI_OSL_MUTEX              1
+enum { ACPI_OSL_MUTEX = 1 };
 
 /* Types for DEBUGGER_THREADING */
 
-#define DEBUGGER_SINGLE_THREADED    0
-#define DEBUGGER_MULTI_THREADED     1
+enum {
+	DEBUGGER_SINGLE_THREADED = 0,
+	DEBUGGER_MULTI_THREADED = 1,
+};
 
 /******************************************************************************
  *
@@ -137,7 +139,7 @@
  * anything else, it will likely run on a system with LF newlines. This flag
  * tells the acpisrc utility that newlines will be in the LF format.
  */
-#define ACPI_SRC_OS_LF_ONLY 0
+enum { ACPI_SRC_OS_LF_ONLY = 0 };
 
 /*! [Begin] no source code translation */
 

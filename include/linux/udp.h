@@ -23,9 +23,9 @@ static inline struct udphdr *udp_hdr(const struct sk_buff *skb)
 	return (struct udphdr *)skb_transport_header(skb);
 }
 
-#define UDP_HTABLE_SIZE_MIN_PERNET	128
+enum { UDP_HTABLE_SIZE_MIN_PERNET = 128 };
 #define UDP_HTABLE_SIZE_MIN		(IS_ENABLED(CONFIG_BASE_SMALL) ? 128 : 256)
-#define UDP_HTABLE_SIZE_MAX		65536
+enum { UDP_HTABLE_SIZE_MAX = 65536 };
 
 static inline u32 udp_hashfn(const struct net *net, u32 num, u32 mask)
 {
@@ -124,7 +124,7 @@ struct udp_sock {
 #define udp_assign_bit(nr, sk, val)		\
 	assign_bit(UDP_FLAGS_##nr, &udp_sk(sk)->udp_flags, val)
 
-#define UDP_MAX_SEGMENTS	(1 << 7UL)
+static const unsigned long UDP_MAX_SEGMENTS __maybe_unused = (1 << 7UL);
 
 #define udp_sk(ptr) container_of_const(ptr, struct udp_sock, inet.sk)
 

@@ -428,13 +428,13 @@ int num_to_str(char *buf, int size, unsigned long long num, unsigned int width)
 	return len + width;
 }
 
-#define SIGN	1		/* unsigned/signed */
-#define LEFT	2		/* left justified */
-#define PLUS	4		/* show plus */
-#define SPACE	8		/* space if plus */
-#define ZEROPAD	16		/* pad with zero, must be 16 == '0' - ' ' */
-#define SMALL	32		/* use lowercase in hex (must be 32 == 0x20) */
-#define SPECIAL	64		/* prefix hex with "0x", octal with "0" */
+enum { SIGN = 1 }; /* unsigned/signed */
+enum { LEFT = 2 }; /* left justified */
+enum { PLUS = 4 }; /* show plus */
+enum { SPACE = 8 }; /* space if plus */
+enum { ZEROPAD = 16 }; /* pad with zero, must be 16 == '0' - ' ' */
+enum { SMALL = 32 }; /* use lowercase in hex (must be 32 == 0x20) */
+enum { SPECIAL = 64 }; /* prefix hex with "0x", octal with "0" */
 
 static_assert(ZEROPAD == ('0' - ' '));
 static_assert(SMALL == ('a' ^ 'A'));

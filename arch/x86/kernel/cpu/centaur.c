@@ -11,13 +11,17 @@
 
 #include "cpu.h"
 
-#define ACE_PRESENT	(1 << 6)
-#define ACE_ENABLED	(1 << 7)
-#define ACE_FCR		(1 << 28)	/* MSR_VIA_FCR */
+enum {
+	ACE_PRESENT = (1 << 6),
+	ACE_ENABLED = (1 << 7),
+	ACE_FCR = (1 << 28), /* MSR_VIA_FCR */
+};
 
-#define RNG_PRESENT	(1 << 2)
-#define RNG_ENABLED	(1 << 3)
-#define RNG_ENABLE	(1 << 6)	/* MSR_VIA_RNG */
+enum {
+	RNG_PRESENT = (1 << 2),
+	RNG_ENABLED = (1 << 3),
+	RNG_ENABLE = (1 << 6), /* MSR_VIA_RNG */
+};
 
 static void init_c3(struct cpuinfo_x86 *c)
 {

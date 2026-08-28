@@ -363,26 +363,32 @@ typedef u64 acpi_physical_address;
 
 /* Number of distinct FADT-based GPE register blocks (GPE0 and GPE1) */
 
-#define ACPI_MAX_GPE_BLOCKS             2
+enum { ACPI_MAX_GPE_BLOCKS = 2 };
 
 /* Default ACPI register widths */
 
-#define ACPI_GPE_REGISTER_WIDTH         8
-#define ACPI_PM1_REGISTER_WIDTH         16
-#define ACPI_PM2_REGISTER_WIDTH         8
-#define ACPI_PM_TIMER_WIDTH             32
-#define ACPI_RESET_REGISTER_WIDTH       8
+enum {
+	ACPI_GPE_REGISTER_WIDTH = 8,
+	ACPI_PM1_REGISTER_WIDTH = 16,
+	ACPI_PM2_REGISTER_WIDTH = 8,
+	ACPI_PM_TIMER_WIDTH = 32,
+	ACPI_RESET_REGISTER_WIDTH = 8,
+};
 
 /* Names within the namespace are 4 bytes long */
 
-#define ACPI_NAMESEG_SIZE               4	/* Fixed by ACPI spec */
-#define ACPI_PATH_SEGMENT_LENGTH        5	/* 4 chars for name + 1 char for separator */
-#define ACPI_PATH_SEPARATOR             '.'
+enum {
+	ACPI_NAMESEG_SIZE = 4, /* Fixed by ACPI spec */
+	ACPI_PATH_SEGMENT_LENGTH = 5, /* 4 chars for name + 1 char for separator */
+	ACPI_PATH_SEPARATOR = '.',
+};
 
 /* Sizes for ACPI table headers */
 
-#define ACPI_OEM_ID_SIZE                6
-#define ACPI_OEM_TABLE_ID_SIZE          8
+enum {
+	ACPI_OEM_ID_SIZE = 6,
+	ACPI_OEM_TABLE_ID_SIZE = 8,
+};
 
 /* ACPI/PNP hardware IDs */
 
@@ -391,7 +397,7 @@ typedef u64 acpi_physical_address;
 
 /* PM Timer ticks per second (HZ) */
 
-#define ACPI_PM_TIMER_FREQUENCY         3579545
+enum { ACPI_PM_TIMER_FREQUENCY = 3579545 };
 
 /*******************************************************************************
  *
@@ -425,18 +431,18 @@ typedef void *acpi_handle;	/* Actually a ptr to a NS Node */
 
 /* Time constants for timer calculations */
 
-#define ACPI_MSEC_PER_SEC               1000L
+static const long ACPI_MSEC_PER_SEC __maybe_unused = 1000L;
 
-#define ACPI_USEC_PER_MSEC              1000L
-#define ACPI_USEC_PER_SEC               1000000L
+static const long ACPI_USEC_PER_MSEC __maybe_unused = 1000L;
+static const long ACPI_USEC_PER_SEC __maybe_unused = 1000000L;
 
-#define ACPI_100NSEC_PER_USEC           10L
-#define ACPI_100NSEC_PER_MSEC           10000L
-#define ACPI_100NSEC_PER_SEC            10000000L
+static const long ACPI_100NSEC_PER_USEC __maybe_unused = 10L;
+static const long ACPI_100NSEC_PER_MSEC __maybe_unused = 10000L;
+static const long ACPI_100NSEC_PER_SEC __maybe_unused = 10000000L;
 
-#define ACPI_NSEC_PER_USEC              1000L
-#define ACPI_NSEC_PER_MSEC              1000000L
-#define ACPI_NSEC_PER_SEC               1000000000L
+static const long ACPI_NSEC_PER_USEC __maybe_unused = 1000L;
+static const long ACPI_NSEC_PER_MSEC __maybe_unused = 1000000L;
+static const long ACPI_NSEC_PER_SEC __maybe_unused = 1000000000L;
 
 #define ACPI_TIME_AFTER(a, b)           ((s64)((b) - (a)) < 0)
 
@@ -445,19 +451,21 @@ typedef void *acpi_handle;	/* Actually a ptr to a NS Node */
 typedef u16 acpi_owner_id;
 #define ACPI_OWNER_ID_MAX               0xFFF	/* 4095 possible owner IDs */
 
-#define ACPI_INTEGER_BIT_SIZE           64
-#define ACPI_MAX_DECIMAL_DIGITS         20	/* 2^64 = 18,446,744,073,709,551,616 */
-#define ACPI_MAX64_DECIMAL_DIGITS       20
-#define ACPI_MAX32_DECIMAL_DIGITS       10
-#define ACPI_MAX16_DECIMAL_DIGITS        5
-#define ACPI_MAX8_DECIMAL_DIGITS         3
+enum {
+	ACPI_INTEGER_BIT_SIZE = 64,
+	ACPI_MAX_DECIMAL_DIGITS = 20, /* 2^64 = 18,446,744,073,709,551,616 */
+	ACPI_MAX64_DECIMAL_DIGITS = 20,
+	ACPI_MAX32_DECIMAL_DIGITS = 10,
+	ACPI_MAX16_DECIMAL_DIGITS = 5,
+	ACPI_MAX8_DECIMAL_DIGITS = 3,
+};
 
 /*
  * Constants with special meanings
  */
 #define ACPI_ROOT_OBJECT                ((acpi_handle) ACPI_TO_POINTER (ACPI_MAX_PTR))
 #define ACPI_WAIT_FOREVER               0xFFFF	/* u16, as per ACPI spec */
-#define ACPI_DO_NOT_WAIT                0
+enum { ACPI_DO_NOT_WAIT = 0 };
 
 /*
  * Obsolete: Acpi integer width. In ACPI version 1 (1996), integers are
@@ -539,8 +547,10 @@ typedef u64 acpi_integer;
  * Can be used with access_width of struct acpi_generic_address and access_size of
  * struct acpi_resource_generic_register.
  */
-#define ACPI_ACCESS_BIT_SHIFT           2
-#define ACPI_ACCESS_BYTE_SHIFT          -1
+enum {
+	ACPI_ACCESS_BIT_SHIFT = 2,
+	ACPI_ACCESS_BYTE_SHIFT = -1,
+};
 #define ACPI_ACCESS_BIT_MAX             (31 - ACPI_ACCESS_BIT_SHIFT)
 #define ACPI_ACCESS_BYTE_MAX            (31 - ACPI_ACCESS_BYTE_SHIFT)
 #define ACPI_ACCESS_BIT_DEFAULT         (8 - ACPI_ACCESS_BIT_SHIFT)
@@ -557,21 +567,25 @@ typedef u64 acpi_integer;
 /*
  * Initialization sequence options
  */
-#define ACPI_FULL_INITIALIZATION        0x0000
-#define ACPI_NO_FACS_INIT               0x0001
-#define ACPI_NO_ACPI_ENABLE             0x0002
-#define ACPI_NO_HARDWARE_INIT           0x0004
-#define ACPI_NO_EVENT_INIT              0x0008
-#define ACPI_NO_HANDLER_INIT            0x0010
-#define ACPI_NO_OBJECT_INIT             0x0020
-#define ACPI_NO_DEVICE_INIT             0x0040
-#define ACPI_NO_ADDRESS_SPACE_INIT      0x0080
+enum {
+	ACPI_FULL_INITIALIZATION = 0x0000,
+	ACPI_NO_FACS_INIT = 0x0001,
+	ACPI_NO_ACPI_ENABLE = 0x0002,
+	ACPI_NO_HARDWARE_INIT = 0x0004,
+	ACPI_NO_EVENT_INIT = 0x0008,
+	ACPI_NO_HANDLER_INIT = 0x0010,
+	ACPI_NO_OBJECT_INIT = 0x0020,
+	ACPI_NO_DEVICE_INIT = 0x0040,
+	ACPI_NO_ADDRESS_SPACE_INIT = 0x0080,
+};
 
 /*
  * Initialization state
  */
-#define ACPI_SUBSYSTEM_INITIALIZE       0x01
-#define ACPI_INITIALIZED_OK             0x02
+enum {
+	ACPI_SUBSYSTEM_INITIALIZE = 0x01,
+	ACPI_INITIALIZED_OK = 0x02,
+};
 
 /*
  * Power state values
@@ -585,7 +599,7 @@ typedef u64 acpi_integer;
 #define ACPI_STATE_S4                   (u8) 4
 #define ACPI_STATE_S5                   (u8) 5
 #define ACPI_S_STATES_MAX               ACPI_STATE_S5
-#define ACPI_S_STATE_COUNT              6
+enum { ACPI_S_STATE_COUNT = 6 };
 
 #define ACPI_STATE_D0                   (u8) 0
 #define ACPI_STATE_D1                   (u8) 1
@@ -594,19 +608,19 @@ typedef u64 acpi_integer;
 #define ACPI_STATE_D3                   (u8) 4
 #define ACPI_STATE_D3_COLD              ACPI_STATE_D3
 #define ACPI_D_STATES_MAX               ACPI_STATE_D3
-#define ACPI_D_STATE_COUNT              5
+enum { ACPI_D_STATE_COUNT = 5 };
 
 #define ACPI_STATE_C0                   (u8) 0
 #define ACPI_STATE_C1                   (u8) 1
 #define ACPI_STATE_C2                   (u8) 2
 #define ACPI_STATE_C3                   (u8) 3
 #define ACPI_C_STATES_MAX               ACPI_STATE_C3
-#define ACPI_C_STATE_COUNT              4
+enum { ACPI_C_STATE_COUNT = 4 };
 
 /*
  * Sleep type invalid value
  */
-#define ACPI_SLEEP_TYPE_MAX             0x7
+enum { ACPI_SLEEP_TYPE_MAX = 0x7 };
 #define ACPI_SLEEP_TYPE_INVALID         0xFF
 
 /*
@@ -630,7 +644,7 @@ typedef u64 acpi_integer;
 #define ACPI_NOTIFY_DISCONNECT_RECOVER  (u8) 0x0F
 
 #define ACPI_GENERIC_NOTIFY_MAX         0x0F
-#define ACPI_SPECIFIC_NOTIFY_MAX        0x84
+enum { ACPI_SPECIFIC_NOTIFY_MAX = 0x84 };
 
 /*
  * Types associated with ACPI names and objects. The first group of
@@ -643,25 +657,27 @@ typedef u64 acpi_integer;
  */
 typedef u32 acpi_object_type;
 
-#define ACPI_TYPE_ANY                   0x00
-#define ACPI_TYPE_INTEGER               0x01	/* Byte/Word/Dword/Zero/One/Ones */
-#define ACPI_TYPE_STRING                0x02
-#define ACPI_TYPE_BUFFER                0x03
-#define ACPI_TYPE_PACKAGE               0x04	/* byte_const, multiple data_term/Constant/super_name */
-#define ACPI_TYPE_FIELD_UNIT            0x05
-#define ACPI_TYPE_DEVICE                0x06	/* Name, multiple Node */
-#define ACPI_TYPE_EVENT                 0x07
-#define ACPI_TYPE_METHOD                0x08	/* Name, byte_const, multiple Code */
-#define ACPI_TYPE_MUTEX                 0x09
-#define ACPI_TYPE_REGION                0x0A
-#define ACPI_TYPE_POWER                 0x0B	/* Name,byte_const,word_const,multi Node */
-#define ACPI_TYPE_PROCESSOR             0x0C	/* Name,byte_const,Dword_const,byte_const,multi nm_o */
-#define ACPI_TYPE_THERMAL               0x0D	/* Name, multiple Node */
+enum {
+	ACPI_TYPE_ANY = 0x00,
+	ACPI_TYPE_INTEGER = 0x01, /* Byte/Word/Dword/Zero/One/Ones */
+	ACPI_TYPE_STRING = 0x02,
+	ACPI_TYPE_BUFFER = 0x03,
+	ACPI_TYPE_PACKAGE = 0x04, /* byte_const, multiple data_term/Constant/super_name */
+	ACPI_TYPE_FIELD_UNIT = 0x05,
+	ACPI_TYPE_DEVICE = 0x06, /* Name, multiple Node */
+	ACPI_TYPE_EVENT = 0x07,
+	ACPI_TYPE_METHOD = 0x08, /* Name, byte_const, multiple Code */
+	ACPI_TYPE_MUTEX = 0x09,
+	ACPI_TYPE_REGION = 0x0A,
+	ACPI_TYPE_POWER = 0x0B, /* Name,byte_const,word_const,multi Node */
+	ACPI_TYPE_PROCESSOR = 0x0C, /* Name,byte_const,Dword_const,byte_const,multi nm_o */
+	ACPI_TYPE_THERMAL = 0x0D, /* Name, multiple Node */
+};
 #define ACPI_TYPE_BUFFER_FIELD          0x0E
 #define ACPI_TYPE_DDB_HANDLE            0x0F
-#define ACPI_TYPE_DEBUG_OBJECT          0x10
+enum { ACPI_TYPE_DEBUG_OBJECT = 0x10 };
 
-#define ACPI_TYPE_EXTERNAL_MAX          0x10
+enum { ACPI_TYPE_EXTERNAL_MAX = 0x10 };
 #define ACPI_NUM_TYPES                  (ACPI_TYPE_EXTERNAL_MAX + 1)
 
 /*
@@ -672,29 +688,33 @@ typedef u32 acpi_object_type;
  * is code that depends on these values being contiguous with the
  * external types above.)
  */
-#define ACPI_TYPE_LOCAL_REGION_FIELD    0x11
-#define ACPI_TYPE_LOCAL_BANK_FIELD      0x12
-#define ACPI_TYPE_LOCAL_INDEX_FIELD     0x13
-#define ACPI_TYPE_LOCAL_REFERENCE       0x14	/* Arg#, Local#, Name, Debug, ref_of, Index */
-#define ACPI_TYPE_LOCAL_ALIAS           0x15
-#define ACPI_TYPE_LOCAL_METHOD_ALIAS    0x16
-#define ACPI_TYPE_LOCAL_NOTIFY          0x17
-#define ACPI_TYPE_LOCAL_ADDRESS_HANDLER 0x18
-#define ACPI_TYPE_LOCAL_RESOURCE        0x19
-#define ACPI_TYPE_LOCAL_RESOURCE_FIELD  0x1A
-#define ACPI_TYPE_LOCAL_SCOPE           0x1B	/* 1 Name, multiple object_list Nodes */
+enum {
+	ACPI_TYPE_LOCAL_REGION_FIELD = 0x11,
+	ACPI_TYPE_LOCAL_BANK_FIELD = 0x12,
+	ACPI_TYPE_LOCAL_INDEX_FIELD = 0x13,
+	ACPI_TYPE_LOCAL_REFERENCE = 0x14, /* Arg#, Local#, Name, Debug, ref_of, Index */
+	ACPI_TYPE_LOCAL_ALIAS = 0x15,
+	ACPI_TYPE_LOCAL_METHOD_ALIAS = 0x16,
+	ACPI_TYPE_LOCAL_NOTIFY = 0x17,
+	ACPI_TYPE_LOCAL_ADDRESS_HANDLER = 0x18,
+	ACPI_TYPE_LOCAL_RESOURCE = 0x19,
+	ACPI_TYPE_LOCAL_RESOURCE_FIELD = 0x1A,
+	ACPI_TYPE_LOCAL_SCOPE = 0x1B, /* 1 Name, multiple object_list Nodes */
+};
 
-#define ACPI_TYPE_NS_NODE_MAX           0x1B	/* Last typecode used within a NS Node */
+enum { ACPI_TYPE_NS_NODE_MAX = 0x1B }; /* Last typecode used within a NS Node */
 #define ACPI_TOTAL_TYPES                (ACPI_TYPE_NS_NODE_MAX + 1)
 
 /*
  * These are special object types that never appear in
  * a Namespace node, only in an object of union acpi_operand_object
  */
-#define ACPI_TYPE_LOCAL_EXTRA           0x1C
-#define ACPI_TYPE_LOCAL_DATA            0x1D
+enum {
+	ACPI_TYPE_LOCAL_EXTRA = 0x1C,
+	ACPI_TYPE_LOCAL_DATA = 0x1D,
+};
 
-#define ACPI_TYPE_LOCAL_MAX             0x1D
+enum { ACPI_TYPE_LOCAL_MAX = 0x1D };
 
 /* All types above here are invalid */
 
@@ -706,9 +726,11 @@ typedef u32 acpi_object_type;
 /*
  * All I/O
  */
-#define ACPI_READ                       0
-#define ACPI_WRITE                      1
-#define ACPI_IO_MASK                    1
+enum {
+	ACPI_READ = 0,
+	ACPI_WRITE = 1,
+	ACPI_IO_MASK = 1,
+};
 
 /*
  * Event Types: Fixed & General Purpose
@@ -718,12 +740,14 @@ typedef u32 acpi_event_type;
 /*
  * Fixed events
  */
-#define ACPI_EVENT_PMTIMER              0
-#define ACPI_EVENT_GLOBAL               1
-#define ACPI_EVENT_POWER_BUTTON         2
-#define ACPI_EVENT_SLEEP_BUTTON         3
-#define ACPI_EVENT_RTC                  4
-#define ACPI_EVENT_MAX                  4
+enum {
+	ACPI_EVENT_PMTIMER = 0,
+	ACPI_EVENT_GLOBAL = 1,
+	ACPI_EVENT_POWER_BUTTON = 2,
+	ACPI_EVENT_SLEEP_BUTTON = 3,
+	ACPI_EVENT_RTC = 4,
+	ACPI_EVENT_MAX = 4,
+};
 #define ACPI_NUM_FIXED_EVENTS           ACPI_EVENT_MAX + 1
 
 /*
@@ -757,9 +781,11 @@ typedef u32 acpi_event_status;
 
 /* Actions for acpi_set_gpe, acpi_gpe_wakeup, acpi_hw_low_set_gpe */
 
-#define ACPI_GPE_ENABLE                 0
-#define ACPI_GPE_DISABLE                1
-#define ACPI_GPE_CONDITIONAL_ENABLE     2
+enum {
+	ACPI_GPE_ENABLE = 0,
+	ACPI_GPE_DISABLE = 1,
+	ACPI_GPE_CONDITIONAL_ENABLE = 2,
+};
 
 /*
  * GPE info flags - Per GPE
@@ -792,22 +818,30 @@ typedef u32 acpi_event_status;
 /*
  * Flags for GPE and Lock interfaces
  */
-#define ACPI_NOT_ISR                    0x1
-#define ACPI_ISR                        0x0
+enum {
+	ACPI_NOT_ISR = 0x1,
+	ACPI_ISR = 0x0,
+};
 
 /* Notify types */
 
-#define ACPI_SYSTEM_NOTIFY              0x1
-#define ACPI_DEVICE_NOTIFY              0x2
+enum {
+	ACPI_SYSTEM_NOTIFY = 0x1,
+	ACPI_DEVICE_NOTIFY = 0x2,
+};
 #define ACPI_ALL_NOTIFY                 (ACPI_SYSTEM_NOTIFY | ACPI_DEVICE_NOTIFY)
-#define ACPI_MAX_NOTIFY_HANDLER_TYPE    0x3
-#define ACPI_NUM_NOTIFY_TYPES           2
+enum {
+	ACPI_MAX_NOTIFY_HANDLER_TYPE = 0x3,
+	ACPI_NUM_NOTIFY_TYPES = 2,
+};
 
 #define ACPI_MAX_SYS_NOTIFY             0x7F
 #define ACPI_MAX_DEVICE_SPECIFIC_NOTIFY 0xBF
 
-#define ACPI_SYSTEM_HANDLER_LIST        0	/* Used as index, must be SYSTEM_NOTIFY -1 */
-#define ACPI_DEVICE_HANDLER_LIST        1	/* Used as index, must be DEVICE_NOTIFY -1 */
+enum {
+	ACPI_SYSTEM_HANDLER_LIST = 0, /* Used as index, must be SYSTEM_NOTIFY -1 */
+	ACPI_DEVICE_HANDLER_LIST = 1, /* Used as index, must be DEVICE_NOTIFY -1 */
+};
 
 /* Address Space (Operation Region) Types */
 
@@ -826,7 +860,7 @@ typedef u8 acpi_adr_space_type;
 #define ACPI_ADR_SPACE_PLATFORM_COMM    (acpi_adr_space_type) 10
 #define ACPI_ADR_SPACE_PLATFORM_RT      (acpi_adr_space_type) 11
 
-#define ACPI_NUM_PREDEFINED_REGIONS     12
+enum { ACPI_NUM_PREDEFINED_REGIONS = 12 };
 
 /*
  * Special Address Spaces
@@ -841,8 +875,10 @@ typedef u8 acpi_adr_space_type;
 
 /* Values for _REG connection code */
 
-#define ACPI_REG_DISCONNECT             0
-#define ACPI_REG_CONNECT                1
+enum {
+	ACPI_REG_DISCONNECT = 0,
+	ACPI_REG_CONNECT = 1,
+};
 
 /*
  * bit_register IDs
@@ -855,47 +891,55 @@ typedef u8 acpi_adr_space_type;
 
 /* PM1 Status register */
 
-#define ACPI_BITREG_TIMER_STATUS                0x00
-#define ACPI_BITREG_BUS_MASTER_STATUS           0x01
-#define ACPI_BITREG_GLOBAL_LOCK_STATUS          0x02
-#define ACPI_BITREG_POWER_BUTTON_STATUS         0x03
-#define ACPI_BITREG_SLEEP_BUTTON_STATUS         0x04
-#define ACPI_BITREG_RT_CLOCK_STATUS             0x05
-#define ACPI_BITREG_WAKE_STATUS                 0x06
-#define ACPI_BITREG_PCIEXP_WAKE_STATUS          0x07
+enum {
+	ACPI_BITREG_TIMER_STATUS = 0x00,
+	ACPI_BITREG_BUS_MASTER_STATUS = 0x01,
+	ACPI_BITREG_GLOBAL_LOCK_STATUS = 0x02,
+	ACPI_BITREG_POWER_BUTTON_STATUS = 0x03,
+	ACPI_BITREG_SLEEP_BUTTON_STATUS = 0x04,
+	ACPI_BITREG_RT_CLOCK_STATUS = 0x05,
+	ACPI_BITREG_WAKE_STATUS = 0x06,
+	ACPI_BITREG_PCIEXP_WAKE_STATUS = 0x07,
+};
 
 /* PM1 Enable register */
 
-#define ACPI_BITREG_TIMER_ENABLE                0x08
-#define ACPI_BITREG_GLOBAL_LOCK_ENABLE          0x09
-#define ACPI_BITREG_POWER_BUTTON_ENABLE         0x0A
-#define ACPI_BITREG_SLEEP_BUTTON_ENABLE         0x0B
-#define ACPI_BITREG_RT_CLOCK_ENABLE             0x0C
-#define ACPI_BITREG_PCIEXP_WAKE_DISABLE         0x0D
+enum {
+	ACPI_BITREG_TIMER_ENABLE = 0x08,
+	ACPI_BITREG_GLOBAL_LOCK_ENABLE = 0x09,
+	ACPI_BITREG_POWER_BUTTON_ENABLE = 0x0A,
+	ACPI_BITREG_SLEEP_BUTTON_ENABLE = 0x0B,
+	ACPI_BITREG_RT_CLOCK_ENABLE = 0x0C,
+	ACPI_BITREG_PCIEXP_WAKE_DISABLE = 0x0D,
+};
 
 /* PM1 Control register */
 
 #define ACPI_BITREG_SCI_ENABLE                  0x0E
 #define ACPI_BITREG_BUS_MASTER_RLD              0x0F
-#define ACPI_BITREG_GLOBAL_LOCK_RELEASE         0x10
-#define ACPI_BITREG_SLEEP_TYPE                  0x11
-#define ACPI_BITREG_SLEEP_ENABLE                0x12
+enum {
+	ACPI_BITREG_GLOBAL_LOCK_RELEASE = 0x10,
+	ACPI_BITREG_SLEEP_TYPE = 0x11,
+	ACPI_BITREG_SLEEP_ENABLE = 0x12,
+};
 
 /* PM2 Control register */
 
-#define ACPI_BITREG_ARB_DISABLE                 0x13
+enum { ACPI_BITREG_ARB_DISABLE = 0x13 };
 
-#define ACPI_BITREG_MAX                         0x13
+enum { ACPI_BITREG_MAX = 0x13 };
 #define ACPI_NUM_BITREG                         ACPI_BITREG_MAX + 1
 
 /* Status register values. A 1 clears a status bit. 0 = no effect */
 
-#define ACPI_CLEAR_STATUS                       1
+enum { ACPI_CLEAR_STATUS = 1 };
 
 /* Enable and Control register values */
 
-#define ACPI_ENABLE_EVENT                       1
-#define ACPI_DISABLE_EVENT                      0
+enum {
+	ACPI_ENABLE_EVENT = 1,
+	ACPI_DISABLE_EVENT = 0,
+};
 
 /*
  * External ACPI object definition
@@ -961,7 +1005,7 @@ struct acpi_object_list {
 /*
  * Miscellaneous common Data Structures used by the interfaces
  */
-#define ACPI_NO_BUFFER              0
+enum { ACPI_NO_BUFFER = 0 };
 
 #ifdef ACPI_NO_MEM_ALLOCATIONS
 
@@ -983,10 +1027,12 @@ struct acpi_buffer {
 /*
  * name_type for acpi_get_name
  */
-#define ACPI_FULL_PATHNAME              0
-#define ACPI_SINGLE_NAME                1
-#define ACPI_FULL_PATHNAME_NO_TRAILING  2
-#define ACPI_NAME_TYPE_MAX              2
+enum {
+	ACPI_FULL_PATHNAME = 0,
+	ACPI_SINGLE_NAME = 1,
+	ACPI_FULL_PATHNAME_NO_TRAILING = 2,
+	ACPI_NAME_TYPE_MAX = 2,
+};
 
 /*
  * Predefined Namespace items
@@ -1000,10 +1046,12 @@ struct acpi_predefined_names {
 /*
  * Structure and flags for acpi_get_system_info
  */
-#define ACPI_SYS_MODE_UNKNOWN           0x0000
-#define ACPI_SYS_MODE_ACPI              0x0001
-#define ACPI_SYS_MODE_LEGACY            0x0002
-#define ACPI_SYS_MODES_MASK             0x0003
+enum {
+	ACPI_SYS_MODE_UNKNOWN = 0x0000,
+	ACPI_SYS_MODE_ACPI = 0x0001,
+	ACPI_SYS_MODE_LEGACY = 0x0002,
+	ACPI_SYS_MODES_MASK = 0x0003,
+};
 
 /*
  * System info returned by acpi_get_system_info()
@@ -1048,8 +1096,10 @@ void (*acpi_gbl_event_handler) (u32 event_type,
 			       acpi_handle device,
 			       u32 event_number, void *context);
 
-#define ACPI_EVENT_TYPE_GPE         0
-#define ACPI_EVENT_TYPE_FIXED       1
+enum {
+	ACPI_EVENT_TYPE_GPE = 0,
+	ACPI_EVENT_TYPE_FIXED = 1,
+};
 
 typedef
 u32(*acpi_event_handler) (void *context);
@@ -1066,7 +1116,7 @@ void (*acpi_object_handler) (acpi_handle object, void *data);
 typedef
 acpi_status (*acpi_init_handler) (acpi_handle object, u32 function);
 
-#define ACPI_INIT_DEVICE_INI        1
+enum { ACPI_INIT_DEVICE_INI = 1 };
 
 typedef
 acpi_status (*acpi_exception_handler) (acpi_status aml_status,
@@ -1081,11 +1131,13 @@ acpi_status (*acpi_table_handler) (u32 event, void *table, void *context);
 
 /* Table Event Types */
 
-#define ACPI_TABLE_EVENT_LOAD           0x0
-#define ACPI_TABLE_EVENT_UNLOAD         0x1
-#define ACPI_TABLE_EVENT_INSTALL        0x2
-#define ACPI_TABLE_EVENT_UNINSTALL      0x3
-#define ACPI_NUM_TABLE_EVENTS           4
+enum {
+	ACPI_TABLE_EVENT_LOAD = 0x0,
+	ACPI_TABLE_EVENT_UNLOAD = 0x1,
+	ACPI_TABLE_EVENT_INSTALL = 0x2,
+	ACPI_TABLE_EVENT_UNINSTALL = 0x3,
+	ACPI_NUM_TABLE_EVENTS = 4,
+};
 
 /* Address Spaces (For Operation Regions) */
 
@@ -1128,8 +1180,10 @@ acpi_status (*acpi_adr_space_setup) (acpi_handle region_handle,
 				     void *handler_context,
 				     void **region_context);
 
-#define ACPI_REGION_ACTIVATE    0
-#define ACPI_REGION_DEACTIVATE  1
+enum {
+	ACPI_REGION_ACTIVATE = 0,
+	ACPI_REGION_DEACTIVATE = 1,
+};
 
 typedef
 acpi_status (*acpi_walk_callback) (acpi_handle object,
@@ -1141,24 +1195,26 @@ u32 (*acpi_interface_handler) (acpi_string interface_name, u32 supported);
 
 /* Interrupt handler return values */
 
-#define ACPI_INTERRUPT_NOT_HANDLED      0x00
-#define ACPI_INTERRUPT_HANDLED          0x01
+enum {
+	ACPI_INTERRUPT_NOT_HANDLED = 0x00,
+	ACPI_INTERRUPT_HANDLED = 0x01,
+};
 
 /* GPE handler return values */
 
-#define ACPI_REENABLE_GPE               0x80
+enum { ACPI_REENABLE_GPE = 0x80 };
 
 /* Length of 32-bit EISAID values when converted back to a string */
 
-#define ACPI_EISAID_STRING_SIZE         8	/* Includes null terminator */
+enum { ACPI_EISAID_STRING_SIZE = 8 }; /* Includes null terminator */
 
 /* Length of UUID (string) values */
 
-#define ACPI_UUID_LENGTH                16
+enum { ACPI_UUID_LENGTH = 16 };
 
 /* Length of 3-byte PCI class code values when converted back to a string */
 
-#define ACPI_PCICLS_STRING_SIZE         7	/* Includes null terminator */
+enum { ACPI_PCICLS_STRING_SIZE = 7 }; /* Includes null terminator */
 
 /* Structures used for device/processor HID, UID, CID */
 
@@ -1195,26 +1251,30 @@ struct acpi_device_info {
 
 /* Values for Flags field above (acpi_get_object_info) */
 
-#define ACPI_PCI_ROOT_BRIDGE            0x01
+enum { ACPI_PCI_ROOT_BRIDGE = 0x01 };
 
 /* Flags for Valid field above (acpi_get_object_info) */
 
-#define ACPI_VALID_ADR                  0x0002
-#define ACPI_VALID_HID                  0x0004
-#define ACPI_VALID_UID                  0x0008
-#define ACPI_VALID_CID                  0x0020
-#define ACPI_VALID_CLS                  0x0040
-#define ACPI_VALID_SXDS                 0x0100
-#define ACPI_VALID_SXWS                 0x0200
+enum {
+	ACPI_VALID_ADR = 0x0002,
+	ACPI_VALID_HID = 0x0004,
+	ACPI_VALID_UID = 0x0008,
+	ACPI_VALID_CID = 0x0020,
+	ACPI_VALID_CLS = 0x0040,
+	ACPI_VALID_SXDS = 0x0100,
+	ACPI_VALID_SXWS = 0x0200,
+};
 
 /* Flags for _STA method */
 
-#define ACPI_STA_DEVICE_PRESENT         0x01
-#define ACPI_STA_DEVICE_ENABLED         0x02
-#define ACPI_STA_DEVICE_UI              0x04
-#define ACPI_STA_DEVICE_FUNCTIONING     0x08
-#define ACPI_STA_DEVICE_OK              0x08	/* Synonym */
-#define ACPI_STA_BATTERY_PRESENT        0x10
+enum {
+	ACPI_STA_DEVICE_PRESENT = 0x01,
+	ACPI_STA_DEVICE_ENABLED = 0x02,
+	ACPI_STA_DEVICE_UI = 0x04,
+	ACPI_STA_DEVICE_FUNCTIONING = 0x08,
+	ACPI_STA_DEVICE_OK = 0x08, /* Synonym */
+	ACPI_STA_BATTERY_PRESENT = 0x10,
+};
 
 /* Context structs for address space handlers */
 
@@ -1277,10 +1337,12 @@ typedef enum {
 
 /* Definitions of _OSI support */
 
-#define ACPI_VENDOR_STRINGS                 0x01
-#define ACPI_FEATURE_STRINGS                0x02
-#define ACPI_ENABLE_INTERFACES              0x00
-#define ACPI_DISABLE_INTERFACES             0x04
+enum {
+	ACPI_VENDOR_STRINGS = 0x01,
+	ACPI_FEATURE_STRINGS = 0x02,
+	ACPI_ENABLE_INTERFACES = 0x00,
+	ACPI_DISABLE_INTERFACES = 0x04,
+};
 
 #define ACPI_DISABLE_ALL_VENDOR_STRINGS     (ACPI_DISABLE_INTERFACES | ACPI_VENDOR_STRINGS)
 #define ACPI_DISABLE_ALL_FEATURE_STRINGS    (ACPI_DISABLE_INTERFACES | ACPI_FEATURE_STRINGS)
@@ -1289,33 +1351,37 @@ typedef enum {
 #define ACPI_ENABLE_ALL_FEATURE_STRINGS     (ACPI_ENABLE_INTERFACES | ACPI_FEATURE_STRINGS)
 #define ACPI_ENABLE_ALL_STRINGS             (ACPI_ENABLE_INTERFACES | ACPI_VENDOR_STRINGS | ACPI_FEATURE_STRINGS)
 
-#define ACPI_OSI_WIN_2000               0x01
-#define ACPI_OSI_WIN_XP                 0x02
-#define ACPI_OSI_WIN_XP_SP1             0x03
-#define ACPI_OSI_WINSRV_2003            0x04
-#define ACPI_OSI_WIN_XP_SP2             0x05
-#define ACPI_OSI_WINSRV_2003_SP1        0x06
-#define ACPI_OSI_WIN_VISTA              0x07
-#define ACPI_OSI_WINSRV_2008            0x08
-#define ACPI_OSI_WIN_VISTA_SP1          0x09
-#define ACPI_OSI_WIN_VISTA_SP2          0x0A
-#define ACPI_OSI_WIN_7                  0x0B
-#define ACPI_OSI_WIN_8                  0x0C
-#define ACPI_OSI_WIN_8_1                0x0D
+enum {
+	ACPI_OSI_WIN_2000 = 0x01,
+	ACPI_OSI_WIN_XP = 0x02,
+	ACPI_OSI_WIN_XP_SP1 = 0x03,
+	ACPI_OSI_WINSRV_2003 = 0x04,
+	ACPI_OSI_WIN_XP_SP2 = 0x05,
+	ACPI_OSI_WINSRV_2003_SP1 = 0x06,
+	ACPI_OSI_WIN_VISTA = 0x07,
+	ACPI_OSI_WINSRV_2008 = 0x08,
+	ACPI_OSI_WIN_VISTA_SP1 = 0x09,
+	ACPI_OSI_WIN_VISTA_SP2 = 0x0A,
+	ACPI_OSI_WIN_7 = 0x0B,
+	ACPI_OSI_WIN_8 = 0x0C,
+	ACPI_OSI_WIN_8_1 = 0x0D,
+};
 #define ACPI_OSI_WIN_10                 0x0E
 #define ACPI_OSI_WIN_10_RS1             0x0F
-#define ACPI_OSI_WIN_10_RS2             0x10
-#define ACPI_OSI_WIN_10_RS3             0x11
-#define ACPI_OSI_WIN_10_RS4             0x12
-#define ACPI_OSI_WIN_10_RS5             0x13
-#define ACPI_OSI_WIN_10_19H1            0x14
-#define ACPI_OSI_WIN_10_20H1            0x15
-#define ACPI_OSI_WIN_11                 0x16
-#define ACPI_OSI_WIN_11_22H2            0x17
+enum {
+	ACPI_OSI_WIN_10_RS2 = 0x10,
+	ACPI_OSI_WIN_10_RS3 = 0x11,
+	ACPI_OSI_WIN_10_RS4 = 0x12,
+	ACPI_OSI_WIN_10_RS5 = 0x13,
+	ACPI_OSI_WIN_10_19H1 = 0x14,
+	ACPI_OSI_WIN_10_20H1 = 0x15,
+	ACPI_OSI_WIN_11 = 0x16,
+	ACPI_OSI_WIN_11_22H2 = 0x17,
+};
 
 /* Definitions of getopt */
 
-#define ACPI_OPT_END                    -1
+enum { ACPI_OPT_END = -1 };
 
 /* Definitions for explicit fallthrough */
 

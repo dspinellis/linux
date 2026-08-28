@@ -107,12 +107,14 @@
 #include <linux/ctype.h>
 #include <linux/gcd.h>
 
-#define MAX_NR_CON_DRIVER 16
+enum { MAX_NR_CON_DRIVER = 16 };
 
-#define CON_DRIVER_FLAG_MODULE 1
-#define CON_DRIVER_FLAG_INIT   2
-#define CON_DRIVER_FLAG_ATTR   4
-#define CON_DRIVER_FLAG_ZOMBIE 8
+enum {
+	CON_DRIVER_FLAG_MODULE = 1,
+	CON_DRIVER_FLAG_INIT = 2,
+	CON_DRIVER_FLAG_ATTR = 4,
+	CON_DRIVER_FLAG_ZOMBIE = 8,
+};
 
 struct con_driver {
 	const struct consw *con;
@@ -130,9 +132,9 @@ const struct consw *conswitchp;
 /*
  * Here is the default bell parameters: 750HZ, 1/8th of a second
  */
-#define DEFAULT_BELL_PITCH	750
+enum { DEFAULT_BELL_PITCH = 750 };
 #define DEFAULT_BELL_DURATION	(HZ/8)
-#define DEFAULT_CURSOR_BLINK_MS	200
+enum { DEFAULT_CURSOR_BLINK_MS = 200 };
 
 struct vc vc_cons [MAX_NR_CONSOLES];
 EXPORT_SYMBOL(vc_cons);
@@ -1076,8 +1078,10 @@ static const struct tty_port_operations vc_port_ops = {
  * [this is to be used together with some user program
  * like resize that changes the hardware videomode]
  */
-#define VC_MAXCOL (32767)
-#define VC_MAXROW (32767)
+enum {
+	VC_MAXCOL = (32767),
+	VC_MAXROW = (32767),
+};
 
 int vc_allocate(unsigned int currcons)	/* return 0 on success */
 {
@@ -3087,7 +3091,7 @@ static void vc_con_rewind(struct vc_data *vc)
 	vc->vc_need_wrap = 0;
 }
 
-#define UCS_ZWS		0x200b	/* Zero Width Space */
+enum { UCS_ZWS = 0x200b }; /* Zero Width Space */
 #define UCS_VS16	0xfe0f	/* Variation Selector 16 */
 #define UCS_REPLACEMENT	0xfffd	/* Replacement Character */
 
@@ -4904,9 +4908,11 @@ void reset_palette(struct vc_data *vc)
  *  /Jes
  */
 
-#define max_font_width	64
-#define max_font_height	128
-#define max_font_glyphs	512
+enum {
+	max_font_width = 64,
+	max_font_height = 128,
+	max_font_glyphs = 512,
+};
 #define max_font_size	(max_font_glyphs*max_font_width*max_font_height)
 
 static int con_font_get(struct vc_data *vc, struct console_font_op *op)

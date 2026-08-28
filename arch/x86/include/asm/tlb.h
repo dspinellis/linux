@@ -52,7 +52,7 @@ enum addr_stride {
 #define INVLPGB_FLAG_INCLUDE_NESTED	BIT(5)
 
 /* The implied mode when all bits are clear: */
-#define INVLPGB_MODE_ALL_NONGLOBALS	0UL
+static const unsigned long INVLPGB_MODE_ALL_NONGLOBALS __maybe_unused = 0UL;
 
 #ifdef CONFIG_BROADCAST_TLB_FLUSH
 /*

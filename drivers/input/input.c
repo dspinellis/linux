@@ -34,8 +34,10 @@ MODULE_AUTHOR("Vojtech Pavlik <vojtech@suse.cz>");
 MODULE_DESCRIPTION("Input core");
 MODULE_LICENSE("GPL");
 
-#define INPUT_MAX_CHAR_DEVICES		1024
-#define INPUT_FIRST_DYNAMIC_DEV		256
+enum {
+	INPUT_MAX_CHAR_DEVICES = 1024,
+	INPUT_FIRST_DYNAMIC_DEV = 256,
+};
 static DEFINE_IDA(input_ida);
 
 static LIST_HEAD(input_dev_list);
@@ -146,11 +148,13 @@ static void input_pass_values(struct input_dev *dev,
 	}
 }
 
-#define INPUT_IGNORE_EVENT	0
-#define INPUT_PASS_TO_HANDLERS	1
-#define INPUT_PASS_TO_DEVICE	2
-#define INPUT_SLOT		4
-#define INPUT_FLUSH		8
+enum {
+	INPUT_IGNORE_EVENT = 0,
+	INPUT_PASS_TO_HANDLERS = 1,
+	INPUT_PASS_TO_DEVICE = 2,
+	INPUT_SLOT = 4,
+	INPUT_FLUSH = 8,
+};
 #define INPUT_PASS_TO_ALL	(INPUT_PASS_TO_HANDLERS | INPUT_PASS_TO_DEVICE)
 
 static int input_handle_abs_event(struct input_dev *dev,
@@ -1620,7 +1624,7 @@ static int input_add_uevent_bm_var(struct kobj_uevent_env *env,
  *
  * 68 bytes total. Allow extra buffer - 96 bytes
  */
-#define UEVENT_ENV_EXTRA_LEN	96
+enum { UEVENT_ENV_EXTRA_LEN = 96 };
 
 static int input_add_uevent_modalias_var(struct kobj_uevent_env *env,
 					 const struct input_dev *dev)

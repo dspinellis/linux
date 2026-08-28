@@ -2,28 +2,32 @@
 #ifndef _ADDRCONF_H
 #define _ADDRCONF_H
 
-#define MAX_RTR_SOLICITATIONS		-1		/* unlimited */
+enum { MAX_RTR_SOLICITATIONS = -1 }; /* unlimited */
 #define RTR_SOLICITATION_INTERVAL	(4*HZ)
 #define RTR_SOLICITATION_MAX_INTERVAL	(3600*HZ)	/* 1 hour */
 
-#define MIN_VALID_LIFETIME		(2*3600)	/* 2 hours */
+enum { MIN_VALID_LIFETIME = (2*3600) }; /* 2 hours */
 
 /* TEMP_VALID_LIFETIME default value as specified in RFC 8981 3.8 */
-#define TEMP_VALID_LIFETIME		(2*86400)       /* 2 days */
-#define TEMP_PREFERRED_LIFETIME		(86400)         /* 24 hours */
-#define REGEN_MIN_ADVANCE		(2)             /* 2 seconds */
-#define REGEN_MAX_RETRY			(3)
-#define MAX_DESYNC_FACTOR		(600)
+enum {
+	TEMP_VALID_LIFETIME = (2*86400), /* 2 days */
+	TEMP_PREFERRED_LIFETIME = (86400), /* 24 hours */
+};
+enum {
+	REGEN_MIN_ADVANCE = (2), /* 2 seconds */
+	REGEN_MAX_RETRY = (3),
+};
+enum { MAX_DESYNC_FACTOR = (600) };
 
 #define ADDR_CHECK_FREQUENCY		(120*HZ)
 
-#define IPV6_MAX_ADDRESSES		16
+enum { IPV6_MAX_ADDRESSES = 16 };
 
 #define ADDRCONF_TIMER_FUZZ_MINUS	(HZ > 50 ? HZ / 50 : 1)
 #define ADDRCONF_TIMER_FUZZ		(HZ / 4)
 #define ADDRCONF_TIMER_FUZZ_MAX		(HZ)
 
-#define ADDRCONF_NOTIFY_PRIORITY	0
+enum { ADDRCONF_NOTIFY_PRIORITY = 0 };
 
 #include <linux/in.h>
 #include <linux/in6.h>

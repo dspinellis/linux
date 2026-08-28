@@ -149,8 +149,8 @@ enum desc_state {
  * meta data and alignment padding of data blocks. (See to_blk_size() for
  * details.)
  */
-#define FAILED_LPOS		0x1
-#define EMPTY_LINE_LPOS		0x3
+enum { FAILED_LPOS = 0x1 };
+enum { EMPTY_LINE_LPOS = 0x3 };
 
 #define FAILED_BLK_LPOS	\
 {				\

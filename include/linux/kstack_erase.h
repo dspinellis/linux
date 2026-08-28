@@ -10,7 +10,7 @@
  * virtual memory map for your platform.
  */
 #define KSTACK_ERASE_POISON -0xBEEF
-#define KSTACK_ERASE_SEARCH_DEPTH 128
+enum { KSTACK_ERASE_SEARCH_DEPTH = 128 };
 
 #ifdef CONFIG_KSTACK_ERASE
 #include <asm/stacktrace.h>

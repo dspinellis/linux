@@ -30,8 +30,10 @@
 
 #include "internal.h"
 
-#define INIT_MEMBLOCK_REGIONS			128
-#define INIT_PHYSMEM_REGIONS			4
+enum {
+	INIT_MEMBLOCK_REGIONS = 128,
+	INIT_PHYSMEM_REGIONS = 4,
+};
 
 #ifndef INIT_MEMBLOCK_RESERVED_REGIONS
 # define INIT_MEMBLOCK_RESERVED_REGIONS		INIT_MEMBLOCK_REGIONS
@@ -2443,8 +2445,10 @@ void __init memblock_free_all(void)
 }
 
 /* Keep a table to reserve named memory */
-#define RESERVE_MEM_MAX_ENTRIES		8
-#define RESERVE_MEM_NAME_SIZE		16
+enum {
+	RESERVE_MEM_MAX_ENTRIES = 8,
+	RESERVE_MEM_NAME_SIZE = 16,
+};
 struct reserve_mem_table {
 	char			name[RESERVE_MEM_NAME_SIZE];
 	phys_addr_t		start;

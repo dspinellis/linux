@@ -8,7 +8,7 @@
 #ifndef _LINUX_SUNRPC_MSGPROT_H_
 #define _LINUX_SUNRPC_MSGPROT_H_
 
-#define RPC_VERSION 2
+enum { RPC_VERSION = 2 };
 
 /* spec defines authentication flavor as an unsigned 32 bit integer */
 typedef u32	rpc_authflavor_t;
@@ -37,10 +37,10 @@ enum rpc_auth_flavors {
 /* Maximum size (in octets) of the machinename in an AUTH_UNIX
  * credential (per RFC 5531 Appendix A)
  */
-#define RPC_MAX_MACHINENAME	(255)
+enum { RPC_MAX_MACHINENAME = (255) };
 
 /* Maximum size (in bytes) of an rpc credential or verifier */
-#define RPC_MAX_AUTH_SIZE (400)
+enum { RPC_MAX_AUTH_SIZE = (400) };
 
 enum rpc_msg_type {
 	RPC_CALL = 0,
@@ -82,7 +82,7 @@ enum rpc_auth_stat {
 	RPCSEC_GSS_CTXPROBLEM = 14	/* problem with context */
 };
 
-#define RPC_MAXNETNAMELEN	256
+enum { RPC_MAXNETNAMELEN = 256 };
 
 /*
  * From RFC 1831:
@@ -105,16 +105,18 @@ enum rpc_auth_stat {
 
 typedef __be32	rpc_fraghdr;
 
-#define	RPC_LAST_STREAM_FRAGMENT	(1U << 31)
+enum { RPC_LAST_STREAM_FRAGMENT = (1U << 31) };
 #define	RPC_FRAGMENT_SIZE_MASK		(~RPC_LAST_STREAM_FRAGMENT)
-#define	RPC_MAX_FRAGMENT_SIZE		((1U << 31) - 1)
+enum { RPC_MAX_FRAGMENT_SIZE = ((1U << 31) - 1) };
 
 /*
  * RPC call and reply header size as number of 32bit words (verifier
  * size computed separately, see below)
  */
-#define RPC_CALLHDRSIZE		(6)
-#define RPC_REPHDRSIZE		(4)
+enum {
+	RPC_CALLHDRSIZE = (6),
+	RPC_REPHDRSIZE = (4),
+};
 
 
 /*
@@ -164,7 +166,7 @@ typedef __be32	rpc_fraghdr;
  * Note that RFC 1833 does not put any size restrictions on the
  * netid string, but all currently defined netid's fit in 5 bytes.
  */
-#define RPCBIND_MAXNETIDLEN	(5u)
+enum { RPCBIND_MAXNETIDLEN = (5u) };
 
 /*
  * Universal addresses are introduced in RFC 1833 and further spelled

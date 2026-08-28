@@ -12,15 +12,15 @@
 /* Bit 63 of XCR0 is reserved for future expansion */
 #define XFEATURE_MASK_EXTEND	(~(XFEATURE_MASK_FPSSE | (1ULL << 63)))
 
-#define FXSAVE_SIZE	512
+enum { FXSAVE_SIZE = 512 };
 
-#define XSAVE_HDR_SIZE	    64
+enum { XSAVE_HDR_SIZE = 64 };
 #define XSAVE_HDR_OFFSET    FXSAVE_SIZE
 
-#define XSAVE_YMM_SIZE	    256
+enum { XSAVE_YMM_SIZE = 256 };
 #define XSAVE_YMM_OFFSET    (XSAVE_HDR_SIZE + XSAVE_HDR_OFFSET)
 
-#define XSAVE_ALIGNMENT     64
+enum { XSAVE_ALIGNMENT = 64 };
 
 /* All currently supported user features */
 #define XFEATURE_MASK_USER_SUPPORTED (XFEATURE_MASK_FP | \

@@ -18,27 +18,31 @@
 
 /* Component IDs are used in the global "DebugLayer" */
 
-#define ACPI_UTILITIES              0x00000001
-#define ACPI_HARDWARE               0x00000002
-#define ACPI_EVENTS                 0x00000004
-#define ACPI_TABLES                 0x00000008
-#define ACPI_NAMESPACE              0x00000010
-#define ACPI_PARSER                 0x00000020
-#define ACPI_DISPATCHER             0x00000040
-#define ACPI_EXECUTER               0x00000080
-#define ACPI_RESOURCES              0x00000100
-#define ACPI_CA_DEBUGGER            0x00000200
-#define ACPI_OS_SERVICES            0x00000400
-#define ACPI_CA_DISASSEMBLER        0x00000800
+enum {
+	ACPI_UTILITIES = 0x00000001,
+	ACPI_HARDWARE = 0x00000002,
+	ACPI_EVENTS = 0x00000004,
+	ACPI_TABLES = 0x00000008,
+	ACPI_NAMESPACE = 0x00000010,
+	ACPI_PARSER = 0x00000020,
+	ACPI_DISPATCHER = 0x00000040,
+	ACPI_EXECUTER = 0x00000080,
+	ACPI_RESOURCES = 0x00000100,
+	ACPI_CA_DEBUGGER = 0x00000200,
+	ACPI_OS_SERVICES = 0x00000400,
+	ACPI_CA_DISASSEMBLER = 0x00000800,
+};
 
 /* Component IDs for ACPI tools and utilities */
 
-#define ACPI_COMPILER               0x00001000
-#define ACPI_TOOLS                  0x00002000
-#define ACPI_EXAMPLE                0x00004000
-#define ACPI_DRIVER                 0x00008000
-#define DT_COMPILER                 0x00010000
-#define ASL_PREPROCESSOR            0x00020000
+enum {
+	ACPI_COMPILER = 0x00001000,
+	ACPI_TOOLS = 0x00002000,
+	ACPI_EXAMPLE = 0x00004000,
+	ACPI_DRIVER = 0x00008000,
+};
+enum { DT_COMPILER = 0x00010000 };
+enum { ASL_PREPROCESSOR = 0x00020000 };
 
 #define ACPI_ALL_COMPONENTS         0x0001FFFF
 #define ACPI_COMPONENT_DEFAULT      (ACPI_ALL_COMPONENTS)
@@ -50,55 +54,65 @@
 /*
  * Raw debug output levels, do not use these in the ACPI_DEBUG_PRINT macros
  */
-#define ACPI_LV_INIT                0x00000001
-#define ACPI_LV_DEBUG_OBJECT        0x00000002
-#define ACPI_LV_INFO                0x00000004
-#define ACPI_LV_REPAIR              0x00000008
-#define ACPI_LV_TRACE_POINT         0x00000010
+enum {
+	ACPI_LV_INIT = 0x00000001,
+	ACPI_LV_DEBUG_OBJECT = 0x00000002,
+	ACPI_LV_INFO = 0x00000004,
+	ACPI_LV_REPAIR = 0x00000008,
+	ACPI_LV_TRACE_POINT = 0x00000010,
+};
 #define ACPI_LV_ALL_EXCEPTIONS      0x0000001F
 
 /* Trace verbosity level 1 [Standard Trace Level] */
 
-#define ACPI_LV_INIT_NAMES          0x00000020
-#define ACPI_LV_PARSE               0x00000040
-#define ACPI_LV_LOAD                0x00000080
-#define ACPI_LV_DISPATCH            0x00000100
-#define ACPI_LV_EXEC                0x00000200
-#define ACPI_LV_NAMES               0x00000400
-#define ACPI_LV_OPREGION            0x00000800
-#define ACPI_LV_BFIELD              0x00001000
-#define ACPI_LV_TABLES              0x00002000
-#define ACPI_LV_VALUES              0x00004000
-#define ACPI_LV_OBJECTS             0x00008000
-#define ACPI_LV_RESOURCES           0x00010000
-#define ACPI_LV_USER_REQUESTS       0x00020000
-#define ACPI_LV_PACKAGE             0x00040000
-#define ACPI_LV_EVALUATION          0x00080000
+enum {
+	ACPI_LV_INIT_NAMES = 0x00000020,
+	ACPI_LV_PARSE = 0x00000040,
+	ACPI_LV_LOAD = 0x00000080,
+	ACPI_LV_DISPATCH = 0x00000100,
+	ACPI_LV_EXEC = 0x00000200,
+	ACPI_LV_NAMES = 0x00000400,
+	ACPI_LV_OPREGION = 0x00000800,
+	ACPI_LV_BFIELD = 0x00001000,
+	ACPI_LV_TABLES = 0x00002000,
+	ACPI_LV_VALUES = 0x00004000,
+	ACPI_LV_OBJECTS = 0x00008000,
+	ACPI_LV_RESOURCES = 0x00010000,
+	ACPI_LV_USER_REQUESTS = 0x00020000,
+	ACPI_LV_PACKAGE = 0x00040000,
+	ACPI_LV_EVALUATION = 0x00080000,
+};
 #define ACPI_LV_VERBOSITY1          0x000FFF40 | ACPI_LV_ALL_EXCEPTIONS
 
 /* Trace verbosity level 2 [Function tracing and memory allocation] */
 
-#define ACPI_LV_ALLOCATIONS         0x00100000
-#define ACPI_LV_FUNCTIONS           0x00200000
-#define ACPI_LV_OPTIMIZATIONS       0x00400000
-#define ACPI_LV_PARSE_TREES         0x00800000
+enum {
+	ACPI_LV_ALLOCATIONS = 0x00100000,
+	ACPI_LV_FUNCTIONS = 0x00200000,
+	ACPI_LV_OPTIMIZATIONS = 0x00400000,
+	ACPI_LV_PARSE_TREES = 0x00800000,
+};
 #define ACPI_LV_VERBOSITY2          0x00F00000 | ACPI_LV_VERBOSITY1
 #define ACPI_LV_ALL                 ACPI_LV_VERBOSITY2
 
 /* Trace verbosity level 3 [Threading, I/O, and Interrupts] */
 
-#define ACPI_LV_MUTEX               0x01000000
-#define ACPI_LV_THREADS             0x02000000
-#define ACPI_LV_IO                  0x04000000
-#define ACPI_LV_INTERRUPTS          0x08000000
+enum {
+	ACPI_LV_MUTEX = 0x01000000,
+	ACPI_LV_THREADS = 0x02000000,
+	ACPI_LV_IO = 0x04000000,
+	ACPI_LV_INTERRUPTS = 0x08000000,
+};
 #define ACPI_LV_VERBOSITY3          0x0F000000 | ACPI_LV_VERBOSITY2
 
 /* Exceptionally verbose output -- also used in the global "DebugLevel"  */
 
-#define ACPI_LV_AML_DISASSEMBLE     0x10000000
-#define ACPI_LV_VERBOSE_INFO        0x20000000
-#define ACPI_LV_FULL_TABLES         0x40000000
-#define ACPI_LV_EVENTS              0x80000000
+enum {
+	ACPI_LV_AML_DISASSEMBLE = 0x10000000,
+	ACPI_LV_VERBOSE_INFO = 0x20000000,
+	ACPI_LV_FULL_TABLES = 0x40000000,
+	ACPI_LV_EVENTS = 0x80000000,
+};
 #define ACPI_LV_VERBOSE             0xF0000000
 
 /*

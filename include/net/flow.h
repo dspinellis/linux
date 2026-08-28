@@ -22,10 +22,16 @@ struct flow_keys;
  * loopback device should get ifindex 1
  */
 
-#define LOOPBACK_IFINDEX	1
+enum { LOOPBACK_IFINDEX = 1 };
 
 struct flowi_tunnel {
 	__be64			tun_id;
+};
+enum {
+	FLOWI_FLAG_ANYSRC = 0x01,
+	FLOWI_FLAG_KNOWN_NH = 0x02,
+	FLOWI_FLAG_L3MDEV_OIF = 0x04,
+	FLOWI_FLAG_ANY_SPORT = 0x08,
 };
 
 struct flowi_common {
@@ -37,10 +43,6 @@ struct flowi_common {
 	__u8	flowic_scope;
 	__u8	flowic_proto;
 	__u8	flowic_flags;
-#define FLOWI_FLAG_ANYSRC		0x01
-#define FLOWI_FLAG_KNOWN_NH		0x02
-#define FLOWI_FLAG_L3MDEV_OIF		0x04
-#define FLOWI_FLAG_ANY_SPORT		0x08
 	__u32	flowic_secid;
 	kuid_t  flowic_uid;
 	__u32		flowic_multipath_hash;

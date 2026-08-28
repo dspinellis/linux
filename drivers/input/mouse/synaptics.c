@@ -39,17 +39,17 @@
  * Note that newer firmware allows querying device for maximum useable
  * coordinates.
  */
-#define XMIN 0
-#define XMAX 6143
-#define YMIN 0
-#define YMAX 6143
-#define XMIN_NOMINAL 1472
-#define XMAX_NOMINAL 5472
-#define YMIN_NOMINAL 1408
-#define YMAX_NOMINAL 4448
+enum { XMIN = 0 };
+enum { XMAX = 6143 };
+enum { YMIN = 0 };
+enum { YMAX = 6143 };
+enum { XMIN_NOMINAL = 1472 };
+enum { XMAX_NOMINAL = 5472 };
+enum { YMIN_NOMINAL = 1408 };
+enum { YMAX_NOMINAL = 4448 };
 
 /* Size in bits of absolute position values reported by the hardware */
-#define ABS_POS_BITS 13
+enum { ABS_POS_BITS = 13 };
 
 /*
  * These values should represent the absolute maximum value that will
@@ -63,11 +63,11 @@
  * than 8184 (i.e. -8), so we treat all values greater than 8176 as
  * negative and any other value as positive.
  */
-#define X_MAX_POSITIVE 8176
-#define Y_MAX_POSITIVE 8176
+enum { X_MAX_POSITIVE = 8176 };
+enum { Y_MAX_POSITIVE = 8176 };
 
 /* maximum ABS_MT_POSITION displacement (in mm) */
-#define DMAX 10
+enum { DMAX = 10 };
 
 /*****************************************************************************
  *	Stuff we need even when we do not want native Synaptics support
@@ -467,7 +467,7 @@ static int synaptics_query_hardware(struct psmouse *psmouse,
 
 static bool cr48_profile_sensor;
 
-#define ANY_BOARD_ID 0
+enum { ANY_BOARD_ID = 0 };
 struct min_max_quirk {
 	const char * const *pnp_ids;
 	struct {

@@ -13,10 +13,12 @@
 #include <asm/ia32.h>
 #include <asm/idtentry.h>
 
-#define DPL0		0x0
-#define DPL3		0x3
+enum {
+	DPL0 = 0x0,
+	DPL3 = 0x3,
+};
 
-#define DEFAULT_STACK	0
+enum { DEFAULT_STACK = 0 };
 
 #define G(_vector, _addr, _ist, _type, _dpl, _segment)	\
 	{						\

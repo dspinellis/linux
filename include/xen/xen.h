@@ -19,7 +19,7 @@ extern enum xen_domain_type xen_domain_type;
 #ifdef CONFIG_XEN_PVH
 extern bool xen_pvh;
 #else
-#define xen_pvh			0
+enum { xen_pvh = 0 };
 #endif
 
 #ifdef CONFIG_X86
@@ -39,7 +39,7 @@ extern uint32_t xen_start_flags;
 #ifdef CONFIG_XEN_PV
 extern bool xen_pv_pci_possible;
 #else
-#define xen_pv_pci_possible	0
+enum { xen_pv_pci_possible = 0 };
 #endif
 
 #include <xen/interface/hvm/start_info.h>
@@ -75,7 +75,7 @@ void xen_free_unpopulated_pages(unsigned int nr_pages, struct page **pages);
 #include <linux/ioport.h>
 int arch_xen_unpopulated_init(struct resource **res);
 #else
-#define xen_unpopulated_pages 0UL
+static const unsigned long xen_unpopulated_pages __maybe_unused = 0UL;
 #include <xen/balloon.h>
 static inline int xen_alloc_unpopulated_pages(unsigned int nr_pages,
 		struct page **pages)

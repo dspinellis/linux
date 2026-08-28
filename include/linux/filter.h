@@ -66,19 +66,19 @@ struct ctl_table_header;
 #define BPF_TAIL_CALL	0xf0
 
 /* unused opcode to mark special load instruction. Same as BPF_ABS */
-#define BPF_PROBE_MEM	0x20
+enum { BPF_PROBE_MEM = 0x20 };
 
 /* unused opcode to mark special ldsx instruction. Same as BPF_IND */
-#define BPF_PROBE_MEMSX	0x40
+enum { BPF_PROBE_MEMSX = 0x40 };
 
 /* unused opcode to mark special load instruction. Same as BPF_MSH */
-#define BPF_PROBE_MEM32	0xa0
+enum { BPF_PROBE_MEM32 = 0xa0 };
 
 /* unused opcode to mark special atomic instruction */
 #define BPF_PROBE_ATOMIC 0xe0
 
 /* unused opcode to mark special ldsx instruction. Same as BPF_NOSPEC */
-#define BPF_PROBE_MEM32SX 0xc0
+enum { BPF_PROBE_MEM32SX = 0xc0 };
 
 /* unused opcode to mark call to interpreter with arguments */
 #define BPF_CALL_ARGS	0xe0
@@ -86,16 +86,16 @@ struct ctl_table_header;
 /* unused opcode to mark speculation barrier for mitigating
  * Spectre v1 and v4
  */
-#define BPF_NOSPEC	0xc0
+enum { BPF_NOSPEC = 0xc0 };
 
 /* As per nm, we expose JITed images as text (code) section for
  * kallsyms. That way, tools like perf can find it to match
  * addresses.
  */
-#define BPF_SYM_ELF_TYPE	't'
+enum { BPF_SYM_ELF_TYPE = 't' };
 
 /* BPF program can access up to 512 bytes of stack space. */
-#define MAX_BPF_STACK	512
+enum { MAX_BPF_STACK = 512 };
 
 /* Helper macros for filter block array initializers. */
 
@@ -187,7 +187,7 @@ struct ctl_table_header;
  * dst_reg = src_reg + <percpu_base_off>
  * BPF_ADDR_PERCPU is used as a special insn->off value.
  */
-#define BPF_ADDR_PERCPU	(-1)
+enum { BPF_ADDR_PERCPU = (-1) };
 
 #define BPF_MOV64_PERCPU_REG(DST, SRC)				\
 	((struct bpf_insn) {					\
@@ -659,7 +659,7 @@ struct sock_fprog_kern {
 };
 
 /* Some arches need doubleword alignment for their instructions and/or data */
-#define BPF_IMAGE_ALIGNMENT 8
+enum { BPF_IMAGE_ALIGNMENT = 8 };
 
 struct bpf_binary_header {
 	u32 size;
@@ -1612,7 +1612,7 @@ struct bpf_sysctl_kern {
 	u64 tmp_reg;
 };
 
-#define BPF_SOCKOPT_KERN_BUF_SIZE	32
+enum { BPF_SOCKOPT_KERN_BUF_SIZE = 32 };
 struct bpf_sockopt_buf {
 	u8		data[BPF_SOCKOPT_KERN_BUF_SIZE];
 };

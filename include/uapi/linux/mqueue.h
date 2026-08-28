@@ -21,9 +21,9 @@
 
 #include <linux/types.h>
 
-#define MQ_PRIO_MAX 	32768
+enum { MQ_PRIO_MAX = 32768 };
 /* per-uid limit of kernel memory used by mqueue, in bytes */
-#define MQ_BYTES_MAX	819200
+enum { MQ_BYTES_MAX = 819200 };
 
 struct mq_attr {
 	__kernel_long_t	mq_flags;	/* message queue flags			*/
@@ -47,10 +47,12 @@ struct mq_attr {
  * removed, either due to a close() on the message queue fd or due to a
  * mq_notify() that removed the notification.
  */
-#define NOTIFY_NONE	0
-#define NOTIFY_WOKENUP	1
-#define NOTIFY_REMOVED	2
+enum {
+	NOTIFY_NONE = 0,
+	NOTIFY_WOKENUP = 1,
+	NOTIFY_REMOVED = 2,
+};
 
-#define NOTIFY_COOKIE_LEN	32
+enum { NOTIFY_COOKIE_LEN = 32 };
 
 #endif

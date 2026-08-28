@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0 */
-#define TIMER_RETRY 1
+enum { TIMER_RETRY = 1 };
 
 enum posix_timer_state {
 	POSIX_TIMER_DISARMED,

@@ -17,7 +17,7 @@
 
 #include "../perf_event.h"
 
-#define P4_CNTR_LIMIT 3
+enum { P4_CNTR_LIMIT = 3 };
 /*
  * array indices: 0,1 - HT threads, used with HT enabled cpu
  */
@@ -1155,7 +1155,7 @@ static void p4_pmu_swap_config_ts(struct hw_perf_event *hwc, int cpu)
  * so we make ~70% filled hashtable
  */
 
-#define P4_ESCR_MSR_BASE		0x000003a0
+enum { P4_ESCR_MSR_BASE = 0x000003a0 };
 #define P4_ESCR_MSR_MAX			0x000003e1
 #define P4_ESCR_MSR_TABLE_SIZE		(P4_ESCR_MSR_MAX - P4_ESCR_MSR_BASE + 1)
 #define P4_ESCR_MSR_IDX(msr)		(msr - P4_ESCR_MSR_BASE)

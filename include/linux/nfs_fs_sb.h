@@ -22,6 +22,27 @@ struct nfs_server;
 struct nfs4_minor_version_ops;
 struct nfs41_server_scope;
 struct nfs41_impl_id;
+enum {
+	NFS_CS_READY = 0, /* ready to be used */
+	NFS_CS_INITING = 1, /* busy initialising */
+	NFS_CS_SESSION_INITING = 2, /* busy initialising  session */
+	NFS_CS_CALLBACK = 1, /* - callback started */
+	NFS_CS_IDMAP = 2, /* - idmap started */
+	NFS_CS_RENEWD = 3, /* - renewd started */
+	NFS_CS_STOP_RENEW = 4, /* no more state to renew */
+	NFS_CS_CHECK_LEASE_TIME = 5, /* need to check lease time */
+	NFS_CS_NORESVPORT = 0, /* - use ephemeral src port */
+	NFS_CS_DISCRTRY = 1, /* - disconnect on RPC retry */
+	NFS_CS_MIGRATION = 2, /* - transparent state migr */
+	NFS_CS_INFINITE_SLOTS = 3, /* - don't limit TCP slots */
+	NFS_CS_NO_RETRANS_TIMEOUT = 4, /* - Disable retransmit timeouts */
+	NFS_CS_TSM_POSSIBLE = 5, /* - Maybe state migration */
+	NFS_CS_NOPING = 6, /* - don't ping on connect */
+	NFS_CS_DS = 7, /* - Server is a DS */
+	NFS_CS_REUSEPORT = 8, /* - reuse src port on reconnect */
+	NFS_CS_PNFS = 9, /* - Server used for pnfs */
+	NFS_CS_NETUNREACH_FATAL = 10, /* - ENETUNREACH errors are fatal */
+};
 
 /*
  * The nfs_client identifies our client state to the server.
@@ -30,27 +51,8 @@ struct nfs_client {
 	refcount_t		cl_count;
 	atomic_t		cl_mds_count;
 	int			cl_cons_state;	/* current construction state (-ve: init error) */
-#define NFS_CS_READY		0		/* ready to be used */
-#define NFS_CS_INITING		1		/* busy initialising */
-#define NFS_CS_SESSION_INITING	2		/* busy initialising  session */
 	unsigned long		cl_res_state;	/* NFS resources state */
-#define NFS_CS_CALLBACK		1		/* - callback started */
-#define NFS_CS_IDMAP		2		/* - idmap started */
-#define NFS_CS_RENEWD		3		/* - renewd started */
-#define NFS_CS_STOP_RENEW	4		/* no more state to renew */
-#define NFS_CS_CHECK_LEASE_TIME	5		/* need to check lease time */
 	unsigned long		cl_flags;	/* behavior switches */
-#define NFS_CS_NORESVPORT	0		/* - use ephemeral src port */
-#define NFS_CS_DISCRTRY		1		/* - disconnect on RPC retry */
-#define NFS_CS_MIGRATION	2		/* - transparent state migr */
-#define NFS_CS_INFINITE_SLOTS	3		/* - don't limit TCP slots */
-#define NFS_CS_NO_RETRANS_TIMEOUT	4	/* - Disable retransmit timeouts */
-#define NFS_CS_TSM_POSSIBLE	5		/* - Maybe state migration */
-#define NFS_CS_NOPING		6		/* - don't ping on connect */
-#define NFS_CS_DS		7		/* - Server is a DS */
-#define NFS_CS_REUSEPORT	8		/* - reuse src port on reconnect */
-#define NFS_CS_PNFS		9		/* - Server used for pnfs */
-#define NFS_CS_NETUNREACH_FATAL	10		/* - ENETUNREACH errors are fatal */
 	struct sockaddr_storage	cl_addr;	/* server identifier */
 	size_t			cl_addrlen;
 	char *			cl_hostname;	/* hostname of server */
@@ -134,6 +136,36 @@ struct nfs_client {
 	struct work_struct	cl_local_probe_work;
 #endif /* CONFIG_NFS_LOCALIO */
 };
+enum {
+	NFS_MOUNT_LOOKUP_CACHE_NONEG = 0x10000,
+	NFS_MOUNT_LOOKUP_CACHE_NONE = 0x20000,
+	NFS_MOUNT_NORESVPORT = 0x40000,
+	NFS_MOUNT_LEGACY_INTERFACE = 0x80000,
+	NFS_MOUNT_LOCAL_FLOCK = 0x100000,
+	NFS_MOUNT_LOCAL_FCNTL = 0x200000,
+	NFS_MOUNT_SOFTERR = 0x400000,
+	NFS_MOUNT_SOFTREVAL = 0x800000,
+	NFS_MOUNT_WRITE_EAGER = 0x01000000,
+	NFS_MOUNT_WRITE_WAIT = 0x02000000,
+	NFS_MOUNT_TRUNK_DISCOVERY = 0x04000000,
+	NFS_MOUNT_SHUTDOWN = 0x08000000,
+	NFS_MOUNT_NO_ALIGNWRITE = 0x10000000,
+	NFS_MOUNT_FORCE_RDIRPLUS = 0x20000000,
+	NFS_MOUNT_NETUNREACH_FATAL = 0x40000000,
+	NFS_AUTOMOUNT_INHERIT_BSIZE = 0x0001,
+	NFS_AUTOMOUNT_INHERIT_RSIZE = 0x0002,
+	NFS_AUTOMOUNT_INHERIT_WSIZE = 0x0004,
+	NFS_OPTION_FSCACHE = 0x00000001, /* - local caching enabled */
+	NFS_OPTION_MIGRATION = 0x00000002, /* - NFSv4 migration enabled */
+	NFS_FH_NOEXPIRE_WITH_OPEN = (0x1),
+	NFS_FH_VOLATILE_ANY = (0x2),
+	NFS_FH_VOL_MIGRATION = (0x4),
+	NFS_FH_VOL_RENAME = (0x8),
+	NFS4SERV_DELEGATION_EXPIRED = (1),
+	NFS_MIG_IN_TRANSITION = (1),
+	NFS_MIG_FAILED = (2),
+	NFS_MIG_TSM_POSSIBLE = (3),
+};
 
 /*
  * NFS client parameters stored in the superblock.
@@ -154,26 +186,8 @@ struct nfs_server {
 	unsigned int		flags;		/* various flags */
 
 /* The following are for internal use only. Also see uapi/linux/nfs_mount.h */
-#define NFS_MOUNT_LOOKUP_CACHE_NONEG	0x10000
-#define NFS_MOUNT_LOOKUP_CACHE_NONE	0x20000
-#define NFS_MOUNT_NORESVPORT		0x40000
-#define NFS_MOUNT_LEGACY_INTERFACE	0x80000
-#define NFS_MOUNT_LOCAL_FLOCK		0x100000
-#define NFS_MOUNT_LOCAL_FCNTL		0x200000
-#define NFS_MOUNT_SOFTERR		0x400000
-#define NFS_MOUNT_SOFTREVAL		0x800000
-#define NFS_MOUNT_WRITE_EAGER		0x01000000
-#define NFS_MOUNT_WRITE_WAIT		0x02000000
-#define NFS_MOUNT_TRUNK_DISCOVERY	0x04000000
-#define NFS_MOUNT_SHUTDOWN			0x08000000
-#define NFS_MOUNT_NO_ALIGNWRITE		0x10000000
-#define NFS_MOUNT_FORCE_RDIRPLUS	0x20000000
-#define NFS_MOUNT_NETUNREACH_FATAL	0x40000000
 
 	unsigned int		automount_inherit; /* Properties inherited by automount */
-#define NFS_AUTOMOUNT_INHERIT_BSIZE	0x0001
-#define NFS_AUTOMOUNT_INHERIT_RSIZE	0x0002
-#define NFS_AUTOMOUNT_INHERIT_WSIZE	0x0004
 
 	unsigned int		caps;		/* server capabilities */
 	__u64			fattr_valid;	/* Valid attributes */
@@ -196,8 +210,6 @@ struct nfs_server {
 	unsigned int		namelen;
 	unsigned int		options;	/* extra options enabled by mount */
 	unsigned int		clone_blksize;	/* granularity of a CLONE operation */
-#define NFS_OPTION_FSCACHE	0x00000001	/* - local caching enabled */
-#define NFS_OPTION_MIGRATION	0x00000002	/* - NFSv4 migration enabled */
 
 	enum nfs4_change_attr_type
 				change_attr_type;/* Description of change attribute */
@@ -216,10 +228,6 @@ struct nfs_server {
 #endif
 
 	/* The following #defines numerically match the NFSv4 equivalents */
-#define NFS_FH_NOEXPIRE_WITH_OPEN (0x1)
-#define NFS_FH_VOLATILE_ANY (0x2)
-#define NFS_FH_VOL_MIGRATION (0x4)
-#define NFS_FH_VOL_RENAME (0x8)
 #define NFS_FH_RENAME_UNSAFE (NFS_FH_VOLATILE_ANY | NFS_FH_VOL_RENAME)
 	u32			fh_expire_type;	/* V4 bitmask representing file
 						   handle volatility type for
@@ -268,13 +276,9 @@ struct nfs_server {
 	struct list_head	ss_src_copies;
 
 	unsigned long		delegation_flags;
-#define NFS4SERV_DELEGATION_EXPIRED	(1)
 	unsigned long		delegation_gen;
 	unsigned long		mig_gen;
 	unsigned long		mig_status;
-#define NFS_MIG_IN_TRANSITION		(1)
-#define NFS_MIG_FAILED			(2)
-#define NFS_MIG_TSM_POSSIBLE		(3)
 
 	void (*destroy)(struct nfs_server *);
 
@@ -299,36 +303,38 @@ struct nfs_server {
 };
 
 /* Server capabilities */
-#define NFS_CAP_READDIRPLUS	(1U << 0)
-#define NFS_CAP_HARDLINKS	(1U << 1)
-#define NFS_CAP_SYMLINKS	(1U << 2)
-#define NFS_CAP_ACLS		(1U << 3)
-#define NFS_CAP_ATOMIC_OPEN	(1U << 4)
-#define NFS_CAP_LGOPEN		(1U << 5)
-#define NFS_CAP_CASE_INSENSITIVE	(1U << 6)
-#define NFS_CAP_CASE_PRESERVING	(1U << 7)
-#define NFS_CAP_REBOOT_LAYOUTRETURN	(1U << 8)
-#define NFS_CAP_OFFLOAD_STATUS	(1U << 9)
-#define NFS_CAP_ZERO_RANGE	(1U << 10)
-#define NFS_CAP_DIR_DELEG	(1U << 11)
-#define NFS_CAP_OPEN_XOR	(1U << 12)
-#define NFS_CAP_DELEGTIME	(1U << 13)
-#define NFS_CAP_POSIX_LOCK	(1U << 14)
-#define NFS_CAP_UIDGID_NOMAP	(1U << 15)
-#define NFS_CAP_STATEID_NFSV41	(1U << 16)
-#define NFS_CAP_ATOMIC_OPEN_V1	(1U << 17)
-#define NFS_CAP_SECURITY_LABEL	(1U << 18)
-#define NFS_CAP_SEEK		(1U << 19)
-#define NFS_CAP_ALLOCATE	(1U << 20)
-#define NFS_CAP_DEALLOCATE	(1U << 21)
-#define NFS_CAP_LAYOUTSTATS	(1U << 22)
-#define NFS_CAP_CLONE		(1U << 23)
-#define NFS_CAP_COPY		(1U << 24)
-#define NFS_CAP_OFFLOAD_CANCEL	(1U << 25)
-#define NFS_CAP_LAYOUTERROR	(1U << 26)
-#define NFS_CAP_COPY_NOTIFY	(1U << 27)
-#define NFS_CAP_XATTR		(1U << 28)
-#define NFS_CAP_READ_PLUS	(1U << 29)
-#define NFS_CAP_FS_LOCATIONS	(1U << 30)
-#define NFS_CAP_MOVEABLE	(1U << 31)
+enum {
+	NFS_CAP_READDIRPLUS = (1U << 0),
+	NFS_CAP_HARDLINKS = (1U << 1),
+	NFS_CAP_SYMLINKS = (1U << 2),
+	NFS_CAP_ACLS = (1U << 3),
+	NFS_CAP_ATOMIC_OPEN = (1U << 4),
+	NFS_CAP_LGOPEN = (1U << 5),
+	NFS_CAP_CASE_INSENSITIVE = (1U << 6),
+	NFS_CAP_CASE_PRESERVING = (1U << 7),
+	NFS_CAP_REBOOT_LAYOUTRETURN = (1U << 8),
+	NFS_CAP_OFFLOAD_STATUS = (1U << 9),
+	NFS_CAP_ZERO_RANGE = (1U << 10),
+	NFS_CAP_DIR_DELEG = (1U << 11),
+	NFS_CAP_OPEN_XOR = (1U << 12),
+	NFS_CAP_DELEGTIME = (1U << 13),
+	NFS_CAP_POSIX_LOCK = (1U << 14),
+	NFS_CAP_UIDGID_NOMAP = (1U << 15),
+	NFS_CAP_STATEID_NFSV41 = (1U << 16),
+	NFS_CAP_ATOMIC_OPEN_V1 = (1U << 17),
+	NFS_CAP_SECURITY_LABEL = (1U << 18),
+	NFS_CAP_SEEK = (1U << 19),
+	NFS_CAP_ALLOCATE = (1U << 20),
+	NFS_CAP_DEALLOCATE = (1U << 21),
+	NFS_CAP_LAYOUTSTATS = (1U << 22),
+	NFS_CAP_CLONE = (1U << 23),
+	NFS_CAP_COPY = (1U << 24),
+	NFS_CAP_OFFLOAD_CANCEL = (1U << 25),
+	NFS_CAP_LAYOUTERROR = (1U << 26),
+	NFS_CAP_COPY_NOTIFY = (1U << 27),
+	NFS_CAP_XATTR = (1U << 28),
+	NFS_CAP_READ_PLUS = (1U << 29),
+	NFS_CAP_FS_LOCATIONS = (1U << 30),
+	NFS_CAP_MOVEABLE = (1U << 31),
+};
 #endif

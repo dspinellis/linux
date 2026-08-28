@@ -112,7 +112,7 @@ struct acpi_whea_header {
 };
 
 /* https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/acpitabl/ns-acpitabl-aspt_table */
-#define ASPT_REVISION_ID 0x01
+enum { ASPT_REVISION_ID = 0x01 };
 struct acpi_table_aspt {
 	struct acpi_table_header header;
 	u32 num_entries;
@@ -213,7 +213,7 @@ struct acpi_asf_info {
 
 /* Masks for Flags field above */
 
-#define ACPI_ASF_SMBUS_PROTOCOLS    (1)
+enum { ACPI_ASF_SMBUS_PROTOCOLS = (1) };
 
 /* 1: ASF Alerts */
 
@@ -302,10 +302,12 @@ struct acpi_bert_region {
 
 /* Values for block_status flags above */
 
-#define ACPI_BERT_UNCORRECTABLE             (1)
-#define ACPI_BERT_CORRECTABLE               (1<<1)
-#define ACPI_BERT_MULTIPLE_UNCORRECTABLE    (1<<2)
-#define ACPI_BERT_MULTIPLE_CORRECTABLE      (1<<3)
+enum {
+	ACPI_BERT_UNCORRECTABLE = (1),
+	ACPI_BERT_CORRECTABLE = (1<<1),
+	ACPI_BERT_MULTIPLE_UNCORRECTABLE = (1<<2),
+	ACPI_BERT_MULTIPLE_CORRECTABLE = (1<<3),
+};
 #define ACPI_BERT_ERROR_ENTRY_COUNT         (0xFF<<4)	/* 8 bits, error count */
 
 /* Values for error_severity above */
@@ -342,8 +344,10 @@ struct acpi_table_bgrt {
 
 /* Flags for Status field above */
 
-#define ACPI_BGRT_DISPLAYED                 (1)
-#define ACPI_BGRT_ORIENTATION_OFFSET        (3 << 1)
+enum {
+	ACPI_BGRT_DISPLAYED = (1),
+	ACPI_BGRT_ORIENTATION_OFFSET = (3 << 1),
+};
 
 /*******************************************************************************
  *
@@ -410,9 +414,11 @@ struct acpi_cdat_dsmas {
 
 /* Flags for subtable above */
 
-#define ACPI_CDAT_DSMAS_NON_VOLATILE        (1 << 2)
-#define ACPI_CDAT_DSMAS_SHAREABLE           (1 << 3)
-#define ACPI_CDAT_DSMAS_READ_ONLY           (1 << 6)
+enum {
+	ACPI_CDAT_DSMAS_NON_VOLATILE = (1 << 2),
+	ACPI_CDAT_DSMAS_SHAREABLE = (1 << 3),
+	ACPI_CDAT_DSMAS_READ_ONLY = (1 << 6),
+};
 
 /* Subtable 1: Device scoped Latency and Bandwidth Information Structure (DSLBIS) */
 
@@ -446,7 +452,7 @@ struct acpi_cdat_dsis {
 
 /* Flags for above subtable */
 
-#define ACPI_CDAT_DSIS_MEM_ATTACHED         (1 << 0)
+enum { ACPI_CDAT_DSIS_MEM_ATTACHED = (1 << 0) };
 
 /* Subtable 4: Device Scoped EFI Memory Type Structure (DSEMTS) */
 
@@ -475,7 +481,7 @@ struct acpi_cdat_sslbe {
 	u16 reserved;
 };
 
-#define ACPI_CDAT_SSLBIS_US_PORT	0x0100
+enum { ACPI_CDAT_SSLBIS_US_PORT = 0x0100 };
 #define ACPI_CDAT_SSLBIS_ANY_PORT	0xffff
 
 /*******************************************************************************
@@ -511,13 +517,17 @@ enum acpi_cedt_type {
 
 /* Values for version field above */
 
-#define ACPI_CEDT_CHBS_VERSION_CXL11    (0)
-#define ACPI_CEDT_CHBS_VERSION_CXL20    (1)
+enum {
+	ACPI_CEDT_CHBS_VERSION_CXL11 = (0),
+	ACPI_CEDT_CHBS_VERSION_CXL20 = (1),
+};
 
 /* Values for length field above */
 
-#define ACPI_CEDT_CHBS_LENGTH_CXL11     (0x2000)
-#define ACPI_CEDT_CHBS_LENGTH_CXL20     (0x10000)
+enum {
+	ACPI_CEDT_CHBS_LENGTH_CXL11 = (0x2000),
+	ACPI_CEDT_CHBS_LENGTH_CXL20 = (0x10000),
+};
 
 /*
  * CEDT subtables
@@ -556,17 +566,21 @@ struct acpi_cedt_cfmws_target_element {
 
 /* Values for Interleave Arithmetic field above */
 
-#define ACPI_CEDT_CFMWS_ARITHMETIC_MODULO   (0)
-#define ACPI_CEDT_CFMWS_ARITHMETIC_XOR      (1)
+enum {
+	ACPI_CEDT_CFMWS_ARITHMETIC_MODULO = (0),
+	ACPI_CEDT_CFMWS_ARITHMETIC_XOR = (1),
+};
 
 /* Values for Restrictions field above */
 
-#define ACPI_CEDT_CFMWS_RESTRICT_DEVMEM      (1)
-#define ACPI_CEDT_CFMWS_RESTRICT_HOSTONLYMEM (1<<1)
-#define ACPI_CEDT_CFMWS_RESTRICT_VOLATILE   (1<<2)
-#define ACPI_CEDT_CFMWS_RESTRICT_PMEM       (1<<3)
-#define ACPI_CEDT_CFMWS_RESTRICT_FIXED      (1<<4)
-#define ACPI_CEDT_CFMWS_RESTRICT_BI         (1<<5)
+enum {
+	ACPI_CEDT_CFMWS_RESTRICT_DEVMEM = (1),
+	ACPI_CEDT_CFMWS_RESTRICT_HOSTONLYMEM = (1<<1),
+	ACPI_CEDT_CFMWS_RESTRICT_VOLATILE = (1<<2),
+	ACPI_CEDT_CFMWS_RESTRICT_PMEM = (1<<3),
+	ACPI_CEDT_CFMWS_RESTRICT_FIXED = (1<<4),
+	ACPI_CEDT_CFMWS_RESTRICT_BI = (1<<5),
+};
 
 /* 2: CXL XOR Interleave Math Structure */
 
@@ -595,10 +609,12 @@ struct acpi_cedt_rdpas {
 /* Masks for bdf field above */
 #define ACPI_CEDT_RDPAS_BUS_MASK            0xff00
 #define ACPI_CEDT_RDPAS_DEVICE_MASK         0x00f8
-#define ACPI_CEDT_RDPAS_FUNCTION_MASK       0x0007
+enum { ACPI_CEDT_RDPAS_FUNCTION_MASK = 0x0007 };
 
-#define ACPI_CEDT_RDPAS_PROTOCOL_IO        (0)
-#define ACPI_CEDT_RDPAS_PROTOCOL_CACHEMEM  (1)
+enum {
+	ACPI_CEDT_RDPAS_PROTOCOL_IO = (0),
+	ACPI_CEDT_RDPAS_PROTOCOL_CACHEMEM = (1),
+};
 
 /*******************************************************************************
  *
@@ -681,17 +697,21 @@ struct acpi_csrt_descriptor {
 
 /* Resource Types */
 
-#define ACPI_CSRT_TYPE_INTERRUPT    0x0001
-#define ACPI_CSRT_TYPE_TIMER        0x0002
-#define ACPI_CSRT_TYPE_DMA          0x0003
+enum {
+	ACPI_CSRT_TYPE_INTERRUPT = 0x0001,
+	ACPI_CSRT_TYPE_TIMER = 0x0002,
+	ACPI_CSRT_TYPE_DMA = 0x0003,
+};
 
 /* Resource Subtypes */
 
-#define ACPI_CSRT_XRUPT_LINE        0x0000
-#define ACPI_CSRT_XRUPT_CONTROLLER  0x0001
-#define ACPI_CSRT_TIMER             0x0000
-#define ACPI_CSRT_DMA_CHANNEL       0x0000
-#define ACPI_CSRT_DMA_CONTROLLER    0x0001
+enum {
+	ACPI_CSRT_XRUPT_LINE = 0x0000,
+	ACPI_CSRT_XRUPT_CONTROLLER = 0x0001,
+	ACPI_CSRT_TIMER = 0x0000,
+	ACPI_CSRT_DMA_CHANNEL = 0x0000,
+	ACPI_CSRT_DMA_CONTROLLER = 0x0001,
+};
 
 /*******************************************************************************
  *
@@ -739,39 +759,47 @@ struct acpi_dbg2_device {
 
 /* Types for port_type field above */
 
-#define ACPI_DBG2_SERIAL_PORT       0x8000
-#define ACPI_DBG2_1394_PORT         0x8001
-#define ACPI_DBG2_USB_PORT          0x8002
-#define ACPI_DBG2_NET_PORT          0x8003
+enum {
+	ACPI_DBG2_SERIAL_PORT = 0x8000,
+	ACPI_DBG2_1394_PORT = 0x8001,
+	ACPI_DBG2_USB_PORT = 0x8002,
+	ACPI_DBG2_NET_PORT = 0x8003,
+};
 
 /* Subtypes for port_subtype field above */
 
-#define ACPI_DBG2_16550_COMPATIBLE  0x0000
-#define ACPI_DBG2_16550_SUBSET      0x0001
-#define ACPI_DBG2_MAX311XE_SPI      0x0002
-#define ACPI_DBG2_ARM_PL011         0x0003
-#define ACPI_DBG2_MSM8X60           0x0004
-#define ACPI_DBG2_16550_NVIDIA      0x0005
-#define ACPI_DBG2_TI_OMAP           0x0006
-#define ACPI_DBG2_APM88XXXX         0x0008
-#define ACPI_DBG2_MSM8974           0x0009
-#define ACPI_DBG2_SAM5250           0x000A
-#define ACPI_DBG2_INTEL_USIF        0x000B
-#define ACPI_DBG2_IMX6              0x000C
-#define ACPI_DBG2_ARM_SBSA_32BIT    0x000D
+enum {
+	ACPI_DBG2_16550_COMPATIBLE = 0x0000,
+	ACPI_DBG2_16550_SUBSET = 0x0001,
+	ACPI_DBG2_MAX311XE_SPI = 0x0002,
+	ACPI_DBG2_ARM_PL011 = 0x0003,
+	ACPI_DBG2_MSM8X60 = 0x0004,
+	ACPI_DBG2_16550_NVIDIA = 0x0005,
+	ACPI_DBG2_TI_OMAP = 0x0006,
+	ACPI_DBG2_APM88XXXX = 0x0008,
+	ACPI_DBG2_MSM8974 = 0x0009,
+	ACPI_DBG2_SAM5250 = 0x000A,
+	ACPI_DBG2_INTEL_USIF = 0x000B,
+	ACPI_DBG2_IMX6 = 0x000C,
+	ACPI_DBG2_ARM_SBSA_32BIT = 0x000D,
+};
 #define ACPI_DBG2_ARM_SBSA_GENERIC  0x000E
 #define ACPI_DBG2_ARM_DCC           0x000F
-#define ACPI_DBG2_BCM2835           0x0010
-#define ACPI_DBG2_SDM845_1_8432MHZ  0x0011
-#define ACPI_DBG2_16550_WITH_GAS    0x0012
-#define ACPI_DBG2_SDM845_7_372MHZ   0x0013
-#define ACPI_DBG2_INTEL_LPSS        0x0014
-#define ACPI_DBG2_RISCV_SBI_CON     0x0015
+enum {
+	ACPI_DBG2_BCM2835 = 0x0010,
+	ACPI_DBG2_SDM845_1_8432MHZ = 0x0011,
+	ACPI_DBG2_16550_WITH_GAS = 0x0012,
+	ACPI_DBG2_SDM845_7_372MHZ = 0x0013,
+	ACPI_DBG2_INTEL_LPSS = 0x0014,
+	ACPI_DBG2_RISCV_SBI_CON = 0x0015,
+};
 
-#define ACPI_DBG2_1394_STANDARD     0x0000
+enum { ACPI_DBG2_1394_STANDARD = 0x0000 };
 
-#define ACPI_DBG2_USB_XHCI          0x0000
-#define ACPI_DBG2_USB_EHCI          0x0001
+enum {
+	ACPI_DBG2_USB_XHCI = 0x0000,
+	ACPI_DBG2_USB_EHCI = 0x0001,
+};
 
 /*******************************************************************************
  *
@@ -808,9 +836,11 @@ struct acpi_table_dmar {
 
 /* Masks for Flags field above */
 
-#define ACPI_DMAR_INTR_REMAP        (1)
-#define ACPI_DMAR_X2APIC_OPT_OUT    (1<<1)
-#define ACPI_DMAR_X2APIC_MODE       (1<<2)
+enum {
+	ACPI_DMAR_INTR_REMAP = (1),
+	ACPI_DMAR_X2APIC_OPT_OUT = (1<<1),
+	ACPI_DMAR_X2APIC_MODE = (1<<2),
+};
 
 /* DMAR subtable header */
 
@@ -876,7 +906,7 @@ struct acpi_dmar_hardware_unit {
 
 /* Masks for Flags field above */
 
-#define ACPI_DMAR_INCLUDE_ALL       (1)
+enum { ACPI_DMAR_INCLUDE_ALL = (1) };
 
 /* 1: Reserved Memory Definition */
 
@@ -890,7 +920,7 @@ struct acpi_dmar_reserved_memory {
 
 /* Masks for Flags field above */
 
-#define ACPI_DMAR_ALLOW_ALL         (1)
+enum { ACPI_DMAR_ALLOW_ALL = (1) };
 
 /* 2: Root Port ATS Capability Reporting Structure */
 
@@ -903,7 +933,7 @@ struct acpi_dmar_atsr {
 
 /* Masks for Flags field above */
 
-#define ACPI_DMAR_ALL_PORTS         (1)
+enum { ACPI_DMAR_ALL_PORTS = (1) };
 
 /* 3: Remapping Hardware Static Affinity Structure */
 
@@ -966,10 +996,12 @@ struct acpi_table_drtm {
 
 /* Flag Definitions for above */
 
-#define ACPI_DRTM_ACCESS_ALLOWED            (1)
-#define ACPI_DRTM_ENABLE_GAP_CODE           (1<<1)
-#define ACPI_DRTM_INCOMPLETE_MEASUREMENTS   (1<<2)
-#define ACPI_DRTM_AUTHORITY_ORDER           (1<<3)
+enum {
+	ACPI_DRTM_ACCESS_ALLOWED = (1),
+	ACPI_DRTM_ENABLE_GAP_CODE = (1<<1),
+	ACPI_DRTM_INCOMPLETE_MEASUREMENTS = (1<<2),
+	ACPI_DRTM_AUTHORITY_ORDER = (1<<3),
+};
 
 /* 1) Validated Tables List (64-bit addresses) */
 
@@ -1049,7 +1081,7 @@ typedef u64 ACPI_TPRN_BASE_REG;
 /* TPRn_BASE Register Bit Masks */
 
 /* Bit 3 - RW: access: 1 == RO, 0 == RW register (for TPR must be RW) */
-#define ACPI_TPRN_BASE_RW_SHIFT        3
+enum { ACPI_TPRN_BASE_RW_SHIFT = 3 };
 
 #define ACPI_TPRN_BASE_RW_MASK         ((u64) 1 << ACPI_TPRN_BASE_RW_SHIFT)
 
@@ -1057,12 +1089,12 @@ typedef u64 ACPI_TPRN_BASE_REG;
  * Bit 4 - Enable: 0 – TPRn address range enabled;
  *                 1 – TPRn address range disabled.
  */
-#define ACPI_TPRN_BASE_ENABLE_SHIFT    4
+enum { ACPI_TPRN_BASE_ENABLE_SHIFT = 4 };
 
 #define ACPI_TPRN_BASE_ENABLE_MASK     ((u64) 1 << ACPI_TPRN_BASE_ENABLE_SHIFT)
 
 /* Bits 63:20 - tpr_base_rw */
-#define ACPI_TPRN_BASE_ADDR_SHIFT      20
+enum { ACPI_TPRN_BASE_ADDR_SHIFT = 20 };
 
 #define ACPI_TPRN_BASE_ADDR_MASK       ((u64) 0xFFFFFFFFFFF << \
 			 ACPI_TPRN_BASE_ADDR_SHIFT)
@@ -1169,12 +1201,12 @@ typedef u64 ACPI_TPRN_LIMIT_REG;
 /* TPRn_LIMIT Register Bit Masks */
 
 /* Bit 3 - RW: access: 1 == RO, 0 == RW register (for TPR must be RW) */
-#define ACPI_TPRN_LIMIT_RW_SHIFT   3
+enum { ACPI_TPRN_LIMIT_RW_SHIFT = 3 };
 
 #define ACPI_TPRN_LIMIT_RW_MASK    ((u64) 1 << ACPI_TPRN_LIMIT_RW_SHIFT)
 
 /* Bits 63:20 - tpr_limit_rw */
-#define ACPI_TPRN_LIMIT_ADDR_SHIFT 20
+enum { ACPI_TPRN_LIMIT_ADDR_SHIFT = 20 };
 
 #define ACPI_TPRN_LIMIT_ADDR_MASK  ((u64) 0xFFFFFFFFFFF << \
 								   ACPI_TPRN_LIMIT_ADDR_SHIFT)
@@ -1295,7 +1327,7 @@ struct acpi_einj_entry {
 
 /* Masks for Flags field above */
 
-#define ACPI_EINJ_PRESERVE          (1)
+enum { ACPI_EINJ_PRESERVE = (1) };
 
 /* Values for Action field above */
 
@@ -1366,31 +1398,35 @@ enum acpi_einj_command_status {
 
 /* Error types returned from ACPI_EINJ_GET_ERROR_TYPE (bitfield) */
 
-#define ACPI_EINJ_PROCESSOR_CORRECTABLE     (1)
-#define ACPI_EINJ_PROCESSOR_UNCORRECTABLE   (1<<1)
-#define ACPI_EINJ_PROCESSOR_FATAL           (1<<2)
-#define ACPI_EINJ_MEMORY_CORRECTABLE        (1<<3)
-#define ACPI_EINJ_MEMORY_UNCORRECTABLE      (1<<4)
-#define ACPI_EINJ_MEMORY_FATAL              (1<<5)
-#define ACPI_EINJ_PCIX_CORRECTABLE          (1<<6)
-#define ACPI_EINJ_PCIX_UNCORRECTABLE        (1<<7)
-#define ACPI_EINJ_PCIX_FATAL                (1<<8)
-#define ACPI_EINJ_PLATFORM_CORRECTABLE      (1<<9)
-#define ACPI_EINJ_PLATFORM_UNCORRECTABLE    (1<<10)
-#define ACPI_EINJ_PLATFORM_FATAL            (1<<11)
-#define ACPI_EINJ_CXL_CACHE_CORRECTABLE     (1<<12)
-#define ACPI_EINJ_CXL_CACHE_UNCORRECTABLE   (1<<13)
-#define ACPI_EINJ_CXL_CACHE_FATAL           (1<<14)
-#define ACPI_EINJ_CXL_MEM_CORRECTABLE       (1<<15)
-#define ACPI_EINJ_CXL_MEM_UNCORRECTABLE     (1<<16)
-#define ACPI_EINJ_CXL_MEM_FATAL             (1<<17)
-#define ACPI_EINJ_VENDOR_DEFINED            (1<<31)
+enum {
+	ACPI_EINJ_PROCESSOR_CORRECTABLE = (1),
+	ACPI_EINJ_PROCESSOR_UNCORRECTABLE = (1<<1),
+	ACPI_EINJ_PROCESSOR_FATAL = (1<<2),
+	ACPI_EINJ_MEMORY_CORRECTABLE = (1<<3),
+	ACPI_EINJ_MEMORY_UNCORRECTABLE = (1<<4),
+	ACPI_EINJ_MEMORY_FATAL = (1<<5),
+	ACPI_EINJ_PCIX_CORRECTABLE = (1<<6),
+	ACPI_EINJ_PCIX_UNCORRECTABLE = (1<<7),
+	ACPI_EINJ_PCIX_FATAL = (1<<8),
+	ACPI_EINJ_PLATFORM_CORRECTABLE = (1<<9),
+	ACPI_EINJ_PLATFORM_UNCORRECTABLE = (1<<10),
+	ACPI_EINJ_PLATFORM_FATAL = (1<<11),
+	ACPI_EINJ_CXL_CACHE_CORRECTABLE = (1<<12),
+	ACPI_EINJ_CXL_CACHE_UNCORRECTABLE = (1<<13),
+	ACPI_EINJ_CXL_CACHE_FATAL = (1<<14),
+	ACPI_EINJ_CXL_MEM_CORRECTABLE = (1<<15),
+	ACPI_EINJ_CXL_MEM_UNCORRECTABLE = (1<<16),
+	ACPI_EINJ_CXL_MEM_FATAL = (1<<17),
+	ACPI_EINJ_VENDOR_DEFINED = (1<<31),
+};
 
 /* EINJV2 error types from EINJV2_GET_ERROR_TYPE (ACPI 6.6) */
 
-#define ACPI_EINJV2_PROCESSOR               (1)
-#define ACPI_EINJV2_MEMORY                  (1<<1)
-#define ACPI_EINJV2_PCIE                    (1<<2)
+enum {
+	ACPI_EINJV2_PROCESSOR = (1),
+	ACPI_EINJV2_MEMORY = (1<<1),
+	ACPI_EINJV2_PCIE = (1<<2),
+};
 
 /*******************************************************************************
  *
@@ -1414,7 +1450,7 @@ struct acpi_erst_entry {
 
 /* Masks for Flags field above */
 
-#define ACPI_ERST_PRESERVE          (1)
+enum { ACPI_ERST_PRESERVE = (1) };
 
 /* Values for Action field above */
 
@@ -1602,9 +1638,11 @@ struct acpi_table_gtdt {
 
 /* Flag Definitions: Timer Block Physical Timers and Virtual timers */
 
-#define ACPI_GTDT_INTERRUPT_MODE        (1)
-#define ACPI_GTDT_INTERRUPT_POLARITY    (1<<1)
-#define ACPI_GTDT_ALWAYS_ON             (1<<2)
+enum {
+	ACPI_GTDT_INTERRUPT_MODE = (1),
+	ACPI_GTDT_INTERRUPT_POLARITY = (1<<1),
+	ACPI_GTDT_ALWAYS_ON = (1<<2),
+};
 
 struct acpi_gtdt_el2 {
 	u32 virtual_el2_timer_gsiv;
@@ -1654,13 +1692,17 @@ struct acpi_gtdt_timer_entry {
 
 /* Flag Definitions: timer_flags and virtual_timer_flags above */
 
-#define ACPI_GTDT_GT_IRQ_MODE               (1)
-#define ACPI_GTDT_GT_IRQ_POLARITY           (1<<1)
+enum {
+	ACPI_GTDT_GT_IRQ_MODE = (1),
+	ACPI_GTDT_GT_IRQ_POLARITY = (1<<1),
+};
 
 /* Flag Definitions: common_flags above */
 
-#define ACPI_GTDT_GT_IS_SECURE_TIMER        (1)
-#define ACPI_GTDT_GT_ALWAYS_ON              (1<<1)
+enum {
+	ACPI_GTDT_GT_IS_SECURE_TIMER = (1),
+	ACPI_GTDT_GT_ALWAYS_ON = (1<<1),
+};
 
 /* 1: SBSA Generic Watchdog Structure */
 
@@ -1675,9 +1717,11 @@ struct acpi_gtdt_watchdog {
 
 /* Flag Definitions: timer_flags above */
 
-#define ACPI_GTDT_WATCHDOG_IRQ_MODE         (1)
-#define ACPI_GTDT_WATCHDOG_IRQ_POLARITY     (1<<1)
-#define ACPI_GTDT_WATCHDOG_SECURE           (1<<2)
+enum {
+	ACPI_GTDT_WATCHDOG_IRQ_MODE = (1),
+	ACPI_GTDT_WATCHDOG_IRQ_POLARITY = (1<<1),
+	ACPI_GTDT_WATCHDOG_SECURE = (1<<2),
+};
 
 /*******************************************************************************
  *
@@ -1757,9 +1801,11 @@ struct acpi_hest_aer_common {
 
 /* Masks for HEST Flags fields */
 
-#define ACPI_HEST_FIRMWARE_FIRST        (1)
-#define ACPI_HEST_GLOBAL                (1<<1)
-#define ACPI_HEST_GHES_ASSIST           (1<<2)
+enum {
+	ACPI_HEST_FIRMWARE_FIRST = (1),
+	ACPI_HEST_GLOBAL = (1<<1),
+	ACPI_HEST_GHES_ASSIST = (1<<2),
+};
 
 /*
  * Macros to access the bus/segment numbers in Bus field above:
@@ -1803,12 +1849,14 @@ enum acpi_hest_notify_types {
 
 /* Values for config_write_enable bitfield above */
 
-#define ACPI_HEST_TYPE                  (1)
-#define ACPI_HEST_POLL_INTERVAL         (1<<1)
-#define ACPI_HEST_POLL_THRESHOLD_VALUE  (1<<2)
-#define ACPI_HEST_POLL_THRESHOLD_WINDOW (1<<3)
-#define ACPI_HEST_ERR_THRESHOLD_VALUE   (1<<4)
-#define ACPI_HEST_ERR_THRESHOLD_WINDOW  (1<<5)
+enum {
+	ACPI_HEST_TYPE = (1),
+	ACPI_HEST_POLL_INTERVAL = (1<<1),
+	ACPI_HEST_POLL_THRESHOLD_VALUE = (1<<2),
+	ACPI_HEST_POLL_THRESHOLD_WINDOW = (1<<3),
+	ACPI_HEST_ERR_THRESHOLD_VALUE = (1<<4),
+	ACPI_HEST_ERR_THRESHOLD_WINDOW = (1<<5),
+};
 
 /*
  * HEST subtables
@@ -1925,10 +1973,12 @@ struct acpi_hest_generic_status {
 
 /* Values for block_status flags above */
 
-#define ACPI_HEST_UNCORRECTABLE             (1)
-#define ACPI_HEST_CORRECTABLE               (1<<1)
-#define ACPI_HEST_MULTIPLE_UNCORRECTABLE    (1<<2)
-#define ACPI_HEST_MULTIPLE_CORRECTABLE      (1<<3)
+enum {
+	ACPI_HEST_UNCORRECTABLE = (1),
+	ACPI_HEST_CORRECTABLE = (1<<1),
+	ACPI_HEST_MULTIPLE_UNCORRECTABLE = (1<<2),
+	ACPI_HEST_MULTIPLE_CORRECTABLE = (1<<3),
+};
 #define ACPI_HEST_ERROR_ENTRY_COUNT         (0xFF<<4)	/* 8 bits, error count */
 
 /* Generic Error Data entry */
@@ -1960,16 +2010,20 @@ struct acpi_hest_generic_data_v300 {
 
 /* Values for error_severity above */
 
-#define ACPI_HEST_GEN_ERROR_RECOVERABLE     0
-#define ACPI_HEST_GEN_ERROR_FATAL           1
-#define ACPI_HEST_GEN_ERROR_CORRECTED       2
-#define ACPI_HEST_GEN_ERROR_NONE            3
+enum {
+	ACPI_HEST_GEN_ERROR_RECOVERABLE = 0,
+	ACPI_HEST_GEN_ERROR_FATAL = 1,
+	ACPI_HEST_GEN_ERROR_CORRECTED = 2,
+	ACPI_HEST_GEN_ERROR_NONE = 3,
+};
 
 /* Flags for validation_bits above */
 
-#define ACPI_HEST_GEN_VALID_FRU_ID          (1)
-#define ACPI_HEST_GEN_VALID_FRU_STRING      (1<<1)
-#define ACPI_HEST_GEN_VALID_TIMESTAMP       (1<<2)
+enum {
+	ACPI_HEST_GEN_VALID_FRU_ID = (1),
+	ACPI_HEST_GEN_VALID_FRU_STRING = (1<<1),
+	ACPI_HEST_GEN_VALID_TIMESTAMP = (1<<2),
+};
 
 /* 11: IA32 Deferred Machine Check Exception (ACPI 6.2) */
 
@@ -2031,9 +2085,11 @@ struct acpi_hmat_proximity_domain {
 
 /* Masks for Flags field above */
 
-#define ACPI_HMAT_PROCESSOR_PD_VALID    (1)	/* 1: processor_PD field is valid */
-#define ACPI_HMAT_MEMORY_PD_VALID       (1<<1)	/* 1: memory_PD field is valid */
-#define ACPI_HMAT_RESERVATION_HINT      (1<<2)	/* 1: Reservation hint */
+enum {
+	ACPI_HMAT_PROCESSOR_PD_VALID = (1), /* 1: processor_PD field is valid */
+	ACPI_HMAT_MEMORY_PD_VALID = (1<<1), /* 1: memory_PD field is valid */
+	ACPI_HMAT_RESERVATION_HINT = (1<<2), /* 1: Reservation hint */
+};
 
 /* 1: System locality latency and bandwidth information */
 
@@ -2055,23 +2111,27 @@ struct acpi_hmat_locality {
 
 /* Values for Memory Hierarchy flags */
 
-#define ACPI_HMAT_MEMORY            0
-#define ACPI_HMAT_LAST_LEVEL_CACHE  1
-#define ACPI_HMAT_1ST_LEVEL_CACHE   2
-#define ACPI_HMAT_2ND_LEVEL_CACHE   3
-#define ACPI_HMAT_3RD_LEVEL_CACHE   4
-#define ACPI_HMAT_MINIMUM_XFER_SIZE 0x10       /* Bit 4: ACPI 6.4 */
-#define ACPI_HMAT_NON_SEQUENTIAL_XFERS 0x20    /* Bit 5: ACPI 6.4 */
+enum {
+	ACPI_HMAT_MEMORY = 0,
+	ACPI_HMAT_LAST_LEVEL_CACHE = 1,
+	ACPI_HMAT_1ST_LEVEL_CACHE = 2,
+	ACPI_HMAT_2ND_LEVEL_CACHE = 3,
+	ACPI_HMAT_3RD_LEVEL_CACHE = 4,
+	ACPI_HMAT_MINIMUM_XFER_SIZE = 0x10, /* Bit 4: ACPI 6.4 */
+	ACPI_HMAT_NON_SEQUENTIAL_XFERS = 0x20, /* Bit 5: ACPI 6.4 */
+};
 
 
 /* Values for data_type field above */
 
-#define ACPI_HMAT_ACCESS_LATENCY    0
-#define ACPI_HMAT_READ_LATENCY      1
-#define ACPI_HMAT_WRITE_LATENCY     2
-#define ACPI_HMAT_ACCESS_BANDWIDTH  3
-#define ACPI_HMAT_READ_BANDWIDTH    4
-#define ACPI_HMAT_WRITE_BANDWIDTH   5
+enum {
+	ACPI_HMAT_ACCESS_LATENCY = 0,
+	ACPI_HMAT_READ_LATENCY = 1,
+	ACPI_HMAT_WRITE_LATENCY = 2,
+	ACPI_HMAT_ACCESS_BANDWIDTH = 3,
+	ACPI_HMAT_READ_BANDWIDTH = 4,
+	ACPI_HMAT_WRITE_BANDWIDTH = 5,
+};
 
 /* 2: Memory side cache information */
 
@@ -2093,20 +2153,26 @@ struct acpi_hmat_cache {
 #define ACPI_HMAT_WRITE_POLICY          (0x0000F000)
 #define ACPI_HMAT_CACHE_LINE_SIZE       (0xFFFF0000)
 
-#define ACPI_HMAT_CACHE_MODE_UNKNOWN            (0)
-#define ACPI_HMAT_CACHE_MODE_EXTENDED_LINEAR    (1)
+enum {
+	ACPI_HMAT_CACHE_MODE_UNKNOWN = (0),
+	ACPI_HMAT_CACHE_MODE_EXTENDED_LINEAR = (1),
+};
 
 /* Values for cache associativity flag */
 
-#define ACPI_HMAT_CA_NONE                     (0)
-#define ACPI_HMAT_CA_DIRECT_MAPPED            (1)
-#define ACPI_HMAT_CA_COMPLEX_CACHE_INDEXING   (2)
+enum {
+	ACPI_HMAT_CA_NONE = (0),
+	ACPI_HMAT_CA_DIRECT_MAPPED = (1),
+	ACPI_HMAT_CA_COMPLEX_CACHE_INDEXING = (2),
+};
 
 /* Values for write policy flag */
 
-#define ACPI_HMAT_CP_NONE   (0)
-#define ACPI_HMAT_CP_WB     (1)
-#define ACPI_HMAT_CP_WT     (2)
+enum {
+	ACPI_HMAT_CP_NONE = (0),
+	ACPI_HMAT_CP_WB = (1),
+	ACPI_HMAT_CP_WT = (2),
+};
 
 /*******************************************************************************
  *
@@ -2129,7 +2195,7 @@ struct acpi_table_hpet {
 
 /* Masks for Flags field above */
 
-#define ACPI_HPET_PAGE_PROTECT_MASK (3)
+enum { ACPI_HPET_PAGE_PROTECT_MASK = (3) };
 
 /* Values for Page Protect flags */
 

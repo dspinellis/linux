@@ -91,13 +91,15 @@
  * Address Map Interfaces" section of the ACPI Specification. Please refer to
  * section 15 in version 6.2 of the ACPI spec: http://uefi.org/specifications
  */
-#define XEN_HVM_MEMMAP_TYPE_RAM       1
-#define XEN_HVM_MEMMAP_TYPE_RESERVED  2
-#define XEN_HVM_MEMMAP_TYPE_ACPI      3
-#define XEN_HVM_MEMMAP_TYPE_NVS       4
-#define XEN_HVM_MEMMAP_TYPE_UNUSABLE  5
-#define XEN_HVM_MEMMAP_TYPE_DISABLED  6
-#define XEN_HVM_MEMMAP_TYPE_PMEM      7
+enum {
+	XEN_HVM_MEMMAP_TYPE_RAM = 1,
+	XEN_HVM_MEMMAP_TYPE_RESERVED = 2,
+	XEN_HVM_MEMMAP_TYPE_ACPI = 3,
+	XEN_HVM_MEMMAP_TYPE_NVS = 4,
+	XEN_HVM_MEMMAP_TYPE_UNUSABLE = 5,
+	XEN_HVM_MEMMAP_TYPE_DISABLED = 6,
+	XEN_HVM_MEMMAP_TYPE_PMEM = 7,
+};
 
 /*
  * C representation of the x86/HVM start info layout.

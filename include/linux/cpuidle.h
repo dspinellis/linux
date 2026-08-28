@@ -16,9 +16,11 @@
 #include <linux/hrtimer.h>
 #include <linux/context_tracking.h>
 
-#define CPUIDLE_STATE_MAX	10
-#define CPUIDLE_NAME_LEN	16
-#define CPUIDLE_DESC_LEN	32
+enum {
+	CPUIDLE_STATE_MAX = 10,
+	CPUIDLE_NAME_LEN = 16,
+	CPUIDLE_DESC_LEN = 32,
+};
 
 struct module;
 
@@ -77,7 +79,7 @@ struct cpuidle_state {
 };
 
 /* Idle State Flags */
-#define CPUIDLE_FLAG_NONE       	(0x00)
+enum { CPUIDLE_FLAG_NONE = (0x00) };
 #define CPUIDLE_FLAG_POLLING		BIT(0) /* polling state */
 #define CPUIDLE_FLAG_COUPLED		BIT(1) /* state applies to multiple cpus */
 #define CPUIDLE_FLAG_TIMER_STOP 	BIT(2) /* timer is stopped on this state */

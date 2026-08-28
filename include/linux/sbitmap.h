@@ -84,8 +84,10 @@ struct sbitmap {
 	unsigned int __percpu *alloc_hint;
 };
 
-#define SBQ_WAIT_QUEUES 8
-#define SBQ_WAKE_BATCH 8
+enum {
+	SBQ_WAIT_QUEUES = 8,
+	SBQ_WAKE_BATCH = 8,
+};
 
 /**
  * struct sbq_wait_state - Wait queue in a &struct sbitmap_queue.

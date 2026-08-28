@@ -852,14 +852,14 @@ struct page *make_device_exclusive(struct mm_struct *mm, unsigned long addr,
 		void *owner, struct folio **foliop);
 
 /* Avoid racy checks */
-#define PVMW_SYNC		(1 << 0)
+enum { PVMW_SYNC = (1 << 0) };
 /* Look for migration entries rather than present PTEs */
-#define PVMW_MIGRATION		(1 << 1)
+enum { PVMW_MIGRATION = (1 << 1) };
 
 /* Result flags */
 
 /* The page is mapped across page table boundary */
-#define PVMW_PGTABLE_CROSSED	(1 << 16)
+enum { PVMW_PGTABLE_CROSSED = (1 << 16) };
 
 struct page_vma_mapped_walk {
 	unsigned long pfn;

@@ -271,7 +271,7 @@ static inline void tlb_remove_table_sync_rcu(void) { }
  * If we can't allocate a page to make a big batch of page pointers
  * to work on, then just handle a few from the on-stack structure.
  */
-#define MMU_GATHER_BUNDLE	8
+enum { MMU_GATHER_BUNDLE = 8 };
 
 struct mmu_gather_batch {
 	struct mmu_gather_batch	*next;

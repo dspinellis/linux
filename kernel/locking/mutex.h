@@ -30,11 +30,13 @@ struct mutex_waiter {
  * Bit1 indicates unlock needs to hand the lock to the top-waiter
  * Bit2 indicates handoff has been done and we're waiting for pickup.
  */
-#define MUTEX_FLAG_WAITERS	0x01
-#define MUTEX_FLAG_HANDOFF	0x02
-#define MUTEX_FLAG_PICKUP	0x04
+enum {
+	MUTEX_FLAG_WAITERS = 0x01,
+	MUTEX_FLAG_HANDOFF = 0x02,
+	MUTEX_FLAG_PICKUP = 0x04,
+};
 
-#define MUTEX_FLAGS		0x07
+enum { MUTEX_FLAGS = 0x07 };
 
 /*
  * Internal helper function; C doesn't allow us to hide it :/

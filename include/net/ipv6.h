@@ -23,32 +23,36 @@
 
 struct ip_tunnel_info;
 
-#define SIN6_LEN_RFC2133	24
+enum { SIN6_LEN_RFC2133 = 24 };
 
 /*
  *	NextHeader field of IPv6 header
  */
 
-#define NEXTHDR_HOP		0	/* Hop-by-hop option header. */
-#define NEXTHDR_IPV4		4	/* IPv4 in IPv6 */
-#define NEXTHDR_TCP		6	/* TCP segment. */
-#define NEXTHDR_UDP		17	/* UDP message. */
-#define NEXTHDR_IPV6		41	/* IPv6 in IPv6 */
-#define NEXTHDR_ROUTING		43	/* Routing header. */
-#define NEXTHDR_FRAGMENT	44	/* Fragmentation/reassembly header. */
-#define NEXTHDR_GRE		47	/* GRE header. */
-#define NEXTHDR_ESP		50	/* Encapsulating security payload. */
-#define NEXTHDR_AUTH		51	/* Authentication header. */
-#define NEXTHDR_ICMP		58	/* ICMP for IPv6. */
-#define NEXTHDR_NONE		59	/* No next header */
-#define NEXTHDR_DEST		60	/* Destination options header. */
-#define NEXTHDR_SCTP		132	/* SCTP message. */
-#define NEXTHDR_MOBILITY	135	/* Mobility header. */
+enum {
+	NEXTHDR_HOP = 0, /* Hop-by-hop option header. */
+	NEXTHDR_IPV4 = 4, /* IPv4 in IPv6 */
+	NEXTHDR_TCP = 6, /* TCP segment. */
+	NEXTHDR_UDP = 17, /* UDP message. */
+	NEXTHDR_IPV6 = 41, /* IPv6 in IPv6 */
+	NEXTHDR_ROUTING = 43, /* Routing header. */
+	NEXTHDR_FRAGMENT = 44, /* Fragmentation/reassembly header. */
+	NEXTHDR_GRE = 47, /* GRE header. */
+	NEXTHDR_ESP = 50, /* Encapsulating security payload. */
+	NEXTHDR_AUTH = 51, /* Authentication header. */
+	NEXTHDR_ICMP = 58, /* ICMP for IPv6. */
+	NEXTHDR_NONE = 59, /* No next header */
+	NEXTHDR_DEST = 60, /* Destination options header. */
+	NEXTHDR_SCTP = 132, /* SCTP message. */
+	NEXTHDR_MOBILITY = 135, /* Mobility header. */
+};
 
-#define NEXTHDR_MAX		255
+enum { NEXTHDR_MAX = 255 };
 
-#define IPV6_DEFAULT_HOPLIMIT   64
-#define IPV6_DEFAULT_MCASTHOPS	1
+enum {
+	IPV6_DEFAULT_HOPLIMIT = 64,
+	IPV6_DEFAULT_MCASTHOPS = 1,
+};
 
 /* Limits on Hop-by-Hop and Destination options.
  *
@@ -85,13 +89,15 @@ struct ip_tunnel_info;
  */
 
 /* Default limits for Hop-by-Hop and Destination options */
-#define IP6_DEFAULT_MAX_DST_OPTS_CNT	 8
-#define IP6_DEFAULT_MAX_HBH_OPTS_CNT	 8
+enum {
+	IP6_DEFAULT_MAX_DST_OPTS_CNT = 8,
+	IP6_DEFAULT_MAX_HBH_OPTS_CNT = 8,
+};
 #define IP6_DEFAULT_MAX_DST_OPTS_LEN	 INT_MAX /* No limit */
 #define IP6_DEFAULT_MAX_HBH_OPTS_LEN	 INT_MAX /* No limit */
 
 /* Hard limit on traversed IPv6 extension headers */
-#define IP6_MAX_EXT_HDRS_CNT		 12
+enum { IP6_MAX_EXT_HDRS_CNT = 12 };
 
 /*
  *	Addr type
@@ -104,31 +110,37 @@ struct ip_tunnel_info;
  *	loopback
  */
 
-#define IPV6_ADDR_ANY		0x0000U
+enum { IPV6_ADDR_ANY = 0x0000U };
 
-#define IPV6_ADDR_UNICAST	0x0001U
-#define IPV6_ADDR_MULTICAST	0x0002U
+enum {
+	IPV6_ADDR_UNICAST = 0x0001U,
+	IPV6_ADDR_MULTICAST = 0x0002U,
+};
 
-#define IPV6_ADDR_LOOPBACK	0x0010U
-#define IPV6_ADDR_LINKLOCAL	0x0020U
-#define IPV6_ADDR_SITELOCAL	0x0040U
+enum {
+	IPV6_ADDR_LOOPBACK = 0x0010U,
+	IPV6_ADDR_LINKLOCAL = 0x0020U,
+	IPV6_ADDR_SITELOCAL = 0x0040U,
+};
 
-#define IPV6_ADDR_COMPATv4	0x0080U
+enum { IPV6_ADDR_COMPATv4 = 0x0080U };
 
 #define IPV6_ADDR_SCOPE_MASK	0x00f0U
 
-#define IPV6_ADDR_MAPPED	0x1000U
+enum { IPV6_ADDR_MAPPED = 0x1000U };
 
 /*
  *	Addr scopes
  */
 #define IPV6_ADDR_MC_SCOPE(a)	\
 	((a)->s6_addr[1] & 0x0f)	/* nonstandard */
-#define __IPV6_ADDR_SCOPE_INVALID	-1
-#define IPV6_ADDR_SCOPE_NODELOCAL	0x01
-#define IPV6_ADDR_SCOPE_LINKLOCAL	0x02
-#define IPV6_ADDR_SCOPE_SITELOCAL	0x05
-#define IPV6_ADDR_SCOPE_ORGLOCAL	0x08
+enum { __IPV6_ADDR_SCOPE_INVALID = -1 };
+enum {
+	IPV6_ADDR_SCOPE_NODELOCAL = 0x01,
+	IPV6_ADDR_SCOPE_LINKLOCAL = 0x02,
+	IPV6_ADDR_SCOPE_SITELOCAL = 0x05,
+	IPV6_ADDR_SCOPE_ORGLOCAL = 0x08,
+};
 #define IPV6_ADDR_SCOPE_GLOBAL		0x0e
 
 /*
@@ -152,7 +164,7 @@ struct frag_hdr {
 	__be32	identification;
 };
 
-#define	IP6_MF		0x0001
+enum { IP6_MF = 0x0001 };
 #define	IP6_OFFSET	0xFFF8
 
 struct ip6_fraglist_iter {
@@ -339,7 +351,7 @@ struct ip6_flowlabel {
 #define IPV6_FLOWLABEL_STATELESS_FLAG	cpu_to_be32(0x00080000)
 
 #define IPV6_TCLASS_MASK (IPV6_FLOWINFO_MASK & ~IPV6_FLOWLABEL_MASK)
-#define IPV6_TCLASS_SHIFT	20
+enum { IPV6_TCLASS_SHIFT = 20 };
 
 struct ipv6_fl_socklist {
 	struct ipv6_fl_socklist	__rcu	*next;
@@ -465,8 +477,10 @@ static inline bool ipv6_accept_ra(const struct inet6_dev *idev)
 		accept_ra;
 }
 
-#define IPV6_FRAG_HIGH_THRESH	(4 * 1024*1024)	/* 4194304 */
-#define IPV6_FRAG_LOW_THRESH	(3 * 1024*1024)	/* 3145728 */
+enum {
+	IPV6_FRAG_HIGH_THRESH = (4 * 1024*1024), /* 4194304 */
+	IPV6_FRAG_LOW_THRESH = (3 * 1024*1024), /* 3145728 */
+};
 #define IPV6_FRAG_TIMEOUT	(60 * HZ)	/* 60 seconds */
 
 int __ipv6_addr_type(const struct in6_addr *addr);
@@ -1308,7 +1322,7 @@ static inline void ip6_sock_set_recvpktinfo(struct sock *sk)
 	release_sock(sk);
 }
 
-#define IPV6_ADDR_WORDS 4
+enum { IPV6_ADDR_WORDS = 4 };
 
 static inline void ipv6_addr_cpu_to_be32(__be32 *dst, const u32 *src)
 {

@@ -1725,6 +1725,7 @@ size_t ZSTD_prefetchMatch(size_t prefetchPos, seq_t const sequence,
     }
     return prefetchPos + sequence.matchLength;
 }
+enum { STORED_SEQS = 8 };
 
 /* This decoding function employs prefetching
  * to reduce latency impact of cache misses.
@@ -1750,7 +1751,6 @@ ZSTD_decompressSequencesLong_body(
 
     /* Regen sequences */
     if (nbSeq) {
-#define STORED_SEQS 8
 #define STORED_SEQS_MASK (STORED_SEQS-1)
 #define ADVANCED_SEQS STORED_SEQS
         seq_t sequences[STORED_SEQS];

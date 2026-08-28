@@ -54,8 +54,8 @@
  * Bits to mangle the TIF_SPEC_* state into the mm pointer which is
  * stored in cpu_tlb_state.last_user_mm_spec.
  */
-#define LAST_USER_MM_IBPB	0x1UL
-#define LAST_USER_MM_L1D_FLUSH	0x2UL
+static const unsigned long LAST_USER_MM_IBPB __maybe_unused = 0x1UL;
+static const unsigned long LAST_USER_MM_L1D_FLUSH __maybe_unused = 0x2UL;
 #define LAST_USER_MM_SPEC_MASK	(LAST_USER_MM_IBPB | LAST_USER_MM_L1D_FLUSH)
 
 /* Bits to set when tlbstate and flush is (re)initialized */
@@ -98,7 +98,7 @@
 #ifdef CONFIG_MITIGATION_PAGE_TABLE_ISOLATION
 # define PTI_CONSUMED_PCID_BITS	1
 #else
-# define PTI_CONSUMED_PCID_BITS	0
+enum { PTI_CONSUMED_PCID_BITS = 0 };
 #endif
 
 #define CR3_AVAIL_PCID_BITS (X86_CR3_PCID_BITS - PTI_CONSUMED_PCID_BITS)

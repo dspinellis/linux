@@ -145,7 +145,7 @@ struct llc_shard_layout {
  * msecs_to_jiffies() can't be an initializer.
  */
 #define BH_WORKER_JIFFIES	msecs_to_jiffies(2)
-#define BH_WORKER_RESTARTS	10
+enum { BH_WORKER_RESTARTS = 10 };
 
 /*
  * Structure fields follow one of the following exclusion rules.

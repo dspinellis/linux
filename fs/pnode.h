@@ -20,12 +20,14 @@
 #define CLEAR_MNT_MARK(m) ((m)->mnt_t_flags &= ~T_MARKED)
 #define IS_MNT_LOCKED(m) ((m)->mnt.mnt_flags & MNT_LOCKED)
 
-#define CL_EXPIRE    		0x01
-#define CL_SLAVE     		0x02
-#define CL_COPY_UNBINDABLE	0x04
-#define CL_MAKE_SHARED 		0x08
-#define CL_PRIVATE 		0x10
-#define CL_COPY_MNT_NS_FILE	0x40
+enum {
+	CL_EXPIRE = 0x01,
+	CL_SLAVE = 0x02,
+	CL_COPY_UNBINDABLE = 0x04,
+	CL_MAKE_SHARED = 0x08,
+	CL_PRIVATE = 0x10,
+	CL_COPY_MNT_NS_FILE = 0x40,
+};
 
 /*
  * EXCL[namespace_sem]

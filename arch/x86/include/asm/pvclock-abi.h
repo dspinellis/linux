@@ -40,9 +40,11 @@ struct pvclock_wall_clock {
 	u32   nsec;
 } __attribute__((__packed__));
 
-#define PVCLOCK_TSC_STABLE_BIT	(1 << 0)
-#define PVCLOCK_GUEST_STOPPED	(1 << 1)
+enum {
+	PVCLOCK_TSC_STABLE_BIT = (1 << 0),
+	PVCLOCK_GUEST_STOPPED = (1 << 1),
+};
 /* PVCLOCK_COUNTS_FROM_ZERO broke ABI and can't be used anymore. */
-#define PVCLOCK_COUNTS_FROM_ZERO (1 << 2)
+enum { PVCLOCK_COUNTS_FROM_ZERO = (1 << 2) };
 #endif /* __ASSEMBLER__ */
 #endif /* _ASM_X86_PVCLOCK_ABI_H */

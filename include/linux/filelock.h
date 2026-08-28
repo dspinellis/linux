@@ -4,19 +4,21 @@
 
 #include <linux/fs.h>
 
-#define FL_POSIX	1
-#define FL_FLOCK	2
-#define FL_DELEG	4	/* NFSv4 delegation */
-#define FL_ACCESS	8	/* not trying to lock, just looking */
-#define FL_EXISTS	16	/* when unlocking, test for existence */
-#define FL_LEASE	32	/* lease held on this file */
-#define FL_CLOSE	64	/* unlock on close */
-#define FL_SLEEP	128	/* A blocking lock */
-#define FL_DOWNGRADE_PENDING	256 /* Lease is being downgraded */
-#define FL_UNLOCK_PENDING	512 /* Lease is being broken */
-#define FL_OFDLCK	1024	/* lock is "owned" by struct file */
-#define FL_LAYOUT	2048	/* outstanding pNFS layout */
-#define FL_RECLAIM	4096	/* reclaiming from a reboot server */
+enum {
+	FL_POSIX = 1,
+	FL_FLOCK = 2,
+	FL_DELEG = 4, /* NFSv4 delegation */
+	FL_ACCESS = 8, /* not trying to lock, just looking */
+	FL_EXISTS = 16, /* when unlocking, test for existence */
+	FL_LEASE = 32, /* lease held on this file */
+	FL_CLOSE = 64, /* unlock on close */
+	FL_SLEEP = 128, /* A blocking lock */
+	FL_DOWNGRADE_PENDING = 256, /* Lease is being downgraded */
+	FL_UNLOCK_PENDING = 512, /* Lease is being broken */
+	FL_OFDLCK = 1024, /* lock is "owned" by struct file */
+	FL_LAYOUT = 2048, /* outstanding pNFS layout */
+	FL_RECLAIM = 4096, /* reclaiming from a reboot server */
+};
 
 #define FL_CLOSE_POSIX (FL_POSIX | FL_CLOSE)
 
@@ -24,7 +26,7 @@
  * Special return value from posix_lock_file() and vfs_lock_file() for
  * asynchronous locking.
  */
-#define FILE_LOCK_DEFERRED 1
+enum { FILE_LOCK_DEFERRED = 1 };
 
 struct file_lock;
 struct file_lease;

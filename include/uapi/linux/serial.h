@@ -42,41 +42,49 @@ struct serial_struct {
  * For the close wait times, 0 means wait forever for serial port to
  * flush its output.  65535 means don't wait at all.
  */
-#define ASYNC_CLOSING_WAIT_INF	0
-#define ASYNC_CLOSING_WAIT_NONE	65535
+enum {
+	ASYNC_CLOSING_WAIT_INF = 0,
+	ASYNC_CLOSING_WAIT_NONE = 65535,
+};
 
 /*
  * These are the supported serial types.
  */
-#define PORT_UNKNOWN	0
-#define PORT_8250	1
-#define PORT_16450	2
-#define PORT_16550	3
-#define PORT_16550A	4
-#define PORT_CIRRUS     5
-#define PORT_16650	6
-#define PORT_16650V2	7
-#define PORT_16750	8
-#define PORT_STARTECH	9
-#define PORT_16C950	10	/* Oxford Semiconductor */
-#define PORT_16654	11
-#define PORT_16850	12
-#define PORT_RSA	13	/* RSA-DV II/S card */
-#define PORT_MAX	13
+enum {
+	PORT_UNKNOWN = 0,
+	PORT_8250 = 1,
+	PORT_16450 = 2,
+	PORT_16550 = 3,
+	PORT_16550A = 4,
+	PORT_CIRRUS = 5,
+	PORT_16650 = 6,
+	PORT_16650V2 = 7,
+	PORT_16750 = 8,
+	PORT_STARTECH = 9,
+	PORT_16C950 = 10, /* Oxford Semiconductor */
+	PORT_16654 = 11,
+	PORT_16850 = 12,
+	PORT_RSA = 13, /* RSA-DV II/S card */
+	PORT_MAX = 13,
+};
 
-#define SERIAL_IO_PORT	0
-#define SERIAL_IO_HUB6	1
-#define SERIAL_IO_MEM	2
-#define SERIAL_IO_MEM32	  3
-#define SERIAL_IO_AU	  4
-#define SERIAL_IO_TSI	  5
-#define SERIAL_IO_MEM32BE 6
-#define SERIAL_IO_MEM16	7
+enum {
+	SERIAL_IO_PORT = 0,
+	SERIAL_IO_HUB6 = 1,
+	SERIAL_IO_MEM = 2,
+	SERIAL_IO_MEM32 = 3,
+	SERIAL_IO_AU = 4,
+	SERIAL_IO_TSI = 5,
+	SERIAL_IO_MEM32BE = 6,
+	SERIAL_IO_MEM16 = 7,
+};
 
-#define UART_CLEAR_FIFO		0x01
-#define UART_USE_FIFO		0x02
-#define UART_STARTECH		0x04
-#define UART_NATSEMI		0x08
+enum {
+	UART_CLEAR_FIFO = 0x01,
+	UART_USE_FIFO = 0x02,
+	UART_STARTECH = 0x04,
+	UART_NATSEMI = 0x08,
+};
 
 
 /*
@@ -168,6 +176,7 @@ struct serial_rs485 {
 		};
 	};
 };
+enum { SER_ISO7816_ENABLED = (1 << 0) };
 
 /*
  * Serial interface for controlling ISO7816 settings on chips with suitable
@@ -176,7 +185,6 @@ struct serial_rs485 {
  */
 struct serial_iso7816 {
 	__u32	flags;			/* ISO7816 feature flags */
-#define SER_ISO7816_ENABLED		(1 << 0)
 #define SER_ISO7816_T_PARAM		(0x0f << 4)
 #define SER_ISO7816_T(t)		(((t) & 0x0f) << 4)
 	__u32	tg;

@@ -69,7 +69,7 @@ struct audit_krule {
 };
 
 /* Flag to indicate legacy AUDIT_LOGINUID unset usage */
-#define AUDIT_LOGINUID_LEGACY		0x1
+enum { AUDIT_LOGINUID_LEGACY = 0x1 };
 
 struct audit_field {
 	u32				type;
@@ -138,14 +138,16 @@ extern int audit_classify_syscall(int abi, unsigned syscall);
 extern int audit_classify_arch(int arch);
 
 /* audit_names->type values */
-#define	AUDIT_TYPE_UNKNOWN	0	/* we don't know yet */
-#define	AUDIT_TYPE_NORMAL	1	/* a "normal" audit record */
-#define	AUDIT_TYPE_PARENT	2	/* a parent audit record */
-#define	AUDIT_TYPE_CHILD_DELETE 3	/* a child being deleted */
-#define	AUDIT_TYPE_CHILD_CREATE 4	/* a child being created */
+enum {
+	AUDIT_TYPE_UNKNOWN = 0, /* we don't know yet */
+	AUDIT_TYPE_NORMAL = 1, /* a "normal" audit record */
+	AUDIT_TYPE_PARENT = 2, /* a parent audit record */
+	AUDIT_TYPE_CHILD_DELETE = 3, /* a child being deleted */
+	AUDIT_TYPE_CHILD_CREATE = 4, /* a child being created */
+};
 
 /* maximized args number that audit_socketcall can process */
-#define AUDITSC_ARGS		6
+enum { AUDITSC_ARGS = 6 };
 
 /* bit values for ->signal->audit_tty */
 #define AUDIT_TTY_ENABLE	BIT(0)
@@ -157,9 +159,11 @@ extern int audit_classify_arch(int arch);
 
 struct filename;
 
-#define AUDIT_OFF	0
-#define AUDIT_ON	1
-#define AUDIT_LOCKED	2
+enum {
+	AUDIT_OFF = 0,
+	AUDIT_ON = 1,
+	AUDIT_LOCKED = 2,
+};
 #ifdef CONFIG_AUDIT
 /* These are defined in audit.c */
 				/* Public API */
@@ -310,9 +314,11 @@ static inline void audit_cfg_lsm(const struct lsm_id *lsmid, int flags)
 #define audit_is_compat(arch)  false
 #endif
 
-#define AUDIT_INODE_PARENT	1	/* dentry represents the parent */
-#define AUDIT_INODE_HIDDEN	2	/* audit record should be hidden */
-#define AUDIT_INODE_NOEVAL	4	/* audit record incomplete */
+enum {
+	AUDIT_INODE_PARENT = 1, /* dentry represents the parent */
+	AUDIT_INODE_HIDDEN = 2, /* audit record should be hidden */
+	AUDIT_INODE_NOEVAL = 4, /* audit record incomplete */
+};
 
 #ifdef CONFIG_AUDITSYSCALL
 #include <asm/syscall.h> /* for syscall_get_arch() */
@@ -730,8 +736,10 @@ static inline void audit_log_nfcfg(const char *name, u8 af,
 				   enum audit_nfcfgop op, gfp_t gfp)
 { }
 
-#define audit_n_rules 0
-#define audit_signals 0
+enum {
+	audit_n_rules = 0,
+	audit_signals = 0,
+};
 #endif /* CONFIG_AUDITSYSCALL */
 
 static inline bool audit_loginuid_set(struct task_struct *tsk)

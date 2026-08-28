@@ -15,9 +15,9 @@
  * Single-entry ToPA: when this close to region boundary, switch
  * buffers to avoid losing data.
  */
-#define TOPA_PMI_MARGIN 512
+enum { TOPA_PMI_MARGIN = 512 };
 
-#define TOPA_SHIFT 12
+enum { TOPA_SHIFT = 12 };
 
 static inline unsigned int sizes(unsigned int tsz)
 {
@@ -86,7 +86,7 @@ struct pt_buffer {
 	void			**data_pages;
 };
 
-#define PT_FILTERS_NUM	4
+enum { PT_FILTERS_NUM = 4 };
 
 /**
  * struct pt_filter - IP range filter configuration

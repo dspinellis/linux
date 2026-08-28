@@ -1019,34 +1019,34 @@ static __initconst const u64 skl_hw_cache_extra_regs
  },
 };
 
-#define SNB_DMND_DATA_RD	(1ULL << 0)
-#define SNB_DMND_RFO		(1ULL << 1)
-#define SNB_DMND_IFETCH		(1ULL << 2)
-#define SNB_DMND_WB		(1ULL << 3)
-#define SNB_PF_DATA_RD		(1ULL << 4)
-#define SNB_PF_RFO		(1ULL << 5)
-#define SNB_PF_IFETCH		(1ULL << 6)
-#define SNB_LLC_DATA_RD		(1ULL << 7)
-#define SNB_LLC_RFO		(1ULL << 8)
-#define SNB_LLC_IFETCH		(1ULL << 9)
-#define SNB_BUS_LOCKS		(1ULL << 10)
-#define SNB_STRM_ST		(1ULL << 11)
-#define SNB_OTHER		(1ULL << 15)
-#define SNB_RESP_ANY		(1ULL << 16)
-#define SNB_NO_SUPP		(1ULL << 17)
-#define SNB_LLC_HITM		(1ULL << 18)
-#define SNB_LLC_HITE		(1ULL << 19)
-#define SNB_LLC_HITS		(1ULL << 20)
-#define SNB_LLC_HITF		(1ULL << 21)
-#define SNB_LOCAL		(1ULL << 22)
+static const unsigned long long SNB_DMND_DATA_RD __maybe_unused = (1ULL << 0);
+static const unsigned long long SNB_DMND_RFO __maybe_unused = (1ULL << 1);
+static const unsigned long long SNB_DMND_IFETCH __maybe_unused = (1ULL << 2);
+static const unsigned long long SNB_DMND_WB __maybe_unused = (1ULL << 3);
+static const unsigned long long SNB_PF_DATA_RD __maybe_unused = (1ULL << 4);
+static const unsigned long long SNB_PF_RFO __maybe_unused = (1ULL << 5);
+static const unsigned long long SNB_PF_IFETCH __maybe_unused = (1ULL << 6);
+static const unsigned long long SNB_LLC_DATA_RD __maybe_unused = (1ULL << 7);
+static const unsigned long long SNB_LLC_RFO __maybe_unused = (1ULL << 8);
+static const unsigned long long SNB_LLC_IFETCH __maybe_unused = (1ULL << 9);
+static const unsigned long long SNB_BUS_LOCKS __maybe_unused = (1ULL << 10);
+static const unsigned long long SNB_STRM_ST __maybe_unused = (1ULL << 11);
+static const unsigned long long SNB_OTHER __maybe_unused = (1ULL << 15);
+static const unsigned long long SNB_RESP_ANY __maybe_unused = (1ULL << 16);
+static const unsigned long long SNB_NO_SUPP __maybe_unused = (1ULL << 17);
+static const unsigned long long SNB_LLC_HITM __maybe_unused = (1ULL << 18);
+static const unsigned long long SNB_LLC_HITE __maybe_unused = (1ULL << 19);
+static const unsigned long long SNB_LLC_HITS __maybe_unused = (1ULL << 20);
+static const unsigned long long SNB_LLC_HITF __maybe_unused = (1ULL << 21);
+static const unsigned long long SNB_LOCAL __maybe_unused = (1ULL << 22);
 #define SNB_REMOTE		(0xffULL << 23)
-#define SNB_SNP_NONE		(1ULL << 31)
-#define SNB_SNP_NOT_NEEDED	(1ULL << 32)
-#define SNB_SNP_MISS		(1ULL << 33)
-#define SNB_NO_FWD		(1ULL << 34)
-#define SNB_SNP_FWD		(1ULL << 35)
-#define SNB_HITM		(1ULL << 36)
-#define SNB_NON_DRAM		(1ULL << 37)
+static const unsigned long long SNB_SNP_NONE __maybe_unused = (1ULL << 31);
+static const unsigned long long SNB_SNP_NOT_NEEDED __maybe_unused = (1ULL << 32);
+static const unsigned long long SNB_SNP_MISS __maybe_unused = (1ULL << 33);
+static const unsigned long long SNB_NO_FWD __maybe_unused = (1ULL << 34);
+static const unsigned long long SNB_SNP_FWD __maybe_unused = (1ULL << 35);
+static const unsigned long long SNB_HITM __maybe_unused = (1ULL << 36);
+static const unsigned long long SNB_NON_DRAM __maybe_unused = (1ULL << 37);
 
 #define SNB_DMND_READ		(SNB_DMND_DATA_RD|SNB_LLC_DATA_RD)
 #define SNB_DMND_WRITE		(SNB_DMND_RFO|SNB_LLC_RFO)
@@ -1525,22 +1525,26 @@ static __initconst const u64 westmere_hw_cache_event_ids
  * See IA32 SDM Vol 3B 30.6.1.3
  */
 
-#define NHM_DMND_DATA_RD	(1 << 0)
-#define NHM_DMND_RFO		(1 << 1)
-#define NHM_DMND_IFETCH		(1 << 2)
-#define NHM_DMND_WB		(1 << 3)
-#define NHM_PF_DATA_RD		(1 << 4)
-#define NHM_PF_DATA_RFO		(1 << 5)
-#define NHM_PF_IFETCH		(1 << 6)
-#define NHM_OFFCORE_OTHER	(1 << 7)
-#define NHM_UNCORE_HIT		(1 << 8)
-#define NHM_OTHER_CORE_HIT_SNP	(1 << 9)
-#define NHM_OTHER_CORE_HITM	(1 << 10)
+enum {
+	NHM_DMND_DATA_RD = (1 << 0),
+	NHM_DMND_RFO = (1 << 1),
+	NHM_DMND_IFETCH = (1 << 2),
+	NHM_DMND_WB = (1 << 3),
+	NHM_PF_DATA_RD = (1 << 4),
+	NHM_PF_DATA_RFO = (1 << 5),
+	NHM_PF_IFETCH = (1 << 6),
+	NHM_OFFCORE_OTHER = (1 << 7),
+	NHM_UNCORE_HIT = (1 << 8),
+	NHM_OTHER_CORE_HIT_SNP = (1 << 9),
+	NHM_OTHER_CORE_HITM = (1 << 10),
+};
         			/* reserved */
-#define NHM_REMOTE_CACHE_FWD	(1 << 12)
-#define NHM_REMOTE_DRAM		(1 << 13)
-#define NHM_LOCAL_DRAM		(1 << 14)
-#define NHM_NON_DRAM		(1 << 15)
+enum {
+	NHM_REMOTE_CACHE_FWD = (1 << 12),
+	NHM_REMOTE_DRAM = (1 << 13),
+	NHM_LOCAL_DRAM = (1 << 14),
+	NHM_NON_DRAM = (1 << 15),
+};
 
 #define NHM_LOCAL		(NHM_LOCAL_DRAM|NHM_REMOTE_CACHE_FWD)
 #define NHM_REMOTE		(NHM_REMOTE_DRAM)

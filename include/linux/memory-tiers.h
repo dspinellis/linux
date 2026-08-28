@@ -10,7 +10,7 @@
 /*
  * Each tier cover a abstrace distance chunk size of 128
  */
-#define MEMTIER_CHUNK_BITS	7
+enum { MEMTIER_CHUNK_BITS = 7 };
 #define MEMTIER_CHUNK_SIZE	(1 << MEMTIER_CHUNK_BITS)
 /*
  * Smaller abstract distance values imply faster (higher) memory tiers. Offset

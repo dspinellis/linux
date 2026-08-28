@@ -14,7 +14,7 @@
  * buffers at least NUMREGBYTES*2 are needed for register packets
  * Longer buffer is needed to list all threads
  */
-#define BUFMAX			1024
+enum { BUFMAX = 1024 };
 
 /*
  *  Note that this register image is in a different order than
@@ -72,18 +72,18 @@ enum regnames {
 	GDB_FS,			/* 22 */
 	GDB_GS,			/* 23 */
 };
-#define GDB_ORIG_AX		57
-#define DBG_MAX_REG_NUM		24
+enum { GDB_ORIG_AX = 57 };
+enum { DBG_MAX_REG_NUM = 24 };
 /* 17 64 bit regs and 5 32 bit regs */
-#define NUMREGBYTES		((17 * 8) + (5 * 4))
+enum { NUMREGBYTES = ((17 * 8) + (5 * 4)) };
 #endif /* ! CONFIG_X86_32 */
 
 static inline void arch_kgdb_breakpoint(void)
 {
 	asm("   int $3");
 }
-#define BREAK_INSTR_SIZE	1
-#define CACHE_FLUSH_IS_SAFE	1
+enum { BREAK_INSTR_SIZE = 1 };
+enum { CACHE_FLUSH_IS_SAFE = 1 };
 #define GDB_ADJUSTS_BREAK_OFFSET
 
 extern int kgdb_ll_trap(int cmd, const char *str,

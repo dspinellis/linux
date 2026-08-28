@@ -41,7 +41,7 @@ EXPORT_SYMBOL(cpu_khz);
 unsigned int __read_mostly tsc_khz;
 EXPORT_SYMBOL(tsc_khz);
 
-#define KHZ	1000
+enum { KHZ = 1000 };
 
 /*
  * TSC can be unstable due to cpufreq or due to unsynced TSCs
@@ -351,8 +351,8 @@ static int __init tsc_setup(char *str)
 }
 __setup("tsc=", tsc_setup);
 
-#define MAX_RETRIES		5
-#define TSC_DEFAULT_THRESHOLD	0x20000
+enum { MAX_RETRIES = 5 };
+enum { TSC_DEFAULT_THRESHOLD = 0x20000 };
 
 /*
  * Read TSC and the reference counters. Take care of any disturbances
@@ -413,13 +413,13 @@ static unsigned long calc_pmtimer_ref(u64 deltatsc, u64 pm1, u64 pm2)
 	return (unsigned long) deltatsc;
 }
 
-#define CAL_MS		10
+enum { CAL_MS = 10 };
 #define CAL_LATCH	(PIT_TICK_RATE / (1000 / CAL_MS))
-#define CAL_PIT_LOOPS	1000
+enum { CAL_PIT_LOOPS = 1000 };
 
-#define CAL2_MS		50
+enum { CAL2_MS = 50 };
 #define CAL2_LATCH	(PIT_TICK_RATE / (1000 / CAL2_MS))
-#define CAL2_PIT_LOOPS	5000
+enum { CAL2_PIT_LOOPS = 5000 };
 
 
 /*
@@ -564,7 +564,7 @@ static inline int pit_expect_msb(unsigned char val, u64 *tscp, unsigned long *de
  * real error is much smaller), but refuse to spend
  * more than 50ms on it.
  */
-#define MAX_QUICK_PIT_MS 50
+enum { MAX_QUICK_PIT_MS = 50 };
 #define MAX_QUICK_PIT_ITERATIONS (MAX_QUICK_PIT_MS * PIT_TICK_RATE / 1000 / 256)
 
 static unsigned long quick_pit_calibrate(void)
@@ -1072,7 +1072,7 @@ core_initcall(cpufreq_register_tsc_scaling);
 
 #endif /* CONFIG_CPU_FREQ */
 
-#define ART_MIN_DENOMINATOR (1)
+enum { ART_MIN_DENOMINATOR = (1) };
 
 /*
  * If ART is present detect the numerator:denominator to convert to TSC

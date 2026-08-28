@@ -12,21 +12,25 @@ extern unsigned int cached_irq_mask;
 #define cached_slave_mask	(__byte(1, cached_irq_mask))
 
 /* i8259A PIC registers */
-#define PIC_MASTER_CMD		0x20
-#define PIC_MASTER_IMR		0x21
+enum {
+	PIC_MASTER_CMD = 0x20,
+	PIC_MASTER_IMR = 0x21,
+};
 #define PIC_MASTER_ISR		PIC_MASTER_CMD
 #define PIC_MASTER_POLL		PIC_MASTER_ISR
 #define PIC_MASTER_OCW3		PIC_MASTER_ISR
-#define PIC_SLAVE_CMD		0xa0
-#define PIC_SLAVE_IMR		0xa1
-#define PIC_ELCR1		0x4d0
-#define PIC_ELCR2		0x4d1
+enum {
+	PIC_SLAVE_CMD = 0xa0,
+	PIC_SLAVE_IMR = 0xa1,
+	PIC_ELCR1 = 0x4d0,
+	PIC_ELCR2 = 0x4d1,
+};
 
 /* i8259A PIC related value */
-#define PIC_CASCADE_IR		2
-#define MASTER_ICW4_DEFAULT	0x01
-#define SLAVE_ICW4_DEFAULT	0x01
-#define PIC_ICW4_AEOI		2
+enum { PIC_CASCADE_IR = 2 };
+enum { MASTER_ICW4_DEFAULT = 0x01 };
+enum { SLAVE_ICW4_DEFAULT = 0x01 };
+enum { PIC_ICW4_AEOI = 2 };
 
 extern raw_spinlock_t i8259A_lock;
 

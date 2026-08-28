@@ -22,8 +22,10 @@
 /*
  * Maximum size of AUTH_NONE authentication information, in XDR words.
  */
-#define NUL_CALLSLACK	(4)
-#define NUL_REPLYSLACK	(2)
+enum {
+	NUL_CALLSLACK = (4),
+	NUL_REPLYSLACK = (2),
+};
 
 /*
  * Size of the nodename buffer. RFC1831 specifies a hard limit of 255 bytes,
@@ -31,7 +33,7 @@
  */
 #define UNX_MAXNODENAME	__NEW_UTS_LEN
 #define UNX_CALLSLACK	(21 + XDR_QUADLEN(UNX_MAXNODENAME))
-#define UNX_NGROUPS	16
+enum { UNX_NGROUPS = 16 };
 
 struct rpcsec_gss_info;
 
@@ -58,10 +60,12 @@ struct rpc_cred {
 
 	/* per-flavor data */
 };
-#define RPCAUTH_CRED_NEW	0
-#define RPCAUTH_CRED_UPTODATE	1
-#define RPCAUTH_CRED_HASHED	2
-#define RPCAUTH_CRED_NEGATIVE	3
+enum {
+	RPCAUTH_CRED_NEW = 0,
+	RPCAUTH_CRED_UPTODATE = 1,
+	RPCAUTH_CRED_HASHED = 2,
+	RPCAUTH_CRED_NEGATIVE = 3,
+};
 
 const struct cred *rpc_machine_cred(void);
 
@@ -89,8 +93,10 @@ struct rpc_auth {
 };
 
 /* rpc_auth au_flags */
-#define RPCAUTH_AUTH_DATATOUCH		(1)
-#define RPCAUTH_AUTH_UPDATE_SLACK	(2)
+enum {
+	RPCAUTH_AUTH_DATATOUCH = (1),
+	RPCAUTH_AUTH_UPDATE_SLACK = (2),
+};
 
 struct rpc_auth_create_args {
 	rpc_authflavor_t pseudoflavor;
@@ -98,8 +104,10 @@ struct rpc_auth_create_args {
 };
 
 /* Flags for rpcauth_lookupcred() */
-#define RPCAUTH_LOOKUP_NEW		0x01	/* Accept an uninitialised cred */
-#define RPCAUTH_LOOKUP_ASYNC		0x02	/* Don't block waiting for memory */
+enum {
+	RPCAUTH_LOOKUP_NEW = 0x01, /* Accept an uninitialised cred */
+	RPCAUTH_LOOKUP_ASYNC = 0x02, /* Don't block waiting for memory */
+};
 
 /*
  * Client authentication ops

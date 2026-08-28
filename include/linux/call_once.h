@@ -4,9 +4,11 @@
 #include <linux/types.h>
 #include <linux/mutex.h>
 
-#define ONCE_NOT_STARTED 0
-#define ONCE_RUNNING     1
-#define ONCE_COMPLETED   2
+enum {
+	ONCE_NOT_STARTED = 0,
+	ONCE_RUNNING = 1,
+	ONCE_COMPLETED = 2,
+};
 
 struct once {
         atomic_t state;

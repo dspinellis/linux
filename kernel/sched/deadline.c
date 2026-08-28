@@ -2683,7 +2683,7 @@ static void task_fork_dl(struct task_struct *p)
 }
 
 /* Only try algorithms three times */
-#define DL_MAX_TRIES 3
+enum { DL_MAX_TRIES = 3 };
 
 /*
  * Return the earliest pushable rq's task, which is suitable to be executed

@@ -28,13 +28,13 @@ typedef u32 depot_stack_handle_t;
  * Number of bits in the handle that stack depot doesn't use. Users may store
  * information in them via stack_depot_set/get_extra_bits.
  */
-#define STACK_DEPOT_EXTRA_BITS 5
+enum { STACK_DEPOT_EXTRA_BITS = 5 };
 
 #define DEPOT_HANDLE_BITS (sizeof(depot_stack_handle_t) * 8)
 
-#define DEPOT_POOL_ORDER 2 /* Pool size order, 4 pages */
+enum { DEPOT_POOL_ORDER = 2 }; /* Pool size order, 4 pages */
 #define DEPOT_POOL_SIZE (1LL << (PAGE_SHIFT + DEPOT_POOL_ORDER))
-#define DEPOT_STACK_ALIGN 4
+enum { DEPOT_STACK_ALIGN = 4 };
 #define DEPOT_OFFSET_BITS (DEPOT_POOL_ORDER + PAGE_SHIFT - DEPOT_STACK_ALIGN)
 #define DEPOT_POOL_INDEX_BITS (DEPOT_HANDLE_BITS - DEPOT_OFFSET_BITS - \
 			       STACK_DEPOT_EXTRA_BITS)
@@ -85,7 +85,7 @@ typedef u32 depot_flags_t;
 #define STACK_DEPOT_FLAG_CAN_ALLOC	((depot_flags_t)0x0001)
 #define STACK_DEPOT_FLAG_GET		((depot_flags_t)0x0002)
 
-#define STACK_DEPOT_FLAGS_NUM	2
+enum { STACK_DEPOT_FLAGS_NUM = 2 };
 #define STACK_DEPOT_FLAGS_MASK	((depot_flags_t)((1 << STACK_DEPOT_FLAGS_NUM) - 1))
 
 /*

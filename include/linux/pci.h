@@ -51,7 +51,7 @@
 			       PCI_STATUS_PARITY)
 
 /* Number of reset methods used in pci_reset_fn_methods array in pci.c */
-#define PCI_NUM_RESET_METHODS 8
+enum { PCI_NUM_RESET_METHODS = 8 };
 
 #define PCI_RESET_PROBE		true
 #define PCI_RESET_DO_RESET	false
@@ -99,6 +99,10 @@ enum pci_mmap_state {
 	pci_mmap_io,
 	pci_mmap_mem
 };
+enum {
+	PCI_P2P_BRIDGE_RESOURCE_NUM = 3,
+	PCI_BRIDGE_RESOURCE_NUM = 4,
+};
 
 /* For PCI devices, the region numbers are assigned this way: */
 enum {
@@ -127,8 +131,6 @@ enum {
 #define PCI_CB_BRIDGE_MEM_1_WINDOW	(PCI_BRIDGE_RESOURCES + 3)
 
 /* Total number of bridge resources for P2P and CardBus */
-#define PCI_P2P_BRIDGE_RESOURCE_NUM	3
-#define PCI_BRIDGE_RESOURCE_NUM		4
 
 	/* Resources assigned to buses behind the bridge */
 	PCI_BRIDGE_RESOURCES,
@@ -162,14 +164,14 @@ enum pci_interrupt_pin {
 };
 
 /* The number of legacy PCI INTx interrupts */
-#define PCI_NUM_INTX	4
+enum { PCI_NUM_INTX = 4 };
 
 /*
  * Reading from a device that doesn't respond typically returns ~0.  A
  * successful read from a device may also return ~0, so you need additional
  * information to reliably identify errors.
  */
-#define PCI_ERROR_RESPONSE		(~0ULL)
+static const unsigned long long PCI_ERROR_RESPONSE __maybe_unused = (~0ULL);
 #define PCI_SET_ERROR_RESPONSE(val)	(*(val) = ((typeof(*(val))) PCI_ERROR_RESPONSE))
 #define PCI_POSSIBLE_ERROR(val)		((val) == ((typeof(val)) PCI_ERROR_RESPONSE))
 
@@ -624,7 +626,7 @@ static inline int pci_channel_offline(struct pci_dev *pdev)
  * CONFIG_PCI_DOMAINS_GENERIC=y archs will set it with
  * pci_bus_find_domain_nr()).
  */
-#define PCI_DOMAIN_NR_NOT_SET (-1)
+enum { PCI_DOMAIN_NR_NOT_SET = (-1) };
 
 struct pci_host_bridge {
 	struct device	dev;
@@ -835,13 +837,15 @@ static inline bool pci_dev_msi_enabled(struct pci_dev *pci_dev) { return false; 
 #endif
 
 /* Error values that may be returned by PCI functions */
-#define PCIBIOS_SUCCESSFUL		0x00
-#define PCIBIOS_FUNC_NOT_SUPPORTED	0x81
-#define PCIBIOS_BAD_VENDOR_ID		0x83
-#define PCIBIOS_DEVICE_NOT_FOUND	0x86
-#define PCIBIOS_BAD_REGISTER_NUMBER	0x87
-#define PCIBIOS_SET_FAILED		0x88
-#define PCIBIOS_BUFFER_TOO_SMALL	0x89
+enum {
+	PCIBIOS_SUCCESSFUL = 0x00,
+	PCIBIOS_FUNC_NOT_SUPPORTED = 0x81,
+	PCIBIOS_BAD_VENDOR_ID = 0x83,
+	PCIBIOS_DEVICE_NOT_FOUND = 0x86,
+	PCIBIOS_BAD_REGISTER_NUMBER = 0x87,
+	PCIBIOS_SET_FAILED = 0x88,
+	PCIBIOS_BUFFER_TOO_SMALL = 0x89,
+};
 
 /* Translate above to generic errno for passing back through non-PCI code */
 static inline int pcibios_err_to_errno(int err)
@@ -1163,10 +1167,12 @@ enum {
 	PCI_SCAN_ALL_PCIE_DEVS	= 0x00000040,	/* Scan all, not just dev 0 */
 };
 
-#define PCI_IRQ_INTX		(1 << 0) /* Allow INTx interrupts */
-#define PCI_IRQ_MSI		(1 << 1) /* Allow MSI interrupts */
-#define PCI_IRQ_MSIX		(1 << 2) /* Allow MSI-X interrupts */
-#define PCI_IRQ_AFFINITY	(1 << 3) /* Auto-assign affinity */
+enum {
+	PCI_IRQ_INTX = (1 << 0), /* Allow INTx interrupts */
+	PCI_IRQ_MSI = (1 << 1), /* Allow MSI interrupts */
+	PCI_IRQ_MSIX = (1 << 2), /* Allow MSI-X interrupts */
+	PCI_IRQ_AFFINITY = (1 << 3), /* Auto-assign affinity */
+};
 
 /* These external functions are only available when PCI support is enabled */
 #ifdef CONFIG_PCI
@@ -2479,13 +2485,15 @@ void __iomem *pcim_iomap_range(struct pci_dev *pdev, int bar,
 				unsigned long offset, unsigned long len);
 
 extern int pci_pci_problems;
-#define PCIPCI_FAIL		1	/* No PCI PCI DMA */
-#define PCIPCI_TRITON		2
-#define PCIPCI_NATOMA		4
-#define PCIPCI_VIAETBF		8
-#define PCIPCI_VSFX		16
-#define PCIPCI_ALIMAGIK		32	/* Need low latency setting */
-#define PCIAGP_FAIL		64	/* No PCI to AGP DMA */
+enum {
+	PCIPCI_FAIL = 1, /* No PCI PCI DMA */
+	PCIPCI_TRITON = 2,
+	PCIPCI_NATOMA = 4,
+	PCIPCI_VIAETBF = 8,
+	PCIPCI_VSFX = 16,
+	PCIPCI_ALIMAGIK = 32, /* Need low latency setting */
+	PCIAGP_FAIL = 64, /* No PCI to AGP DMA */
+};
 
 extern u8 pci_dfl_cache_line_size;
 extern u8 pci_cache_line_size;
@@ -2682,13 +2690,15 @@ bool pci_acs_path_enabled(struct pci_dev *start,
 			  struct pci_dev *end, u16 acs_flags);
 int pci_enable_atomic_ops_to_root(struct pci_dev *dev, u32 cap_mask);
 
-#define PCI_VPD_LRDT			0x80	/* Large Resource Data Type */
+enum { PCI_VPD_LRDT = 0x80 }; /* Large Resource Data Type */
 #define PCI_VPD_LRDT_ID(x)		((x) | PCI_VPD_LRDT)
 
 /* Large Resource Data Type Tag Item Names */
-#define PCI_VPD_LTIN_ID_STRING		0x02	/* Identifier String */
-#define PCI_VPD_LTIN_RO_DATA		0x10	/* Read-Only Data */
-#define PCI_VPD_LTIN_RW_DATA		0x11	/* Read-Write Data */
+enum {
+	PCI_VPD_LTIN_ID_STRING = 0x02, /* Identifier String */
+	PCI_VPD_LTIN_RO_DATA = 0x10, /* Read-Only Data */
+	PCI_VPD_LTIN_RW_DATA = 0x11, /* Read-Write Data */
+};
 
 #define PCI_VPD_LRDT_ID_STRING		PCI_VPD_LRDT_ID(PCI_VPD_LTIN_ID_STRING)
 #define PCI_VPD_LRDT_RO_DATA		PCI_VPD_LRDT_ID(PCI_VPD_LTIN_RO_DATA)

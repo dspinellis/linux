@@ -79,11 +79,13 @@ struct regulator_dev;
  * These modes can be OR'ed together to make up a mask of valid register modes.
  */
 
-#define REGULATOR_MODE_INVALID			0x0
-#define REGULATOR_MODE_FAST			0x1
-#define REGULATOR_MODE_NORMAL			0x2
-#define REGULATOR_MODE_IDLE			0x4
-#define REGULATOR_MODE_STANDBY			0x8
+enum {
+	REGULATOR_MODE_INVALID = 0x0,
+	REGULATOR_MODE_FAST = 0x1,
+	REGULATOR_MODE_NORMAL = 0x2,
+	REGULATOR_MODE_IDLE = 0x4,
+	REGULATOR_MODE_STANDBY = 0x8,
+};
 
 /*
  * Regulator errors that can be queried using regulator_get_error_flags

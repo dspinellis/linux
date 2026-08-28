@@ -99,11 +99,11 @@ static struct ntp_data tk_ntp_data[TIMEKEEPERS_MAX] = {
 	},
 };
 
-#define SECS_PER_DAY		86400
-#define MAX_TICKADJ		500LL		/* usecs */
+enum { SECS_PER_DAY = 86400 };
+static const long long MAX_TICKADJ __maybe_unused = 500LL; /* usecs */
 #define MAX_TICKADJ_SCALED \
 	(((MAX_TICKADJ * NSEC_PER_USEC) << NTP_SCALE_SHIFT) / NTP_INTERVAL_FREQ)
-#define MAX_TAI_OFFSET		100000
+enum { MAX_TAI_OFFSET = 100000 };
 
 #ifdef CONFIG_NTP_PPS
 

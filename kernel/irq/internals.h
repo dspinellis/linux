@@ -159,8 +159,10 @@ static inline void chip_bus_sync_unlock(struct irq_desc *desc)
 		desc->irq_data.chip->irq_bus_sync_unlock(&desc->irq_data);
 }
 
-#define _IRQ_DESC_CHECK		(1 << 0)
-#define _IRQ_DESC_PERCPU	(1 << 1)
+enum {
+	_IRQ_DESC_CHECK = (1 << 0),
+	_IRQ_DESC_PERCPU = (1 << 1),
+};
 
 #define IRQ_GET_DESC_CHECK_GLOBAL	(_IRQ_DESC_CHECK)
 #define IRQ_GET_DESC_CHECK_PERCPU	(_IRQ_DESC_CHECK | _IRQ_DESC_PERCPU)

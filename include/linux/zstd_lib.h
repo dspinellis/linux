@@ -120,10 +120,10 @@ ZSTDLIB_API const char* ZSTD_versionString(void);
 /* All magic numbers are supposed read/written to/from files/memory using little-endian convention */
 #define ZSTD_MAGICNUMBER            0xFD2FB528    /* valid since v0.8.0 */
 #define ZSTD_MAGIC_DICTIONARY       0xEC30A437    /* valid since v0.7.0 */
-#define ZSTD_MAGIC_SKIPPABLE_START  0x184D2A50    /* all 16 values, from 0x184D2A50 to 0x184D2A5F, signal the beginning of a skippable frame */
+enum { ZSTD_MAGIC_SKIPPABLE_START = 0x184D2A50 }; /* all 16 values, from 0x184D2A50 to 0x184D2A5F, signal the beginning of a skippable frame */
 #define ZSTD_MAGIC_SKIPPABLE_MASK   0xFFFFFFF0
 
-#define ZSTD_BLOCKSIZELOG_MAX  17
+enum { ZSTD_BLOCKSIZELOG_MAX = 17 };
 #define ZSTD_BLOCKSIZE_MAX     (1<<ZSTD_BLOCKSIZELOG_MAX)
 
 
@@ -1223,35 +1223,45 @@ ZSTDLIB_API size_t ZSTD_sizeof_DDict(const ZSTD_DDict* ddict);
 
 #define ZSTD_FRAMEHEADERSIZE_PREFIX(format) ((format) == ZSTD_f_zstd1 ? 5 : 1)   /* minimum input size required to query frame header size */
 #define ZSTD_FRAMEHEADERSIZE_MIN(format)    ((format) == ZSTD_f_zstd1 ? 6 : 2)
-#define ZSTD_FRAMEHEADERSIZE_MAX   18   /* can be useful for static allocation */
-#define ZSTD_SKIPPABLEHEADERSIZE    8
+enum {
+	ZSTD_FRAMEHEADERSIZE_MAX = 18, /* can be useful for static allocation */
+	ZSTD_SKIPPABLEHEADERSIZE = 8,
+};
 
 /* compression parameter bounds */
-#define ZSTD_WINDOWLOG_MAX_32    30
-#define ZSTD_WINDOWLOG_MAX_64    31
+enum {
+	ZSTD_WINDOWLOG_MAX_32 = 30,
+	ZSTD_WINDOWLOG_MAX_64 = 31,
+};
 #define ZSTD_WINDOWLOG_MAX     ((int)(sizeof(size_t) == 4 ? ZSTD_WINDOWLOG_MAX_32 : ZSTD_WINDOWLOG_MAX_64))
-#define ZSTD_WINDOWLOG_MIN       10
+enum { ZSTD_WINDOWLOG_MIN = 10 };
 #define ZSTD_HASHLOG_MAX       ((ZSTD_WINDOWLOG_MAX < 30) ? ZSTD_WINDOWLOG_MAX : 30)
-#define ZSTD_HASHLOG_MIN          6
-#define ZSTD_CHAINLOG_MAX_32     29
-#define ZSTD_CHAINLOG_MAX_64     30
+enum {
+	ZSTD_HASHLOG_MIN = 6,
+	ZSTD_CHAINLOG_MAX_32 = 29,
+	ZSTD_CHAINLOG_MAX_64 = 30,
+};
 #define ZSTD_CHAINLOG_MAX      ((int)(sizeof(size_t) == 4 ? ZSTD_CHAINLOG_MAX_32 : ZSTD_CHAINLOG_MAX_64))
 #define ZSTD_CHAINLOG_MIN        ZSTD_HASHLOG_MIN
 #define ZSTD_SEARCHLOG_MAX      (ZSTD_WINDOWLOG_MAX-1)
-#define ZSTD_SEARCHLOG_MIN        1
-#define ZSTD_MINMATCH_MAX         7   /* only for ZSTD_fast, other strategies are limited to 6 */
-#define ZSTD_MINMATCH_MIN         3   /* only for ZSTD_btopt+, faster strategies are limited to 4 */
+enum {
+	ZSTD_SEARCHLOG_MIN = 1,
+	ZSTD_MINMATCH_MAX = 7, /* only for ZSTD_fast, other strategies are limited to 6 */
+	ZSTD_MINMATCH_MIN = 3, /* only for ZSTD_btopt+, faster strategies are limited to 4 */
+};
 #define ZSTD_TARGETLENGTH_MAX    ZSTD_BLOCKSIZE_MAX
-#define ZSTD_TARGETLENGTH_MIN     0   /* note : comparing this constant to an unsigned results in a tautological test */
+enum { ZSTD_TARGETLENGTH_MIN = 0 }; /* note : comparing this constant to an unsigned results in a tautological test */
 #define ZSTD_STRATEGY_MIN        ZSTD_fast
 #define ZSTD_STRATEGY_MAX        ZSTD_btultra2
-#define ZSTD_BLOCKSIZE_MAX_MIN (1 << 10) /* The minimum valid max blocksize. Maximum blocksizes smaller than this make compressBound() inaccurate. */
+enum { ZSTD_BLOCKSIZE_MAX_MIN = (1 << 10) }; /* The minimum valid max blocksize. Maximum blocksizes smaller than this make compressBound() inaccurate. */
 
 
-#define ZSTD_OVERLAPLOG_MIN       0
-#define ZSTD_OVERLAPLOG_MAX       9
+enum {
+	ZSTD_OVERLAPLOG_MIN = 0,
+	ZSTD_OVERLAPLOG_MAX = 9,
+};
 
-#define ZSTD_WINDOWLOG_LIMIT_DEFAULT 27   /* by default, the streaming decoder will refuse any frame
+enum { ZSTD_WINDOWLOG_LIMIT_DEFAULT = 27 }; /* by default, the streaming decoder will refuse any frame
                                            * requiring larger than (1<<ZSTD_WINDOWLOG_LIMIT_DEFAULT) window size,
                                            * to preserve host's memory from unreasonable requirements.
                                            * This limit can be overridden using ZSTD_DCtx_setParameter(,ZSTD_d_windowLogMax,).
@@ -1261,17 +1271,19 @@ ZSTDLIB_API size_t ZSTD_sizeof_DDict(const ZSTD_DDict* ddict);
 /* LDM parameter bounds */
 #define ZSTD_LDM_HASHLOG_MIN      ZSTD_HASHLOG_MIN
 #define ZSTD_LDM_HASHLOG_MAX      ZSTD_HASHLOG_MAX
-#define ZSTD_LDM_MINMATCH_MIN        4
-#define ZSTD_LDM_MINMATCH_MAX     4096
-#define ZSTD_LDM_BUCKETSIZELOG_MIN   1
-#define ZSTD_LDM_BUCKETSIZELOG_MAX   8
-#define ZSTD_LDM_HASHRATELOG_MIN     0
+enum {
+	ZSTD_LDM_MINMATCH_MIN = 4,
+	ZSTD_LDM_MINMATCH_MAX = 4096,
+	ZSTD_LDM_BUCKETSIZELOG_MIN = 1,
+	ZSTD_LDM_BUCKETSIZELOG_MAX = 8,
+	ZSTD_LDM_HASHRATELOG_MIN = 0,
+};
 #define ZSTD_LDM_HASHRATELOG_MAX (ZSTD_WINDOWLOG_MAX - ZSTD_HASHLOG_MIN)
 
 /* Advanced parameter bounds */
-#define ZSTD_TARGETCBLOCKSIZE_MIN   1340 /* suitable to fit into an ethernet / wifi / 4G transport frame */
+enum { ZSTD_TARGETCBLOCKSIZE_MIN = 1340 }; /* suitable to fit into an ethernet / wifi / 4G transport frame */
 #define ZSTD_TARGETCBLOCKSIZE_MAX   ZSTD_BLOCKSIZE_MAX
-#define ZSTD_SRCSIZEHINT_MIN        0
+enum { ZSTD_SRCSIZEHINT_MIN = 0 };
 #define ZSTD_SRCSIZEHINT_MAX        INT_MAX
 
 
@@ -2194,7 +2206,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refPrefix_advanced(ZSTD_CCtx* cctx, const vo
  * Note that currently the first block is never split,
  * to ensure expansion guarantees in presence of incompressible data.
  */
-#define ZSTD_BLOCKSPLITTER_LEVEL_MAX 6
+enum { ZSTD_BLOCKSPLITTER_LEVEL_MAX = 6 };
 #define ZSTD_c_blockSplitterLevel ZSTD_c_experimentalParam20
 
 /* ZSTD_c_splitAfterSequences

@@ -12,6 +12,7 @@
 #include <linux/klist.h>
 
 struct device;
+enum { ATTRIBUTE_CONTAINER_NO_CLASSDEVS = 0x01 };
 
 struct attribute_container {
 	struct list_head	node;
@@ -20,7 +21,6 @@ struct attribute_container {
 	const struct attribute_group *grp;
 	struct device_attribute **attrs;
 	int (*match)(struct attribute_container *, struct device *);
-#define	ATTRIBUTE_CONTAINER_NO_CLASSDEVS	0x01
 	unsigned long		flags;
 };
 

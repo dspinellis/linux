@@ -16,7 +16,7 @@ struct kcov_remote_arg {
 	__aligned_u64	handles[];
 };
 
-#define KCOV_REMOTE_MAX_HANDLES		0x100
+enum { KCOV_REMOTE_MAX_HANDLES = 0x100 };
 
 #define KCOV_INIT_TRACE			_IOR('c', 1, unsigned long)
 #define KCOV_ENABLE			_IO('c', 100)
@@ -43,12 +43,12 @@ enum {
  * Bit 0 shows whether one of the arguments is a compile-time constant.
  * Bits 1 & 2 contain log2 of the argument size, up to 8 bytes.
  */
-#define KCOV_CMP_CONST          (1 << 0)
+enum { KCOV_CMP_CONST = (1 << 0) };
 #define KCOV_CMP_SIZE(n)        ((n) << 1)
 #define KCOV_CMP_MASK           KCOV_CMP_SIZE(3)
 
-#define KCOV_SUBSYSTEM_COMMON	(0x00ull << 56)
-#define KCOV_SUBSYSTEM_USB	(0x01ull << 56)
+static const unsigned long long KCOV_SUBSYSTEM_COMMON __maybe_unused = (0x00ull << 56);
+static const unsigned long long KCOV_SUBSYSTEM_USB __maybe_unused = (0x01ull << 56);
 
 #define KCOV_SUBSYSTEM_MASK	(0xffull << 56)
 #define KCOV_INSTANCE_MASK	(0xffffffffull)

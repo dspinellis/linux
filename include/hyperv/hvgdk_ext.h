@@ -8,8 +8,10 @@
 #include "hvgdk_mini.h"
 
 /* Extended hypercalls */
-#define HV_EXT_CALL_QUERY_CAPABILITIES		0x8001
-#define HV_EXT_CALL_MEMORY_HEAT_HINT		0x8003
+enum {
+	HV_EXT_CALL_QUERY_CAPABILITIES = 0x8001,
+	HV_EXT_CALL_MEMORY_HEAT_HINT = 0x8003,
+};
 
 /* Extended hypercalls */
 enum {		/* HV_EXT_CALL */
@@ -36,7 +38,7 @@ enum {		/* HV_EXT_MEMORY_HEAT_HINT_TYPE */
 		sizeof(union hv_gpa_page_range))
 
 /* HvExtCallMemoryHeatHint hypercall */
-#define HV_EXT_MEMORY_HEAT_HINT_TYPE_COLD_DISCARD	2
+enum { HV_EXT_MEMORY_HEAT_HINT_TYPE_COLD_DISCARD = 2 };
 struct hv_memory_hint {		/* HV_EXT_INPUT_MEMORY_HEAT_HINT */
 	u64 heat_type : 2;	/* HV_EXTMEM_HEAT_HINT_* */
 	u64 reserved : 62;

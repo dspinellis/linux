@@ -17,12 +17,14 @@
 
 #define BIOSSEG		0x0f000
 
-#define CPU_086		0
-#define CPU_186		1
-#define CPU_286		2
-#define CPU_386		3
-#define CPU_486		4
-#define CPU_586		5
+enum {
+	CPU_086 = 0,
+	CPU_186 = 1,
+	CPU_286 = 2,
+	CPU_386 = 3,
+	CPU_486 = 4,
+	CPU_586 = 5,
+};
 
 /*
  * Return values for the 'vm86()' system call
@@ -30,29 +32,35 @@
 #define VM86_TYPE(retval)	((retval) & 0xff)
 #define VM86_ARG(retval)	((retval) >> 8)
 
-#define VM86_SIGNAL	0	/* return due to signal */
-#define VM86_UNKNOWN	1	/* unhandled GP fault
+enum {
+	VM86_SIGNAL = 0, /* return due to signal */
+	VM86_UNKNOWN = 1, /* unhandled GP fault
 				   - IO-instruction or similar */
-#define VM86_INTx	2	/* int3/int x instruction (ARG = x) */
-#define VM86_STI	3	/* sti/popf/iret instruction enabled
+	VM86_INTx = 2, /* int3/int x instruction (ARG = x) */
+	VM86_STI = 3, /* sti/popf/iret instruction enabled
 				   virtual interrupts */
+};
 
 /*
  * Additional return values when invoking new vm86()
  */
-#define VM86_PICRETURN	4	/* return due to pending PIC request */
-#define VM86_TRAP	6	/* return due to DOS-debugger request */
+enum {
+	VM86_PICRETURN = 4, /* return due to pending PIC request */
+	VM86_TRAP = 6, /* return due to DOS-debugger request */
+};
 
 /*
  * function codes when invoking new vm86()
  */
-#define VM86_PLUS_INSTALL_CHECK	0
-#define VM86_ENTER		1
-#define VM86_ENTER_NO_BYPASS	2
-#define	VM86_REQUEST_IRQ	3
-#define VM86_FREE_IRQ		4
-#define VM86_GET_IRQ_BITS	5
-#define VM86_GET_AND_RESET_IRQ	6
+enum {
+	VM86_PLUS_INSTALL_CHECK = 0,
+	VM86_ENTER = 1,
+	VM86_ENTER_NO_BYPASS = 2,
+	VM86_REQUEST_IRQ = 3,
+	VM86_FREE_IRQ = 4,
+	VM86_GET_IRQ_BITS = 5,
+	VM86_GET_AND_RESET_IRQ = 6,
+};
 
 /*
  * This is the stack-layout seen by the user space program when we have
@@ -106,7 +114,7 @@ struct vm86_struct {
 /*
  * flags masks
  */
-#define VM86_SCREEN_BITMAP	0x0001        /* no longer supported */
+enum { VM86_SCREEN_BITMAP = 0x0001 }; /* no longer supported */
 
 struct vm86plus_info_struct {
 	unsigned long force_return_for_pic:1;

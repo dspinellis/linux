@@ -22,8 +22,10 @@
 #include <uapi/linux/ethtool_netlink_generated.h>
 #include <uapi/linux/net_tstamp.h>
 
-#define ETHTOOL_MM_MAX_VERIFY_TIME_MS		128
-#define ETHTOOL_MM_MAX_VERIFY_RETRIES		3
+enum {
+	ETHTOOL_MM_MAX_VERIFY_TIME_MS = 128,
+	ETHTOOL_MM_MAX_VERIFY_RETRIES = 3,
+};
 
 struct compat_ethtool_rx_flow_spec {
 	u32		flow_type;
@@ -126,8 +128,10 @@ enum ethtool_supported_ring_param {
 #define ETH_RSS_HASH_XOR	__ETH_RSS_HASH(XOR)
 #define ETH_RSS_HASH_CRC32	__ETH_RSS_HASH(CRC32)
 
-#define ETH_RSS_HASH_UNKNOWN	0
-#define ETH_RSS_HASH_NO_CHANGE	0
+enum {
+	ETH_RSS_HASH_UNKNOWN = 0,
+	ETH_RSS_HASH_NO_CHANGE = 0,
+};
 
 struct net_device;
 struct netlink_ext_ack;
@@ -427,7 +431,7 @@ bool ethtool_convert_link_mode_to_legacy_u32(u32 *legacy_u32,
 	 ETHTOOL_COALESCE_TX_AGGR_MAX_FRAMES |	\
 	 ETHTOOL_COALESCE_TX_AGGR_TIME_USECS)
 
-#define ETHTOOL_STAT_NOT_SET	(~0ULL)
+static const unsigned long long ETHTOOL_STAT_NOT_SET __maybe_unused = (~0ULL);
 
 static inline void ethtool_stats_init(u64 *stats, unsigned int n)
 {
@@ -537,12 +541,12 @@ struct ethtool_pause_stats {
 	);
 };
 
-#define ETHTOOL_MAX_LANES	8
+enum { ETHTOOL_MAX_LANES = 8 };
 /*
  * IEEE 802.3ck/df defines 16 bins for FEC histogram plus one more for
  * the end-of-list marker, total 17 items
  */
-#define ETHTOOL_FEC_HIST_MAX	17
+enum { ETHTOOL_FEC_HIST_MAX = 17 };
 /**
  * struct ethtool_fec_hist_range - error bits range for FEC histogram
  * statistics
@@ -604,7 +608,7 @@ struct ethtool_rmon_hist_range {
 	u16 high;
 };
 
-#define ETHTOOL_RMON_HIST_MAX	11
+enum { ETHTOOL_RMON_HIST_MAX = 11 };
 
 /**
  * struct ethtool_rmon_stats - selected RMON (RFC 2819) statistics
@@ -664,7 +668,7 @@ struct ethtool_ts_stats {
 	);
 };
 
-#define ETH_MODULE_EEPROM_PAGE_LEN	128
+enum { ETH_MODULE_EEPROM_PAGE_LEN = 128 };
 #define ETH_MODULE_MAX_I2C_ADDRESS	0x7f
 
 /**

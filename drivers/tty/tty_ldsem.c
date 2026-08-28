@@ -40,8 +40,8 @@
 # define LDSEM_ACTIVE_MASK	0x0000ffffL
 #endif
 
-#define LDSEM_UNLOCKED		0L
-#define LDSEM_ACTIVE_BIAS	1L
+static const long LDSEM_UNLOCKED __maybe_unused = 0L;
+static const long LDSEM_ACTIVE_BIAS __maybe_unused = 1L;
 #define LDSEM_WAIT_BIAS		(-LDSEM_ACTIVE_MASK-1)
 #define LDSEM_READ_BIAS		LDSEM_ACTIVE_BIAS
 #define LDSEM_WRITE_BIAS	(LDSEM_WAIT_BIAS + LDSEM_ACTIVE_BIAS)

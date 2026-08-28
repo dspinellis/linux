@@ -700,7 +700,7 @@ DEFINE_STATIC_CALL(amd_pmu_test_overflow, amd_pmu_test_overflow_topbit);
  * NMIs. This function is intended to wait for the NMI to run and reset
  * the counter to avoid possible unhandled NMI messages.
  */
-#define OVERFLOW_WAIT_COUNT	50
+enum { OVERFLOW_WAIT_COUNT = 50 };
 
 static void amd_pmu_wait_on_overflow(int idx)
 {

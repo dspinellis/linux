@@ -64,7 +64,7 @@ static inline int kbd_defleds(void)
 }
 #endif
 
-#define KBD_DEFLOCK 0
+enum { KBD_DEFLOCK = 0 };
 
 /*
  * Handler Tables.

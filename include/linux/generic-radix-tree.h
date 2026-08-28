@@ -46,7 +46,7 @@
 
 struct genradix_root;
 
-#define GENRADIX_NODE_SHIFT	9
+enum { GENRADIX_NODE_SHIFT = 9 };
 #define GENRADIX_NODE_SIZE	(1U << GENRADIX_NODE_SHIFT)
 
 #define GENRADIX_ARY		(GENRADIX_NODE_SIZE / sizeof(struct genradix_node *))

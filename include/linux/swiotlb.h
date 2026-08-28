@@ -14,9 +14,11 @@ struct device;
 struct page;
 struct scatterlist;
 
-#define SWIOTLB_VERBOSE	(1 << 0) /* verbose initialization */
-#define SWIOTLB_FORCE	(1 << 1) /* force bounce buffering */
-#define SWIOTLB_ANY	(1 << 2) /* allow any memory for the buffer */
+enum {
+	SWIOTLB_VERBOSE = (1 << 0), /* verbose initialization */
+	SWIOTLB_FORCE = (1 << 1), /* force bounce buffering */
+	SWIOTLB_ANY = (1 << 2), /* allow any memory for the buffer */
+};
 
 /*
  * Maximum allowable number of contiguous slabs to map,
@@ -29,11 +31,11 @@ struct scatterlist;
  * log of the size of each IO TLB slab.  The number of slabs is command line
  * controllable.
  */
-#define IO_TLB_SHIFT 11
+enum { IO_TLB_SHIFT = 11 };
 #define IO_TLB_SIZE (1 << IO_TLB_SHIFT)
 
 /* default to 64MB */
-#define IO_TLB_DEFAULT_SIZE (64UL<<20)
+static const unsigned long IO_TLB_DEFAULT_SIZE __maybe_unused = (64UL<<20);
 
 unsigned long swiotlb_size_or_default(void);
 void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,

@@ -835,7 +835,7 @@ void ctrl_alt_del(void)
 		kill_cad_pid(SIGINT, 1);
 }
 
-#define POWEROFF_CMD_PATH_LEN  256
+enum { POWEROFF_CMD_PATH_LEN = 256 };
 static char poweroff_cmd[POWEROFF_CMD_PATH_LEN] = "/sbin/poweroff";
 static const char reboot_cmd[] = "/sbin/reboot";
 

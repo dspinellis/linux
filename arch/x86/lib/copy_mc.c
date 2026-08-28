@@ -39,7 +39,7 @@ copy_mc_fragile_handle_tail(char *to, char *from, unsigned len)
 void enable_copy_mc_fragile(void)
 {
 }
-#define copy_mc_fragile_enabled (0)
+enum { copy_mc_fragile_enabled = (0) };
 #endif
 
 unsigned long copy_mc_enhanced_fast_string(void *dst, const void *src, unsigned len);

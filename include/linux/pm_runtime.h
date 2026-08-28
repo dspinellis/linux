@@ -15,13 +15,15 @@
 #include <linux/jiffies.h>
 
 /* Runtime PM flag argument bits */
-#define RPM_ASYNC		0x01	/* Request is asynchronous */
-#define RPM_NOWAIT		0x02	/* Don't wait for concurrent
+enum {
+	RPM_ASYNC = 0x01, /* Request is asynchronous */
+	RPM_NOWAIT = 0x02, /* Don't wait for concurrent
 					    state change */
-#define RPM_GET_PUT		0x04	/* Increment/decrement the
+	RPM_GET_PUT = 0x04, /* Increment/decrement the
 					    usage_count */
-#define RPM_AUTO		0x08	/* Use autosuspend_delay */
-#define RPM_TRANSPARENT	0x10	/* Succeed if runtime PM is disabled */
+	RPM_AUTO = 0x08, /* Use autosuspend_delay */
+	RPM_TRANSPARENT = 0x10, /* Succeed if runtime PM is disabled */
+};
 
 /*
  * Use this for defining a set of PM operations to be used in all situations

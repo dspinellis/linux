@@ -5,7 +5,7 @@
 #include <linux/types.h>
 
 #define VMCOREDD_NOTE_NAME "LINUX"
-#define VMCOREDD_MAX_NAME_BYTES 44
+enum { VMCOREDD_MAX_NAME_BYTES = 44 };
 
 struct vmcoredd_header {
 	__u32 n_namesz; /* Name size */

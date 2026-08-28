@@ -128,7 +128,7 @@
 
 #else
 
-#define MAX_LSM_COUNT 0
+enum { MAX_LSM_COUNT = 0 };
 
 #endif /* CONFIG_SECURITY */
 

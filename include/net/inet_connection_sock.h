@@ -51,6 +51,7 @@ struct inet_connection_sock_af_ops {
 				  char __user *optval, int __user *optlen);
 	void	    (*mtu_reduced)(struct sock *sk);
 };
+enum { ATO_BITS = 8 };
 
 /** inet_connection_sock - INET connection oriented sock
  *
@@ -114,7 +115,6 @@ struct inet_connection_sock {
 		__u8		  quick;	 /* Scheduled number of quick acks	   */
 		__u8		  pingpong;	 /* The session is interactive		   */
 		__u8		  retry;	 /* Number of attempts			   */
-		#define ATO_BITS 8
 		__u32		  ato:ATO_BITS,	 /* Predicted tick of soft clock	   */
 				  lrcv_flowlabel:20, /* last received ipv6 flowlabel	   */
 				  dst_quick_ack:1, /* cache dst RTAX_QUICKACK		   */
@@ -142,11 +142,13 @@ struct inet_connection_sock {
 #define ICSK_CA_PRIV_SIZE	  sizeof_field(struct inet_connection_sock, icsk_ca_priv)
 };
 
-#define ICSK_TIME_RETRANS	1	/* Retransmit timer */
-#define ICSK_TIME_DACK		2	/* Delayed ack timer */
-#define ICSK_TIME_PROBE0	3	/* Zero window probe timer */
-#define ICSK_TIME_LOSS_PROBE	5	/* Tail loss probe timer */
-#define ICSK_TIME_REO_TIMEOUT	6	/* Reordering timer */
+enum {
+	ICSK_TIME_RETRANS = 1, /* Retransmit timer */
+	ICSK_TIME_DACK = 2, /* Delayed ack timer */
+	ICSK_TIME_PROBE0 = 3, /* Zero window probe timer */
+	ICSK_TIME_LOSS_PROBE = 5, /* Tail loss probe timer */
+	ICSK_TIME_REO_TIMEOUT = 6, /* Reordering timer */
+};
 
 #define inet_csk(ptr) container_of_const(ptr, struct inet_connection_sock, icsk_inet.sk)
 

@@ -29,7 +29,7 @@
 /**
  * DRM_FORMAT_MAX_PLANES - maximum number of planes a DRM format can have
  */
-#define DRM_FORMAT_MAX_PLANES	4u
+enum { DRM_FORMAT_MAX_PLANES = 4u };
 
 /*
  * DRM formats are little endian.  Define host endian variants for the

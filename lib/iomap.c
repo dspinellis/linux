@@ -32,9 +32,9 @@
  * we can do some sanity checks on the low bits, and don't
  * need to just take things for granted.
  */
-#define PIO_OFFSET	0x10000UL
+static const unsigned long PIO_OFFSET __maybe_unused = 0x10000UL;
 #define PIO_MASK	0x0ffffUL
-#define PIO_RESERVED	0x40000UL
+static const unsigned long PIO_RESERVED __maybe_unused = 0x40000UL;
 #endif
 
 static void bad_io_access(unsigned long port, const char *access)

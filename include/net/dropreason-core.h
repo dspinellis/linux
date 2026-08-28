@@ -619,7 +619,7 @@ enum skb_drop_reason {
 	SKB_DROP_REASON_SUBSYS_MASK = 0xffff0000,
 };
 
-#define SKB_DROP_REASON_SUBSYS_SHIFT	16
+enum { SKB_DROP_REASON_SUBSYS_SHIFT = 16 };
 
 #define SKB_DR_INIT(name, reason)				\
 	enum skb_drop_reason name = SKB_DROP_REASON_##reason

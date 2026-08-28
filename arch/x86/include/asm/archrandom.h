@@ -13,7 +13,7 @@
 #include <asm/processor.h>
 #include <asm/cpufeature.h>
 
-#define RDRAND_RETRY_LOOPS	10
+enum { RDRAND_RETRY_LOOPS = 10 };
 
 /* Unconditional execution of RDRAND and RDSEED */
 

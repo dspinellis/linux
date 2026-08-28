@@ -7,19 +7,21 @@
 #define _SYNAPTICS_H
 
 /* synaptics queries */
-#define SYN_QUE_IDENTIFY		0x00
-#define SYN_QUE_MODES			0x01
-#define SYN_QUE_CAPABILITIES		0x02
-#define SYN_QUE_MODEL			0x03
-#define SYN_QUE_SERIAL_NUMBER_PREFIX	0x06
-#define SYN_QUE_SERIAL_NUMBER_SUFFIX	0x07
-#define SYN_QUE_RESOLUTION		0x08
-#define SYN_QUE_EXT_CAPAB		0x09
-#define SYN_QUE_FIRMWARE_ID		0x0a
-#define SYN_QUE_EXT_CAPAB_0C		0x0c
-#define SYN_QUE_EXT_MAX_COORDS		0x0d
+enum {
+	SYN_QUE_IDENTIFY = 0x00,
+	SYN_QUE_MODES = 0x01,
+	SYN_QUE_CAPABILITIES = 0x02,
+	SYN_QUE_MODEL = 0x03,
+	SYN_QUE_SERIAL_NUMBER_PREFIX = 0x06,
+	SYN_QUE_SERIAL_NUMBER_SUFFIX = 0x07,
+	SYN_QUE_RESOLUTION = 0x08,
+	SYN_QUE_EXT_CAPAB = 0x09,
+	SYN_QUE_FIRMWARE_ID = 0x0a,
+	SYN_QUE_EXT_CAPAB_0C = 0x0c,
+	SYN_QUE_EXT_MAX_COORDS = 0x0d,
+};
 #define SYN_QUE_EXT_MIN_COORDS		0x0f
-#define SYN_QUE_MEXT_CAPAB_10		0x10
+enum { SYN_QUE_MEXT_CAPAB_10 = 0x10 };
 
 /* synaptics modes */
 #define SYN_BIT_ABSOLUTE_MODE		BIT(7)
@@ -131,11 +133,13 @@
 #define SYN_ID_DISGEST_SUPPORTED(i)	(SYN_ID_MAJOR(i) >= 4)
 
 /* synaptics special commands */
-#define SYN_PS_SET_MODE2		0x14
-#define SYN_PS_CLIENT_CMD		0x28
+enum {
+	SYN_PS_SET_MODE2 = 0x14,
+	SYN_PS_CLIENT_CMD = 0x28,
+};
 
 /* amount to fuzz position data when touchpad reports reduced filtering */
-#define SYN_REDUCED_FILTER_FUZZ		8
+enum { SYN_REDUCED_FILTER_FUZZ = 8 };
 
 /* synaptics packet types */
 enum synaptics_pkt_type {

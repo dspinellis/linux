@@ -13,11 +13,13 @@
 
 #include <linux/mc146818rtc.h>
 
-#define SBF_RESERVED (0x78)
-#define SBF_PNPOS    (1<<0)
-#define SBF_BOOTING  (1<<1)
-#define SBF_DIAG     (1<<2)
-#define SBF_PARITY   (1<<7)
+enum {
+	SBF_RESERVED = (0x78),
+	SBF_PNPOS = (1<<0),
+	SBF_BOOTING = (1<<1),
+	SBF_DIAG = (1<<2),
+	SBF_PARITY = (1<<7),
+};
 
 int sbf_port __initdata = -1;	/* set via acpi_boot_init() */
 

@@ -52,7 +52,7 @@ struct elf_prstatus
 	int pr_fpvalid;		/* True if math co-processor being used.  */
 };
 
-#define ELF_PRARGSZ	(80)	/* Number of chars for args */
+enum { ELF_PRARGSZ = (80) }; /* Number of chars for args */
 
 struct elf_prpsinfo
 {

@@ -1133,7 +1133,7 @@ repeat:
  * error if st_ino won't fit in target struct field. Use 32bit counter
  * here to attempt to avoid that.
  */
-#define LAST_INO_BATCH 1024
+enum { LAST_INO_BATCH = 1024 };
 static DEFINE_PER_CPU(unsigned int, last_ino);
 
 unsigned int get_next_ino(void)

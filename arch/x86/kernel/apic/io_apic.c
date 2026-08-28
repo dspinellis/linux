@@ -2495,7 +2495,7 @@ static int io_apic_get_version(int ioapic)
  * This function updates target affinity of IOAPIC interrupts to include
  * the CPUs which came online during SMP bringup.
  */
-#define IOAPIC_RESOURCE_NAME_SIZE 11
+enum { IOAPIC_RESOURCE_NAME_SIZE = 11 };
 
 static struct resource *ioapic_resources;
 

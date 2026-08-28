@@ -10,9 +10,11 @@
 
 #include <linux/fs.h>
 
-#define DQUOT_SPACE_WARN	0x1
-#define DQUOT_SPACE_RESERVE	0x2
-#define DQUOT_SPACE_NOFAIL	0x4
+enum {
+	DQUOT_SPACE_WARN = 0x1,
+	DQUOT_SPACE_RESERVE = 0x2,
+	DQUOT_SPACE_NOFAIL = 0x4,
+};
 
 static inline struct quota_info *sb_dqopt(struct super_block *sb)
 {

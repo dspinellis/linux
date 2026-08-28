@@ -160,17 +160,21 @@ static inline void add_frag_mem_limit(struct fqdir *fqdir, long val)
  * We want to check ECN values of all fragments, do detect invalid combinations.
  * In ipq->ecn, we store the OR value of each ip4_frag_ecn() fragment value.
  */
-#define	IPFRAG_ECN_NOT_ECT	0x01 /* one frag had ECN_NOT_ECT */
-#define	IPFRAG_ECN_ECT_1	0x02 /* one frag had ECN_ECT_1 */
-#define	IPFRAG_ECN_ECT_0	0x04 /* one frag had ECN_ECT_0 */
-#define	IPFRAG_ECN_CE		0x08 /* one frag had ECN_CE */
+enum {
+	IPFRAG_ECN_NOT_ECT = 0x01, /* one frag had ECN_NOT_ECT */
+	IPFRAG_ECN_ECT_1 = 0x02, /* one frag had ECN_ECT_1 */
+	IPFRAG_ECN_ECT_0 = 0x04, /* one frag had ECN_ECT_0 */
+	IPFRAG_ECN_CE = 0x08, /* one frag had ECN_CE */
+};
 
 extern const u8 ip_frag_ecn_table[16];
 
 /* Return values of inet_frag_queue_insert() */
-#define IPFRAG_OK	0
-#define IPFRAG_DUP	1
-#define IPFRAG_OVERLAP	2
+enum {
+	IPFRAG_OK = 0,
+	IPFRAG_DUP = 1,
+	IPFRAG_OVERLAP = 2,
+};
 int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
 			   int offset, int end);
 void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,

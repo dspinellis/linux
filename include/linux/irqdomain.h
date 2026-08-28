@@ -26,7 +26,7 @@ struct seq_file;
 struct irq_affinity_desc;
 struct msi_parent_ops;
 
-#define IRQ_DOMAIN_IRQ_SPEC_PARAMS 16
+enum { IRQ_DOMAIN_IRQ_SPEC_PARAMS = 16 };
 
 /**
  * struct irq_fwspec - generic IRQ specifier structure

@@ -28,39 +28,47 @@
  * so no perf loss there.  fanotify isn't defined yet, so it can use the
  * wholes if it needs more events.
  */
-#define FS_ACCESS		0x00000001	/* File was accessed */
-#define FS_MODIFY		0x00000002	/* File was modified */
-#define FS_ATTRIB		0x00000004	/* Metadata changed */
-#define FS_CLOSE_WRITE		0x00000008	/* Writable file was closed */
-#define FS_CLOSE_NOWRITE	0x00000010	/* Unwritable file closed */
-#define FS_OPEN			0x00000020	/* File was opened */
-#define FS_MOVED_FROM		0x00000040	/* File was moved from X */
-#define FS_MOVED_TO		0x00000080	/* File was moved to Y */
-#define FS_CREATE		0x00000100	/* Subfile was created */
-#define FS_DELETE		0x00000200	/* Subfile was deleted */
-#define FS_DELETE_SELF		0x00000400	/* Self was deleted */
-#define FS_MOVE_SELF		0x00000800	/* Self was moved */
-#define FS_OPEN_EXEC		0x00001000	/* File was opened for exec */
+enum {
+	FS_ACCESS = 0x00000001, /* File was accessed */
+	FS_MODIFY = 0x00000002, /* File was modified */
+	FS_ATTRIB = 0x00000004, /* Metadata changed */
+	FS_CLOSE_WRITE = 0x00000008, /* Writable file was closed */
+	FS_CLOSE_NOWRITE = 0x00000010, /* Unwritable file closed */
+	FS_OPEN = 0x00000020, /* File was opened */
+	FS_MOVED_FROM = 0x00000040, /* File was moved from X */
+	FS_MOVED_TO = 0x00000080, /* File was moved to Y */
+	FS_CREATE = 0x00000100, /* Subfile was created */
+	FS_DELETE = 0x00000200, /* Subfile was deleted */
+	FS_DELETE_SELF = 0x00000400, /* Self was deleted */
+	FS_MOVE_SELF = 0x00000800, /* Self was moved */
+	FS_OPEN_EXEC = 0x00001000, /* File was opened for exec */
+};
 
-#define FS_UNMOUNT		0x00002000	/* inode on umount fs */
-#define FS_Q_OVERFLOW		0x00004000	/* Event queued overflowed */
-#define FS_ERROR		0x00008000	/* Filesystem Error (fanotify) */
+enum {
+	FS_UNMOUNT = 0x00002000, /* inode on umount fs */
+	FS_Q_OVERFLOW = 0x00004000, /* Event queued overflowed */
+	FS_ERROR = 0x00008000, /* Filesystem Error (fanotify) */
+};
 
 /*
  * FS_IN_IGNORED overloads FS_ERROR.  It is only used internally by inotify
  * which does not support FS_ERROR.
  */
-#define FS_IN_IGNORED		0x00008000	/* last inotify event here */
+enum { FS_IN_IGNORED = 0x00008000 }; /* last inotify event here */
 
-#define FS_OPEN_PERM		0x00010000	/* open event in an permission hook */
-#define FS_ACCESS_PERM		0x00020000	/* access event in a permissions hook */
-#define FS_OPEN_EXEC_PERM	0x00040000	/* open/exec event in a permission hook */
+enum {
+	FS_OPEN_PERM = 0x00010000, /* open event in an permission hook */
+	FS_ACCESS_PERM = 0x00020000, /* access event in a permissions hook */
+	FS_OPEN_EXEC_PERM = 0x00040000, /* open/exec event in a permission hook */
+};
 /* #define FS_DIR_MODIFY	0x00080000 */	/* Deprecated (reserved) */
 
-#define FS_PRE_ACCESS		0x00100000	/* Pre-content access hook */
+enum { FS_PRE_ACCESS = 0x00100000 }; /* Pre-content access hook */
 
-#define FS_MNT_ATTACH		0x01000000	/* Mount was attached */
-#define FS_MNT_DETACH		0x02000000	/* Mount was detached */
+enum {
+	FS_MNT_ATTACH = 0x01000000, /* Mount was attached */
+	FS_MNT_DETACH = 0x02000000, /* Mount was detached */
+};
 #define FS_MNT_MOVE		(FS_MNT_ATTACH | FS_MNT_DETACH)
 
 /*
@@ -68,11 +76,13 @@
  * Always set for dnotify and inotify.
  * Set on inode/sb/mount marks that care about parent/name info.
  */
-#define FS_EVENT_ON_CHILD	0x08000000
+enum { FS_EVENT_ON_CHILD = 0x08000000 };
 
-#define FS_RENAME		0x10000000	/* File was renamed */
-#define FS_DN_MULTISHOT		0x20000000	/* dnotify multishot */
-#define FS_ISDIR		0x40000000	/* event occurred against dir */
+enum {
+	FS_RENAME = 0x10000000, /* File was renamed */
+	FS_DN_MULTISHOT = 0x20000000, /* dnotify multishot */
+	FS_ISDIR = 0x40000000, /* event occurred against dir */
+};
 
 #define FS_MOVE			(FS_MOVED_FROM | FS_MOVED_TO)
 
@@ -203,6 +213,10 @@ enum fsnotify_group_prio {
 	FSNOTIFY_PRIO_PRE_CONTENT,	/* fanotify pre-content events */
 	__FSNOTIFY_PRIO_NUM
 };
+enum {
+	FSNOTIFY_GROUP_USER = 0x01, /* user allocated group */
+	FSNOTIFY_GROUP_DUPS = 0x02, /* allow multiple marks per object */
+};
 
 /*
  * A group is a "thing" that wants to receive notification about filesystem
@@ -232,8 +246,6 @@ struct fsnotify_group {
 	enum fsnotify_group_prio priority;	/* priority for sending events */
 	bool shutdown;		/* group is being shut down, don't queue more events */
 
-#define FSNOTIFY_GROUP_USER	0x01 /* user allocated group */
-#define FSNOTIFY_GROUP_DUPS	0x02 /* allow multiple marks per object */
 	int flags;
 	unsigned int owner_flags;	/* stored flags of mark_mutex owner */
 
@@ -533,6 +545,10 @@ FSNOTIFY_ITER_FUNCS(sb, SB)
 	     type = fsnotify_iter_step(iter, type, &mark), \
 	     type < FSNOTIFY_ITER_TYPE_COUNT; \
 	     type++)
+enum {
+	FSNOTIFY_CONN_FLAG_IS_WATCHED = 0x01,
+	FSNOTIFY_CONN_FLAG_HAS_IREF = 0x02,
+};
 
 /*
  * Inode/vfsmount/sb point to this structure which tracks all marks attached to
@@ -544,8 +560,6 @@ struct fsnotify_mark_connector {
 	spinlock_t lock;
 	unsigned char type;	/* Type of object [lock] */
 	unsigned char prio;	/* Highest priority group */
-#define FSNOTIFY_CONN_FLAG_IS_WATCHED	0x01
-#define FSNOTIFY_CONN_FLAG_HAS_IREF	0x02
 	unsigned short flags;	/* flags [lock] */
 	union {
 		/* Object pointer [lock] */
@@ -589,6 +603,17 @@ static inline atomic_long_t *fsnotify_sb_watched_objects(struct super_block *sb)
 {
 	return &fsnotify_sb_info(sb)->watched_objects[0];
 }
+enum {
+	FSNOTIFY_MARK_FLAG_ALIVE = 0x0001,
+	FSNOTIFY_MARK_FLAG_ATTACHED = 0x0002,
+	FSNOTIFY_MARK_FLAG_EXCL_UNLINK = 0x0010,
+	FSNOTIFY_MARK_FLAG_IN_ONESHOT = 0x0020,
+	FSNOTIFY_MARK_FLAG_IGNORED_SURV_MODIFY = 0x0100,
+	FSNOTIFY_MARK_FLAG_NO_IREF = 0x0200,
+	FSNOTIFY_MARK_FLAG_HAS_IGNORE_FLAGS = 0x0400,
+	FSNOTIFY_MARK_FLAG_HAS_FSID = 0x0800,
+	FSNOTIFY_MARK_FLAG_WEAK_FSID = 0x1000,
+};
 
 /*
  * A mark is simply an object attached to an in core inode which allows an
@@ -626,17 +651,8 @@ struct fsnotify_mark {
 	/* Events types and flags to ignore [mark->lock, group->mark_mutex] */
 	__u32 ignore_mask;
 	/* General fsnotify mark flags */
-#define FSNOTIFY_MARK_FLAG_ALIVE		0x0001
-#define FSNOTIFY_MARK_FLAG_ATTACHED		0x0002
 	/* inotify mark flags */
-#define FSNOTIFY_MARK_FLAG_EXCL_UNLINK		0x0010
-#define FSNOTIFY_MARK_FLAG_IN_ONESHOT		0x0020
 	/* fanotify mark flags */
-#define FSNOTIFY_MARK_FLAG_IGNORED_SURV_MODIFY	0x0100
-#define FSNOTIFY_MARK_FLAG_NO_IREF		0x0200
-#define FSNOTIFY_MARK_FLAG_HAS_IGNORE_FLAGS	0x0400
-#define FSNOTIFY_MARK_FLAG_HAS_FSID		0x0800
-#define FSNOTIFY_MARK_FLAG_WEAK_FSID		0x1000
 	unsigned int flags;		/* flags [mark->lock] */
 };
 

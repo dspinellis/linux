@@ -8,12 +8,14 @@
 #include <linux/in6.h>
 
 /* Responses from hook functions. */
-#define NF_DROP 0
-#define NF_ACCEPT 1
-#define NF_STOLEN 2
-#define NF_QUEUE 3
-#define NF_REPEAT 4
-#define NF_STOP 5	/* Deprecated, for userspace nf_queue compatibility. */
+enum {
+	NF_DROP = 0,
+	NF_ACCEPT = 1,
+	NF_STOLEN = 2,
+	NF_QUEUE = 3,
+	NF_REPEAT = 4,
+	NF_STOP = 5, /* Deprecated, for userspace nf_queue compatibility. */
+};
 #define NF_MAX_VERDICT NF_STOP
 
 /* we overload the higher bits for encoding auxiliary data such as the queue
@@ -22,11 +24,11 @@
 #define NF_VERDICT_MASK 0x000000ff
 
 /* extra verdict flags have mask 0x0000ff00 */
-#define NF_VERDICT_FLAG_QUEUE_BYPASS	0x00008000
+enum { NF_VERDICT_FLAG_QUEUE_BYPASS = 0x00008000 };
 
 /* queue number (NF_QUEUE) or errno (NF_DROP) */
 #define NF_VERDICT_QMASK 0xffff0000
-#define NF_VERDICT_QBITS 16
+enum { NF_VERDICT_QBITS = 16 };
 
 #define NF_QUEUE_NR(x) ((((x) << 16) & NF_VERDICT_QMASK) | NF_QUEUE)
 

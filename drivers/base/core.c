@@ -1678,8 +1678,10 @@ static int __init fw_devlink_strict_setup(char *arg)
 }
 early_param("fw_devlink.strict", fw_devlink_strict_setup);
 
-#define FW_DEVLINK_SYNC_STATE_STRICT	0
-#define FW_DEVLINK_SYNC_STATE_TIMEOUT	1
+enum {
+	FW_DEVLINK_SYNC_STATE_STRICT = 0,
+	FW_DEVLINK_SYNC_STATE_TIMEOUT = 1,
+};
 
 #ifndef CONFIG_FW_DEVLINK_SYNC_STATE_TIMEOUT
 static int fw_devlink_sync_state;

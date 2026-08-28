@@ -18,14 +18,16 @@ int __read_mostly alternatives_patched;
 
 EXPORT_SYMBOL_GPL(alternatives_patched);
 
-#define MAX_PATCH_LEN (255-1)
+enum { MAX_PATCH_LEN = (255-1) };
 
-#define DA_ALL		(~0)
-#define DA_ALT		0x01
-#define DA_RET		0x02
-#define DA_RETPOLINE	0x04
-#define DA_ENDBR	0x08
-#define DA_SMP		0x10
+enum {
+	DA_ALL = (~0),
+	DA_ALT = 0x01,
+	DA_RET = 0x02,
+	DA_RETPOLINE = 0x04,
+	DA_ENDBR = 0x08,
+	DA_SMP = 0x10,
+};
 
 static unsigned int debug_alternative;
 
@@ -535,7 +537,7 @@ noinstr void BUG_func(void)
 EXPORT_SYMBOL(BUG_func);
 
 #define CALL_RIP_REL_OPCODE	0xff
-#define CALL_RIP_REL_MODRM	0x15
+enum { CALL_RIP_REL_MODRM = 0x15 };
 
 /*
  * Rewrite the "call BUG_func" replacement to point to the target of the

@@ -104,9 +104,9 @@
  */
 #define PCPU_SLOT_BASE_SHIFT		5
 /* chunks in slots below this are subject to being sidelined on failed alloc */
-#define PCPU_SLOT_FAIL_THRESHOLD	3
+enum { PCPU_SLOT_FAIL_THRESHOLD = 3 };
 
-#define PCPU_EMPTY_POP_PAGES_LOW	2
+enum { PCPU_EMPTY_POP_PAGES_LOW = 2 };
 #define PCPU_EMPTY_POP_PAGES_HIGH	4
 
 #ifdef CONFIG_SMP

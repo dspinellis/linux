@@ -719,7 +719,7 @@ void path_put(const struct path *path)
 }
 EXPORT_SYMBOL(path_put);
 
-#define EMBEDDED_LEVELS 2
+enum { EMBEDDED_LEVELS = 2 };
 struct nameidata {
 	struct path	path;
 	struct qstr	last;
@@ -745,9 +745,11 @@ struct nameidata {
 	umode_t		dir_mode;
 } __randomize_layout;
 
-#define ND_ROOT_PRESET 1
-#define ND_ROOT_GRABBED 2
-#define ND_JUMPED 4
+enum {
+	ND_ROOT_PRESET = 1,
+	ND_ROOT_GRABBED = 2,
+	ND_JUMPED = 4,
+};
 
 static void __set_nameidata(struct nameidata *p, int dfd, struct filename *name)
 {

@@ -69,11 +69,13 @@ static const int cpa_warn_level = CPA_PROTECT;
  */
 static DEFINE_SPINLOCK(cpa_lock);
 
-#define CPA_FLUSHTLB 1
-#define CPA_ARRAY 2
-#define CPA_PAGES_ARRAY 4
-#define CPA_NO_CHECK_ALIAS 8 /* Do not search for aliases */
-#define CPA_COLLAPSE 16 /* try to collapse large pages */
+enum {
+	CPA_FLUSHTLB = 1,
+	CPA_ARRAY = 2,
+	CPA_PAGES_ARRAY = 4,
+	CPA_NO_CHECK_ALIAS = 8, /* Do not search for aliases */
+	CPA_COLLAPSE = 16, /* try to collapse large pages */
+};
 
 static inline pgprot_t cachemode2pgprot(enum page_cache_mode pcm)
 {
